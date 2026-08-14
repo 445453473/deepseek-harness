@@ -101,6 +101,16 @@ describe('BlockAssembler', () => {
     expect(assembler.blocks()).toEqual([{ type: 'tool-call', id: brandString<ToolCallId>('c1'), name: 'echo', arguments: '{}' }])
   })
 
+  it('keeps the first delta\'s tool-call id when a later delta carries an empty-string id', () => {
+    const assembler = new BlockAssembler()
+    assembler.push({ type: 'block-start', index: 0, blockType: 'tool-call' })
+    assembler.push({ type: 'tool-call-delta', index: 0, id: CallId('call_1'), name: 'skill', argumentsDelta: '' })
+    assembler.push({ type: 'tool-call-delta', index: 0, id: CallId(''), argumentsDelta: '{"name":"xc-code-flow"}' })
+    expect(assembler.blocks()).toEqual([
+      { type: 'tool-call', id: CallId('call_1'), name: 'skill', arguments: '{"name":"xc-code-flow"}' },
+    ])
+  })
+
   it('assembles tool-call with generated id fallback when no id provided', () => {
     const assembler = new BlockAssembler()
     assembler.push({ type: 'tool-call-delta', index: 0, argumentsDelta: '{}' } as StreamChunk)

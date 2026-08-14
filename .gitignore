@@ -13,6 +13,9 @@ pnpm-debug.log
 examples/*/*.jsonl
 .storages/
 .sessions/
+# Personal dev convenience: tool/*.bat point DSH_HOME here so runtime data
+# (sessions, settings, credentials) lives in-repo instead of %USERPROFILE%\.dsh.
+.dshhome/
 examples/*/.sessions/
 coverage/
 .coverage-times.json
