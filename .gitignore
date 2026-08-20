@@ -60,3 +60,8 @@ native/system/test/bin/
 # Node heap snapshots and fatal-error reports that the source launchers write to the repository root.
 /Heap.*.heapsnapshot
 /report.*.json
+
+# xc-code-flow local clones — same policy as xc-flow (.xflow/xc/xcodeDev, xtemp, xref)
+.agents/skills/xc-code-flow/xc/xcodeDev/
+.agents/skills/xc-code-flow/xc/xtemp/
+.agents/skills/xc-code-flow/xc/xref/

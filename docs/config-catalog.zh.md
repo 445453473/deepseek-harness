@@ -5322,6 +5322,12 @@ export interface Config {
   promptTailGraceMs?: number
   /** Absolute bound for one send and the complete pwsh startup sequence. */
   timeoutMs?: number
+  /**
+   * After a send's AbortSignal aborts, wait this long for the send to settle
+   * (SIGINT / prompt) before `close()` / `terminate()`. Idle is still reported
+   * only after the process tree exits.
+   */
+  cancelEscalateMs?: number
   /** Grace before teardown escalates to `SIGKILL`. */
   disposeGraceMs?: number
 }

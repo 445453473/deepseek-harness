@@ -1,0 +1,15 @@
+# 客户端写码知识 / 闸门配置占位 —— 与 bundle.server.yaml 对称，字段命名保持一致。
+#
+# 当前状态：客户端 6-code-implement 尚未落地（`--lane client` 在 code-implement-skill 中阻断），
+# 本文件暂无实际字段。待客户端写码闸门开工时，按 bundle.server.yaml 的结构补齐，例如：
+#
+#   domain_pack / domain_pack_dir / domain_cards_map / id_registry / code_implement_pack
+#   checkers_dir / gates_entry
+#   gates: {...}
+#   default_domain_cards / fantype_extra_card（如客户端不需要可省略对应字段）
+#   verify_hints
+#   compile_cmd   # 收尾编译；空则降级。命令写本文件，禁止写进 tools/
+#   rewrite: {...}
+#
+# 顶层 bundle.yaml 的 lanes.client（task_md/code_root/runtime_subdir/gates_subdir/owns_proto）
+# 属于路由信息，不在本文件重复。

@@ -1,0 +1,25 @@
+# 跨端（both-only）task docs：只在 --lane both 下参与合并，不归属任一单端。
+# 归属边界见 rules/tpl-tk-rule-00-file-ownership.md §2.1（例外处理）。
+docs:
+  - doc_id: integration
+    title: 跨端协调视图
+    kind: handoff
+    extract_template: extract-spec/tpl-tk-xspec-02-integration.md
+    publish_template: publish/tpl-tk-pub-02-integration.md
+    output: integration.md
+    role: optional
+    lane: both
+    enabled_by_default: true
+    selection_aliases: [integration, 跨端, 联调]
+    input_files:
+      - .xflow/xc/xtemp/<module>/task_server.md
+      - .xflow/xc/xtemp/<module>/task_client.md
+      - .xflow/xc/xtemp/<module>/design_server.md
+      - .xflow/xc/xtemp/<module>/design_client.md
+      - .xflow/xc/xtemp/<module>/hld.md
+    depends_on: [task-server, task-client]
+    summary: 联调 I* 与跨端 depends；单端 lane 可写「延后」短文件
+    execution:
+      mode: sequential
+      group: task
+      priority: 20

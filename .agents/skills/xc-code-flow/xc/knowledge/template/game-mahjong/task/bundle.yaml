@@ -1,0 +1,29 @@
+version: 1
+profile: game-mahjong
+stage: task
+# 主产物按 --lane 选择；兼容索引壳 task.md 由 skill 生成
+main_artifact: task_server.md
+
+# 闸门：通用入口 + 本 profile 脚本（check-task-md 双端共用，不走 lane 子目录解析）
+tools_check_task_md: .xflow/xc/tools/task/tool-tk-check-task-md.py
+task_scripts_dir: .xflow/xc/knowledge/template/game-mahjong/task/scripts
+
+# mark_phase 写盘前交付闸门；经 tool-common-bundle-gate-runner 驱动（不硬编码在 mark_phase.py 里）
+validation:
+  tools:
+    - entry: .xflow/xc/tools/task/tool-tk-check-task-md.py
+      args: ["--module-dir", ".xflow/xc/xtemp/<module>", "--lane", "<lane>", "--require-delivery"]
+      when: before_mark_tasked
+
+# lane → doc_id 映射 + 端侧 bundle 拆分（同 design-detail 的 bundle_file 约定）
+# both：按声明顺序合并 bundle_file 的 docs/execution_plan（见 bundle-orchestrator-skill Step 1 例外）
+lanes:
+  server:
+    docs: [task-server, task-list]
+    bundle_file: bundle.server.yaml
+  client:
+    docs: [task-client]
+    bundle_file: bundle.client.yaml
+  both:
+    docs: [task-server, task-client, integration]
+    bundle_file: [bundle.server.yaml, bundle.client.yaml, bundle.both.yaml]

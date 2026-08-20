@@ -265,6 +265,19 @@ describe('virtualManifest', () => {
       rmSync(root, { recursive: true, force: true })
     }
   })
+
+  it('skips a prefix-matching store directory whose package.json is missing', () => {
+    const root = mkdtempSync(join(tmpdir(), 'dsh-notices-dangling-'))
+    try {
+      const name = '@scope/pkg'
+      const store = join(root, 'store')
+      mkdirSync(join(store, `${name.replace('/', '+')}@1.0.0`, 'node_modules', name), { recursive: true })
+
+      expect(virtualManifest(store, name)).toBeUndefined()
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
 })
 
 describe('parseVendoredRows', () => {

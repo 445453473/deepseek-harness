@@ -1,0 +1,60 @@
+# @layout 0-init-env:20,12 1-spec-clarify:90,12 2-spec-check:362,166 3-design-arch:81,403 4-design-detail:360,403 5-task:80,640 6-code-implement:360,640
+# descriptive-only：本文件用于流程可视化 / 节点顺序说明。
+# 硬闸门以各 command 内调用的 check_phase.py（及 skill validation）为准，勿仅改此处的 gate 字段。
+name: xc-code-flow
+displayName: 需求开发实现流程
+description: 分析拆解需求，制定设计方案并落地实现
+workspace:
+  rootDir: xc/xtemp/
+  activeDir: changes/
+  sotDir: modules/
+  archiveDir: archive/
+nodes:
+  - id: 0-init-env
+    type: llm-prompt
+    after: []
+    gate: false
+    validation: false
+  - id: 1-spec-clarify
+    type: llm-prompt
+    after:
+      - 0-init-env
+    gate: false
+    validation: false
+  - id: 2-spec-check
+    type: llm-prompt
+    after:
+      - 1-spec-clarify
+    gate: false
+    validation: true
+    mechanicalChecks:
+      fileExists: true
+      noPlaceholder: false
+      requiredSections: false
+      noEmptySection: false
+  - id: 3-design-arch
+    type: llm-prompt
+    after:
+      - 2-spec-check
+    gate: false
+    validation: true
+    mechanicalChecks:
+      fileExists: true
+  - id: 4-design-detail
+    type: llm-prompt
+    after:
+      - 3-design-arch
+    gate: true
+    validation: false
+  - id: 5-task
+    type: llm-prompt
+    after:
+      - 4-design-detail
+    gate: true
+    validation: false
+  - id: 6-code-implement
+    type: llm-prompt
+    after:
+      - 5-task
+    gate: true
+    validation: false

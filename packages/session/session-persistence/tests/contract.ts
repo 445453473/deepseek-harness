@@ -611,5 +611,43 @@ export function runPersistenceContract(name: string, make: () => Promise<Contrac
         await dispose()
       }
     })
+
+    it('delete removes a materialized session from list and load, and is idempotent', async () => {
+      const { persistence, dispose } = await make()
+      try {
+        const kept = meta('kept', '/work')
+        const gone = meta('gone', '/work')
+        await persistence.create(kept)
+        await persistence.append(kept.id, oneTurnLog())
+        await persistence.create(gone)
+        await persistence.append(gone.id, oneTurnLog())
+
+        await persistence.delete(gone.id)
+        expect((await persistence.list()).map(header => header.id)).toEqual([kept.id])
+        await expect(persistence.load(gone.id)).rejects.toThrow(/not found/)
+        expect((await persistence.load(kept.id)).meta.id).toBe(kept.id)
+
+        await persistence.delete(gone.id)
+        expect((await persistence.list()).map(header => header.id)).toEqual([kept.id])
+      } finally {
+        await dispose()
+      }
+    })
+
+    it('delete of a created-but-never-appended session leaves no list entry', async () => {
+      const { persistence, dispose } = await make()
+      try {
+        const m = meta('lazy-gone')
+        await persistence.create(m)
+        expect(await persistence.list()).toEqual([])
+        await persistence.delete(m.id)
+        expect(await persistence.list()).toEqual([])
+        await persistence.create(m)
+        await persistence.append(m.id, oneTurnLog())
+        expect((await persistence.load(m.id)).meta.id).toBe(m.id)
+      } finally {
+        await dispose()
+      }
+    })
   })
 }

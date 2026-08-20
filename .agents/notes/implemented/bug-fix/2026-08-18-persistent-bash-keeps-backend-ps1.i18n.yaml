@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/bug-fix/2026-08-18-persistent-bash-keeps-backend-ps1.md
+2026-08-18-persistent-bash-keeps-backend-ps1.md: 84cb4836e74569bf096a1d9396ccb6c501e676e6
+2026-08-18-persistent-bash-keeps-backend-ps1.zh.md: 17b2beb3217c6b93f325e898c06a2709c03ea05e

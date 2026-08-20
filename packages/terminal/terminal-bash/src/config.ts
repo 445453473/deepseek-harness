@@ -48,6 +48,12 @@ export interface Config {
   promptTailGraceMs?: number
   /** Absolute bound for one send and the complete pwsh startup sequence. */
   timeoutMs?: number
+  /**
+   * After a send's AbortSignal aborts, wait this long for the send to settle
+   * (SIGINT / prompt) before `close()` / `terminate()`. Idle is still reported
+   * only after the process tree exits.
+   */
+  cancelEscalateMs?: number
   /** Grace before teardown escalates to `SIGKILL`. */
   disposeGraceMs?: number
 }
@@ -106,6 +112,7 @@ export const Config: z<Config> = z.object({
   handoffGraceMs: z.number().default(500),
   promptTailGraceMs: z.number().default(0),
   timeoutMs: z.number().default(30_000),
+  cancelEscalateMs: z.number().default(2_000),
   disposeGraceMs: z.number().default(3_000),
 })
 

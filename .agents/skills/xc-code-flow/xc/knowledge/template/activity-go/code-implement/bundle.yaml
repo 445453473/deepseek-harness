@@ -1,0 +1,31 @@
+version: 1
+profile: activity-go
+stage: code-implement
+
+domain_pack: null
+code_root: .xflow/xc/xcodeDev/activity-go
+
+inputs:
+  task_md: .xflow/xc/xtemp/<module>/task.md
+  integration_md: .xflow/xc/xtemp/<module>/integration.md
+  hld: .xflow/xc/xtemp/<module>/hld.md
+  design_globs:
+    - .xflow/xc/xtemp/<module>/design_*.md
+  specs_glob: .xflow/xc/xtemp/<module>/spec_*.md
+
+runtime:
+  tasks_dir: .xflow/xc/xtemp/<module>/runtime/tasks
+  gates_dir: .xflow/xc/xtemp/<module>/runtime/gates
+  report: .xflow/xc/xtemp/<module>/runtime/implement_report.md
+
+gates:
+  g1: true
+  g2: false   # 无麻将禁路径；由 Task Card.forbidden 自行约束
+  g3: true
+  default_forbidden: []
+  common_game_requires_flag: false
+
+default_domain_cards: []
+
+verify_hints:
+  - "Go：优先 go test / go build；无则 G3 降级"

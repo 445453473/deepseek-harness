@@ -1,0 +1,39 @@
+# design-detail · client lane 专属文档定义（客户端，当前预留/非默认）
+# 只放 client 端字段（rules / shared_rules / templates / input_files / execution）。
+# 改本文件不影响 bundle.server.yaml；lane 路由/闸门在上级 bundle.yaml（lanes.client.bundle_file）。
+# <module> 为运行期动态占位，由 --module 替换为 .xflow/xc/xtemp/<module>/。
+# 本端默认无 lane_hooks（无并行波次）；跨端对齐读 input_files 中的 design_server.md（可缺则降级）。
+docs:
+  - doc_id: client-detailed-design
+    title: 客户端详细设计（暂不默认）
+    extract_template: extract-spec/client/tpl-dd-xspec-02-client.md
+    publish_template: publish/client/tpl-dd-pub-02-client.md
+    output: design_client.md
+    role: main
+    lane: client
+    enabled_by_default: false
+    selection_aliases: [client, 客户端, design_client]
+    input_files:
+      - .xflow/xc/xtemp/<module>/hld.md
+      - .xflow/xc/xtemp/<module>/design_server.md
+    rules:
+      - rules/tpl-dd-rule-00-file-ownership.md
+      - rules/client/tpl-dd-rule-02-client-overview.md
+    shared_rules:
+      - knowledge/frameworks/client/game-mahjong/spec-index.md
+      - knowledge/frameworks/client/game-mahjong/modules/naming.md
+    depends_on: []
+    summary: 客户端（可选；当前流水线以逻辑为准）
+    execution:
+      mode: sequential
+      group: design-lane
+      priority: 20
+      agent_role: designer
+
+execution_plan:
+  phases:
+    - phase_id: client-detailed-design
+      description: 客户端详细设计（可选）
+      mode: sequential
+      output_kind: full
+      docs: [client-detailed-design]

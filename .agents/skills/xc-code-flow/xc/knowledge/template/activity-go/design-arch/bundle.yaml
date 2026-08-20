@@ -1,0 +1,43 @@
+version: 1
+profile: activity-go
+stage: design-arch
+main_artifact: hld.md
+config_excel: true
+default_inputs:
+  spec_dir: true
+
+docs:
+  - doc_id: framework-arch
+    title: 公共契约（客户端 · 服务端唯一参考）
+    extract_template: extract-spec/01-总览设计-共享契约.md
+    publish_template: publish/01-总览设计.md
+    output: hld.md
+    role: main
+    enabled_by_default: true
+    selection_aliases: [framework, architecture, 公共契约, 双端契约, 技术架构, hld]
+    input_files:
+      - .xflow/xc/xtemp/<module>/spec_*.md
+      - .xflow/xc/xtemp/<module>/spec_index.md
+      - .xflow/xc/xtemp/<module>/spec_check_report.md
+    rules:
+      - rules/01-总览设计.md
+      - rules/config-excel.md
+    shared_rules:
+      # 通用报文事实源（§3.2 直接引用 Prop / BizCfg / CurrencyChange，不重抄）
+      - knowledge/frameworks/server/activity-go/modules/proto-common.md
+      # 错误码唯一登记表（§4 事实源：框架级复用 + 业务级顺序追加）
+      - knowledge/frameworks/server/activity-go/modules/error-code.md
+      # 跨服务调用时序图泳道事实源（§3.1 唯一泳道源；hld.md §3.1 子节从此处挑选本活动承载 cmd 流量的服务名）
+      - knowledge/frameworks/server/activity-go/modules/service-boundary.md
+      # GM 配置表落表规范（§2 配置清单语义 + 可选子能力「配置 excel 生成」的格式事实源：4 行表头/分类/sheet 子表/json 列）
+      - knowledge/frameworks/gm/config/config-style.md
+      # 服务端/客户端框架事实源（命名/proto/配置口径）
+      - knowledge/frameworks/server/activity-go/spec-index.md
+      - knowledge/frameworks/client/activity-go/spec-index.md
+    depends_on: []
+    summary: hld.md 双端公共契约，仅 4 章节——① 公共基础信息（活动名/活动key）② 公共配置（excel 清单）③ 公共 proto（§3.1 跨服务调用时序图子节【Mermaid 内联，排在 §3 最开始，基于 service-boundary.md 推导泳道】+ cmd 清单 + 枚举定义）④ 公共错误码（框架级复用 + 业务级顺序新增）；不写单端实现
+    execution:
+      mode: sequential
+      group: framework
+      priority: 10
+      agent_role: architect

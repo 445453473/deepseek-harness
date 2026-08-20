@@ -1,0 +1,23 @@
+# Task Card 模板（6-code-implement · game-mahjong 专用默认值）
+task_id: T000
+goal: ""
+# implement | rewrite（prepare_regen / export --rewrite 写入）
+mode: implement
+spec_refs: []
+must_read: []
+may_edit: []
+# 可选：蓝本路径元数据（禁止全文进 must_read；对照用 runtime/.../<id>.bp.md 摘录）
+blueprint: ""
+forbidden:
+  - src/mah_frame/**
+  - "**/mah_frame/**"
+domain_cards:
+  - inherit-priority-short
+  - frame-readonly-short
+acceptance: []
+budget:
+  max_files_read: 4
+  max_tokens_hint: 6000
+status: todo
+# export：空槽或胖卡（acceptance>5 / may_edit>2 / …）则为 false
+dispatch_ready: false

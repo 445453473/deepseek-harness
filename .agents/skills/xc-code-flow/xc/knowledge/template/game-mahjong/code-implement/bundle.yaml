@@ -1,0 +1,79 @@
+version: 1
+profile: game-mahjong
+stage: code-implement
+
+# 逻辑侧 / 客户端专属知识与闸门配置已按 lane 拆分（与 design-detail/task 同款约定）：
+# domain_pack* / domain_cards_map / id_registry / checkers_dir / gates_entry / gates /
+# default_domain_cards / fantype_extra_card / verify_hints / rewrite 均在对应文件。
+# 本文件只留路由/编排字段（version/profile/stage/lanes/inputs/runtime/parallel/
+# validation/code_root/task_md 默认值）。
+lane_bundles:
+  server: bundle.server.yaml
+  client: bundle.client.yaml
+
+# mark_phase(implemented) 前的终检；经 tool-common-bundle-gate-runner 驱动（不硬编码在 mark_phase.py 里）。
+# G9 是全量收尾检查（spec_index ↔ 代码覆盖），不是逐卡闸门——见 bundle.server.yaml 的
+# gates.gate-g9-final-feature-coverage=false。gen_proto 按 <code-root>/tool/gen_proto.bat
+# 动态解析（找不到或失败硬拦）。收尾编译是 lane 级一次（非每卡 G3S），
+# 命令在 bundle.<lane>.yaml 的 compile_cmd；空则工具降级放行。validation 字段固定读
+# 顶层 bundle.yaml（tool-common-bundle-gate-runner 约定），不随 lane 拆分挪动。
+validation:
+  tools:
+    - entry: .xflow/xc/tools/code-implement/tool-ci-check-final-coverage.py
+      args: ["--module-dir", ".xflow/xc/xtemp/<module>", "--code-root", "<code-root>", "--strict"]
+      when: before_mark_implemented
+    # 逻辑生成完成后按游戏 code_root 动态跑 tool/gen_proto.bat；找不到或失败硬拦。
+    - entry: .xflow/xc/tools/code-implement/tool-ci-gen-proto.py
+      args: ["--code-root", "<code-root>"]
+      when: before_mark_implemented
+    - entry: .xflow/xc/tools/code-implement/tool-ci-check-compile.py
+      args: ["--code-root", "<code-root>", "--compile-cmd", "<compile-cmd?>"]
+      when: before_mark_implemented
+
+# 默认（兼容未传 --lane 时等同 server）
+code_root: .xflow/xc/xcodeDev/game-mahjong/server/Logic/mahjong_server
+task_md: .xflow/xc/xtemp/<module>/task_server.md
+
+lanes:
+  server:
+    task_md: .xflow/xc/xtemp/<module>/task_server.md
+    # 兼容：若无 task_server.md 则读旧 task.md（由脚本 resolve）
+    code_root: .xflow/xc/xcodeDev/game-mahjong/server/Logic/mahjong_server
+    runtime_subdir: server
+    gates_subdir: server
+    owns_proto: true
+  client:
+    task_md: .xflow/xc/xtemp/<module>/task_client.md
+    # 客户端工程根：执行前须存在；未配置时 --lane client/both 应提示用户确认路径
+    code_root: .xflow/xc/xcodeDev/game-mahjong/client
+    runtime_subdir: client
+    gates_subdir: client
+    owns_proto: false
+  integration:
+    task_md: .xflow/xc/xtemp/<module>/integration.md
+    # 联调不独占 code_root；串行跑 I*，可触达双端只读验证
+    code_root: .xflow/xc/xcodeDev/game-mahjong/server/Logic/mahjong_server
+    runtime_subdir: integration
+    gates_subdir: integration
+    serial_after: [server, client]
+
+inputs:
+  task_md: .xflow/xc/xtemp/<module>/task_server.md
+  task_server_md: .xflow/xc/xtemp/<module>/task_server.md
+  task_client_md: .xflow/xc/xtemp/<module>/task_client.md
+  integration_md: .xflow/xc/xtemp/<module>/integration.md
+  hld: .xflow/xc/xtemp/<module>/hld.md
+  design_globs:
+    - .xflow/xc/xtemp/<module>/design_*.md
+  specs_glob: .xflow/xc/xtemp/<module>/spec_*.md
+  lane_status: .xflow/xc/xtemp/<module>/runtime/lane_status.yaml
+
+runtime:
+  tasks_dir: .xflow/xc/xtemp/<module>/runtime/tasks
+  gates_dir: .xflow/xc/xtemp/<module>/runtime/gates
+  report: .xflow/xc/xtemp/<module>/runtime/implement_report.md
+
+parallel:
+  both_forks_agents: true
+  integration_serial: true
+  report_sections: [server, client, integration]

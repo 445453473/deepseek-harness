@@ -1,0 +1,4 @@
+# G8 com_game 文件名遗留白名单（每行一个 basename；# 注释）
+# 正例应使用 (common_game|game)_com_<kind>；此处仅收留迁移期旧名。
+common_game_first_wait_step.h
+common_game_first_wait_step.cpp

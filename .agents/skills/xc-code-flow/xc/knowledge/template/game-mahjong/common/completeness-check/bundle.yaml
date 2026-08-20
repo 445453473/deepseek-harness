@@ -1,0 +1,68 @@
+# game-mahjong 完整度分析（横切 common，不是 0～6 节点）。
+# 一类规则在 rules/；探针在 scripts/。禁止挂进其它 stage 的 validation.tools。
+# 麻将通用：series/game 运行时解析，禁止在脚本里写死某一玩法路径。
+# 无线上代码：分开报落点覆盖 / 实现深度 / 逻辑对齐（本脚本不算对照）。禁止把落点 100% 当成实现完成。
+version: 1
+profile: game-mahjong
+layer: common
+stage: common/completeness-check
+not_a_flow_node: true
+
+main_artifact: runtime/completeness_check/report.md
+score_artifact: runtime/completeness_check/score.yaml
+
+isolation:
+  write_only:
+    - runtime/completeness_check/
+  must_not_write:
+    - runtime/gates/
+    - runtime/tasks/
+    - task_server.md
+    - task.md
+    - hld.md
+    - spec_index.md
+    - spec_check_report.md
+  must_not_modify_gates: true
+  default_block_on_p0: false
+
+rules:
+  - rules/tpl-cc-rule-00-file-ownership.md
+  - rules/tpl-cc-rule-01-scoring.md
+  - rules/tpl-cc-rule-02-isolation.md
+
+# 麻将 7 类（activity-go 的 8 类不在本 bundle）
+req_classes:
+  - prefix: CFG
+    file: spec_config.md
+  - prefix: BASE
+    file: spec_basic.md
+  - prefix: FLOW
+    file: spec_flow.md
+  - prefix: OP
+    file: spec_play.md
+  - prefix: FAN
+    file: spec_fan.md
+  - prefix: HU
+    file: spec_hu.md
+  - prefix: SETTLE
+    file: spec_settle.md
+
+scan:
+  code_root: .xflow/xc/xcodeDev/game-mahjong/server/Logic/mahjong_server
+  series_layout: src/game_{series}
+  game_layout: src/game_{series}/{game}_server
+  extra_roots:
+    - src/mah_frame
+  exclude_subdirs:
+    - gan_yu
+    - common_ai_model
+    - ai_model_game
+    - version
+  exclude_suffixes:
+    - .pb.cc
+    - .pb.h
+
+# 玩法自己的豁免号在此追加；默认空，避免把某一玩法的编号写进通用模板。
+exempt: []
+
+report_template: report.md

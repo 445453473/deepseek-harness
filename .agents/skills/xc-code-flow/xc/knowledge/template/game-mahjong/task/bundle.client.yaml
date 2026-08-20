@@ -1,0 +1,26 @@
+# 客户端（client）task docs。归属边界见 rules/tpl-tk-rule-00-file-ownership.md。
+# 本文件只允许 --lane client 会话改动。
+docs:
+  - doc_id: task-client
+    title: 客户端可执行任务清单
+    kind: task_shard
+    extract_template: extract-spec/client/tpl-tk-xspec-01-client.md
+    publish_template: publish/client/tpl-tk-pub-01-client.md
+    output: task_client.md
+    role: main
+    lane: client
+    enabled_by_default: true
+    selection_aliases: [task-client, client, 客户端]
+    input_files:
+      - .xflow/xc/xtemp/<module>/design_client.md
+      - .xflow/xc/xtemp/<module>/hld.md
+      - .xflow/xc/xtemp/<module>/spec_*.md
+      - .xflow/xc/xtemp/<module>/spec_index.md
+    summary: 客户端 T001 清单，供 6-code-implement --lane client
+    rules:
+      - rules/tpl-tk-rule-02-weak-model-split.md
+      - rules/client/tpl-tk-rule-03-client-constraints.md
+    execution:
+      mode: parallel
+      group: task-lane
+      priority: 10

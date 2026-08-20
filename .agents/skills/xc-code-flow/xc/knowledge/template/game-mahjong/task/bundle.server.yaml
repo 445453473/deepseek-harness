@@ -1,0 +1,71 @@
+# 逻辑侧（server）task docs。归属边界见 rules/tpl-tk-rule-00-file-ownership.md。
+# 本文件只允许 --lane server 会话改动。
+
+# 逻辑侧前置 hook（与 design-detail 同款约定）：通用 task-skill 只识别本块；
+# 骨架/波次表细则见 rules/server/tpl-tk-rule-01b-server-parallel-waves.md。
+lane_hooks:
+  pre_tools:
+    - entry: .xflow/xc/tools/task/tool-tk-scaffold-task-server.py
+      args: ["--module-dir", ".xflow/xc/xtemp/<module>", "--apply"]
+    - entry: .xflow/xc/tools/task/tool-tk-plan-parallel-waves.py
+      args: ["--module-dir", ".xflow/xc/xtemp/<module>", "--lane", "server"]
+  wave_plan: runtime/tasks/server/parallel_waves.yaml
+  closing_card: knowledge/frameworks/server/game-mahjong/base/mahs/fw-mah-tk-closing-short.md
+
+docs:
+  - doc_id: task-server
+    title: 服务端可执行任务清单
+    kind: task_shard
+    extract_template: extract-spec/server/tpl-tk-xspec-01-server.md
+    publish_template: publish/server/tpl-tk-pub-01-server.md
+    output: task_server.md
+    role: main
+    lane: server
+    enabled_by_default: true
+    selection_aliases: [task-server, server, 服务端, 逻辑]
+    input_files:
+      - .xflow/xc/xtemp/<module>/design_server.md
+      - .xflow/xc/xtemp/<module>/hld.md
+      - .xflow/xc/xtemp/<module>/spec_*.md
+      - .xflow/xc/xtemp/<module>/spec_index.md
+    summary: 服务端 T001 清单（零件+焊装），供 6-code-implement --lane server
+    rules:
+      - rules/server/tpl-tk-rule-01-server-hard-constraints.md
+      - rules/server/tpl-tk-rule-01b-server-parallel-waves.md
+      - rules/server/tpl-tk-rule-01c-server-proto.md
+      - rules/server/tpl-tk-rule-01d-server-acceptance.md
+      - rules/tpl-tk-rule-02-weak-model-split.md
+    execution:
+      mode: parallel
+      group: task-lane
+      priority: 10
+      agent_role: tasker
+
+  # 兼容别名：旧 --docs task 映射到服务端清单
+  - doc_id: task-list
+    title: （兼容）服务端任务清单别名
+    kind: task_shard
+    extract_template: extract-spec/server/tpl-tk-xspec-01-server.md
+    publish_template: publish/server/tpl-tk-pub-01-server.md
+    output: task_server.md
+    role: alias
+    lane: server
+    enabled_by_default: false
+    selection_aliases: [task, tasks, 任务]
+    input_files:
+      - .xflow/xc/xtemp/<module>/design_server.md
+      - .xflow/xc/xtemp/<module>/hld.md
+      - .xflow/xc/xtemp/<module>/spec_*.md
+      - .xflow/xc/xtemp/<module>/spec_index.md
+    summary: 兼容旧 selection；等价 task-server
+    rules:
+      - rules/server/tpl-tk-rule-01-server-hard-constraints.md
+      - rules/server/tpl-tk-rule-01b-server-parallel-waves.md
+      - rules/server/tpl-tk-rule-01c-server-proto.md
+      - rules/server/tpl-tk-rule-01d-server-acceptance.md
+      - rules/tpl-tk-rule-02-weak-model-split.md
+    execution:
+      mode: sequential
+      group: task
+      priority: 11
+      agent_role: tasker

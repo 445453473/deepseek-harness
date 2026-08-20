@@ -1,0 +1,34 @@
+version: 1
+profile: game-mahjong
+stage: design-detail
+report_artifact: design-report.md
+
+default_inputs:
+  spec_dir: true
+
+# 当前优化焦点：逻辑侧（--lane server）。默认 lane=server；client 保留但不默认启用
+# 逻辑侧 / 客户端的文档定义已完全拆分到独立文件：
+#   - 改逻辑侧 → 只改 bundle.server.yaml（含可选 lane_hooks）
+#   - 改客户端 → 只改 bundle.client.yaml
+# 本文件只做 lane 路由 + 闸门声明，不放任何端的业务字段。
+# validation.args 中 <module>/<lane> 为运行期动态占位。
+lanes:
+  server:
+    docs: [server-detailed-design]
+    bundle_file: bundle.server.yaml
+  client:
+    docs: [client-detailed-design]
+    bundle_file: bundle.client.yaml
+  both:
+    docs: [server-detailed-design, client-detailed-design]
+    bundle_file: [bundle.server.yaml, bundle.client.yaml]
+
+default_lane: server
+
+tools_check_design_md: .xflow/xc/tools/design-detail/tool-dd-check-design-md.py
+
+validation:
+  tools:
+    - entry: .xflow/xc/tools/design-detail/tool-dd-check-design-md.py
+      args: ["--module-dir", ".xflow/xc/xtemp/<module>", "--lane", "<lane>"]
+      when: after_lane_docs

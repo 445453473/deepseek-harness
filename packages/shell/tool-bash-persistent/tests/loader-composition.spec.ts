@@ -163,6 +163,7 @@ suite('persistent Bash through a real cordis.yml Loader composition', () => {
     const observed = text(await execute('observe', 'printf "cwd=%s keep=%s\\n" "$PWD" "$KEEP"'))
     expect(observed).toContain(`cwd=${join(root, 'nested')} keep=loader`)
     expect(observed).not.toContain('DSH_PERSISTENT_BASH')
+    expect(observed).not.toContain('dsh> ')
 
     const multiline = text(await execute(
       'multiline',

@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek Harness 学习路径</title>
+<style>
+:root {
+  --bg: #f6f3ee;
+  --paper: #fffdf8;
+  --ink: #1c1917;
+  --muted: #57534e;
+  --line: #e7e0d6;
+  --accent: #b45309;
+  --code-bg: #1c1917;
+  --code-ink: #f5f0e8;
+  --link: #9a3412;
+  --sidebar: #221f1b;
+  --sidebar-ink: #e7e0d6;
+  --ok: #166534;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font: 16px/1.7 "Iowan Old Style", "Palatino Linotype", "Songti SC", "Source Han Serif SC", serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a.ext::after { content: " ↗"; font-size: 0.75em; }
+.layout { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
+nav {
+  position: sticky; top: 0; height: 100vh; overflow: auto;
+  background: var(--sidebar); color: var(--sidebar-ink);
+  padding: 1.25rem 1rem 2rem;
+}
+nav h1 { font-size: 0.95rem; margin: 0 0 0.25rem; color: #fbbf24; letter-spacing: 0.02em; }
+nav .sub { font-size: 0.75rem; color: #a8a29e; margin-bottom: 1rem; }
+nav a { color: var(--sidebar-ink); text-decoration: none; display: block; padding: 0.2rem 0.4rem; border-radius: 4px; }
+nav a:hover, nav a.active { background: #3f3a33; color: #fde68a; }
+nav .l1 { font-weight: 600; margin-top: 0.7rem; }
+nav .l2 { padding-left: 0.8rem; font-size: 0.88rem; color: #d6d3d1; }
+nav .l3 { padding-left: 1.5rem; font-size: 0.8rem; color: #a8a29e; }
+main { max-width: 52rem; padding: 2rem 2.4rem 6rem; }
+article {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.6rem 2rem 2.2rem;
+  margin-bottom: 1.6rem;
+  box-shadow: 0 8px 24px rgba(28,25,23,0.04);
+}
+h1 { font-size: 1.7rem; margin: 0 0 0.8rem; }
+h2 { font-size: 1.28rem; margin: 1.8rem 0 0.6rem; border-bottom: 1px solid var(--line); padding-bottom: 0.25rem; }
+h3 { font-size: 1.08rem; margin: 1.3rem 0 0.4rem; }
+h4 { font-size: 1rem; margin: 1rem 0 0.3rem; }
+p, li { color: var(--ink); }
+.muted, blockquote { color: var(--muted); }
+blockquote {
+  margin: 0.8rem 0;
+  padding: 0.4rem 0.9rem;
+  border-left: 3px solid var(--accent);
+  background: #fff7ed;
+}
+code {
+  font-family: "Cascadia Code", "Sarasa Mono SC", "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.86em;
+  background: #f5efe6;
+  padding: 0.08em 0.35em;
+  border-radius: 4px;
+}
+pre {
+  background: var(--code-bg);
+  color: var(--code-ink);
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  overflow: auto;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+pre.mermaid { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.table-wrap { overflow: auto; margin: 0.8rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { border: 1px solid var(--line); padding: 0.4rem 0.55rem; text-align: left; vertical-align: top; }
+th { background: #f3eee6; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 1.6rem 0; }
+.task { list-style: none; margin-left: -0.4rem; }
+.task input { margin-right: 0.4rem; }
+.task.done { color: var(--ok); }
+.banner {
+  background: #221f1b; color: #f5f0e8; padding: 1.4rem 2.4rem;
+  grid-column: 1 / -1;
+}
+.banner h1 { margin: 0; color: #fbbf24; font-size: 1.4rem; }
+.banner p { margin: 0.35rem 0 0; color: #d6d3d1; font-size: 0.92rem; }
+.toolbar { display: flex; gap: 0.6rem; margin-top: 0.8rem; flex-wrap: wrap; }
+.toolbar button {
+  background: #44403c; color: #fef3c7; border: 0; border-radius: 6px;
+  padding: 0.25rem 0.7rem; cursor: pointer; font: inherit; font-size: 0.85rem;
+}
+@media (max-width: 960px) {
+  .layout { grid-template-columns: 1fr; }
+  nav { position: relative; height: auto; max-height: 40vh; }
+  main { padding: 1rem 1rem 4rem; }
+  article { padding: 1.1rem 1rem 1.4rem; }
+}
+@media print {
+  nav, .banner .toolbar { display: none; }
+  .layout { display: block; }
+  article { break-inside: avoid; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="banner">
+  <h1>DeepSeek Harness 学习路径</h1>
+  <p>个人笔记合订本 · 权威事实以仓库 <code>docs/</code> 与源码为准 · 打开本文件即可离线阅读（图需联网渲染 mermaid）</p>
+  <div class="toolbar">
+    <button type="button" onclick="window.print()">打印 / 另存 PDF</button>
+  </div>
+</div>
+<div class="layout">
+<nav>
+  <h1>目录</h1>
+  <div class="sub">对照源码的代码块与逻辑图已嵌在各章</div>
+  <a class="l1" href="#readme">路径总览</a><a class="l2" href="#readme-这份目录解决什么">这份目录解决什么</a><a class="l2" href="#readme-建议规划约-4-周可压缩">建议规划（约 4 周，可压缩）</a><a class="l2" href="#readme-模块索引">模块索引</a><a class="l2" href="#readme-全模块知识点总表">全模块知识点总表</a><a class="l3" href="#readme-m00-定位">m00 定位</a><a class="l3" href="#readme-m01-仓库与运行">m01 仓库与运行</a><a class="l3" href="#readme-m02-home">m02 Home</a><a class="l3" href="#readme-m03-cordis">m03 Cordis</a><a class="l3" href="#readme-m04-组合">m04 组合</a><a class="l3" href="#readme-m05-循环">m05 循环</a><a class="l3" href="#readme-m06-能力缝">m06 能力缝</a><a class="l3" href="#readme-m07-skill">m07 Skill</a><a class="l3" href="#readme-m08-本机插件">m08 本机插件</a><a class="l3" href="#readme-m09-产物与对外">m09 产物与对外</a><a class="l3" href="#readme-m10-进阶能力缝">m10 进阶能力缝</a><a class="l3" href="#readme-m11-测试与贡献">m11 测试与贡献</a><a class="l3" href="#readme-m12-验收">m12 验收</a><a class="l2" href="#readme-阅读纪律">阅读纪律</a><a class="l2" href="#readme-旧文件">旧文件</a><a class="l1" href="#m00">m00 · 定位与产品形态</a><a class="l2" href="#m00-目标">目标</a><a class="l2" href="#m00-知识点">知识点</a><a class="l3" href="#m00-1-它是运行时不是某个业务-agent">1. 它是运行时，不是某个业务 Agent</a><a class="l3" href="#m00-2-核心口号的准确含义">2. 核心口号的准确含义</a><a class="l3" href="#m00-3-四张产品脸">3. 四张产品脸</a><a class="l3" href="#m00-4-语言与仓库角色只记职责">4. 语言与仓库角色（只记职责）</a><a class="l3" href="#m00-5-你要改代码时先读哪">5. 你要改代码时先读哪</a><a class="l2" href="#m00-必读本模块只这三份">必读（本模块只这三份）</a><a class="l2" href="#m00-动手">动手</a><a class="l2" href="#m00-自检">自检</a><a class="l1" href="#m01">m01 · 仓库、构建、运行</a><a class="l2" href="#m01-目标">目标</a><a class="l2" href="#m01-知识点">知识点</a><a class="l3" href="#m01-1-目录怎么记">1. 目录怎么记</a><a class="l3" href="#m01-2-源码面-vs-产物面">2. 源码面 vs 产物面</a><a class="l3" href="#m01-3-前置">3. 前置</a><a class="l3" href="#m01-4-安装与校验">4. 安装与校验</a><a class="l3" href="#m01-5-正式构建">5. 正式构建</a><a class="l3" href="#m01-6-可选构建">6. 可选构建</a><a class="l3" href="#m01-7-四种运行方式">7. 四种运行方式</a><a class="l3" href="#m01-8-仓库里的-demo">8. 仓库里的 demo</a><a class="l2" href="#m01-必读">必读</a><a class="l2" href="#m01-动手">动手</a><a class="l2" href="#m01-自检">自检</a><a class="l1" href="#m02">m02 · Home、密钥、设置</a><a class="l2" href="#m02-目标">目标</a><a class="l2" href="#m02-知识点">知识点</a><a class="l3" href="#m02-1-home-在哪">1. Home 在哪</a><a class="l3" href="#m02-2-凭证四层高到低">2. 凭证四层（高到低）</a><a class="l3" href="#m02-3-安全边界必须记住">3. 安全边界（必须记住）</a><a class="l3" href="#m02-4-和仓库配置的分工">4. 和「仓库配置」的分工</a><a class="l3" href="#m02-5-profile-目录也在-home">5. Profile 目录也在 Home</a><a class="l2" href="#m02-必读">必读</a><a class="l2" href="#m02-动手">动手</a><a class="l2" href="#m02-自检">自检</a><a class="l1" href="#m03">m03 · Cordis 与一切皆插件</a><a class="l2" href="#m03-目标">目标</a><a class="l2" href="#m03-知识点">知识点</a><a class="l3" href="#m03-1-五个观念背这五条就够入门">1. 五个观念（背这五条就够入门）</a><a class="l3" href="#m03-2-四种派发">2. 四种派发</a><a class="l3" href="#m03-3-waterfall-的硬规则">3. Waterfall 的硬规则</a><a class="l3" href="#m03-4-配置里的-js">4. 配置里的 <code>!!js</code></a><a class="l3" href="#m03-5-和写一个-npm-包的差别">5. 和「写一个 npm 包」的差别</a><a class="l2" href="#m03-必读">必读</a><a class="l2" href="#m03-动手">动手</a><a class="l2" href="#m03-自检">自检</a><a class="l1" href="#m04">m04 · Profile / Bundle / 启动</a><a class="l2" href="#m04-目标">目标</a><a class="l2" href="#m04-知识点">知识点</a><a class="l3" href="#m04-1-一次运行-一棵插件树">1. 一次运行 = 一棵插件树</a><a class="l3" href="#m04-2-profile">2. Profile</a><a class="l3" href="#m04-3-bundle">3. Bundle</a><a class="l3" href="#m04-4-叠层顺序必须能默写">4. 叠层顺序（必须能默写）</a><a class="l3" href="#m04-5-dsh-plugin-做什么">5. <code>dsh plugin</code> 做什么</a><a class="l3" href="#m04-6-app-boot-你需要认识的几个名字">6. app-boot 你需要认识的几个名字</a><a class="l3" href="#m04-7-isolate-与-preset">7. isolate 与 preset</a><a class="l2" href="#m04-必读">必读</a><a class="l2" href="#m04-动手">动手</a><a class="l2" href="#m04-自检">自检</a><a class="l1" href="#m05">m05 · 核心循环</a><a class="l2" href="#m05-目标">目标</a><a class="l2" href="#m05-知识点">知识点</a><a class="l3" href="#m05-1-五根脊柱先记-ctx-key">1. 五根脊柱（先记 ctx key）</a><a class="l3" href="#m05-2-模型可见-已入日志">2. 模型可见 ⟺ 已入日志</a><a class="l3" href="#m05-3-turn-与-step">3. Turn 与 Step</a><a class="l3" href="#m05-4-agentpre-step-决定模型看见什么">4. <code>agent/pre-step</code> 决定模型看见什么</a><a class="l3" href="#m05-5-工具管线">5. 工具管线</a><a class="l3" href="#m05-6-你还不需要一次吃完的">6. 你还不需要一次吃完的</a><a class="l2" href="#m05-必读按序不要并行开">必读（按序，不要并行开）</a><a class="l2" href="#m05-动手">动手</a><a class="l2" href="#m05-自检">自检</a><a class="l1" href="#m06">m06 · 能力缝</a><a class="l2" href="#m06-目标">目标</a><a class="l2" href="#m06-知识点">知识点</a><a class="l3" href="#m06-1-什么叫一条完整的缝">1. 什么叫一条完整的缝</a><a class="l3" href="#m06-2-共享执行世界">2. 共享执行世界</a><a class="l3" href="#m06-3-新行为挂哪先查表再写代码">3. 新行为挂哪（先查表再写代码）</a><a class="l3" href="#m06-4-仓库里的其它硬约定读代码时会撞上">4. 仓库里的其它硬约定（读代码时会撞上）</a><a class="l3" href="#m06-5-建议精读的一条缝三选一">5. 建议精读的一条缝（三选一）</a><a class="l2" href="#m06-必读">必读</a><a class="l2" href="#m06-动手">动手</a><a class="l2" href="#m06-自检">自检</a><a class="l1" href="#m07">m07 · Skill 与插件</a><a class="l2" href="#m07-目标">目标</a><a class="l2" href="#m07-知识点">知识点</a><a class="l3" href="#m07-1-两层东西">1. 两层东西</a><a class="l3" href="#m07-2-加载-skill-的插件在哪">2. 加载 Skill 的插件在哪</a><a class="l3" href="#m07-3-发现-rank数字越小越优先同名低-rank-赢">3. 发现 rank（数字越小越优先，同名低 rank 赢）</a><a class="l3" href="#m07-4-两种调用一块指令">4. 两种调用，一块指令</a><a class="l3" href="#m07-5-xc-code-flow-落点">5. <code>xc-code-flow</code> 落点</a><a class="l3" href="#m07-6-工作区数据必须在技能外">6. 工作区数据必须在技能外</a><a class="l3" href="#m07-7-若要把流水线变成插件">7. 若要把流水线「变成插件」</a><a class="l2" href="#m07-必读">必读</a><a class="l2" href="#m07-动手">动手</a><a class="l2" href="#m07-自检">自检</a><a class="l1" href="#m08">m08 · 本机社区插件</a><a class="l2" href="#m08-和框架的关系">和框架的关系</a><a class="l2" href="#m08-1-dsh-better-sidebar-类-vscode-右侧边栏工作台">1. dsh-better-sidebar — 类 VSCode 右侧边栏工作台</a><a class="l2" href="#m08-2-modlens-纯文本模型的外挂视觉">2. modlens — 纯文本模型的外挂视觉</a><a class="l2" href="#m08-3-dsh-vision-toolkit-视觉工具包">3. dsh-vision-toolkit — 视觉工具包</a><a class="l2" href="#m08-4-dsh-web-ui-all-web-ui-家族聚合">4. dsh-web-ui-all — Web UI 家族聚合</a><a class="l2" href="#m08-5-鲸吟皮肤曾用名-dsh-deep-whale">5. 「鲸吟」皮肤（曾用名 dsh-deep-whale）</a><a class="l2" href="#m08-6-dsh-tui-终端客户端">6. dsh-tui — 终端客户端</a><a class="l2" href="#m08-说明还能写在哪">「说明」还能写在哪</a><a class="l2" href="#m08-动手">动手</a><a class="l2" href="#m08-自检">自检</a><a class="l1" href="#m09">m09 · 产物、SDK、ACP</a><a class="l2" href="#m09-目标">目标</a><a class="l2" href="#m09-知识点">知识点</a><a class="l3" href="#m09-1-发布产物">1. 发布产物</a><a class="l3" href="#m09-2-python-sdk">2. Python SDK</a><a class="l3" href="#m09-3-acp">3. ACP</a><a class="l3" href="#m09-4-和-web-headless-怎么选">4. 和 Web / headless 怎么选</a><a class="l2" href="#m09-必读">必读</a><a class="l2" href="#m09-动手">动手</a><a class="l2" href="#m09-自检">自检</a><a class="l1" href="#m10">m10 · 进阶能力缝</a><a class="l2" href="#m10-目标">目标</a><a class="l2" href="#m10-知识点">知识点</a><a class="l3" href="#m10-1-压缩compaction上下文超限时怎么办">1. 压缩（compaction）——上下文超限时怎么办</a><a class="l3" href="#m10-2-subagent委派给子-agent">2. Subagent——委派给子 Agent</a><a class="l3" href="#m10-3-workflow模型写脚本编排子-agent">3. Workflow——模型写脚本编排子 Agent</a><a class="l3" href="#m10-4-审批这个操作能不能继续">4. 审批——「这个操作能不能继续」</a><a class="l3" href="#m10-5-进程沙箱只管文件系统效果">5. 进程沙箱——只管文件系统效果</a><a class="l3" href="#m10-6-其它能力缝先知道存在用到再查">6. 其它能力缝（先知道存在，用到再查）</a><a class="l2" href="#m10-必读">必读</a><a class="l2" href="#m10-动手">动手</a><a class="l2" href="#m10-自检">自检</a><a class="l1" href="#m11">m11 · 测试与贡献纪律</a><a class="l2" href="#m11-目标">目标</a><a class="l2" href="#m11-知识点">知识点</a><a class="l3" href="#m11-1-测试分层各自证明什么不要用错层">1. 测试分层（各自证明什么，不要用错层）</a><a class="l3" href="#m11-2-mock-用在哪不用在哪">2. mock 用在哪，不用在哪</a><a class="l3" href="#m11-3-什么时候必须新增更新-snapshot容易漏的一条">3. 什么时候必须新增/更新 snapshot（容易漏的一条）</a><a class="l3" href="#m11-4-测试真实入口路径">4. 测试真实入口路径</a><a class="l3" href="#m11-5-防御性模式来之不易的坑写生命周期并发子进程代码前必读">5. 防御性模式——来之不易的坑（写生命周期/并发/子进程代码前必读）</a><a class="l3" href="#m11-6-agent-notes非机械改动的强制附带物">6. Agent Notes——非机械改动的强制附带物</a><a class="l3" href="#m11-7-提交前只跑覆盖你改动那层的检查">7. 提交前只跑覆盖你改动那层的检查</a><a class="l2" href="#m11-必读">必读</a><a class="l2" href="#m11-动手">动手</a><a class="l2" href="#m11-自检">自检</a><a class="l1" href="#m12">m12 · 动手验收</a><a class="l2" href="#m12-a-上手m00m02">A 上手（m00–m02）</a><a class="l2" href="#m12-b-组合m03m04">B 组合（m03–m04）</a><a class="l2" href="#m12-c-循环m05">C 循环（m05）</a><a class="l2" href="#m12-d-能力m06m10">D 能力（m06、m10）</a><a class="l2" href="#m12-e-外围m07m09m11">E 外围（m07–m09、m11）</a><a class="l2" href="#m12-过关之后读什么按兴趣选一条不要并行">过关之后读什么（按兴趣选一条，不要并行）</a><a class="l2" href="#m12-建议不要做的">建议不要做的</a>
+</nav>
+<main>
+<article id="art-readme">
+<h1 id="readme">DeepSeek Harness 学习路径</h1>
+<blockquote>个人学习笔记，<strong>不是</strong>官方文档。权威事实在 <a href="../docs/"><code>docs/</code></a> 与各包 README。<br>从根目录 <a href="../PROJECT_GUIDE.md"><code>PROJECT_GUIDE.md</code></a> / <a href="../插件说明.md"><code>插件说明.md</code></a> 迁出并按模块拆开。<br><br><strong>阅读入口：</strong> 打开 <a href="index.html"><code>index.html</code></a>（单页，带目录与代码高亮）。改完 <code>m*.md</code> 后执行 <code>py -3 learn/build-html.py</code> 重新生成。</blockquote>
+<h2 id="readme-这份目录解决什么">这份目录解决什么</h2>
+<p>根目录原来的 <code>PROJECT_GUIDE.md</code> 是「能装、能跑、能指到 Skill」的速览，缺三块：</p>
+<ol><li><strong>顺序</strong>：先读什么、后读什么，依赖关系不清楚。</li><li><strong>一次对话怎么走完</strong>：session / prompt / llm / tools / turn 没有单独成章。</li><li><strong>能力怎么长出来</strong>：Service Definition / Provider / Consumer、profile 叠层、扩展点只点到名。</li></ol>
+<p>本目录按学习模块拆开：每章有目标、知识点清单、必读官方页、动手、自检。读完应能自己画一张「从 <code>dsh web</code> 到模型回一条 tool_result」的图，并知道新行为该挂在哪条扩展点上。</p>
+<h2 id="readme-建议规划约-4-周可压缩">建议规划（约 4 周，可压缩）</h2>
+<p>按「能跑 → 能解释一次 turn → 能指认扩展点 → 能改一小块」递进。每天 1.5–3 小时即可；官方长文只读当前模块列出的页，不要通读 <code>docs/</code>。</p>
+<div class="table-wrap"><table><thead><tr><th>阶段</th><th>天数</th><th>模块</th><th>结束时你应能</th></tr></thead><tbody><tr><td>A 上手</td><td>1–2</td><td><a href="#m00">m00</a> <a href="#m01">m01</a> <a href="#m02">m02</a></td><td>本机 <code>pnpm dsh web</code> 能聊；说清构建产物和密钥落点</td></tr><tr><td>B 组合</td><td>3–4</td><td><a href="#m03">m03</a> <a href="#m04">m04</a></td><td>对照 <code>--dump-config</code> 指出每一行从哪一层来</td></tr><tr><td>C 循环</td><td>4–5</td><td><a href="#m05">m05</a></td><td>用 session 日志对上 turn/step/tool 事件</td></tr><tr><td>D 能力</td><td>5–7</td><td><a href="#m06">m06</a> <a href="#m10">m10</a></td><td>任选一条 seam（fs / shell / skill）画出三角色；再说清压缩/subagent/workflow/审批/沙箱各是什么</td></tr><tr><td>E 外围</td><td>4–5</td><td><a href="#m07">m07</a> <a href="#m08">m08</a> <a href="#m09">m09</a> <a href="#m11">m11</a></td><td>分清 Skill / Cordis 插件 / 社区包；知道 CLI、ACP、Python SDK 各自吃哪棵树；知道测试分层和何时该带 Agent Note</td></tr><tr><td>F 验收</td><td>1</td><td><a href="#m12">m12</a></td><td>过完自检清单，决定下一刀读哪个 package README</td></tr></tbody></table></div>
+<p>并行规则：A 未跑通不要进 C；B 的 dump-config 没对上不要进 D。E 可与 D 后半重叠；m10/m11 可留到你要真的改代码前再读，不阻塞先把 D/E 其它模块过完。</p>
+<pre class="mermaid">flowchart LR
+  A[&quot;A 上手&lt;br/&gt;能跑 Web&quot;] --&gt; B[&quot;B 组合&lt;br/&gt;对上 dump-config&quot;]
+  B --&gt; C[&quot;C 循环&lt;br/&gt;对上 session 日志&quot;]
+  C --&gt; D[&quot;D 能力&lt;br/&gt;画出一条缝&quot;]
+  D --&gt; E[&quot;E 外围&lt;br/&gt;Skill / SDK / 测试&quot;]
+  E --&gt; F[&quot;F 验收&quot;]</pre>
+<h2 id="readme-模块索引">模块索引</h2>
+<div class="table-wrap"><table><thead><tr><th>编号</th><th>文件</th><th>原速览对应</th><th>学什么</th></tr></thead><tbody><tr><td>m00</td><td><a href="#m00">定位与产品形态</a></td><td>原第一、二节</td><td>Harness 是什么、四种产品面、和 Claude Code 的关系</td></tr><tr><td>m01</td><td><a href="#m01">仓库、构建、运行</a></td><td>原第三、四、五节</td><td>monorepo 布局、tsc/tsdown、四种启动方式</td></tr><tr><td>m02</td><td><a href="#m02">Home、密钥、设置</a></td><td>原第六节</td><td><code>DSH_HOME</code>、四层凭证、settings 分节</td></tr><tr><td>m03</td><td><a href="#m03">Cordis 与一切皆插件</a></td><td>原理念一句</td><td>五个 Cordis 观念、effect、waterfall</td></tr><tr><td>m04</td><td><a href="#m04">Profile / Bundle / 启动</a></td><td>原运行里的 profile</td><td>叠层顺序、<code>cordis.patch.yml</code>、app-boot</td></tr><tr><td>m05</td><td><a href="#m05">核心循环</a></td><td>几乎没有</td><td>session、prompt、llm、tools、agent-loop</td></tr><tr><td>m06</td><td><a href="#m06">能力缝</a></td><td>几乎没有</td><td>Definition / Provider / Consumer、新行为挂哪</td></tr><tr><td>m07</td><td><a href="#m07">Skill 与插件</a></td><td>原第八节</td><td>发现 rank、<code>/skill</code>、<code>xc-code-flow</code>、工作区根</td></tr><tr><td>m08</td><td><a href="#m08">本机社区插件</a></td><td><code>插件说明.md</code></td><td>本机已装包、入口、和官方能力的差别</td></tr><tr><td>m09</td><td><a href="#m09">产物、SDK、ACP</a></td><td>原第七节 + 运行方式三</td><td>npm/PyPI 产物、JSON-RPC、ACP</td></tr><tr><td>m10</td><td><a href="#m10">进阶能力缝</a></td><td>无</td><td>压缩 / subagent / workflow / 审批 / 沙箱，各自 Definition/Provider/Consumer</td></tr><tr><td>m11</td><td><a href="#m11">测试与贡献纪律</a></td><td>无</td><td>测试分层、何时补 snapshot、防御性模式、Agent Notes</td></tr><tr><td>m12</td><td><a href="#m12">动手验收</a></td><td>原第九节</td><td>按阶段勾选；下一步读官方哪一页</td></tr></tbody></table></div>
+<h2 id="readme-全模块知识点总表">全模块知识点总表</h2>
+<p>下面是规划用的细目。正文、命令、迁移内容在各 <code>m*.md</code>，这里只列「要点名」。</p>
+<h3 id="readme-m00-定位">m00 定位</h3>
+<ul><li>Harness = 驱动 LLM 读改跑的运行时，不是某个业务 Agent</li><li>「一切皆插件」指 Cordis 包，不是 Skill</li><li>产品面：Web CLI、headless、ACP、Python/JSON-RPC SDK</li><li>和 Claude Code / Codex 的类比：同类产品引擎，组合方式不同</li><li>官方入口：<code>README.md</code>、<code>docs/architecture.md</code></li></ul>
+<h3 id="readme-m01-仓库与运行">m01 仓库与运行</h3>
+<ul><li>pnpm workspace + <code>packages/&lt;group&gt;/&lt;pkg&gt;</code> + <code>@deepseek-ai/dsh-*</code></li><li>Host / Client 两套 tsconfig；<code>tsc -b</code> 出类型，<code>tsdown</code> 出运行时</li><li><code>apps/cli</code>、<code>apps/web</code>、<code>vendor/</code>、<code>native/</code>、<code>python/</code>、<code>.agents/skills/</code></li><li>源码启动：<code>node --import tsx/esm</code>（不要假设 Node 原生 TS）</li><li>运行：<code>npx</code> 发布版 / <code>pnpm dsh web</code> / headless / <code>--dump-config</code> / <code>--patch</code></li><li>构建产物在各包 <code>lib/</code> 与 <code>apps/web/dist/</code>，默认 gitignore</li></ul>
+<h3 id="readme-m02-home">m02 Home</h3>
+<ul><li>默认 <code>~/.dsh</code> 或 <code>%USERPROFILE%\.dsh</code>，可用 <code>DSH_HOME</code></li><li><code>.credentials.yaml</code> / <code>settings.yaml</code> / <code>profiles/</code> / <code>sessions/</code> / <code>storages/</code></li><li>凭证四层：进程环境 &gt; file &gt; 项目 <code>.env</code> &gt; 用户 <code>.env</code></li><li>同用户进程可读密钥；harness 只是不把路径喂给模型</li><li>settings 按插件命名空间分节（如 <code>llm-deepseek.baseURL</code>）</li></ul>
+<h3 id="readme-m03-cordis">m03 Cordis</h3>
+<ul><li>plugin / <code>ctx</code> / <code>inject</code> / 类型事件 / 可逆 effect</li><li><code>emit</code> / <code>waterfall</code> / <code>parallel</code> / <code>serial</code></li><li>waterfall 必须 <code>next()</code>，否则短路</li><li>配置里 <code>!!js</code>（不是 <code>!js</code>）只出现在 <code>config</code> 与 <code>disabled</code></li><li>注册一律 <code>ctx.effect()</code> / <code>ctx.on()</code>，<code>register()</code> 返回 disposer</li></ul>
+<h3 id="readme-m04-组合">m04 组合</h3>
+<ul><li>profile = <code>$DSH_HOME/profiles/&lt;name&gt;</code> + <code>dsh.profile.bundles</code> + 用户 patch</li><li>bundle = 带 <code>dsh.bundle.patch</code> 的 npm 包（<code>dsh-base</code> / <code>dsh-web-app</code> / <code>dsh-headless</code>）</li><li>叠层：各 bundle 声明序 → profile <code>cordis.patch.yml</code> → home 级 → <code>--patch</code></li><li><code>dsh plugin --profile web add</code> 改的是运行时组合，不是 Skill</li><li><code>app-boot</code>：<code>boot</code> / <code>composeEntries</code> / <code>renderConfigDump</code> / fail-loud</li></ul>
+<h3 id="readme-m05-循环">m05 循环</h3>
+<ul><li><code>ctx.sessions</code> 追加日志；<strong>模型可见 ⟺ 已入日志</strong></li><li><code>ctx.systemPrompt</code> 拼 section + tool schema</li><li><code>ctx.llm</code> 适配器；<code>llm/stream</code> 瀑布</li><li><code>ctx.tools</code> 注册与 <code>tools/pre-execute|execute|post-execute</code></li><li><code>ctx.agents</code> / <code>ctx.agentLoop</code>：turn = 若干 step；step = 一次模型请求 + 其工具</li><li>关键事件：<code>turn/*</code> <code>step/*</code> <code>agent/pre-step</code> <code>agent/request</code> <code>assistant/*</code> <code>tool/*</code></li><li>新的模型可见输入必须加 <code>SessionEventMap</code> 成员</li></ul>
+<h3 id="readme-m06-能力缝">m06 能力缝</h3>
+<ul><li>一条完整 seam = Definition + Provider + Consumer，缺一角不算完</li><li>换 Provider 应带动整条消费链（fs + subprocess 共享执行世界）</li><li>新行为优先挂文档里的扩展点，不要改 <code>agent-loop</code> 除非更新 architecture</li><li>对照表：加模型 / 加工具 / 加命令 / 加 sandbox / 加 UI 节点各走哪</li><li>动手模板：<code>docs/cookbook/adding-a-tool.md</code> 或读 <code>packages/shell/</code></li></ul>
+<h3 id="readme-m07-skill">m07 Skill</h3>
+<ul><li>Skill = <code>SKILL.md</code> + 资源目录，由 skill 插件族扫进上下文</li><li>发现 rank：project-dsh 100 → project-agents 200 → custom → user-dsh → user-agents → bundled</li><li><code>/技能名</code> 直接注入；自然语言则先调 <code>skill</code> 工具</li><li><code>resourceBase</code> = 技能根；脚本 cwd 必须是它</li><li><code>xc-code-flow</code> 在 <code>.agents/skills/xc-code-flow/</code>；工作区数据在 <code>workspace.root</code> 外置</li><li>「变成插件」四条路：用户级 Skill / customSkillDirs / npm badge / 真工具插件</li></ul>
+<h3 id="readme-m08-本机插件">m08 本机插件</h3>
+<ul><li>better-sidebar / vision-toolkit / web-ui-all / dsh-tui</li><li>已卸：modlens、鲸吟皮肤</li><li>社区包改的是本机 profile patch，不是仓库 <code>packages/</code></li></ul>
+<h3 id="readme-m09-产物与对外">m09 产物与对外</h3>
+<ul><li><code>@deepseek-ai/dsh</code> CLI；各 <code>@deepseek-ai/dsh-*</code> 可单独组装</li><li>Landlock 预编译包；Python <code>deepseek-harness-sdk</code> + runtime-bin</li><li>SDK = 子进程 + stdio JSON-RPC；当前 POSIX 向</li><li>ACP = 自动化协议服务，不是给人点的 Web</li></ul>
+<h3 id="readme-m10-进阶能力缝">m10 进阶能力缝</h3>
+<ul><li>压缩：可选能力；pressure（阈值 0.8 / 保留尾 0.16）先可选剪枝再摘要头部；overflow / <code>/compact</code> 尽量压头部；三条仅记日志事件 + <code>user/message</code> 的 <code>surfaceOp:replace</code> 落地；摘要是另一次 <code>llm.stream()</code>，不是 loop step</li><li>subagent：唯一允许多 Provider 共存的缝；one-shot（<code>SubagentRun</code>）vs continuable（Activation + <code>followup</code>）</li><li>workflow：每上下文唯一引擎实现（非注册表）；<code>result</code> 永不 reject，脚本失败也是 <code>stopReason:&#x27;error&#x27;</code></li><li>审批：<code>ApprovalOutcome</code> 封闭，除 <code>allowed-once</code> 全部拒绝；<code>ask</code>/<code>never</code> 两档策略</li><li>沙箱：只管文件系统效果三档模式；<code>enforcement: full|partial</code> 必须消费方自己识别</li><li>其它先知道存在：jobs / terminal / lsp / mcp-client / goal / plan / feedback / session-query / token-meter / e2b</li></ul>
+<h3 id="readme-m11-测试与贡献">m11 测试与贡献</h3>
+<ul><li>五层测试（unit / coverage / e2e / snapshot / web snapshot）各自证明什么，别用错层</li><li>只 mock 昂贵或不确定边界；e2e 断言外部世界，不做关键词自证</li><li>模型/协议/人类可见的非平凡变更必须同 PR 补 snapshot</li><li>七条防御性模式：正交结果、公共约定两侧、异步≠同步状态、dispose 等停稳、回调隔离、密钥不落盘泄露、<code>lstat</code>+<code>unlink</code></li><li>非机械改动同 PR 必须带 Agent Note；提交前只跑覆盖改动那层的检查</li></ul>
+<h3 id="readme-m12-验收">m12 验收</h3>
+<ul><li>每阶段 5–8 条「说得清 / 找得到 / 跑得通」</li><li>过关后再下钻 package README 与 <code>docs/subsystems/</code></li></ul>
+<h2 id="readme-阅读纪律">阅读纪律</h2>
+<ol><li><strong>先官方、后本目录。</strong> 机制冲突时以 <code>docs/</code> 与源码为准，改本目录。</li><li><strong>一次只开一章列出的链接。</strong> 禁止通读 <code>mah_frame</code> 式地扫 <code>packages/</code>。</li><li><strong>对照运行时。</strong> dump-config、session 日志、一次真实 tool 调用，比抄概念有用。</li><li><strong>不把学习笔记写进官方 <code>docs/</code>。</strong> 官方有字数预算和中英配对；本目录保持中文个人笔记。</li></ol>
+<h2 id="readme-旧文件">旧文件</h2>
+<div class="table-wrap"><table><thead><tr><th>旧路径</th><th>现在</th></tr></thead><tbody><tr><td><a href="../PROJECT_GUIDE.md"><code>../PROJECT_GUIDE.md</code></a></td><td>薄指针，指向本目录</td></tr><tr><td><a href="../插件说明.md"><code>../插件说明.md</code></a></td><td>薄指针，指向 <a href="#m08">m08</a></td></tr></tbody></table></div>
+</article><article id="art-m00">
+<h1 id="m00">m00 · 定位与产品形态</h1>
+<p><strong>阶段 A · 约 2 小时。</strong> 先建立「这是什么」，再碰构建。</p>
+<h2 id="m00-目标">目标</h2>
+<p>说清 DeepSeek Harness 解决什么问题、有哪几张产品脸、和「写一个 Agent」有何不同。</p>
+<h2 id="m00-知识点">知识点</h2>
+<h3 id="m00-1-它是运行时不是某个业务-agent">1. 它是运行时，不是某个业务 Agent</h3>
+<p><strong>DeepSeek Harness</strong>（命令行 <code>dsh</code>）是用来驱动 LLM 读文件、改代码、跑命令、调工具的 <strong>Agent 运行框架</strong>。业务任务（改这个仓库、跑玄武流水线）是会话里的工作，不是框架本身。</p>
+<p>类比：Claude Code / Codex CLI 这类产品的底层引擎。本仓库是引擎源码 + 默认组合（web / headless / ACP）。</p>
+<h3 id="m00-2-核心口号的准确含义">2. 核心口号的准确含义</h3>
+<p>「<strong>一切皆插件</strong>」说的是 <strong>Cordis 插件</strong>：<code>packages/*/*</code> 里的 TypeScript 包，挂在 <code>ctx</code> 上，由 profile / bundle / <code>cordis.yml</code> 组合。模型适配、工具表、会话日志、<strong>Agent 循环本身</strong>都是插件，没有不可替换的内核。</p>
+<p><strong>Skill 不是这句话里的插件。</strong> Skill 是可发现的 Markdown 指令 + 资源目录，由已经装好的 skill 插件族扫进模型上下文。详见 <a href="#m07">m07</a>。</p>
+<h3 id="m00-3-四张产品脸">3. 四张产品脸</h3>
+<div class="table-wrap"><table><thead><tr><th>脸</th><th>怎么启动</th><th>谁在用</th></tr></thead><tbody><tr><td>Web UI</td><td><code>dsh web</code> / <code>pnpm dsh --profile web</code></td><td>浏览器聊天、选 workspace、改设置</td></tr><tr><td>Headless</td><td><code>dsh --profile headless &quot;任务&quot;</code></td><td>脚本 / CI，一次问答退出</td></tr><tr><td>ACP</td><td><code>pnpm run demo:acp</code> 或 ACP 包</td><td>自动化客户端，JSON-RPC</td></tr><tr><td>SDK</td><td>Python <code>DeepSeekHarness</code> 或 TS JSON-RPC 客户端</td><td>宿主进程拉起 harness 子进程</td></tr></tbody></table></div>
+<p>同一棵插件树可以按 profile 加减层。Web 多 <code>dsh-web-app</code>；headless 多一次性 runner、没有 HTTP 服务。</p>
+<pre class="mermaid">flowchart LR
+  subgraph faces [四张产品脸]
+    Web[&quot;dsh web&quot;]
+    Headless[&quot;dsh --profile headless&quot;]
+    ACP[&quot;ACP JSON-RPC&quot;]
+    SDK[&quot;Python / TS SDK&quot;]
+  end
+  Boot[&quot;app-boot.boot()&quot;]
+  Tree[&quot;同一棵 Cordis 插件树&quot;]
+  Web --&gt; Boot
+  Headless --&gt; Boot
+  ACP --&gt; Boot
+  SDK --&gt; Boot
+  Boot --&gt; Tree</pre>
+<p>差别在最外层 bundle 和传输，不在「再写一套 loop」。</p>
+<h3 id="m00-4-语言与仓库角色只记职责">4. 语言与仓库角色（只记职责）</h3>
+<div class="table-wrap"><table><thead><tr><th>区域</th><th>技术</th><th>职责</th></tr></thead><tbody><tr><td><code>packages/*/*</code></td><td>TypeScript</td><td>全部运行时插件</td></tr><tr><td><code>apps/cli</code></td><td>TypeScript</td><td><code>dsh</code> 参数解析 + 按 profile 启动</td></tr><tr><td><code>apps/web</code> + <code>packages/client/*</code></td><td>React / Vite</td><td>浏览器壳</td></tr><tr><td><code>vendor/</code></td><td>TypeScript</td><td>钉死的 Cordis 源码副本</td></tr><tr><td><code>native/landlock-run</code></td><td>C11</td><td>Linux 子进程沙箱启动器</td></tr><tr><td><code>python/sdk*</code></td><td>Python</td><td>子进程 JSON-RPC 客户端 + 打包运行时</td></tr><tr><td><code>website/</code></td><td>VitePress</td><td>文档站（投影 <code>docs/</code> 一部分）</td></tr><tr><td><code>.agents/skills/</code></td><td>Markdown + 脚本</td><td>仓库级 Skill（含 <code>xc-code-flow</code>）</td></tr></tbody></table></div>
+<h3 id="m00-5-你要改代码时先读哪">5. 你要改代码时先读哪</h3>
+<p>改 <code>packages/</code> 之前读 <a href="../docs/architecture.md"><code>docs/architecture.md</code></a>（中文 <a href="../docs/architecture.zh.md"><code>architecture.zh.md</code></a>）。不懂 Cordis 先读 <a href="../docs/cordis-primer.zh.md"><code>docs/cordis-primer.zh.md</code></a>。贡献纪律在根 <a href="../AGENTS.md"><code>AGENTS.md</code></a>。</p>
+<h2 id="m00-必读本模块只这三份">必读（本模块只这三份）</h2>
+<ol><li>根 <a href="#readme"><code>README.md</code></a> 产品段</li><li><a href="../docs/architecture.zh.md"><code>docs/architecture.zh.md</code></a> 开篇到「Profiles and bundles」</li><li><a href="../docs/glossary.zh.md"><code>docs/glossary.zh.md</code></a> 里查：plugin、profile、bundle、capability seam、skill</li></ol>
+<h2 id="m00-动手">动手</h2>
+<ul><li>打开 <code>docs/architecture.zh.md</code>，用自己的话写三句：插件树从哪来、loop 是不是内核、新功能默认加在哪。</li><li>在本机终端执行 <code>pnpm dsh --help</code>，对照四张脸找出对应子命令 / profile。</li></ul>
+<h2 id="m00-自检">自检</h2>
+<ul><li class="task"><input type="checkbox" disabled /> 能向别人解释：为什么改循环要更新 architecture，而加一个工具通常不用。</li><li class="task"><input type="checkbox" disabled /> 能指出 Skill 和 Cordis 插件各在哪个目录。</li><li class="task"><input type="checkbox" disabled /> 不把 <code>xc-code-flow</code> 说成「已经是框架插件」。</li></ul>
+</article><article id="art-m01">
+<h1 id="m01">m01 · 仓库、构建、运行</h1>
+<p><strong>阶段 A。</strong> 迁自原 <code>PROJECT_GUIDE</code> 第三～五节，并补上源码启动约束。</p>
+<h2 id="m01-目标">目标</h2>
+<p>能从零安装、typecheck、用源码拉起 Web / headless，并说清 <code>lib/</code> 是怎么来的。</p>
+<h2 id="m01-知识点">知识点</h2>
+<h3 id="m01-1-目录怎么记">1. 目录怎么记</h3>
+<pre><code class="language-text">deepseek-harness/
+├── apps/cli                 # dsh bin
+├── apps/web                 # Vite 前端
+├── packages/&lt;group&gt;/&lt;pkg&gt;   # 运行时包，npm 名 @deepseek-ai/dsh-&lt;pkg&gt;
+├── vendor/                  # Cordis 钉死副本（改它走 vendor/README 同步流程）
+├── native/landlock-run      # C 沙箱，日常开发通常不用本机编
+├── python/                  # SDK + 内嵌 Node 运行时
+├── docs/                    # 官方架构与参考（有字数预算、中英配对）
+├── examples/                # 可运行 cordis.yml 叶子
+├── scripts/                 # 仓库闸门与生成器
+├── website/                 # 文档站
+├── .agents/skills/          # 项目 Skill
+└── learn/                   # 本学习目录（非官方）</code></pre>
+<p>包分组职责表在 <a href="#readme"><code>packages/README.md</code></a>，不要在笔记里再抄一份完整清单。</p>
+<h3 id="m01-2-源码面-vs-产物面">2. 源码面 vs 产物面</h3>
+<p>静态检查和单测走 tsconfig <code>paths</code> 指到 <code>src/</code>。真正用 Node 跑配置子进程时吃的是各包 <code>lib/</code>。两面不要混：没 build 就去跑依赖 <code>lib/</code> 的脚本会失败。</p>
+<pre><code class="language-text">源码面（日常改代码）          产物面（配置子进程 / 发布）
+  src/*.ts  ← tsconfig paths      lib/*.js  ← tsc + tsdown
+  pnpm dsh  ← node --import tsx   node lib/bin.js（普通 Node，无 tsx）
+  vitest 解析到 src               包 bin / Python runtime-bin 吃这里</code></pre>
+<p>源码启动 CLI：<code>node --import tsx/esm</code>（<code>pnpm dsh</code> 走这条）。模块必须是 ESM。不要假设 Node 原生 TypeScript 模式在本仓库引擎范围内可用。</p>
+<h3 id="m01-3-前置">3. 前置</h3>
+<ul><li>Node <code>^22.19 || &gt;=24</code>（CI 还有 26）</li><li>pnpm 锁定 <code>11.7.0</code>：<code>corepack enable</code></li><li>Git ≥ 2.26</li><li>真模型：<code>DEEPSEEK_API_KEY</code>（e2e / demo 才硬要）</li><li>Linux 编 Landlock：<code>musl-tools</code>（可选）</li><li>Python SDK 打包：Python ≥ 3.10（可选）</li></ul>
+<h3 id="m01-4-安装与校验">4. 安装与校验</h3>
+<pre><code class="language-sh">pnpm install
+pnpm run typecheck</code></pre>
+<p><code>pnpm install</code> 的 postinstall 会装 Lefthook，并配置文档中英配对的 merge driver。</p>
+<p><code>typecheck</code>：先 Host <code>tsc -b tsconfig.host.json</code>（含 Typert 生成），再 Client <code>tsc -b tsconfig.client.json</code>。</p>
+<h3 id="m01-5-正式构建">5. 正式构建</h3>
+<pre><code class="language-sh">pnpm run build</code></pre>
+<p>等价于：</p>
+<pre><code class="language-sh">tsc -b tsconfig.host.json
+tsdown --env.DSH_BUILD_FACE host
+tsc -b tsconfig.client.json
+tsdown --env.DSH_BUILD_FACE client
+pnpm --filter @deepseek-ai/dsh-web-frontend run build</code></pre>
+<p>产物：各包 <code>lib/</code> + <code>apps/web/dist/</code>，均 gitignore。</p>
+<p>日常改 TypeScript、用 <code>pnpm dsh</code> 源码启动，<strong>不必每次全量 build</strong>。需要跑「吃 lib 的配置子进程」或发布路径时再 build。</p>
+<h3 id="m01-6-可选构建">6. 可选构建</h3>
+<div class="table-wrap"><table><thead><tr><th>场景</th><th>命令</th></tr></thead><tbody><tr><td>改了 Landlock C 源</td><td><code>native/landlock-run</code> 下 <code>pnpm build:ts</code> + <code>pnpm build:native</code></td></tr><tr><td>给 Python wheel 打单文件 Node</td><td>先 <code>pnpm run build</code>，再 <code>node --import tsx/esm scripts/build-exe-for-python-sdk.ts</code></td></tr><tr><td>质量闸门（按需，勿当默认全套）</td><td><code>pnpm run lint</code> / <code>pnpm run test</code> / <code>pnpm run hygiene</code></td></tr></tbody></table></div>
+<p>CI 才扛全量和平台矩阵。本地只跑覆盖你改动的那一层，见 <a href="../.agents/skills/dsh-pre-push-checks/SKILL.md"><code>.agents/skills/dsh-pre-push-checks/SKILL.md</code></a>。</p>
+<h3 id="m01-7-四种运行方式">7. 四种运行方式</h3>
+<p><strong>发布版（不克隆）：</strong></p>
+<pre><code class="language-sh">npx @deepseek-ai/dsh web</code></pre>
+<p>打开打印的 <code>http://127.0.0.1:3080</code>，Settings → Models 填 key，Choose workspace 选目录。</p>
+<p><strong>源码 Web：</strong></p>
+<pre><code class="language-sh">pnpm dsh web
+# 或
+pnpm dsh --profile web</code></pre>
+<p>本仓库便捷脚本：<code>tool/restart-web.bat</code>（先腾 3080 再拉起）。</p>
+<p><strong>Headless：</strong></p>
+<pre><code class="language-sh"># Windows PowerShell
+$env:DEEPSEEK_API_KEY=&quot;sk-xxxx&quot;
+pnpm dsh --profile headless &quot;总结一下这个仓库的主要模块&quot;</code></pre>
+<p><strong>看清实际插件树（不启动服务）：</strong></p>
+<pre><code class="language-sh">pnpm dsh --profile web --dump-config</code></pre>
+<p><strong>叠加自己的 patch：</strong></p>
+<pre><code class="language-sh">pnpm dsh --profile web --patch ./my-overlay.yml</code></pre>
+<p><strong>给某 profile 装 Cordis 插件：</strong></p>
+<pre><code class="language-sh">pnpm dsh plugin --profile web add &lt;包名&gt;</code></pre>
+<p>这和把 Skill 拷进 <code>.agents/skills</code> 不是一条路。</p>
+<h3 id="m01-8-仓库里的-demo">8. 仓库里的 demo</h3>
+<pre><code class="language-sh">pnpm run demo:cordis    # 运行中看/改自身插件树
+pnpm run demo:acp       # ACP 服务
+pnpm run demo:code-mode</code></pre>
+<p>都要 key（或按文档自跳过）。</p>
+<h2 id="m01-必读">必读</h2>
+<ul><li><a href="../docs/development.zh.md"><code>docs/development.zh.md</code></a> 日常工作流与 TS 工程布局</li><li><a href="../apps/cli/"><code>apps/cli</code></a> 的 README（<code>dsh</code> 参数）</li><li>根 <a href="../package.json"><code>package.json</code></a> 的 <code>scripts</code> 段（对照，不要背）</li></ul>
+<h2 id="m01-动手">动手</h2>
+<ol><li><code>pnpm install</code> + <code>pnpm run typecheck</code>。</li><li><code>pnpm dsh web</code>，选 <strong>本仓库根</strong> 当 workspace（后面 Skill 依赖这个）。</li><li>另开终端 <code>pnpm dsh --profile web --dump-config</code>，保存一份，m04 要用。</li></ol>
+<h2 id="m01-自检">自检</h2>
+<ul><li class="task"><input type="checkbox" disabled /> 能说明 <code>tsc -b</code> 和 <code>tsdown</code> 各产出什么。</li><li class="task"><input type="checkbox" disabled /> 能说明什么时候必须 build、什么时候 <code>pnpm dsh</code> 即可。</li><li class="task"><input type="checkbox" disabled /> 能独立拉起 Web，并找到 <code>--dump-config</code> 输出里的 <code>dsh-base</code> 行。</li></ul>
+</article><article id="art-m02">
+<h1 id="m02">m02 · Home、密钥、设置</h1>
+<p><strong>阶段 A。</strong> 迁自原 <code>PROJECT_GUIDE</code> 第六节。</p>
+<h2 id="m02-目标">目标</h2>
+<p>说清配置和密钥<strong>不在 git 仓库里</strong>，而在 Harness home；能改 key / baseURL 且知道谁覆盖谁。</p>
+<h2 id="m02-知识点">知识点</h2>
+<h3 id="m02-1-home-在哪">1. Home 在哪</h3>
+<p><code>dsh</code> 的用户数据在 <strong>Harness home</strong>：</p>
+<ul><li>Linux / macOS：<code>~/.dsh</code></li><li>Windows：<code>%USERPROFILE%\.dsh</code></li><li>覆盖：环境变量 <code>DSH_HOME</code>（本仓库本机常用 <code>E:\deepseek\deepseek-harness\.dshhome</code>，见 <code>tool/*.bat</code>）</li></ul>
+<pre><code class="language-text">$DSH_HOME/
+├── .credentials.yaml    # 密钥，权限按 0600 设计
+├── settings.yaml        # 按插件命名空间分节
+├── .anonymous-user-id
+├── profiles/            # 每个 profile 的依赖与 cordis.patch.yml
+├── sessions/            # 会话日志
+└── storages/            # 非会话持久化</code></pre>
+<p>解析实现：<code>packages/util/home-paths</code>。凭证：<code>dsh-credentials-local</code>。设置：<code>dsh-settings-file</code>。</p>
+<h3 id="m02-2-凭证四层高到低">2. 凭证四层（高到低）</h3>
+<ol><li><strong>进程环境变量</strong>（<code>DEEPSEEK_API_KEY=... pnpm dsh ...</code>）只读，启动时最高。</li><li><strong><code>$DSH_HOME/.credentials.yaml</code></strong>（<code>file</code> 层，Web UI Settings → Models 写这里）。</li><li><strong>运行目录 <code>.env</code></strong>（<code>project-env</code>）。</li><li><strong><code>$DSH_HOME/.env</code></strong>（<code>user-env</code>）。</li></ol>
+<p>仓库根默认没有 <code>.env</code>。你在仓库根自建 <code>.env</code> 属于第 3 层，<strong>会被</strong>第 2 层的 <code>.credentials.yaml</code> 盖住。</p>
+<p>对照 <code>dsh-credentials-local</code> 的 <code>resolve()</code>（进程环境在实现里标成 <code>source: &#x27;env&#x27;</code>）：</p>
+<pre><code class="language-ts">// packages/credentials/credentials-local/src/index.ts
+override resolve(ref: CredentialRef): Promise&lt;ResolvedCredential | undefined&gt; {
+  const inherited = this.inherited(ref)          // 1. 进程环境
+  if (inherited !== undefined) return Promise.resolve({ value: inherited, source: &#x27;env&#x27; })
+  const stored = this.values.get(ref)            // 2. $DSH_HOME/.credentials.yaml
+  if (stored !== undefined) return Promise.resolve({ value: stored, source: &#x27;file&#x27; })
+  const fallback = this.dotenvFallback(ref)      // 3. project-env，再 4. user-env
+  if (fallback !== undefined) return Promise.resolve({ value: fallback.value, source: fallback.source })
+  return Promise.resolve(undefined)
+}</code></pre>
+<p>所以「仓库根写了 <code>.env</code> 但 Web Settings 里也存过 key」时，file 层赢。</p>
+<p>示例 <code>.credentials.yaml</code>：</p>
+<pre><code class="language-yaml">DEEPSEEK_API_KEY: sk-xxxxxxxx</code></pre>
+<p><code>settings.yaml</code> 示例：</p>
+<pre><code class="language-yaml">llm-deepseek:
+  baseURL: https://api.deepseek.com/v1</code></pre>
+<h3 id="m02-3-安全边界必须记住">3. 安全边界（必须记住）</h3>
+<p>文件只靠 OS 权限（属主读写）保护。<strong>同一用户下的 bash / 读文件工具理论上仍可读到密钥。</strong> Harness 的保证是：不把该路径主动喂给模型，不是 OS 密钥链隔离。</p>
+<h3 id="m02-4-和仓库配置的分工">4. 和「仓库配置」的分工</h3>
+<div class="table-wrap"><table><thead><tr><th>东西</th><th>在哪</th><th>谁改</th></tr></thead><tbody><tr><td>插件默认组合</td><td>bundle 的 <code>cordis.patch.yml</code>（仓库里）</td><td>改框架的人</td></tr><tr><td>你本机多装的社区插件</td><td><code>$DSH_HOME/profiles/web/cordis.patch.yml</code></td><td>你 / <code>dsh plugin add</code></td></tr><tr><td>密钥与模型 endpoint</td><td>Home 的 credentials / settings</td><td>你</td></tr><tr><td>某次启动的临时覆盖</td><td><code>--patch</code> 文件</td><td>你</td></tr></tbody></table></div>
+<p>不要把 key 写进仓库或 Skill 源码。CI e2e 无 key 会自跳过。</p>
+<h3 id="m02-5-profile-目录也在-home">5. Profile 目录也在 Home</h3>
+<p><code>$DSH_HOME/profiles/web/</code> 持有该 profile 的 <code>package.json</code>（<code>dsh.profile.bundles</code>）和用户 <code>cordis.patch.yml</code>。第一次 <code>dsh --profile web</code> 会按模板初始化。细节放到 <a href="#m04">m04</a>。</p>
+<h2 id="m02-必读">必读</h2>
+<ul><li><a href="../docs/subsystems/credentials.zh.md"><code>docs/subsystems/credentials.zh.md</code></a></li><li><a href="../docs/subsystems/settings.zh.md"><code>docs/subsystems/settings.zh.md</code></a></li><li><a href="../packages/boot/app-boot/README.zh.md"><code>packages/boot/app-boot/README.zh.md</code></a> 里 Profiles / Home 段（若存在中文页；否则英文 README 的 Profiles）</li></ul>
+<h2 id="m02-动手">动手</h2>
+<ol><li>打开本机 <code>settings.yaml</code> 与 <code>.credentials.yaml</code>（不要把内容贴进聊天或提交）。</li><li>确认 Web 能连上模型：Settings → Models 保存后开一轮极短对话。</li><li>看 <code>$DSH_HOME/profiles/web/cordis.patch.yml</code> 里有哪些 <strong>id</strong>，带去 m04 / m08。</li></ol>
+<h2 id="m02-自检">自检</h2>
+<ul><li class="task"><input type="checkbox" disabled /> 能按优先级说出四层凭证，并举一个「为什么仓库根 <code>.env</code> 没生效」的例子。</li><li class="task"><input type="checkbox" disabled /> 能区分 bundle 里的 patch 和 Home 里的用户 patch。</li><li class="task"><input type="checkbox" disabled /> 不把 <code>.dshhome</code> / <code>.credentials.yaml</code> 加进 commit。</li></ul>
+</article><article id="art-m03">
+<h1 id="m03">m03 · Cordis 与一切皆插件</h1>
+<p><strong>阶段 B。</strong> 原速览只留了一句口号，本章补机制。</p>
+<h2 id="m03-目标">目标</h2>
+<p>用五个观念解释任意一个 <code>packages/</code> 插件如何挂上、如何卸下、如何和其他插件说话。</p>
+<h2 id="m03-知识点">知识点</h2>
+<h3 id="m03-1-五个观念背这五条就够入门">1. 五个观念（背这五条就够入门）</h3>
+<p>来源：<a href="../docs/cordis-primer.zh.md"><code>docs/cordis-primer.zh.md</code></a>。</p>
+<ol><li><strong>插件是实现 Service 的对象。</strong> 可以是带 <code>inject</code> + <code>apply(ctx)</code> 的函数，或 <code>Service</code> 子类。</li><li><strong>Context 是服务仓库。</strong> 能力挂在稳定的 <code>ctx.&lt;key&gt;</code>（<code>ctx.tools</code>、<code>ctx.llm</code>、<code>ctx.sessions</code>），调用方按 key 找，不 import 具体实现类。</li><li><strong>依赖用 <code>inject</code> 声明。</strong> 需要的服务还没出现时，本插件会等；启动顺序由服务依赖表达，不靠手写 boot 序列。</li><li><strong>类型事件通信。</strong> 用 declaration merging 扩事件表；派发分 <code>emit</code> / <code>waterfall</code> / <code>parallel</code> / <code>serial</code>。</li><li><strong>注册是可逆 effect。</strong> prompt 段、工具 schema、适配器、监听一律 <code>ctx.effect()</code> / <code>ctx.on()</code>。插件卸载时按 disposer 撤掉。</li></ol>
+<p>仓库纪律（根 <code>AGENTS.md</code>）：<code>register()</code> 必须返回 disposer。</p>
+<p>最小 Consumer 长这样（<code>dsh-tool-todo</code>）：声明 <code>inject</code>，在 <code>apply</code> 里往 <code>ctx.tools</code> 登记，卸载时 effect 撤掉：</p>
+<pre><code class="language-ts">// packages/todo/tool-todo/src/index.ts
+export const name = &#x27;tool-todo&#x27;
+export const inject = [&#x27;tools&#x27;]
+
+export function apply(ctx: Context, config: Config): void {
+  ctx.tools.register(defineTool({
+    name: &#x27;todo_write&#x27;,
+    description: describe(config.allowParallelInProgress),
+    parameters: { /* … */ },
+    async execute(args) { /* 追加 todo/write 事件 */ },
+  }))
+}</code></pre>
+<p>调用方只认 <code>ctx.tools</code>，不 <code>import</code> 这个文件里的类。换掉 todo 插件，其它插件不用改 import。</p>
+<h3 id="m03-2-四种派发">2. 四种派发</h3>
+<div class="table-wrap"><table><thead><tr><th>模式</th><th>等待？</th><th>返回值</th><th>典型用途</th></tr></thead><tbody><tr><td><code>emit</code></td><td>否</td><td>无</td><td>通知：日志已追加、chunk 到了</td></tr><tr><td><code>waterfall</code></td><td>否（链上同步委托）</td><td>有</td><td>包装决策：<code>agent/pre-step</code>、<code>tools/execute</code>、<code>llm/stream</code></td></tr><tr><td><code>parallel</code></td><td>是</td><td>无</td><td>同时观察</td></tr><tr><td><code>serial</code></td><td>是</td><td>有</td><td>按序执行；<code>agent/turn-stopping</code> 是 serial 且<strong>没有</strong> <code>next()</code></td></tr></tbody></table></div>
+<p>新事件 JSDoc 必须标 <code>@mode</code>。生成目录会核对声明和派发点。</p>
+<h3 id="m03-3-waterfall-的硬规则">3. Waterfall 的硬规则</h3>
+<p>监听器签名是 <code>(...args, next)</code>。</p>
+<ul><li><strong>必须调用 <code>next()</code></strong> 才能把（可能被改过的）结果交给下一个服务。</li><li><strong>不调用 <code>next()</code> 直接 return</strong> = 短路，下游看不到这次委托。</li><li>策略监听器可以短路（它拥有决定权）；只做标注/观察的监听器必须委托。</li><li><code>prepend: true</code> 只在必须先于普通注册时用。</li></ul>
+<p>这是本仓库里最容易写错的 Cordis 语义。</p>
+<pre><code class="language-ts">// 协作：改完必须 next()，否则下游（审批、超时、真正执行）全看不到
+ctx.on(&#x27;tools/pre-execute&#x27;, async (exec, next) =&gt; {
+  if (blocked(exec)) return { decision: &#x27;deny&#x27;, reason: &#x27;policy&#x27; } // 故意短路
+  return next() // 把（可能被改过的）exec 交给下一层
+})
+
+// 只观察：忘了 next() = 静默吞掉整次工具调用
+ctx.on(&#x27;tools/pre-execute&#x27;, async (exec, next) =&gt; {
+  log(exec.name)
+  // return  // ← 错：短路
+  return next()
+})</code></pre>
+<h3 id="m03-4-配置里的-js">4. 配置里的 <code>!!js</code></h3>
+<p><code>cordis.yml</code> / patch 里，<strong>只有</strong>插件 <code>config</code> 和条目 <code>disabled</code> 可以写 <code>!!js</code>（注意是两个 <code>!</code>）。其它元数据保持字面量。环境条件组合用 overlay，不要在任意字段塞表达式。</p>
+<p><code>boot()</code> 会把 <code>dshHomePath(...)</code> 暴露给 Loader 表达式。</p>
+<h3 id="m03-5-和写一个-npm-包的差别">5. 和「写一个 npm 包」的差别</h3>
+<p>一个 <code>@deepseek-ai/dsh-*</code> 包通常还要：</p>
+<ul><li><code>peerDependency</code> + <code>devDependency</code> 上的 <code>@deepseek-ai/cordis</code></li><li><code>&quot;type&quot;: &quot;module&quot;</code></li><li>通过 <code>ctx</code> 贡献，而不是 export 一个给别人 new 的单例</li><li>若它是能力缝的一角，还要补齐另外两角（<a href="#m06">m06</a>）</li></ul>
+<p>Vendored 包在 <code>vendor/</code>，改动走同步流程，不直接当业务功能入口。</p>
+<h2 id="m03-必读">必读</h2>
+<ol><li><a href="../docs/cordis-primer.zh.md"><code>docs/cordis-primer.zh.md</code></a> 全文（短）</li><li><a href="../docs/cordis-tutorial/index.zh.md"><code>docs/cordis-tutorial/index.zh.md</code></a> 动手走一遍（阶段 B 可只做 01–04）</li><li><a href="../docs/event-producer-consumer.zh.md"><code>docs/event-producer-consumer.zh.md</code></a> 只扫目录，知道事件能查</li></ol>
+<h2 id="m03-动手">动手</h2>
+<ul><li>打开任意一个小 Consumer，例如 <code>packages/todo/</code> 或 <code>packages/skill/tool-skill/</code>，找出：<code>inject</code> 了谁、<code>apply</code> 里 <code>ctx.effect</code> 注册了什么、卸载时什么会消失。</li><li>在 primer 里找到 waterfall 段，用自己的话写一个「监听器忘了 <code>next()</code>」会导致什么。</li></ul>
+<h2 id="m03-自检">自检</h2>
+<ul><li class="task"><input type="checkbox" disabled /> 能不看文档说出五个观念。</li><li class="task"><input type="checkbox" disabled /> 能解释为什么 UI 插件应该依赖 <code>ctx.agents</code> 而不是 import <code>dsh-agent-loop</code>。</li><li class="task"><input type="checkbox" disabled /> 能指出一条 waterfall 事件，并说出短路意味着什么。</li></ul>
+</article><article id="art-m04">
+<h1 id="m04">m04 · Profile、Bundle、启动</h1>
+<p><strong>阶段 B。</strong> 把「<code>dsh web</code> 之后到底装了谁」从黑盒变成可对账。</p>
+<h2 id="m04-目标">目标</h2>
+<p>对着 <code>--dump-config</code> 指出每一行来自哪一层；知道 <code>dsh plugin add</code> 改的是 Home 里的 profile，不是 git 仓库。</p>
+<h2 id="m04-知识点">知识点</h2>
+<h3 id="m04-1-一次运行-一棵插件树">1. 一次运行 = 一棵插件树</h3>
+<p>没有「启动内核再加载插件」。<code>dsh</code> 从空入口列表开始，按层 <strong>patch</strong> 出最终 entry 列表，再 <code>boot()</code> 挂上。</p>
+<p>官方地图：<a href="../docs/architecture.zh.md"><code>docs/architecture.zh.md</code></a> 的 Profiles and bundles；实现：<a href="#readme"><code>packages/boot/app-boot</code></a>。</p>
+<h3 id="m04-2-profile">2. Profile</h3>
+<p>一个 <strong>profile</strong> 是 Home 下的目录 <code>$DSH_HOME/profiles/&lt;name&gt;</code>：</p>
+<ul><li><code>package.json</code> 里 <code>dsh.profile.bundles</code>：有序列表</li><li>用户自己的 <code>cordis.patch.yml</code></li><li>该 profile 额外 <code>pnpm</code>/<code>npm</code> 装的包（社区插件）</li></ul>
+<p>内置模板：<code>web</code>、<code>headless</code>。第一次用会自动 init。其它名字必须先 <code>initProfile</code> / <code>dsh plugin</code> 路径创建，否则 fail-loud。</p>
+<h3 id="m04-3-bundle">3. Bundle</h3>
+<p>一个 <strong>bundle</strong> 是带</p>
+<pre><code class="language-json">&quot;dsh&quot;: { &quot;bundle&quot;: { &quot;patch&quot;: &quot;./cordis.patch.yml&quot; } }</code></pre>
+<p>的 npm 包。它提供一层可被上层整行替换的 Cordis 配置。</p>
+<p>默认层：</p>
+<div class="table-wrap"><table><thead><tr><th>包</th><th>作用</th></tr></thead><tbody><tr><td><code>@deepseek-ai/dsh-base</code></td><td>所有 profile 的第一层：模型、工具、持久化、沙箱、审批、设置、凭证</td></tr><tr><td><code>@deepseek-ai/dsh-web-app</code></td><td>浏览器应用（HTTP + 前端）</td></tr><tr><td><code>@deepseek-ai/dsh-headless</code></td><td>一次性 runner，无 server</td></tr></tbody></table></div>
+<p>源码在 <code>packages/bundle/</code>。看默认挂了谁：<a href="../packages/bundle/base/cordis.patch.yml"><code>packages/bundle/base/cordis.patch.yml</code></a>。</p>
+<h3 id="m04-4-叠层顺序必须能默写">4. 叠层顺序（必须能默写）</h3>
+<p>从空列表开始，按这次顺序 apply：</p>
+<ol><li>profile 声明的 <strong>每个 bundle</strong>（按 <code>bundles</code> 数组序）</li><li>该 profile 的 <strong><code>cordis.patch.yml</code></strong></li><li>Home 级 patch（若有）</li><li>命令行 <strong><code>--patch</code></strong> overlay</li></ol>
+<p>后层按 <strong>id</strong> 整行替换 config，或 <code>insert</code> 新行。匹配不到的 patch 会警告。</p>
+<p><code>--dump-config</code> 用同一套 <code>composeEntries</code> / <code>applyEntryPatches</code>，和真 boot 不应漂移。输出里 <code># ==</code> 注释标出来源文件和层。</p>
+<pre><code class="language-ts">// packages/boot/app-boot/src/profile.ts
+export function composeEntries(layers: readonly PatchOptions[][]): EntryOptions[] {
+  return applyEntryPatches([], structuredClone(layers.flat()), warn)
+}</code></pre>
+<p>空列表 <code>[]</code> 起步，各层 flatten 后一次 apply。所以 dump 和真启动是同一条算法，不是两套配置。</p>
+<p><code>dsh-base</code> 的第一层是整段 <code>insert</code>（节选）：</p>
+<pre><code class="language-yaml"># packages/bundle/base/cordis.patch.yml
+- insert:
+    - id: llm
+      name: &#x27;@deepseek-ai/dsh-llm&#x27;
+    - id: session
+      name: &#x27;@deepseek-ai/dsh-session&#x27;
+    - id: agent
+      name: &#x27;@deepseek-ai/dsh-agent&#x27;
+    - id: settings
+      name: &#x27;@deepseek-ai/dsh-settings-file&#x27;</code></pre>
+<p>后层按 <strong>id</strong> 整行替换。用户 patch 写 <code>id: llm</code> 再带一份 <code>config</code>，会换掉整份 config，不是 merge 某个字段。</p>
+<h3 id="m04-5-dsh-plugin-做什么">5. <code>dsh plugin</code> 做什么</h3>
+<pre><code class="language-sh">pnpm dsh plugin --profile web add &lt;包名&gt;</code></pre>
+<p>本质：在该 profile 目录里装 npm 依赖，并改它的 patch，使新行出现在树里。</p>
+<ul><li>这是 <strong>Cordis 插件</strong>（新工具、新 UI、新模型适配）。</li><li><strong>不是</strong> Skill 的安装方式。Skill 靠已经在 <code>dsh-base</code> 里的 <code>dsh-skill-filesystem</code> 扫描磁盘。</li></ul>
+<h3 id="m04-6-app-boot-你需要认识的几个名字">6. app-boot 你需要认识的几个名字</h3>
+<p>不必读完 README，先认这些：</p>
+<div class="table-wrap"><table><thead><tr><th>符号</th><th>作用</th></tr></thead><tbody><tr><td><code>boot()</code></td><td>建 root ctx、装 Loader、挂 include、断言 entry 已加载且已激活</td></tr><tr><td><code>composeEntries</code></td><td>空列表 + 各层 patch → 最终行</td></tr><tr><td><code>renderConfigDump</code></td><td>dump-config 的实现</td></tr><tr><td><code>installFailLoud</code></td><td>启动失败一条 stderr + exit 1；终端面先恢复终端再退</td></tr><tr><td><code>assertEntriesLoaded</code> / <code>Activated</code></td><td>启用了但没 fiber / 服务没注入 → 启动失败，点名插件</td></tr><tr><td><code>!!js</code> + <code>dshHomePath</code></td><td>配置表达式能读到 Home</td></tr></tbody></table></div>
+<p>误配置要响：缺参照物不能默默 skip。这是仓库不变式。</p>
+<h3 id="m04-7-isolate-与-preset">7. isolate 与 preset</h3>
+<p>一个会话想要不同能力集：用 <strong>agent preset</strong>（另一份 <code>cordis.yml</code>），相关行放进 <code>cordis:group</code> 的 <code>isolate</code> realm。这是「同一进程、不同 Agent 能力」的组合方式，不是再开一个 profile。见 <code>packages/preset/</code> 与 architecture 扩展表。</p>
+<h2 id="m04-必读">必读</h2>
+<ul><li><a href="../docs/architecture.zh.md"><code>docs/architecture.zh.md</code></a> Profiles 整节</li><li><a href="../packages/bundle/base/cordis.patch.yml"><code>packages/bundle/base/cordis.patch.yml</code></a> 扫 id / name，不求读懂每个 config</li><li><a href="#readme"><code>packages/boot/app-boot/README.md</code></a> 的 Profiles 节</li><li>生成的 <a href="../docs/config-catalog.zh.md"><code>docs/config-catalog.zh.md</code></a> 当字典，不要通读</li></ul>
+<h2 id="m04-动手">动手</h2>
+<ol><li><code>pnpm dsh --profile web --dump-config</code> 存成文件。</li><li>在输出里找到：<code>skill-filesystem</code>、<code>llm-deepseek</code>、以及 m02 里你在用户 patch 看到的社区插件 id。</li><li>对每一行标注：来自 <code>dsh-base</code> / <code>dsh-web-app</code> / 用户 <code>cordis.patch.yml</code>。</li><li>写一份最小 <code>--patch</code>，只改一个无害 config（或 <code>disabled</code>），dump 一次对照，再删掉，不要留在常用启动里。</li></ol>
+<h2 id="m04-自检">自检</h2>
+<ul><li class="task"><input type="checkbox" disabled /> 能默写四层叠层顺序。</li><li class="task"><input type="checkbox" disabled /> 能解释「按 id 整行替换」和「只改一个字段」的差别（答案：patch 替换整份 config）。</li><li class="task"><input type="checkbox" disabled /> 能说明为什么社区插件卸载后 dump 里还在：用户 patch 行没删。</li></ul>
+</article><article id="art-m05">
+<h1 id="m05">m05 · 核心循环：Session、Prompt、LLM、Tools、Loop</h1>
+<p><strong>阶段 C。</strong> 原速览几乎没写。这是「深入理解框架」的主课。</p>
+<h2 id="m05-目标">目标</h2>
+<p>对着一场真实对话的 session 日志，指出每一段模型上下文从哪条事件投影出来，以及一次 tool 调用经过哪些瀑布。</p>
+<h2 id="m05-知识点">知识点</h2>
+<h3 id="m05-1-五根脊柱先记-ctx-key">1. 五根脊柱（先记 ctx key）</h3>
+<div class="table-wrap"><table><thead><tr><th>包</th><th><code>ctx</code></th><th>职责</th></tr></thead><tbody><tr><td><code>core/session</code></td><td><code>ctx.sessions</code></td><td>只追加的 <code>SessionEvent</code> 日志 + 内存 store</td></tr><tr><td><code>core/system-prompt</code></td><td><code>ctx.systemPrompt</code></td><td>拼 prompt section 与 tool schema</td></tr><tr><td><code>core/tools</code></td><td><code>ctx.tools</code></td><td>带作用域的工具表 + 受保护的执行管线</td></tr><tr><td><code>llm/llm</code></td><td><code>ctx.llm</code></td><td>消息/流式词汇 + 适配器缝</td></tr><tr><td><code>core/agent</code> + <code>core/agent-loop</code></td><td><code>ctx.agents</code> / <code>ctx.agentLoop</code></td><td>Agent 接口与默认驱动</td></tr></tbody></table></div>
+<p>UI、hook、工具插件依赖 <strong><code>dsh-agent</code>（<code>ctx.agents</code>）</strong>，不要依赖具体的 <code>dsh-agent-loop</code>。Loop 可换。</p>
+<p><code>core/scope</code> 提供按 Agent 限定注册的原语，本身没有 <code>ctx</code> key。</p>
+<h3 id="m05-2-模型可见-已入日志">2. 模型可见 ⟺ 已入日志</h3>
+<p>这是本仓库最硬的产品不变式。</p>
+<ul><li>任何进入模型请求的内容，必须能从 session 日志重建。</li><li>新的模型可见输入 ⇒ 新的 session 事件（扩 <code>SessionEventMap</code>），再从日志渲染。</li><li><code>deriveMessages()</code> 从日志投影历史；<code>assistant/chunk</code> 保留回放和 UI 保真。</li></ul>
+<p>fork / resume / transcript / telemetry / 持久化都从这条流派生。见 <a href="../docs/subsystems/session.zh.md"><code>docs/subsystems/session.zh.md</code></a>。</p>
+<h3 id="m05-3-turn-与-step">3. Turn 与 Step</h3>
+<ul><li><strong>step</strong> = 一次模型请求 + 它发起的工具调用。</li><li><strong>turn</strong> = 零个或多个 step：在认领第一段输入前打开，在不再欠下一次请求时关闭。</li></ul>
+<p>简化序（完整图在 <a href="../docs/agent-lifecycle.zh.md"><code>docs/agent-lifecycle.zh.md</code></a>）：</p>
+<pre><code class="language-text">turn/start
+  认领 next-step 输入 + 一条排队消息
+  组装 prompt sections + tool schemas
+  -&gt; agent/pre-step          拒绝 | enter(messages)
+     拒绝或第一次 enter 被改空 -&gt; 关掉 turn，不产生 step
+     step/start
+     把 enter 的消息追加为 user/message
+     从日志派生模型历史
+     agent/request -&gt; llm/stream -&gt; assistant/chunk* -&gt; assistant/message
+     tool/call* -&gt; tools/pre-execute -&gt; tools/execute -&gt; tools/post-execute -&gt; tool/result*
+     step/end
+     工具还欠一次请求，或又来了 next-step 输入 -&gt; 下一 step
+  -&gt; agent/turn-stopping
+turn/end</code></pre>
+<p><code>turn/*</code>、<code>step/*</code>、<code>user/message</code>、<code>assistant/*</code>、<code>tool/*</code> 是<strong>持久 session 事件</strong>。<code>agent/pre-step</code>、<code>agent/request</code>、<code>llm/stream</code>、三条 <code>tools/*</code> 是 <strong>waterfall</strong>（必须 <code>next()</code>）。<code>agent/turn-stopping</code> 是 serial，无 <code>next()</code>。</p>
+<p>词汇在 <code>SessionEventMap</code> 上声明合并；新的模型可见输入必须加成员，否则读日志的构建会拒收：</p>
+<pre><code class="language-ts">// packages/core/session/src/types.ts
+export interface SessionEventMap {
+  &#x27;turn/start&#x27;: { turn: number }
+  &#x27;turn/end&#x27;: { turn: number; reason: TurnEndReason }
+  &#x27;step/start&#x27;: { turn: number; step: number }
+  &#x27;step/end&#x27;: { turn: number; step: number }
+  &#x27;user/message&#x27;: UserMessage
+  &#x27;assistant/chunk&#x27;: { turn: number; step: number; chunk: StreamChunk }
+  &#x27;assistant/message&#x27;: { turn: number; step: number; message: AssistantMessage; usage?: TokenUsage }
+  &#x27;tool/call&#x27;: { turn: number; step: number; callId: CallId; name: string; arguments: string }
+  &#x27;tool/result&#x27;: { turn: number; step: number; callId: CallId; /* … */ }
+}</code></pre>
+<p>输入只有一个 inbox。有的消息立刻叫醒 loop；注入的上下文会等下一条「会叫醒」的消息。</p>
+<h3 id="m05-4-agentpre-step-决定模型看见什么">4. <code>agent/pre-step</code> 决定模型看见什么</h3>
+<p>监听器可以改写已认领的消息，或直接拒绝。拒绝或第一次认领被改空：仍然会关掉一个<strong>持久 turn</strong>，只是没花 step，日志留下这次尝试。</p>
+<p>每个 step 读到的是<strong>当时</strong>各插件登记的 section 和 schema，不是一份写死的系统提示词文件。</p>
+<h3 id="m05-5-工具管线">5. 工具管线</h3>
+<p>模型产出 tool call 之后：</p>
+<ol><li>登记在 <code>ctx.tools</code> 的定义（含 schema，已进 prompt）</li><li><code>tools/pre-execute</code>：策略、审批、改写</li><li><code>tools/execute</code>：真正执行</li><li><code>tools/post-execute</code>：截断、spill、计量</li><li>结果作为 <code>tool/result</code> 入日志，再投影回下一轮模型历史</li></ol>
+<p>细节：<a href="../docs/tool-execution-pipeline.zh.md"><code>docs/tool-execution-pipeline.zh.md</code></a>、<a href="../docs/subsystems/tools.zh.md"><code>docs/subsystems/tools.zh.md</code></a>。</p>
+<p>三条瀑布的签名（<code>@mode waterfall</code>，必须 <code>next()</code>）：</p>
+<pre><code class="language-ts">// packages/core/tools/src/index.ts
+interface Events {
+  &#x27;tools/pre-execute&#x27;(exec: ToolExecution, next: () =&gt; Promise&lt;PreToolDecision&gt;): Promise&lt;PreToolDecision&gt;
+  &#x27;tools/execute&#x27;(exec: ToolDispatchExecution, next: () =&gt; Promise&lt;ToolExecutionResult&gt;): Promise&lt;ToolExecutionResult&gt;
+  &#x27;tools/post-execute&#x27;(
+    exec: ToolExecution,
+    result: Readonly&lt;ToolExecutionResult&gt;,
+    next: () =&gt; Promise&lt;PostToolDecision&gt;,
+  ): Promise&lt;PostToolDecision&gt;
+}</code></pre>
+<pre class="mermaid">sequenceDiagram
+  participant M as 模型
+  participant L as session 日志
+  participant P as tools/pre-execute
+  participant E as tools/execute
+  participant O as tools/post-execute
+  M-&gt;&gt;L: tool/call
+  L-&gt;&gt;P: 策略 / 审批 / 改写
+  P-&gt;&gt;E: next() 才到真正执行
+  E-&gt;&gt;O: 截断 / spill / 计量
+  O-&gt;&gt;L: tool/result
+  L-&gt;&gt;M: 下一 step 的历史</pre>
+<p>工具的 UI 意图（<code>generic</code> / <code>terminal</code> / <code>diff</code>、<code>locations</code>）是设计的一部分，展示函数必须是 <code>args</code> 的纯函数。见 cookbook。</p>
+<h3 id="m05-6-你还不需要一次吃完的">6. 你还不需要一次吃完的</h3>
+<p>先知道存在，阶段 D 用 <a href="#m10">m10</a> 系统过一遍：</p>
+<ul><li>compaction（上下文压缩：pre-step 压力 / overflow 恢复 / <code>/compact</code>；算法在 <a href="#m10">m10 §1</a>）</li><li>subagent / jobs / workflow</li><li>permission / approval / ask-user</li><li>session persistence（JSONL / SQLite）与 projection</li><li>token meter</li></ul>
+<h2 id="m05-必读按序不要并行开">必读（按序，不要并行开）</h2>
+<ol><li><a href="../docs/architecture.zh.md"><code>docs/architecture.zh.md</code></a> Turn flow + Session log</li><li><a href="../docs/agent-lifecycle.zh.md"><code>docs/agent-lifecycle.zh.md</code></a> 时序图</li><li><a href="../docs/tool-execution-pipeline.zh.md"><code>docs/tool-execution-pipeline.zh.md</code></a></li><li><a href="../docs/subsystems/core.zh.md"><code>docs/subsystems/core.zh.md</code></a> Agent handle / 取消与错误</li><li><a href="../docs/subsystems/session.zh.md"><code>docs/subsystems/session.zh.md</code></a> 事件与投影（查表，不必一次背完）</li></ol>
+<h2 id="m05-动手">动手</h2>
+<ol><li>Web 里开新会话，做一件会调工具的小事（例如「列出当前目录前 20 个文件」）。</li><li>在 <code>$DSH_HOME/sessions/</code>（或本机 <code>.dshhome/sessions</code>）找到该 session 日志。</li><li>按时间标出：<code>turn/start</code>、<code>user/message</code>、<code>assistant/message</code>、<code>tool/call</code>、<code>tool/result</code>、<code>turn/end</code>。</li><li>对照 <code>deriveMessages</code> 的直觉：删掉某条 <code>tool/result</code> 会发生什么（不要真删生产日志；想清楚即可）。</li></ol>
+<h2 id="m05-自检">自检</h2>
+<ul><li class="task"><input type="checkbox" disabled /> 能区分 turn 和 step。</li><li class="task"><input type="checkbox" disabled /> 能说出「模型可见 ⟺ 已入日志」以及它对加功能的含义。</li><li class="task"><input type="checkbox" disabled /> 能列出一次 tool 调用经过的三个 <code>tools/*</code> 瀑布。</li><li class="task"><input type="checkbox" disabled /> 能解释为什么改 loop 必须同步改 <code>architecture.md</code>。</li></ul>
+</article><article id="art-m06">
+<h1 id="m06">m06 · 能力缝（Capability Seams）</h1>
+<p><strong>阶段 D。</strong> 学会「新能力往哪挂」，避免一上来改 loop。</p>
+<h2 id="m06-目标">目标</h2>
+<p>任选一条能力（建议 <code>shell</code> 或 <code>skill</code> 或 <code>fs</code>），画出 Definition / Provider / Consumer，并对照 architecture 的扩展表说出「加 X 走哪条机制」。</p>
+<h2 id="m06-知识点">知识点</h2>
+<h3 id="m06-1-什么叫一条完整的缝">1. 什么叫一条完整的缝</h3>
+<p>官方词：<strong>capability seam</strong>。一条可替换能力有三角色：</p>
+<div class="table-wrap"><table><thead><tr><th>角色</th><th>干什么</th><th>典型</th></tr></thead><tbody><tr><td>Service Definition</td><td>声明 <code>ctx.&lt;key&gt;</code> 接口</td><td><code>dsh-shell</code>、<code>dsh-fs</code>、<code>dsh-skill</code></td></tr><tr><td>Service Provider</td><td>实现接口</td><td>local bash、local fs、skill-filesystem</td></tr><tr><td>Consumer</td><td>使用接口；常见是给模型的工具</td><td><code>dsh-tool-bash</code>、<code>dsh-tool-fs</code>、<code>dsh-tool-skill</code></td></tr></tbody></table></div>
+<p>一个包可以兼任三角，但 <strong>只做一角不算缝做完</strong>。加能力 = 把三角一起设计。图：<a href="../docs/capability-seams.md"><code>docs/capability-seams.md</code></a>（生成图，当地图查）。</p>
+<pre class="mermaid">flowchart TB
+  Def[&quot;Service Definition&lt;br/&gt;ctx.shell / ctx.fs / ctx.skills&quot;]
+  Prov[&quot;Service Provider&lt;br/&gt;local bash / local fs / skill-filesystem&quot;]
+  Cons[&quot;Consumer&lt;br/&gt;dsh-tool-bash / dsh-tool-fs / dsh-tool-skill&quot;]
+  Model[&quot;模型看到的工具名&quot;]
+  Def --&gt; Prov
+  Def --&gt; Cons
+  Cons --&gt; Model</pre>
+<p>依赖方向：<strong>扩展插件依赖 Definition，不依赖具体 Provider。</strong> 这样换 local → 远程沙箱时，Bash / PTY / LSP 跟着走，不必分叉工具包。</p>
+<h3 id="m06-2-共享执行世界">2. 共享执行世界</h3>
+<p><code>fs</code> 与 <code>subprocess</code> 的 Provider 应指向同一执行世界。把它们指到远程 sandbox，终端和 LSP 一起过去。这是 seam 存在的原因：换一处，消费链一起动。</p>
+<h3 id="m06-3-新行为挂哪先查表再写代码">3. 新行为挂哪（先查表再写代码）</h3>
+<p>摘自 architecture「Where new behavior goes」。改 loop 本身必须更新那张地图。</p>
+<div class="table-wrap"><table><thead><tr><th>你想做</th><th>挂在</th></tr></thead><tbody><tr><td>新模型厂商</td><td><code>ctx.llm</code> 适配器</td></tr><tr><td>新的模型可见能力</td><td><code>ctx.tools</code>（schema 进 prompt）</td></tr><tr><td>同一会话不同能力集</td><td>agent preset + <code>isolate</code></td></tr><tr><td>跑 shell</td><td><code>ctx.shell</code> backend（本地的经 <code>ctx.subprocess</code>）</td></tr><tr><td>持久终端</td><td><code>ctx.terminals</code> + <code>dsh-tool-terminal</code></td></tr><tr><td>给人点的命令（不经模型）</td><td><code>ctx.commands</code></td></tr><tr><td>后台任务</td><td><code>ctx.jobs</code> + <code>job_*</code></td></tr><tr><td>文件访问/策略</td><td><code>ctx.fs</code> 或听 <code>fs/*</code></td></tr><tr><td>限制子进程</td><td><code>ctx.sandbox</code>，消费方 spawn 前包 argv</td></tr><tr><td>拦截请求/工具/turn</td><td><code>agent/*</code> 或 <code>tools/*</code>；停 turn 用 <code>agent/turn-stopping</code></td></tr><tr><td>额外模型上下文</td><td><code>agent.inject()</code>，进下一次被接纳的请求</td></tr><tr><td>Web 聊天节点</td><td><code>ConversationNodeDefinition</code> + 渲染器</td></tr><tr><td>持久会话事实</td><td>扩 <code>SessionEventMap</code>，从日志渲染</td></tr><tr><td>只对一个 Agent 生效的注册</td><td>该 Agent 的 <code>agent.ctx</code></td></tr></tbody></table></div>
+<p>逐步操作：<a href="../docs/cookbook/extension-cookbook.zh.md"><code>docs/cookbook/extension-cookbook.zh.md</code></a>。</p>
+<h3 id="m06-4-仓库里的其它硬约定读代码时会撞上">4. 仓库里的其它硬约定（读代码时会撞上）</h3>
+<p>这些不是 seam 定义的一部分，但是「加能力」时会一起生效：</p>
+<ul><li><strong>显式优于隐式</strong>：默认值是 <code>resolve(request): Spec</code>，不要在 <code>run()</code> 里藏 <code>?? default</code>（模板是 <code>dsh-shell</code>）。</li></ul>
+<pre><code class="language-ts">// packages/shell/shell/src/index.ts
+abstract resolve(request: ShellExecRequest): ShellExecSpec
+abstract run(spec: ShellExecSpec): Promise&lt;ShellRunResult&gt;
+abstract start(spec: ShellExecSpec): ShellProcess</code></pre>
+<p>消费方先 <code>ctx.shell.resolve(request)</code> 得到完整 spec，再 <code>run</code>/<code>start</code>。默认值、超时上限、沙箱策略都在 <code>resolve</code> 里显式落地，<code>run</code> 不再猜。</p>
+<ul><li><strong>没有硬编码可调参</strong>：部署会变的数必须是经校验的 <code>Config</code> 字段，cordis.yml 能改。协议常量、安全不变量除外。</li><li><strong>跨包 id 用 branded string</strong>（<code>dsh-brand</code>）。</li><li><strong>信任同进程 TypeScript 边界</strong>；校验放在解析/配置/队列/模型 JSON/落盘/worker/进程/线缆这些面上。</li></ul>
+<h3 id="m06-5-建议精读的一条缝三选一">5. 建议精读的一条缝（三选一）</h3>
+<div class="table-wrap"><table><thead><tr><th>缝</th><th>为什么适合学</th><th>入口</th></tr></thead><tbody><tr><td>skill</td><td>你已经在用 <code>xc-code-flow</code></td><td><code>packages/skill/</code> + <a href="#m07">m07</a></td></tr><tr><td>shell</td><td>Definition / local / tool 分包装得干净</td><td><code>packages/shell/</code></td></tr><tr><td>fs</td><td>策略事件多，能看到 <code>fs/*</code></td><td><code>packages/fs/</code> + <code>docs/subsystems/filesystem.zh.md</code></td></tr></tbody></table></div>
+<p>读的时候只开：group README → Definition 包 README → 一个 Provider → 一个 Consumer。不要同时开三条缝。</p>
+<p>选完这一条缝之后，<a href="#m10">m10</a> 会把 compaction / subagent / workflow / 审批 / 沙箱这五条更复杂的缝也过一遍——同样的三角色分析法，只是词汇更专。</p>
+<h2 id="m06-必读">必读</h2>
+<ul><li><a href="../docs/architecture.zh.md"><code>docs/architecture.zh.md</code></a> Capability seams + 扩展表</li><li><a href="../docs/capability-seams.md"><code>docs/capability-seams.md</code></a> 当图查你选的那条</li><li><a href="../docs/cookbook/adding-a-tool.zh.md"><code>docs/cookbook/adding-a-tool.zh.md</code></a> <strong>或</strong> <a href="../docs/cookbook/adding-an-llm-adapter.zh.md"><code>adding-an-llm-adapter.zh.md</code></a>（只选一篇走完）</li><li>所选缝的 package README</li></ul>
+<h2 id="m06-动手">动手</h2>
+<ol><li>在纸上画你选的缝：三个包名、<code>ctx</code> key、模型是否看见工具名。</li><li>在 <code>--dump-config</code> 里找到这三行（或兼任时的一行）。</li><li>走完一篇 cookbook 的「验证步骤」到能复述，不必真的往仓库加功能（除非你有独立分支计划）。</li></ol>
+<h2 id="m06-自检">自检</h2>
+<ul><li class="task"><input type="checkbox" disabled /> 能解释「只写一个 tool Consumer、没有 Definition」为什么不算完成一条缝。</li><li class="task"><input type="checkbox" disabled /> 能不看文档说出至少 6 格扩展表。</li><li class="task"><input type="checkbox" disabled /> 能指出 <code>dsh-agent-loop</code> 为什么不应被 UI 直接依赖。</li></ul>
+</article><article id="art-m07">
+<h1 id="m07">m07 · Skill 与 Cordis 插件</h1>
+<p><strong>阶段 E。</strong> 迁自原 <code>PROJECT_GUIDE</code> 第八节（含 <code>xc-code-flow</code> 与外置工作区）。</p>
+<h2 id="m07-目标">目标</h2>
+<p>分清 Skill / Cordis 插件 / <code>dsh plugin add</code>；能在本仓库 Web 里用 <code>/xc-code-flow</code>，并说清产物为什么不该写进技能目录。</p>
+<h2 id="m07-知识点">知识点</h2>
+<h3 id="m07-1-两层东西">1. 两层东西</h3>
+<div class="table-wrap"><table><thead><tr><th></th><th>Cordis 插件</th><th>Skill</th></tr></thead><tbody><tr><td>是什么</td><td>TS 包，挂 <code>ctx</code></td><td><code>SKILL.md</code> + 资源目录</td></tr><tr><td>装法</td><td>bundle / 用户 patch / <code>dsh plugin add</code></td><td>被 filesystem provider 扫到</td></tr><tr><td>换它</td><td>改组合，运行时能力变</td><td>改模型读到的指令，运行时 API 不变</td></tr><tr><td>例子</td><td><code>dsh-tool-skill</code>、<code>dsh-better-sidebar</code></td><td><code>xc-code-flow</code></td></tr></tbody></table></div>
+<p>「把代码生成变成插件」<strong>不会</strong>改聊天口令，只改发现范围和分发方式。</p>
+<h3 id="m07-2-加载-skill-的插件在哪">2. 加载 Skill 的插件在哪</h3>
+<p>能力族：<a href="#readme"><code>packages/skill/</code></a>。<code>dsh-base</code> 已挂进默认 profile。</p>
+<div class="table-wrap"><table><thead><tr><th>包</th><th>角色</th></tr></thead><tbody><tr><td><code>@deepseek-ai/dsh-skill</code></td><td>Definition：<code>ctx.skills</code></td></tr><tr><td><code>@deepseek-ai/dsh-skill-filesystem</code></td><td>Provider：扫 <code>SKILL.md</code> / <code>&lt;name&gt;.md</code></td></tr><tr><td><code>@deepseek-ai/dsh-tool-skill</code></td><td>Consumer：注入目录 + 模型侧 <code>skill</code> 工具 + 识别 <code>/技能名</code></td></tr><tr><td><code>@deepseek-ai/dsh-skill-badge</code></td><td>示例：把 Skill 打进 npm；默认 <code>disabled</code></td></tr></tbody></table></div>
+<p>官方：<a href="../docs/subsystems/skills.zh.md"><code>docs/subsystems/skills.zh.md</code></a>。</p>
+<p><code>register()</code> 返回 disposer：卸载插件或 HMR 时按 effect 撤掉，同名 runtime 后注册的会被忽略（first-wins）：</p>
+<pre><code class="language-ts">// packages/skill/skill/src/index.ts
+register(skill: SkillRegistration): () =&gt; void {
+  validateRuntimeSkill(skill)
+  if (existingLayer !== undefined &amp;&amp; existingLayer.runtime.has(skill.name)) {
+    this.ctx.logger.warn(`runtime skill &quot;${skill.name}&quot; ignored because it is already registered`)
+    return () =&gt; {}
+  }
+  return this.layers.effect(this.ctx, (layer) =&gt; {
+    layer.runtime.set(definition.name, definition)
+    return () =&gt; { layer.runtime.delete(definition.name) }
+  }, { label: &#x27;skills.register()&#x27; })
+}</code></pre>
+<p>这就是路径 C（badge / npm 包）的挂点：<code>apply()</code> 里 <code>ctx.skills.register({ name, content, resourceBase })</code>。</p>
+<h3 id="m07-3-发现-rank数字越小越优先同名低-rank-赢">3. 发现 rank（数字越小越优先，同名低 rank 赢）</h3>
+<div class="table-wrap"><table><thead><tr><th>Rank</th><th>Source</th><th>根</th></tr></thead><tbody><tr><td>100</td><td><code>project-dsh</code></td><td><code>&lt;projectRoot&gt;/.dsh/skills</code></td></tr><tr><td>200</td><td><code>project-agents</code></td><td><code>&lt;projectRoot&gt;/.agents/skills</code></td></tr><tr><td>300</td><td><code>custom</code></td><td><code>customSkillDirs</code></td></tr><tr><td>400</td><td><code>user-dsh</code></td><td><code>&lt;dshHome&gt;/skills</code></td></tr><tr><td>500</td><td><code>user-agents</code></td><td><code>&lt;agentsHome&gt;/skills</code></td></tr><tr><td>600</td><td><code>bundled</code></td><td>配置了 <code>bundledSkillDir</code> 时</td></tr></tbody></table></div>
+<p><code>projectRoot</code> = 会话 cwd 向上最近的 <code>.git</code> 祖先，找不到就用 cwd。<strong>Web 里选的 workspace 决定看不看得到仓库级 Skill。</strong></p>
+<h3 id="m07-4-两种调用一块指令">4. 两种调用，一块指令</h3>
+<ol><li>用户输入 <code>/xc-code-flow</code>（可带后文）。<code>dsh-tool-skill</code> 注入完整 <code>&lt;skill_content&gt;</code>，不必再调 <code>skill</code> 工具。</li><li>用户只说「跑玄武流水线」。模型先调 <code>skill</code>，<code>name: xc-code-flow</code>，再按返回块执行。</li></ol>
+<p><code>resourceBase.path</code> = 技能根（<code>SKILL.md</code> 所在目录）。之后 <code>pwsh</code> / <code>py -3</code> 的 cwd <strong>必须是这个目录</strong>，不要用会话 git 根，也不要把业务代码写进 harness 的 <code>packages/</code>。</p>
+<h3 id="m07-5-xc-code-flow-落点">5. <code>xc-code-flow</code> 落点</h3>
+<pre><code class="language-text">.agents/skills/xc-code-flow/
+├── SKILL.md
+├── phases/                 # 0–6 + 横切检查
+├── agents/ standards/ templates/ references/ docs/
+└── xc/
+    ├── tools/              # 闸门与脚手架（技能本体）
+    ├── knowledge/          # 知识库与阶段模板（技能本体）
+    └── workspace.root      # 相对 xc/ 的工作区根指针</code></pre>
+<p>走 <code>project-agents</code>（200）。workspace 必须是本仓库或其子目录。选成 <code>E:\deepseek</code> 或其它 git 根，列表里不会出现 <code>/xc-code-flow</code>。</p>
+<h3 id="m07-6-工作区数据必须在技能外">6. 工作区数据必须在技能外</h3>
+<p>输入、阶段产物、代码 clone、对照源码与技能源码无关。本机指定根（不要把盘符写进技能代码）：</p>
+<pre><code class="language-sh">py -3 xc/tools/set_xtemp.py &lt;工作区根&gt;</code></pre>
+<p>只写 <code>xc/workspace.root</code>。四个子目录按该根推算，技能里不建目录、不做 junction：</p>
+<div class="table-wrap"><table><thead><tr><th>实目录</th><th>内容</th></tr></thead><tbody><tr><td><code>&lt;工作区&gt;/doc</code></td><td>需求 / 玩法规则（输入）</td></tr><tr><td><code>&lt;工作区&gt;/xtemp</code></td><td><code>source_doc.md</code>、各阶段产物</td></tr><tr><td><code>&lt;工作区&gt;/xcodeDev</code></td><td>麻将 / 活动代码 clone</td></tr><tr><td><code>&lt;工作区&gt;/xref</code></td><td>线上对照源码（可选）</td></tr></tbody></table></div>
+<p>脚本参数里的 <code>xc/xtemp/...</code> 由 bootstrap 换算到工作区。<code>--input</code> 用 <code>&lt;工作区&gt;/doc/&lt;玩法&gt;</code>。</p>
+<p>Headless：</p>
+<pre><code class="language-sh">pnpm dsh --profile headless &quot;/xc-code-flow 从 workspace.root 下 doc/ 的需求做到 0-init-env&quot;</code></pre>
+<h3 id="m07-7-若要把流水线变成插件">7. 若要把流水线「变成插件」</h3>
+<p>聊天入口仍是 <code>/xc-code-flow</code> 或 <code>skill</code> 工具。</p>
+<div class="table-wrap"><table><thead><tr><th>做法</th><th>你要做的</th><th>之后</th></tr></thead><tbody><tr><td>A. 用户级 Skill</td><td>拷或 junction 到 <code>%USERPROFILE%\.dsh\skills\xc-code-flow</code></td><td>任意 workspace 可用</td></tr><tr><td>B. 自定义扫描根</td><td>overlay：<code>skill-filesystem.config.customSkillDirs</code></td><td>技能可单独放在固定盘符</td></tr><tr><td>C. npm Cordis 插件（badge 模式）</td><td>新包 <code>apply()</code> 时 <code>ctx.skills.register</code>，<code>resourceBase</code> 指包内 <code>xc/</code></td><td><code>dsh plugin add</code> 后任意 workspace</td></tr><tr><td>D. 真能力插件</td><td>为阶段/闸门注册 <code>ctx.tools</code></td><td>模型改调你的工具名；工作量大</td></tr></tbody></table></div>
+<p>推荐：本仓库 8.3 跑通 → 跨仓库用 A/B → 给别人安装再 C。C 之后用法仍是选业务仓库当 workspace + <code>/xc-code-flow</code>，产物仍走 <code>workspace.root</code>，除非你改技能指令。</p>
+<p>路径 B 示例：</p>
+<pre><code class="language-yaml">- id: skill-filesystem
+  name: &#x27;@deepseek-ai/dsh-skill-filesystem&#x27;
+  config:
+    customSkillDirs:
+      - E:/deepseek/deepseek-harness/.agents/skills</code></pre>
+<pre><code class="language-sh">pnpm dsh --profile web --patch ./my-skill-overlay.yml</code></pre>
+<h2 id="m07-必读">必读</h2>
+<ul><li><a href="../docs/subsystems/skills.zh.md"><code>docs/subsystems/skills.zh.md</code></a></li><li><a href="../.agents/skills/xc-code-flow/SKILL.md"><code>.agents/skills/xc-code-flow/SKILL.md</code></a> 路径约定段</li><li>本模块即可覆盖原第八节；阶段正文在 <code>phases/*.md</code>，用到再读</li></ul>
+<h2 id="m07-动手">动手</h2>
+<ol><li>Web workspace 选本仓库根，新会话输入 <code>/xc-code-flow</code>，确认技能正文被注入。</li><li>读 <code>xc/workspace.root</code>（若已有），确认四个子目录在指针指向的根下，而不是技能目录里。</li><li>在 dump-config 里找到 <code>skill</code> / <code>skill-filesystem</code> / <code>tool-skill</code> 三行。</li></ol>
+<h2 id="m07-自检">自检</h2>
+<ul><li class="task"><input type="checkbox" disabled /> 能默写 rank 表的前四档。</li><li class="task"><input type="checkbox" disabled /> 能解释 workspace 选错为什么看不到 <code>/xc-code-flow</code>。</li><li class="task"><input type="checkbox" disabled /> 能说明 <code>dsh plugin add</code> 装不到一个纯 Skill 目录。</li></ul>
+</article><article id="art-m08">
+<h1 id="m08">m08 · 本机社区插件</h1>
+<p><strong>阶段 E。</strong> 从根目录 <code>插件说明.md</code> 整篇迁入。这是<strong>本机笔记</strong>，会过时；以各插件仓库和你 Home 里的 <code>cordis.patch.yml</code> 为准。</p>
+<p>学习上只抓三点：它们是 Cordis 插件（或独立客户端）、装在 profile 里、<strong>不是</strong> <code>packages/</code> 里的官方包。</p>
+<p><code>dsh plugin add</code> 改的是 Home 里这份 patch，dump-config 会标来源。社区行看起来像：</p>
+<pre><code class="language-yaml"># $DSH_HOME/profiles/web/cordis.patch.yml（本机示例，会过时）
+- id: better-sidebar
+  name: dsh-better-sidebar
+- id: vision-toolkit
+  name: &#x27;@anionex/dsh-vision-toolkit&#x27;
+- id: ui-web-ui-compat
+  name: &#x27;@linxin666/dsh-web-ui-all&#x27;</code></pre>
+<p><code>dsh-tui</code> 是独立客户端，<strong>不该</strong>出现在这份 patch 里。</p>
+<h2 id="m08-和框架的关系">和框架的关系</h2>
+<ul><li>改这些包不会教你 harness 内核；它们演示「用户 patch 如何长出 UI / 工具」。</li><li>对照 <a href="#m04">m04</a>：在 dump-config 里按 id 找到它们。</li><li>维护：继续改<strong>本文件</strong>。官方说明以各插件 README 为准。</li></ul>
+<hr>
+<h2 id="m08-1-dsh-better-sidebar-类-vscode-右侧边栏工作台">1. dsh-better-sidebar — 类 VSCode 右侧边栏工作台</h2>
+<ul><li><strong>npm 包名</strong>：<code>dsh-better-sidebar</code>（已装 v0.12.2）</li><li><strong>仓库</strong>：https://github.com/omdsh-dev/DSH-better-sidebar</li><li><strong>干什么</strong>：在 Web GUI 里加「右侧边栏 + 底部面板」，按会话隔离。内置：</li><li>文件管理器（懒加载目录树）+ CodeMirror；图片 / Markdown / HTML / PDF / Office 内联预览</li><li>内嵌浏览器（多标签；HTTP 走沙箱 iframe，HTTPS 走系统浏览器）</li><li>真实终端（xterm.js + node-pty），可选把 <code>terminal_*</code> 注入给模型</li><li>Git 面板（diff、历史、暂存/提交/还原）</li><li>后台任务页（subagent 拓扑、退出码、实时输出、强制终止）</li><li>API：<code>ctx.betterSidebar</code>（<code>registerTab</code> / <code>registerFileViewer</code>）</li><li><strong>本机状态</strong>：已在 <code>cordis.patch.yml</code> 启用（id: <code>better-sidebar</code>）</li><li><strong>入口</strong>：GUI 右侧边栏；设置页「侧边卡片」可逐项关</li></ul>
+<h2 id="m08-2-modlens-纯文本模型的外挂视觉">2. modlens — 纯文本模型的外挂视觉</h2>
+<ul><li><strong>npm 包名</strong>：<code>@liustack/modlens</code>（曾装 v3.16.7）</li><li><strong>仓库</strong>：https://github.com/liustack/modlens</li><li><strong>干什么</strong>：图片 → 结构化 JSON（OCR、版面、语义）。工具名曾为 <code>modlens_read_image</code>。</li><li><strong>本机状态</strong>：已卸载（2026-08-14 从 patch 移除并删包）</li><li><strong>备注</strong>：有 vision-toolkit 的 <code>vision_glance</code> 后不必再装</li></ul>
+<h2 id="m08-3-dsh-vision-toolkit-视觉工具包">3. dsh-vision-toolkit — 视觉工具包</h2>
+<ul><li><strong>npm 包名</strong>：<code>@anionex/dsh-vision-toolkit</code>（已装 v0.1.7）</li><li><strong>仓库</strong>：https://github.com/Anionex/dsh-vision-toolkit</li><li><strong>干什么</strong>：给纯文本 agent 一组视觉工具（含 Python runtime，比 modlens 重）：</li><li><code>vision_glance</code> / <code>vision_ground</code> / <code>vision_detect</code> / <code>vision_crop</code> / <code>vision_trace</code></li><li><code>vision_pixel_diff</code> / <code>vision_long_screenshot_ocr</code> / <code>vision_extract_foreground</code></li><li><code>vision_dominant_colors</code> / <code>vision_html_screenshot</code></li><li><strong>本机状态</strong>：已启用（id: <code>vision-toolkit</code>）；会话里的 <code>vision-tools</code> skill 对应它</li><li><strong>用法</strong>：对话里直接说需求，模型调工具。上传/粘贴图片后由模型选择工具。</li></ul>
+<div class="table-wrap"><table><thead><tr><th>你说</th><th>工具</th></tr></thead><tbody><tr><td>这张图是什么</td><td><code>vision_glance</code></td></tr><tr><td>按钮在图的哪</td><td><code>vision_ground</code></td></tr><tr><td>两张截图差在哪</td><td><code>vision_pixel_diff</code></td></tr><tr><td>长截图上的字</td><td><code>vision_long_screenshot_ocr</code></td></tr><tr><td>把这段 HTML 渲成图</td><td><code>vision_html_screenshot</code></td></tr><tr><td>主色调</td><td><code>vision_dominant_colors</code></td></tr></tbody></table></div>
+<p>一句话：modlens ≈ 看图识字；vision-toolkit ≈ 定位 / 对比 / OCR / 渲染的工具箱。</p>
+<h2 id="m08-4-dsh-web-ui-all-web-ui-家族聚合">4. dsh-web-ui-all — Web UI 家族聚合</h2>
+<ul><li><strong>npm 包名</strong>：<code>@linxin666/dsh-web-ui-all</code>（已装 v0.1.16）</li><li><strong>仓库</strong>：https://github.com/zhu1090093659/dsh-web-ui</li><li><strong>干什么</strong>：一个包带上一组子插件 + 一份 patch。</li></ul>
+<div class="table-wrap"><table><thead><tr><th>子插件</th><th>作用</th><th>状态</th></tr></thead><tbody><tr><td><code>task-board</code></td><td>多列看板，可 cron</td><td>实用</td></tr><tr><td><code>git-graph</code></td><td>分支历史图</td><td>实用</td></tr><tr><td><code>ssh</code></td><td>远程命令、文件、隧道</td><td>很实用</td></tr><tr><td><code>liangshen</code></td><td>梁神模式 preset（先 2 个工具再切满配）</td><td>实用</td></tr><tr><td><code>live-stats</code></td><td>token / TPS / 费用估算（框架不内置此 UI）</td><td>实用</td></tr><tr><td><code>remote-web-ui</code></td><td>远程页面控制</td><td>有用</td></tr><tr><td><code>web-ui-settings</code></td><td>设置页「Web UI 插件」卡片</td><td>必须</td></tr><tr><td><code>describe-image</code></td><td>图片描述</td><td>辅助</td></tr><tr><td>skins / pet</td><td>皮肤与宠物</td><td>已移除</td></tr><tr><td><code>aionui-panel</code></td><td>与 better-sidebar 冲突</td><td>已禁用</td></tr></tbody></table></div>
+<p>只想留一部分：卸掉聚合包，改装 <code>@linxin666/dsh-ssh</code> 等单包，并自己维护 patch。</p>
+<ul><li><strong>本机状态</strong>：已启用（id: <code>ui-web-ui-compat</code> 及家族 id）</li></ul>
+<p>入口：侧边栏 SSH / 任务看板；新建会话选「梁神模式」；设置页看 live-stats 与 Web UI 卡片。看板数据在浏览器 localStorage。不需要统计就在 patch 里注释 <code>live-stats</code>。</p>
+<h2 id="m08-5-鲸吟皮肤曾用名-dsh-deep-whale">5. 「鲸吟」皮肤（曾用名 dsh-deep-whale）</h2>
+<ul><li><strong>真实包名</strong>：<code>@linxin666/dsh-client-ui-skin-whale-song</code>（skin id <code>whale-song</code>）</li><li>npm 上没有 <code>dsh-deep-whale</code> 这个包名。</li><li><strong>本机状态</strong>：已卸载（2026-08-14）</li></ul>
+<h2 id="m08-6-dsh-tui-终端客户端">6. dsh-tui — 终端客户端</h2>
+<ul><li><strong>npm 包名</strong>：<code>dsh-tui</code>（已装 v0.2.19）</li><li><strong>仓库</strong>：https://github.com/MashedPotato817/dsh-tui</li><li><strong>干什么</strong>：独立 TUI 客户端，不是 Web 面板。<code>dsh-tui</code> 全屏对话；<code>dsh-tui run &quot;...&quot;</code> 打完即退。</li><li><strong>本机状态</strong>：包已装，<strong>未</strong>写入 <code>cordis.patch.yml</code>（不该写入）。</li><li>设置页社区卡片里另有同名不同作者的项目，不要当成这一个。</li></ul>
+<h2 id="m08-说明还能写在哪">「说明」还能写在哪</h2>
+<div class="table-wrap"><table><thead><tr><th>位置</th><th>内容</th><th>怎么改</th></tr></thead><tbody><tr><td><strong>本文件</strong></td><td>个人中文说明与使用记录</td><td>直接编辑</td></tr><tr><td>GUI 社区插件卡片</td><td>name / author / description / repo</td><td>上游 <code>community.json</code> 编译进设置包，本机改不了</td></tr><tr><td><code>dsh plugin list</code> / npm</td><td><code>package.json</code> description</td><td>作者维护</td></tr><tr><td>各插件仓库 README</td><td>官方说明</td><td>去 GitHub</td></tr></tbody></table></div>
+<h2 id="m08-动手">动手</h2>
+<p>在 dump-config 里勾：<code>better-sidebar</code>、<code>vision-toolkit</code>、<code>ui-web-ui-compat</code>。缺行则对照 Home 的 <code>cordis.patch.yml</code>。</p>
+<h2 id="m08-自检">自检</h2>
+<ul><li class="task"><input type="checkbox" disabled /> 能指出哪些是 Web 插件、哪个是独立 TUI。</li><li class="task"><input type="checkbox" disabled /> 能说明 live-stats 不是 <code>packages/</code> 里的官方功能。</li></ul>
+</article><article id="art-m09">
+<h1 id="m09">m09 · 产物、SDK、ACP</h1>
+<p><strong>阶段 E。</strong> 迁自原第七节与运行方式三，补上「对外接口吃哪棵树」。</p>
+<h2 id="m09-目标">目标</h2>
+<p>说清 npm / PyPI / 原生包各是什么；Python SDK 和 <code>dsh web</code> 是否同一进程（不是）。</p>
+<h2 id="m09-知识点">知识点</h2>
+<h3 id="m09-1-发布产物">1. 发布产物</h3>
+<div class="table-wrap"><table><thead><tr><th>产物</th><th>形式</th><th>说明</th></tr></thead><tbody><tr><td><code>@deepseek-ai/dsh</code></td><td>npm</td><td>主 CLI，入口 <code>apps/cli</code> 编出的 bin</td></tr><tr><td><code>@deepseek-ai/dsh-*</code></td><td>npm</td><td>各功能包 / bundle，可二次组装</td></tr><tr><td>Web 静态资源</td><td><code>apps/web/dist/</code></td><td>由 <code>dsh web</code> 托管，不单独当产品发布</td></tr><tr><td><code>@deepseek-ai/node-addon-landlock-run*</code></td><td>npm + 平台子包</td><td>Linux x64/arm64 预编译 C 启动器</td></tr><tr><td><code>deepseek-harness-sdk</code></td><td>PyPI</td><td>纯 Python 客户端</td></tr><tr><td><code>deepseek-harness-runtime-bin</code></td><td>PyPI（按平台 tag）</td><td>内嵌单文件 Node，给 SDK 拉起子进程</td></tr></tbody></table></div>
+<p>日常学框架：源码 + <code>pnpm dsh</code> 即可。碰发布/打包再看 <code>scripts/</code> 与各包 <code>package.json</code> 的 <code>files</code> 字段。</p>
+<h3 id="m09-2-python-sdk">2. Python SDK</h3>
+<pre><code class="language-sh">python -m venv .venv
+.venv\Scripts\activate
+python -m pip install deepseek-harness-sdk</code></pre>
+<pre><code class="language-python">from deepseek_harness import DeepSeekHarness
+
+with DeepSeekHarness(
+    provider=&quot;deepseek-official&quot;,
+    model=&quot;deepseek-v4-flash&quot;,
+    max_tokens=49_152,
+    cwd=r&quot;E:\path\to\workspace&quot;,
+    session_root=r&quot;E:\path\to\sessions&quot;,
+) as harness:
+    result = harness.run(&quot;检查这个仓库并修复失败的测试&quot;, session_id=&quot;example-001&quot;)
+print(result.final_response)</code></pre>
+<p>仓库示例：<code>examples/jsonrpc-agent/minimal.py</code>。</p>
+<p>要点：</p>
+<ul><li>底层拉起<strong>打包好的 Node 单文件</strong>，stdio 上走 JSON-RPC。目标机不必先装 Node。</li><li>当前文档承诺：Linux x64/arm64、macOS 14+ arm64。持久终端依赖 POSIX，<strong>不支持 Windows</strong>。</li><li>这是 <strong>另一棵已组合的运行时</strong>，不是 attach 到你正在跑的 <code>dsh web</code>。</li></ul>
+<p>官方：<a href="../docs/user/guide/python-sdk.zh.md"><code>docs/user/guide/python-sdk.zh.md</code></a>。协议：<code>packages/sdk/</code>。</p>
+<h3 id="m09-3-acp">3. ACP</h3>
+<p>Agent Client Protocol：<strong>自动化</strong> JSON-RPC 服务，给人写的编辑器/脚本连，不是浏览器聊天页。</p>
+<pre><code class="language-sh">pnpm run demo:acp</code></pre>
+<p>包：<code>packages/acp/</code>。和 Web 的差别：无 GUI host，协议与生命周期按 ACP 规范。</p>
+<h3 id="m09-4-和-web-headless-怎么选">4. 和 Web / headless 怎么选</h3>
+<div class="table-wrap"><table><thead><tr><th>需求</th><th>用</th></tr></thead><tbody><tr><td>自己点、看 UI、装社区插件</td><td><code>dsh web</code></td></tr><tr><td>CI / 一条命令出结果</td><td><code>headless</code></td></tr><tr><td>从 Python/TS 宿主驱动</td><td>SDK / JSON-RPC</td></tr><tr><td>给外部 IDE 自动化</td><td>ACP</td></tr></tbody></table></div>
+<p>四条路都是「boot 一棵 Cordis 树」，差别在最外层 bundle 和传输。</p>
+<pre class="mermaid">flowchart LR
+  Py[&quot;你的 Python 进程&quot;]
+  Bin[&quot;deepseek-harness-runtime-bin&lt;br/&gt;单文件 Node&quot;]
+  RPC[&quot;stdio JSON-RPC&quot;]
+  Tree[&quot;内部 dsh 插件树&quot;]
+  Home[&quot;SDK 自己的 session_root&lt;br/&gt;≠ 正在跑的 dsh web&quot;]
+  Py --&gt; Bin
+  Bin --&gt; RPC
+  RPC --&gt; Tree
+  Tree --&gt; Home</pre>
+<h2 id="m09-必读">必读</h2>
+<ul><li><a href="../docs/user/guide/index.zh.md"><code>docs/user/guide/index.zh.md</code></a> 或英文 user guide</li><li><a href="#readme"><code>packages/sdk/README.md</code></a></li><li><a href="#readme"><code>packages/acp/README.md</code></a> 扫职责即可</li></ul>
+<h2 id="m09-动手">动手</h2>
+<ul><li>读 <code>examples/jsonrpc-agent/minimal.py</code> 的参数：<code>workspace</code> / <code>session-root</code> / <code>session-id</code> 各对应框架哪块。</li><li>若在 Linux/mac 有环境，跑一次 minimal；Windows 上只读代码，记下「为什么本机不能跑 SDK」。</li></ul>
+<h2 id="m09-自检">自检</h2>
+<ul><li class="task"><input type="checkbox" disabled /> 能画出：你的 Python 进程 → runtime-bin → 内部 dsh 插件树。</li><li class="task"><input type="checkbox" disabled /> 能说明 SDK 会话目录和 Web 的 <code>$DSH_HOME/sessions</code> 不是自动同一处。</li><li class="task"><input type="checkbox" disabled /> 不把 ACP demo 说成「又一个 Web UI」。</li></ul>
+</article><article id="art-m10">
+<h1 id="m10">m10 · 进阶能力缝：压缩、Subagent、Workflow、审批、沙箱</h1>
+<p><strong>阶段 D（跟 m06 一起）。</strong> m05 第 6 节把这些列成「先知道存在，阶段 D/E 再下钻」——本章把它们从名字清单变成能画图的知识。</p>
+<h2 id="m10-目标">目标</h2>
+<p>对压缩、subagent、workflow、审批、沙箱这五条缝，各能说出：它是不是 loop 内核的一部分、Definition/Provider/Consumer 分别是谁、一次调用会往 session 日志写什么。压缩这条还要能画出「计量 → 可选剪枝 → 选头部范围 → LLM 摘要 → replace」的顺序。</p>
+<h2 id="m10-知识点">知识点</h2>
+<h3 id="m10-1-压缩compaction上下文超限时怎么办">1. 压缩（compaction）——上下文超限时怎么办</h3>
+<p><code>ctx.compaction</code>（<a href="../packages/compaction/compaction">dsh-compaction</a>）是<strong>可选能力</strong>，不属于 agent loop 内核，所以它的词汇定义在自己包里而不是 <code>core</code>。默认 Provider 是 <a href="../packages/compaction/compaction-basic">dsh-compaction-basic</a>；面向用户的 Consumer 是 <code>/compact</code> 命令（<a href="../packages/compaction/command-compact">dsh-command-compact</a>）。可选配套 <a href="../packages/compaction/compaction-tool-result-pruner">dsh-compaction-tool-result-pruner</a> 提供 <code>ctx.toolResultPruner</code>：不调模型、只砍超大 <code>tool/result</code>。</p>
+<p>计价不在压缩自己的 API 上，由单例 <code>ctx.tokenMeter</code> 拥有。算法、阈值、保留尾部、摘要调用都在 basic Provider 里；换一个 tokenizer/模板后端只要实现同一三个动词。</p>
+<h4 id="m10-11-三种触发">1.1 三种触发</h4>
+<div class="table-wrap"><table><thead><tr><th>触发</th><th>谁叫</th><th>特点</th></tr></thead><tbody><tr><td><code>pressure</code></td><td><code>agent/pre-step</code> 瀑布里自动跑（必须 <code>next()</code>）</td><td>到阈值才压缩；失败只 warn，turn 继续</td></tr><tr><td><code>context-overflow</code></td><td><code>agent/request-error</code> 且错误码是 <code>CONTEXT_WINDOW_EXCEEDED</code></td><td>即使低于阈值也强制缩减；表层前进了才允许重试原请求</td></tr><tr><td>手动 <code>compactNow()</code></td><td><code>/compact</code>，轮次之间的空闲维护</td><td>空闲会话也能生效；<code>turn: null</code>；没有可压范围则 <code>null</code> 且不写日志</td></tr></tbody></table></div>
+<pre><code class="language-ts">// packages/compaction/compaction/src/index.ts
+abstract compactIfNeeded(agent, trigger: &#x27;pressure&#x27; | &#x27;context-overflow&#x27;, signal): Promise&lt;CompactionResult | null&gt;
+abstract compactNow(agent, signal, sourceCommandId?): Promise&lt;CompactionResult | null&gt;
+abstract compactRegion(start, end, agent, signal?): Promise&lt;CompactionResult&gt;</code></pre>
+<p><code>auto: false</code> 时不注册那两个 listener，只剩手动 / 编程调用。</p>
+<h4 id="m10-12-算法先剪枝再摘要头部">1.2 算法：先剪枝，再摘要头部</h4>
+<p>核心直觉：<strong>最近的对话原样留着，把更早的一整段收成一条检查点 user 消息。</strong> 日志只追加、不改旧事件；<code>deriveMessages()</code> 投影时被 <code>replace</code> 遮蔽的节点不再进模型历史。</p>
+<pre class="mermaid">flowchart TD
+  A[&quot;pressure / overflow / compact&quot;] --&gt; B[&quot;tokenMeter.measure(session)&quot;]
+  B --&gt; C{&quot;pressure 且总量低于阈值?&quot;}
+  C --&gt;|是| Z[&quot;不压缩，next()&quot;]
+  C --&gt;|否| D{&quot;pressure 或 overflow，且装了 pruner?&quot;}
+  D --&gt;|是| E[&quot;pruneSession：超大 tool/result 留头+标记+尾&quot;]
+  E --&gt; F[&quot;重新 measure&quot;]
+  D --&gt;|否，含手动 /compact| F
+  F --&gt; G{&quot;pressure 且现已低于阈值?&quot;}
+  G --&gt;|是| Z
+  G --&gt;|否| H[&quot;selectCompactableRange：从尾往前攒满 retain，切点再挪到工具配对平衡处&quot;]
+  H --&gt; I{&quot;有可压的头部范围?&quot;}
+  I --&gt;|否| Z
+  I --&gt;|是| J[&quot;事务：start → LLM 摘要 → summary → user/message replace → end&quot;]
+  J --&gt; K{&quot;摘要后仍超阈值，且还有 retry?&quot;}
+  K --&gt;|是| H
+  K --&gt;|否| L[&quot;下一 step 看见：检查点 + 保留尾部&quot;]</pre>
+<p><strong>pressure 路径</strong>（默认旋钮，相对当前路由模型的 <code>contextWindow</code>）：</p>
+<ol><li>没有已记录的 <code>provider/model</code> 路由 → 直接跳过。</li><li><code>thresholdTokens = floor(window × 0.8)</code>，<code>retainTokens = floor(window × 0.16)</code>（或绝对 <code>retainTokens</code>，两者互斥）。</li><li><code>totalTokens &lt; threshold</code> → 不剪、不摘要。</li><li>过了阈值才剪枝；剪完再量一次，够低就结束（<strong>零次摘要调用</strong>）。</li><li>仍高：选「最旧完整表层单元」压成一条摘要，<strong>尾部 <code>retainTokens</code> 原样保留</strong>。切点必须让 assistant 的 tool call / result 成对，可以切在一个过大 turn 的较早 step 上，但不能切开一对。</li><li>摘要必须比被遮蔽内容更短，否则拒绝这次摘要。最多 <code>compactionRetries + 1</code> 次（默认 2 次）；仍超阈值就抛。</li></ol>
+<p><strong>overflow 路径</strong>：不看阈值、<code>retainTokens = 0</code>（尽量压头部，只留最新不可分单元）。先剪再摘要。只要 <code>surface.replaceGeneration</code> 前进（包括「只剪成功、摘要后来炸了」），<code>agent/request-error</code> 就返回 <code>{ kind: &#x27;retry&#x27; }</code>。取消、没替换、重试次数用尽，则保留原来的窗口溢出错误。</p>
+<p><strong>手动路径</strong>：同样 <code>retainTokens = 0</code>，<strong>不跑剪枝</strong>。摘要等待期间允许无关 <code>inject()</code> 插在 start/end 之间；稳定性检查只要求<strong>所选 span</strong> 没变，注入会留在检查点之后。自动路径要求整个表层相等。</p>
+<p>未闭合、不可再切的尾部在闭合前拒绝压缩。系统提示词、工具 schema、会话前缀<strong>不在表层压缩范围内</strong>——再压也缩不了 envelope 本身。</p>
+<h4 id="m10-13-选范围selectcompactablerange">1.3 选范围（<code>selectCompactableRange</code>）</h4>
+<p>从当前表层<strong>尾部往前</strong>累加 token，直到 <code>&gt;= retainTokens</code>，得到「原样保留」的起点 <code>keepFrom</code>。若切点会劈开一对 tool call/result，就把 <code>keepFrom</code> 再往前挪到平衡处。压缩区间是表层位置上的 <code>[nodes[0], nodes[keepFrom-1]]</code>，不是数字 seq 闭区间——先前的 replace 可能让新摘要节点的 seq 比被它遮蔽的旧节点还大。</p>
+<pre><code class="language-text">表层（左旧右新）:
+  [u1][a1][t1][u2][a2][t2][u3][a3]
+       |← 压成一条检查点 →|  |← retain 尾部原样 →|</code></pre>
+<h4 id="m10-14-一次事务写什么">1.4 一次事务写什么</h4>
+<p>锁就是日志里的标记对，不是内存 mutex。活动的未匹配 <code>compaction/start</code> 阻塞所有入口；比最新 <code>session/end-seed</code> 更早的未匹配 start 是上一生命周期的陈旧证据，忽略。</p>
+<pre><code class="language-text">（自动路径、锁外）compaction/prune + 新 tool/result(replace 单节点)   可选剪枝，可单独让压力回落
+compaction/start          拿锁（自动：turn 数字；手动：null）
+  compaction/summary      只记日志：摘要、范围、被遮蔽 seq、token、provider/model
+  user/message            摘要事务唯一的表层变更：surfaceOp:{op:&#x27;replace&#x27;, start, end}
+                          source = compactCheckpointSource(compactionId)
+compaction/end            放锁；失败则带 error，表层保持这次 replace 之前的样子（commit 阶段除外）</code></pre>
+<p><code>compaction/*</code> <strong>不能</strong>进 <code>SurfaceEventType</code>。摘要靠复用 <code>user/message</code> 落地，没有单独的 surface 事件类型。被遮蔽事件仍在原始日志里，回放确定。</p>
+<p><strong>只有 start 没有匹配的 end</strong> = 崩溃残留的 busy 锁。手动失败码：<code>busy | cancelled | changed | summary | commit | persistence</code>。<code>changed</code> / <code>summary</code> 表层不变但仍会记下失败尝试。</p>
+<h4 id="m10-15-两套模型看见的东西">1.5 两套「模型看见的东西」</h4>
+<p><strong>会话模型</strong>（压缩之后的普通 step）看到的是检查点 + 保留尾部，不是被遮蔽的原文：</p>
+<pre><code class="language-text">This is an automatically generated checkpoint ...（固定前导，告诉模型当背景、别复述、别致谢）
+&lt;compacted-summary&gt;
+…结构化摘要…
+&lt;/compacted-summary&gt;
+然后是未遮蔽的近期 user / assistant / tool/result</code></pre>
+<p><strong>摘要模型</strong>是另一次直接 <code>ctx.llm.stream()</code>，<strong>不是</strong> agent-loop step，不走 <code>agent/request</code>。它逐字回放被遮蔽区域上次路由请求的 system + tools + 消息（含图片引用），再在末尾追加压缩指令当最后一条 user 消息，从而复用提供方热前缀 KV cache。<code>GenerateOptions.purpose = &#x27;compaction&#x27;</code>（DeepSeek 适配器会带 <code>x-deepseek-harness-compact: 1</code>），不改模型可见请求体。只要返回文本：丢掉 reasoning 和 tool call，图片输出直接 <code>UNSUPPORTED_CONTENT</code>。已有的 <code>&lt;compacted-summary&gt;</code> 当「上一检查点」合并，不原样拷贝。</p>
+<p>摘要结构固定八节：Primary Request / Key Technical Concepts / Files and Code / Errors and Fixes / Pending Jobs / Current Work / Next Step / Critical Context。原文在 <a href="../packages/compaction/compaction-basic/README.zh.md">compaction-basic README</a>「压缩指令」一节。</p>
+<h4 id="m10-16-默认配置与剪枝">1.6 默认配置与剪枝</h4>
+<div class="table-wrap"><table><thead><tr><th>键</th><th>默认</th><th>含义</th></tr></thead><tbody><tr><td><code>thresholdRatio</code></td><td><code>0.8</code></td><td><code>floor(window × ratio)</code> 处开始压</td></tr><tr><td><code>retainRatio</code></td><td><code>0.16</code></td><td>尾部原样保留；与 <code>retainTokens</code> 互斥</td></tr><tr><td><code>maxTokens</code></td><td><code>8192</code></td><td>摘要调用生成上限（可含推理 token）</td></tr><tr><td><code>compactionRetries</code></td><td><code>1</code></td><td>首次之后额外尝试次数</td></tr><tr><td><code>maxOverflowRetries</code></td><td><code>1</code></td><td>确认溢出后的最大恢复次数；<code>0</code> 关掉恢复</td></tr><tr><td><code>auto</code></td><td><code>true</code></td><td>是否挂 pre-step / request-error</td></tr><tr><td><code>modelPolicies</code></td><td><code>[]</code></td><td>精确 <code>{provider, model}</code> 覆盖</td></tr></tbody></table></div>
+<p>剪枝（独立包，basic 用 <code>ctx.get(&#x27;toolResultPruner&#x27;)</code> 读取）：文本码点超 <code>thresholdChars</code>（默认 8192）时，留头 4096 + <code>\n\n[... tool result middle pruned ...]\n\n</code> + 尾 1024。非文本块位置不变。它自己也是 <code>surfaceOp: replace</code> 单节点，前面跟一条 <code>compaction/prune</code> 给 token meter 记账。</p>
+<h4 id="m10-17-压缩不了什么">1.7 压缩不了什么</h4>
+<ul><li>系统提示、工具 schema、会话前缀（envelope 过大不是表层压缩能修的）。</li><li>不可再切的非工具节点；工具对里「可砍的主体」不是文本结果、或砍完仍超窗口。</li><li>计量在缺少提供方 usage 时回退到字符启发式，不是精确 tokenizer。</li></ul>
+<h3 id="m10-2-subagent委派给子-agent">2. Subagent——委派给子 Agent</h3>
+<p><code>ctx.subagents</code>（<a href="../packages/subagent/subagent">dsh-subagent</a>）是这条缝里<strong>唯一允许同一上下文多个 Provider 共存</strong>的一个：按名字注册（像 LLM 适配器），不是像 bash 那样单执行器。六个 Provider 兄弟包：<code>spawn-in-process</code>、<code>fork-in-process</code>、<code>acp</code>、<code>codex</code>、<code>claude-code</code>、<code>dsh-sdk</code>。面向模型的 Consumer 三件套：<code>tool-subagent</code>（发起委派）、<code>tool-subagent-control</code>（可选的 <code>send_message</code>/<code>interrupt_agent</code>/<code>list_agents</code>）、<code>tool-subagent-report</code>（子→父的 report 通道）。</p>
+<p>两种子 agent，行为完全不同：</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>one-shot（<code>SubagentRun</code>）</th><th>continuable（持久 Session + Activation）</th></tr></thead><tbody><tr><td>生命周期</td><td>一次性、await 结果、必须 <code>dispose()</code></td><td>可反复 <code>followup()</code>，支持冷恢复</td></tr><tr><td>谁能中途插话</td><td>不能（无 steering）</td><td><code>followup()</code> 排进它自己的 inbox FIFO</td></tr><tr><td>停止</td><td>等 <code>result</code> 结算</td><td><code>interrupt()</code> 发信号即返回，不等停稳</td></tr></tbody></table></div>
+<p><code>fork</code> Provider 会把父级<strong>已完成轮次前缀</strong>当种子传给子 agent（<code>inheritsParentContext: true</code>）；<code>spawn</code>/<code>acp</code> 不继承。委派深度记在持久 <code>SessionHeader.delegationDepth</code>，冷恢复不能把深度降回去——这是防止无限递归委派的账本。</p>
+<pre><code class="language-text">one-shot (SubagentRun)          continuable (Activation)
+  spawn → await result            spawn → followup()* → interrupt()
+  无 steering                     inbox FIFO，可中途插话
+  必须 dispose()                  可冷恢复；深度记在 SessionHeader</code></pre>
+<p>同一 <code>ctx</code> 上可以同时挂多个 subagent Provider（按名字选）；<code>ctx.workflowEngine</code> 不行，第二个会换掉第一个。</p>
+<h3 id="m10-3-workflow模型写脚本编排子-agent">3. Workflow——模型写脚本编排子 Agent</h3>
+<p><code>ctx.workflowEngine</code>（<a href="../packages/workflow/workflow">dsh-workflow</a>）也是可选能力，但和 subagent 不同：<strong>每个上下文只允许一个引擎实现</strong>，没有命名注册表（装第二个会替换第一个，不是并存）。默认 Provider <a href="../packages/workflow/workflow-worker-thread">dsh-workflow-worker-thread</a> 给每次 run 开一个 <code>node:worker_threads</code>，脚本跑在其中的 vm 上下文里；Consumer 是 <code>dsh-tool-workflow</code>。</p>
+<p>调用方给的是 <code>{ script, meta, args }</code>：<code>meta</code>（<code>name</code>/<code>description</code>/<code>whenToUse</code>/<code>phases</code>）会先被引擎按 schema 校验，<strong>引擎绝不会靠对脚本文本求值来拿 meta</strong>。脚本里可以调用 <code>agent()</code> 启动子 agent，这些子 agent 全部挂在发起方 <code>parent</code> 名下（深度、cwd 走 subagent seam）。</p>
+<p><code>WorkflowRun.result</code> <strong>永不 reject</strong>：脚本失败也会 resolve 成 <code>stopReason: &#x27;error&#x27;</code>，消费方据此把它映射成 <code>isError</code> 工具结果。但脚本内部「钩子误用」（参数类型错、schema 超出支持子集、深度超限）会抛 <code>WorkflowError.fatal</code>，<code>parallel()</code>/<code>pipeline()</code> 组合器对这类错误会直接重抛，而不是像普通子 run 失败那样悄悄折叠成 <code>null</code>——拼写错的选项必须炸出来，不能装死。</p>
+<h3 id="m10-4-审批这个操作能不能继续">4. 审批——「这个操作能不能继续」</h3>
+<p><code>ctx.approval</code>（<a href="../packages/interaction/user-approval">dsh-user-approval</a>）只回答一个问题。结果是封闭类型：<code>allowed-once | rejected | cancelled | unavailable</code>；<strong>除了 <code>allowed-once</code> 全部按拒绝处理</strong>（fail-closed）——缺应答者、应答者抛异常、返回了不认识的值，统统落到 <code>unavailable</code>。</p>
+<p>会话级策略两档：<code>ask</code>（走已注册应答者链，无人应答兜底 <code>unavailable</code>）和 <code>never</code>（确定性 <code>rejected</code>，CI/无人值守场景用）。分发点 <code>approval/request</code> 是 waterfall；<code>never</code> 策略在分发之前就在服务内部拦死，所以哪怕后来用 <code>prepend: true</code> 抢注册也绕不过去。</p>
+<pre><code class="language-ts">// packages/interaction/user-approval/src/types.ts
+export type ApprovalOutcome = &#x27;allowed-once&#x27; | &#x27;rejected&#x27; | &#x27;cancelled&#x27; | &#x27;unavailable&#x27;</code></pre>
+<pre><code class="language-text">request()
+  ├─ 策略 never  → rejected（不进 waterfall）
+  └─ 策略 ask    → approval/request waterfall
+                    ├─ 应答者返回 allowed-once → 放行
+                    ├─ rejected / cancelled    → 拒绝
+                    └─ 无人 / 抛错 / 怪值     → unavailable → 仍按拒绝</code></pre>
+<p>一次询问必定成对写日志：<code>approval/asked</code> → <code>approval/decided</code>，且不携带工具参数（用 <code>callId</code> 关联已经流给模型看过的那次工具调用，避免渲染出两份可能不一致的参数）。这两条只记日志，不进模型 transcript。</p>
+<h3 id="m10-5-进程沙箱只管文件系统效果">5. 进程沙箱——只管文件系统效果</h3>
+<p><code>ctx.sandbox</code>（<a href="../packages/sandbox/sandbox">dsh-sandbox</a>）的词汇<strong>只覆盖文件系统效果</strong>，网络和进程可见性不在它管辖范围。三档模式：<code>read-only</code> / <code>workspace-write</code> / <code>danger-full-access</code>（最后一档绕过隔离，消费方直接 spawn 原始 argv，不经过 <code>ctx.sandbox</code>）。</p>
+<p>后端会如实报告强制执行完整性：<code>full</code> vs <code>partial</code>（比如较旧 Landlock ABI、Windows ACL 的 Everyone/硬链接边界只能管一部分）。要绝对保证的消费方必须自己检查这个字段，不能把 <code>partial</code> 当 <code>full</code> 用。</p>
+<p><code>ctx.sandboxPolicy.resolve()</code> 按<strong>每次调用</strong>解析策略（会话的不可变 cwd 决定 <code>workspaceRoot</code>），bash/fs 等消费方统一走它，不必各自重复&quot;默认值该是什么&quot;的判断——这是 m06 里&quot;显式优于隐式&quot;纪律的具体案例。<code>confine(argv, policy)</code> 返回包装后的 argv，外加两组独立的 stderr 分类证据：<code>denialSignatures</code>（沙箱生效并挡住了）和 <code>runnerFailureRules</code>（沙箱本身先失败，命令根本没跑）——消费方必须先查后者，别把&quot;沙箱工具坏了&quot;误判成&quot;命令被正常拒绝&quot;。</p>
+<pre><code class="language-ts">// packages/sandbox/sandbox/src/index.ts
+abstract confine(argv: readonly string[], policy: SandboxPolicy): ConfinedArgv</code></pre>
+<p>消费方 spawn 的是 <code>confine()</code> 的返回值，不是自己的原始 argv。<code>danger-full-access</code> 才绕过这一步。</p>
+<h3 id="m10-6-其它能力缝先知道存在用到再查">6. 其它能力缝（先知道存在，用到再查）</h3>
+<p>这些本章不展开，遇到再翻对应 subsystems 页：</p>
+<div class="table-wrap"><table><thead><tr><th>缝</th><th>一句话</th><th>查哪</th></tr></thead><tbody><tr><td><code>ctx.jobs</code></td><td>后台任务（不阻塞当前轮次的长任务）</td><td><code>docs/subsystems/jobs.zh.md</code></td></tr><tr><td><code>ctx.terminals</code></td><td>持久终端会话，可选注入给模型</td><td><code>docs/subsystems/terminal.zh.md</code></td></tr><tr><td><code>ctx.lsp</code></td><td>语言服务器导航（跳转/引用/诊断）</td><td><code>docs/subsystems/lsp.zh.md</code></td></tr><tr><td>MCP client</td><td>接外部 MCP 服务的工具/资源</td><td><code>packages/mcp/mcp-client</code> 包 README（无独立 subsystems 页）</td></tr><tr><td>goal / plan</td><td>持久目标状态、Plan 模式的仅记日志状态</td><td><code>docs/subsystems/goal.zh.md</code>、<code>docs/subsystems/plan.zh.md</code></td></tr><tr><td>feedback</td><td>绑定生命周期的逐消息用户反馈</td><td><code>docs/subsystems/feedback.zh.md</code></td></tr><tr><td>session-query</td><td>有界事件读取、全文检索</td><td><code>docs/subsystems/session-query.zh.md</code></td></tr><tr><td>token-meter</td><td>不可变的 token 计量与回放</td><td><code>docs/subsystems/token-meter.zh.md</code></td></tr><tr><td>e2b</td><td>远程沙箱 POC（fs/subprocess 走同一执行世界）</td><td><code>packages/e2b/*</code> 包 README（无独立 subsystems 页）</td></tr></tbody></table></div>
+<h2 id="m10-必读">必读</h2>
+<ol><li><a href="../docs/subsystems/compaction.zh.md"><code>docs/subsystems/compaction.zh.md</code></a> 读正文段落，Cordis API 生成区当字典查</li><li><a href="../docs/subsystems/subagent.zh.md"><code>docs/subsystems/subagent.zh.md</code></a> 只读到「进程内后端」一节即可，<code>listChildren</code>/<code>listDescendants</code> 细节用到再查</li><li><a href="../docs/subsystems/workflow.zh.md"><code>docs/subsystems/workflow.zh.md</code></a></li><li><a href="../docs/subsystems/approval.zh.md"><code>docs/subsystems/approval.zh.md</code></a></li><li><a href="../docs/subsystems/sandbox.zh.md"><code>docs/subsystems/sandbox.zh.md</code></a></li></ol>
+<h2 id="m10-动手">动手</h2>
+<ol><li><code>pnpm dsh --profile web --dump-config</code>，找到 <code>compaction-basic</code>（看 <code>thresholdRatio</code> / <code>retainRatio</code> / <code>auto</code>）、<code>compaction-tool-result-pruner</code>、<code>command-compact</code>、<code>subagent-*</code>（本机启用的几个 Provider）、<code>workflow-worker-thread</code>、<code>user-approval</code>、<code>sandbox-local</code> 各一行。</li><li>对照源码走一遍选范围：<a href="../packages/compaction/compaction-basic/src/region.ts"><code>packages/compaction/compaction-basic/src/region.ts</code></a> 的 <code>selectCompactableRange</code>，和 <a href="../packages/compaction/compaction-basic/src/index.ts"><code>index.ts</code></a> 的 <code>compactIfNeeded</code>。不必改代码。</li><li>Web 里发起一次会调用 subagent 的任务（例如让模型「委派一个子任务去做 X」），在 session 日志里找 <code>subagent/start</code> / <code>subagent/end</code> 配对。长对话或 <code>/compact</code> 之后再找 <code>compaction/start</code> → <code>compaction/summary</code> → 带 <code>surfaceOp.replace</code> 的 <code>user/message</code> → <code>compaction/end</code>。</li><li>想清楚（不必真做）：如果 <code>ctx.workflowEngine</code> 只允许一个实现，你想同时对比两种编排策略该怎么办——答案是分两次 <code>--patch</code> 换掉 Provider，而不是同时注册两个。</li></ol>
+<h2 id="m10-自检">自检</h2>
+<ul><li class="task"><input type="checkbox" disabled /> 能说出压缩为什么不在 <code>core/agent-loop</code> 里定义词汇。</li><li class="task"><input type="checkbox" disabled /> 能画出压力压缩：计量 →（可选剪枝）→ 选头部范围 → LLM 摘要 → <code>replace</code>；并说出阈值 / 保留尾默认比例。</li><li class="task"><input type="checkbox" disabled /> 能区分会话模型看见的检查点，和摘要模型看见的「回放前缀 + 压缩指令」。</li><li class="task"><input type="checkbox" disabled /> 能区分 one-shot 子 agent 和 continuable 子 agent 谁能被 <code>interrupt()</code>。</li><li class="task"><input type="checkbox" disabled /> 能解释为什么 workflow 是「替换」而 subagent 是「注册表共存」。</li><li class="task"><input type="checkbox" disabled /> 能说出审批结果里哪个值是唯一的「放行」，其余为什么都算拒绝。</li><li class="task"><input type="checkbox" disabled /> 能区分沙箱的 <code>partial</code> 强制执行和 <code>full</code> 的差别，并举一个 <code>partial</code> 的真实例子。</li></ul>
+</article><article id="art-m11">
+<h1 id="m11">m11 · 测试分层与贡献纪律</h1>
+<p><strong>阶段 E（跟 m07–m09 一起）。</strong> 前面几章教「框架怎么跑」；本章教「改了框架怎么证明没改坏、怎么把改动记下来」。真要往 <code>packages/</code> 提交代码之前必读。</p>
+<h2 id="m11-目标">目标</h2>
+<p>说清本仓库测试分几层、各自证明什么；能判断一次改动是否需要新增/更新 snapshot；知道为什么非机械改动必须带一条 Agent Note。</p>
+<h2 id="m11-知识点">知识点</h2>
+<h3 id="m11-1-测试分层各自证明什么不要用错层">1. 测试分层（各自证明什么，不要用错层）</h3>
+<div class="table-wrap"><table><thead><tr><th>层</th><th>命令</th><th>证明什么</th></tr></thead><tbody><tr><td>单元测试</td><td><code>pnpm run test</code></td><td>边界情况、错误路径、事件顺序、并发竞态；每个注册表要有 HMR-safe 测试（对贡献者 fiber 执行 dispose，断言清理完成）</td></tr><tr><td>覆盖率闸门</td><td><code>pnpm run test:coverage</code></td><td><code>packages/*/*/src</code> <strong>按文件 100%</strong>；闸门标出的未覆盖行往往是该删的死代码，不是该补的测试。行覆盖率只证明「跑过」，不证明「按预期工作」</td></tr><tr><td>真实 API e2e</td><td><code>pnpm run test:e2e</code></td><td>模型真的能用；缺 <code>DEEPSEEK_API_KEY</code>（或对应厂商 key）自动跳过，不阻塞无 key CI</td></tr><tr><td>无 key 快照</td><td><code>pnpm run test:snapshot</code></td><td>对外行为（传输/呈现）与持久化日志的固定基准；ACP/headless/CLI 各有自己套件</td></tr><tr><td>Web 浏览器快照</td><td><code>pnpm run test:web</code></td><td>Chromium 回放渲染结果；Linux 必过 PR 门禁，CI 强制只读 replay，不写预期输出</td></tr></tbody></table></div>
+<p>「我们是 DeepSeek，推理很便宜」——真实 API 测试不是要省的成本，价值最高的是<strong>冒烟测试</strong>：起一个真示例、发一条提示词、检查外部世界。它能抓到「单元测试全绿但产品坏了」这类 mock 抓不到的问题。</p>
+<pre><code class="language-text">改了一处行为，先问「谁看得见」：
+  模型 / 协议 / 人类看得见 ──► 同 PR 补 keyless snapshot（test:snapshot / test:web）
+  只有包内边界 / 错误路径 ──► pnpm test --filter &lt;pkg&gt;
+  真模型能不能用          ──► test:e2e（无 key 自跳过）
+  覆盖率闸门标出的行      ──► 先怀疑死代码，再决定补测</code></pre>
+<h3 id="m11-2-mock-用在哪不用在哪">2. mock 用在哪，不用在哪</h3>
+<p>只 mock 开销高或不确定的边界：LLM 适配器、网络、时钟。<strong>下游一切保持真实</strong>——手写替身只能证明桥接层在搬运字节，证明不了交付的工具行为符合断言。e2e 断言应该重新读外部世界（重跑命令、重新读文件），不要对 agent 自己的输出做关键词探测，否则一个&quot;作弊&quot;的 agent 也能通过。</p>
+<h3 id="m11-3-什么时候必须新增更新-snapshot容易漏的一条">3. 什么时候必须新增/更新 snapshot（容易漏的一条）</h3>
+<p><strong>任何非平凡的模型可见、协议可见、或人类可见的变更</strong>，都必须在同一 PR 里通过一个可运行示例补上无 key snapshot。包测试、e2e 断言、mock-only 组合、PR 描述里写清楚——都不能替代这一条。新的能力缝、生命周期变体、transcript 呈现方式，要在计划阶段就列出该盖哪几层覆盖，实现前先确认 harness 能表达它们。</p>
+<h3 id="m11-4-测试真实入口路径">4. 测试真实入口路径</h3>
+<p>给产品用户用的插件必须有一个<strong>非单元的真实组合测试</strong>：过 Loader、过 app/process 启动只给测试用的 <code>cordis.yml</code>，只 mock 外部服务或非确定性输入。手动拼的 <code>ctx.plugin(...)</code> 套件不够——没有 <code>inject</code> 的组合插件（比如整份 bundle），默认导出被误改都不会让手拼套件变红。「真实入口路径」还包括：包 <code>bin</code> 跑的是构建后的 <code>lib/bin.js</code>，用普通 <code>node</code> 执行，能暴露 tsx 会掩盖的失败（结算竞态、模块解析、被吞掉的加载失败）。</p>
+<h3 id="m11-5-防御性模式来之不易的坑写生命周期并发子进程代码前必读">5. 防御性模式——来之不易的坑（写生命周期/并发/子进程代码前必读）</h3>
+<div class="table-wrap"><table><thead><tr><th>模式</th><th>一句话</th></tr></thead><tbody><tr><td>正交结果独立上报</td><td>「超时了但退出码是 0」这种要分开报，别把一个标志嵌进另一个的分支</td></tr><tr><td>公共约定两侧都遵守</td><td>同一结果的多种表示（抛异常 vs 错误 finish）要在跨边界前规范化成一种，别让消费方猜</td></tr><tr><td>异步状态不是同步状态</td><td><code>followup()</code> 没有逐消息完成态；不要拿 <code>whenIdle()</code> 当某条消息的结果</td></tr><tr><td>dispose 要等到完全停稳</td><td>只发终止信号就返回会留孤儿进程；要等子进程真的退出</td></tr><tr><td>回调异常要在分发器里隔离</td><td>一个监听器抛异常不能污染它所在的 promise，也不能饿死后面的监听器</td></tr><tr><td>环境变量/临时文件不能泄给不可信输出</td><td>清理 <code>*KEY*</code>/<code>*SECRET*</code>/<code>*TOKEN*</code>/<code>*PASSWORD*</code>；临时文件用 0700 目录 + 随机名 + 独占创建</td></tr><tr><td>用 <code>lstat</code> 判断再 <code>unlink</code></td><td>可能是符号链接/junction 的路径先判断再删，别用递归删除把目标目录也带走</td></tr></tbody></table></div>
+<h3 id="m11-6-agent-notes非机械改动的强制附带物">6. Agent Notes——非机械改动的强制附带物</h3>
+<p>根 <code>AGENTS.md</code> 的规则：<strong>非机械/非局部的改动，必须在同一 PR 里带至少一条 Agent Note</strong>。<code>implemented/</code> 笔记描述「已经是什么样」，用现在时陈述事实，不是迁移计划或 spec 语气的&quot;应该&quot;；<code>archived/</code> 笔记是冻结历史，永远不能当作当前权威去引用。写笔记前先搜一遍是否已有同主题笔记该被替代，而不是并排再开一份。</p>
+<h3 id="m11-7-提交前只跑覆盖你改动那层的检查">7. 提交前只跑覆盖你改动那层的检查</h3>
+<p>不要习惯性跑全量套件。CI 才扛穷尽覆盖和平台矩阵；本地按 <a href="../.agents/skills/dsh-pre-push-checks/SKILL.md"><code>dsh-pre-push-checks</code></a> 的方法选出最小覆盖你这次改动的测试和检查。<code>gh stack sync</code> 之后要立刻校验，别在检查通过之前合并。</p>
+<h2 id="m11-必读">必读</h2>
+<ol><li><a href="../docs/testing.zh.md"><code>docs/testing.zh.md</code></a> 全文（不长）</li><li><a href="../docs/defensive-patterns.zh.md"><code>docs/defensive-patterns.zh.md</code></a> 全文（更短，条目式）</li><li><a href="#readme"><code>.agents/notes/README.md</code></a> 何时该写笔记、笔记该长什么样</li><li><a href="../.agents/skills/dsh-pre-push-checks/SKILL.md"><code>.agents/skills/dsh-pre-push-checks/SKILL.md</code></a></li></ol>
+<h2 id="m11-动手">动手</h2>
+<ol><li>对某个小包跑一次 <code>pnpm run test --filter &lt;pkg&gt;</code>（或直接在包目录跑 <code>pnpm test</code>），观察它跑的是 <code>tests/**</code> 下哪些文件。</li><li>打开任意一个包的 <code>tests/*.spec.ts</code>，找出它是否包含「入口路径」或「HMR-safe」两种典型模式之一。</li><li>浏览 <code>.agents/notes/implemented/</code> 下最近一条笔记，读它怎么写决策、取舍、验证方式——不要求看懂业务细节，只看结构。</li></ol>
+<h2 id="m11-自检">自检</h2>
+<ul><li class="task"><input type="checkbox" disabled /> 能说出五层测试各自证明什么，不会用覆盖率闸门去证明&quot;功能正确&quot;。</li><li class="task"><input type="checkbox" disabled /> 能判断一次改动够不够格必须补 snapshot。</li><li class="task"><input type="checkbox" disabled /> 能说出为什么 e2e 不该对 agent 自己的输出做关键词探测。</li><li class="task"><input type="checkbox" disabled /> 能背出至少 3 条防御性模式，并说出它对应哪类真实缺陷。</li><li class="task"><input type="checkbox" disabled /> 能说明什么时候一次改动必须带 Agent Note，什么时候可以不带。</li></ul>
+</article><article id="art-m12">
+<h1 id="m12">m12 · 动手验收清单</h1>
+<p><strong>阶段 F。</strong> 勾完再决定下一刀读哪个官方页。不要为了勾而勾：说不出来就回到对应 <code>m0x</code>。</p>
+<pre class="mermaid">flowchart LR
+  A[&quot;A 上手&lt;br/&gt;m00–m02&quot;] --&gt; B[&quot;B 组合&lt;br/&gt;m03–m04&quot;]
+  B --&gt; C[&quot;C 循环&lt;br/&gt;m05&quot;]
+  C --&gt; D[&quot;D 能力&lt;br/&gt;m06 + m10&quot;]
+  D --&gt; E[&quot;E 外围&lt;br/&gt;m07–m09 + m11&quot;]
+  E --&gt; F[&quot;F 验收&quot;]</pre>
+<h2 id="m12-a-上手m00m02">A 上手（m00–m02）</h2>
+<ul><li class="task"><input type="checkbox" disabled /> 用三句话说明：Harness 是运行时；一切皆 Cordis 插件；Skill 是另一层。</li><li class="task"><input type="checkbox" disabled /> <code>pnpm run typecheck</code> 通过。</li><li class="task"><input type="checkbox" disabled /> <code>pnpm dsh web</code> 能聊一轮（workspace = 本仓库根）。</li><li class="task"><input type="checkbox" disabled /> 能指出本机 Home 路径，以及 key 在 file 层还是环境变量。</li><li class="task"><input type="checkbox" disabled /> 能说明 <code>tsc</code> 与 <code>tsdown</code>、何时必须 <code>pnpm run build</code>。</li></ul>
+<h2 id="m12-b-组合m03m04">B 组合（m03–m04）</h2>
+<ul><li class="task"><input type="checkbox" disabled /> 默写 Cordis 五观念 + waterfall 必须 <code>next()</code>。</li><li class="task"><input type="checkbox" disabled /> 默写叠层：bundle 序 → profile patch → home → <code>--patch</code>。</li><li class="task"><input type="checkbox" disabled /> 一份 <code>--dump-config</code> 上标出：<code>dsh-base</code> 行、<code>dsh-web-app</code> 行、至少一行用户社区插件。</li><li class="task"><input type="checkbox" disabled /> 能解释 <code>dsh plugin add</code> 不装 Skill。</li></ul>
+<h2 id="m12-c-循环m05">C 循环（m05）</h2>
+<ul><li class="task"><input type="checkbox" disabled /> 区分 turn / step。</li><li class="task"><input type="checkbox" disabled /> 复述「模型可见 ⟺ 已入日志」。</li><li class="task"><input type="checkbox" disabled /> 在一场真实会话日志里标出 <code>user/message</code>、<code>tool/call</code>、<code>tool/result</code>。</li><li class="task"><input type="checkbox" disabled /> 列出 <code>tools/pre-execute</code> → <code>execute</code> → <code>post-execute</code>。</li><li class="task"><input type="checkbox" disabled /> 能说明为什么新的模型可见输入要加 session 事件。</li></ul>
+<h2 id="m12-d-能力m06m10">D 能力（m06、m10）</h2>
+<ul><li class="task"><input type="checkbox" disabled /> 画出一条缝的三角色与 <code>ctx</code> key。</li><li class="task"><input type="checkbox" disabled /> 不看文档说出扩展表里至少 6 格。</li><li class="task"><input type="checkbox" disabled /> 读完一篇 cookbook（工具或 LLM 适配器）的验证步骤。</li><li class="task"><input type="checkbox" disabled /> 说清压缩为什么不在 <code>agent-loop</code> 定义词汇，以及它三条会话事件各干什么。</li><li class="task"><input type="checkbox" disabled /> 画出压力压缩顺序（计量 → 可选剪枝 → 选头部 → 摘要 → replace），并说出默认阈值 0.8 / 保留尾 0.16。</li><li class="task"><input type="checkbox" disabled /> 区分 one-shot 子 agent 和 continuable 子 agent，谁能被 <code>interrupt()</code>。</li><li class="task"><input type="checkbox" disabled /> 说明 workflow 引擎「替换」和 subagent Provider「注册表共存」的差别。</li><li class="task"><input type="checkbox" disabled /> 说出审批结果里唯一的放行值，以及沙箱 <code>partial</code>/<code>full</code> 强制执行的差别。</li></ul>
+<h2 id="m12-e-外围m07m09m11">E 外围（m07–m09、m11）</h2>
+<ul><li class="task"><input type="checkbox" disabled /> <code>/xc-code-flow</code> 在本仓库 workspace 下可见。</li><li class="task"><input type="checkbox" disabled /> 能说明 <code>workspace.root</code> 与技能目录的分工。</li><li class="task"><input type="checkbox" disabled /> dump-config 里能找到 skill 三角色。</li><li class="task"><input type="checkbox" disabled /> 能指出 better-sidebar / vision-toolkit / dsh-tui 各是 Web 插件还是独立客户端。</li><li class="task"><input type="checkbox" disabled /> 能画出 Python SDK 不共享当前 <code>dsh web</code> 进程。</li><li class="task"><input type="checkbox" disabled /> 能说出五层测试各自证明什么，覆盖率闸门为什么不是「补测试」的信号。</li><li class="task"><input type="checkbox" disabled /> 能判断一次改动够不够格必须补 snapshot。</li><li class="task"><input type="checkbox" disabled /> 能背出至少 3 条防御性模式。</li><li class="task"><input type="checkbox" disabled /> 能说明什么时候一次改动必须带 Agent Note。</li></ul>
+<h2 id="m12-过关之后读什么按兴趣选一条不要并行">过关之后读什么（按兴趣选一条，不要并行）</h2>
+<div class="table-wrap"><table><thead><tr><th>你想去的方向</th><th>下一份官方页</th></tr></thead><tbody><tr><td>自己加一个工具</td><td><a href="../docs/cookbook/adding-a-tool.zh.md"><code>docs/cookbook/adding-a-tool.zh.md</code></a></td></tr><tr><td>自己加一个包</td><td><a href="../docs/cookbook/adding-a-package.zh.md"><code>docs/cookbook/adding-a-package.zh.md</code></a></td></tr><tr><td>换 / 加模型</td><td><a href="../docs/cookbook/adding-an-llm-adapter.zh.md"><code>docs/cookbook/adding-an-llm-adapter.zh.md</code></a></td></tr><tr><td>Web 聊天气泡</td><td><a href="../docs/cookbook/adding-a-conversation-node.zh.md"><code>docs/cookbook/adding-a-conversation-node.zh.md</code></a></td></tr><tr><td>会话持久化</td><td><a href="../docs/subsystems/persistence.zh.md"><code>docs/subsystems/persistence.zh.md</code></a></td></tr><tr><td>沙箱</td><td><a href="../docs/subsystems/sandbox.zh.md"><code>docs/subsystems/sandbox.zh.md</code></a></td></tr><tr><td>子 Agent</td><td><a href="../docs/subsystems/subagent.zh.md"><code>docs/subsystems/subagent.zh.md</code></a></td></tr><tr><td>防御性并发/拆卸</td><td><a href="../docs/defensive-patterns.zh.md"><code>docs/defensive-patterns.zh.md</code></a></td></tr><tr><td>测试策略</td><td><a href="../docs/testing.zh.md"><code>docs/testing.zh.md</code></a></td></tr><tr><td>包总表</td><td><a href="../packages/README.zh.md"><code>packages/README.zh.md</code></a></td></tr></tbody></table></div>
+<p>查事件谁产谁消费：<a href="../docs/event-producer-consumer.zh.md"><code>docs/event-producer-consumer.zh.md</code></a>。查 config 字段：<a href="../docs/config-catalog.zh.md"><code>docs/config-catalog.zh.md</code></a>。查工具名：<a href="../docs/tool-catalog.zh.md"><code>docs/tool-catalog.zh.md</code></a>。</p>
+<h2 id="m12-建议不要做的">建议不要做的</h2>
+<ul><li>通读 <code>packages/</code> 或把 <code>docs/subsystems/</code> 当小说。</li><li>把学习笔记补进官方 <code>docs/</code>（会触发中英配对和字数闸门）。</li><li>在没 dump-config、没看过一条 session 日志之前就改 <code>agent-loop</code>。</li></ul>
+</article>
+</main>
+</div>
+<script>
+document.querySelectorAll('nav a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.querySelectorAll('nav a').forEach(x => x.classList.remove('active'));
+    a.classList.add('active');
+  });
+});
+const io = new IntersectionObserver(entries => {
+  const vis = entries.filter(e => e.isIntersecting).sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
+  if (!vis) return;
+  const id = vis.target.id;
+  document.querySelectorAll('nav a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+  });
+}, { rootMargin: '-20% 0px -70% 0px', threshold: [0, 0.2, 0.6] });
+document.querySelectorAll('article h1, article h2').forEach(h => io.observe(h));
+function expandAll(open) {
+  document.querySelectorAll('details').forEach(d => { d.open = open; });
+}
+</script>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "loose" });
+</script>
+</body>
+</html>

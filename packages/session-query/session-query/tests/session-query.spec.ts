@@ -180,6 +180,11 @@ class TestPersistence extends SessionPersistence {
     await TestPersistence.afterList?.()
     return Promise.resolve(snapshots)
   }
+
+  delete(id: SessionIdType): Promise<void> {
+    TestPersistence.entries.delete(id)
+    return Promise.resolve()
+  }
 }
 
 async function liveContext(config: ConstructorParameters<typeof TestSessionQueryEngine>[1] = {}): Promise<Context> {

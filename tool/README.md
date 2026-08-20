@@ -24,11 +24,12 @@ must come from an inherited environment variable, which is exactly what these
 `.bat` files provide. Launching `pnpm dsh web` directly (bypassing `tool/`)
 falls back to the OS default home and will not see this data.
 
-Personal skills do not need a second environment variable. `dsh` already
-scans `$DSH_HOME/skills` (`user-dsh`). This workspace junctions
-[`.dshhome/skills`](../.dshhome/skills) to `E:\deepseek\.agents\skills`, so
-`xc-code-flow` stays outside the repo and is still picked up. The repo's own
-[`.agents/skills/`](../.agents/skills/) remains the project skill root.
+`xc-code-flow` is committed under
+[`.agents/skills/xc-code-flow`](../.agents/skills/xc-code-flow) (`project-agents`).
+`E:\deepseek\.agents\skills\xc-code-flow` keeps only local workspace dirs
+(`xc/xcodeDev`, `xc/xtemp`, `xc/xref`); the skill body lives in this repo.
+`.dshhome/skills` still junctions to `E:\deepseek\.agents\skills` (`user-dsh`).
+Do not copy `xc/xcodeDev`, `xc/xtemp`, or `xc/xref` into git.
 
 `profiles/node_modules` under `.dshhome` is a healed symlink farm dsh
 recreates on every launch — never copy or hand-edit it. Copying it with a

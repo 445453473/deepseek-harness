@@ -611,6 +611,30 @@ export class WorkspaceRegistry extends Service {
   }
 
   /**
+   * Drop one session from workspace accounting and the archive set. Idempotent:
+   * an unknown id resolves without writing. Does not consult persistence —
+   * callers delete the durable log first, so the id may already be absent.
+   * @param sessionId - The session to forget.
+   */
+  forgetSession(sessionId: SessionId): Promise<void> {
+    return this.enqueueOperation(async () => {
+      this.headers.delete(sessionId)
+      this.sessionPaths.delete(sessionId)
+      this.invalidSessionPaths.delete(sessionId)
+      const state = this.requireState()
+      if (state.archivedSessionIds.includes(sessionId)) {
+        await this.setState({
+          ...state,
+          archivedSessionIds: state.archivedSessionIds.filter(id => id !== sessionId),
+        })
+      }
+      for (const entity of this.entities.values()) {
+        await entity.detachSession(sessionId)
+      }
+    })
+  }
+
+  /**
    * Whether a session is live, header-indexed, or present in a fresh
    * persistence listing. Only a definite miss returns false — a failing
    * `sessionPersistence.list()` propagates so storage faults never
