@@ -34,7 +34,7 @@ from core.pipeline import ladder_list
 ROOT = Path(__file__).resolve().parents[4]
 TOOL = ROOT / "xc" / "tools" / "xc-test"
 KB = ROOT / "xc" / "knowledge" / "frameworks" / "test" / "game-mahjong"
-XTEMP = ROOT / workspace_root() / "xtemp"
+XTEMP = ROOT / "xtemp"
 SKILL_DIRS = [
     ROOT / ".opencode" / "skills" / "sdd" / "3-design" / "test",
     ROOT / ".opencode" / "skills" / "sdd" / "5-test-rule",

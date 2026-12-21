@@ -48,7 +48,7 @@ def repo_root() -> Path:
     for parent in here.parents:
         if (parent / "xc" / "knowledge").is_dir() or (parent / "opencode.json").is_file():
             return parent
-    return here.parents[3]
+    return here.parents[4]
 
 
 def read_yaml(path: Path) -> dict:
@@ -128,7 +128,7 @@ def copy_series(module_dir: Path, series: str, plan: dict, root: Path, dest_root
     for name in plan["series_keep"]:
         candidates = [
             dest_root / "series" / series / name,
-            root / workspace_root() / "xtemp" / "stable" / series / module_dir.name / name,
+            workspace_root() / "xtemp" / "stable" / series / module_dir.name / name,
             module_dir / "2-arch" / "runtime" / name,
         ]
         src = next((p for p in candidates if p.is_file()), None)
@@ -144,14 +144,14 @@ def copy_cache(module_dir: Path, series: str, game: str, dest_root: Path, root: 
                commit: str, dry: bool) -> str:
     candidates = [
         module_dir / "2-arch" / "runtime" / "baseline_manifest.yaml",
-        root / workspace_root() / "xtemp" / "stable" / series / module_dir.name / "baseline_manifest.yaml",
+        workspace_root() / "xtemp" / "stable" / series / module_dir.name / "baseline_manifest.yaml",
         module_dir / "1-spec" / "runtime" / "baseline_manifest.yaml",
     ]
     src = next((p for p in candidates if p.is_file()), None)
     if src is None:
         return "-"
     key = (commit or "unknown")[:12]
-    dest = root / "xc" / "cache" / "capability" / series / game / ("%s.yaml" % key)
+    dest = workspace_root() / "xtemp" / "cache" / "capability" / series / game / ("%s.yaml" % key)
     if not dry:
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dest)
@@ -276,14 +276,14 @@ def main() -> int:
     else:
         module = args.module
         if not module:
-            change = read_yaml(root / "xtemp/change.yaml")
+            change = read_yaml(workspace_root() / "xtemp/change.yaml")
             module = str((change.get("game_info") or {}).get("game_id") or "")
         if not module:
             print("[FAIL] 缺 module", file=sys.stderr)
             return 2
-        module_dir = root / workspace_root() / "xtemp" / module
+        module_dir = workspace_root() / "xtemp" / module
     if not module_dir.is_absolute():
-        module_dir = (root / module_dir).resolve()
+        module_dir = (workspace_root() / module_dir).resolve()
     if not module_dir.is_dir():
         print("[FAIL] module 目录不存在：%s" % module_dir, file=sys.stderr)
         return 2

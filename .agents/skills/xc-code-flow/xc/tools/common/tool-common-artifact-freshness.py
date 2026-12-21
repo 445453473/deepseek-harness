@@ -34,7 +34,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
 
 import argparse
 import datetime as _dt
@@ -227,9 +227,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.module_dir:
         mod = Path(args.module_dir)
         if not mod.is_absolute():
-            mod = repo / mod
+            mod = resolve_workspace_path(str(mod))
     elif args.module:
-        mod = repo / workspace_root() / "xtemp" / args.module
+        mod = workspace_root() / "xtemp" / args.module
     else:
         print("[freshness] need --module or --module-dir", flush=True)
         return 0

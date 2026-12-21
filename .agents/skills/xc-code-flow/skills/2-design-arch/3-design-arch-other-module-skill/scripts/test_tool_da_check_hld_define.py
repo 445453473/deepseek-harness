@@ -67,7 +67,7 @@ DEFINE = """# 定义
 
 class HldDefineTest(unittest.TestCase):
     def _module(self, root: Path) -> Path:
-        module = root / workspace_root() / "xtemp" / "42324"
+        module = root / "xtemp" / "42324"
         arch = module / "2-arch"
         arch.mkdir(parents=True)
         (arch / "hld_define.md").write_text(DEFINE, encoding="utf-8")
@@ -78,7 +78,7 @@ class HldDefineTest(unittest.TestCase):
             "# fan\n\n## 1. 番型清单（枚举冻结）\n\n| 番型名称 | 枚举字段 | 枚举值 |\n| --- | --- | --- |\n| 平胡 | kGftidPingHu | 1000 |\n",
             encoding="utf-8")
         (arch / "hld_config.md").write_text("# config\n", encoding="utf-8")
-        doc = root / workspace_root() / "doc"
+        doc = root / "doc"
         doc.mkdir(parents=True)
         (doc / "xc_spce_info.json").write_text(
             '{"game_info":{"game_id":"42324","client_res_id":"42324","game_key":"boxKaWuXing"}}',

@@ -50,7 +50,7 @@ def root_from_spce(path: Path | str) -> Path:
     for index, part in enumerate(parts):
         if part == ".xflow":
             return Path(*parts[:index]) if index else resolved.parent
-    return resolved.parent
+    return repo_root()
 
 
 def game_config_path(root: Path | str, profile: str, game_id: str) -> Path:
@@ -136,7 +136,7 @@ def load_spce_file(path: Path | str) -> dict:
 
 def load_spce(root: Path | str | None = None) -> dict:
     r = Path(root) if root else repo_root()
-    path = r / workspace_root() / "doc" / "xc_spce_info.json"
+    path = workspace_root() / "doc" / "xc_spce_info.json"
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):

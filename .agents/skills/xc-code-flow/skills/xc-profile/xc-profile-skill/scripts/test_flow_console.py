@@ -480,8 +480,8 @@ class ServeTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         root = Path(self.tmp.name)
         repo = root / "repo"
-        (repo / workspace_root() / "doc").mkdir(parents=True)
-        (repo / workspace_root() / "doc" / "xc_spce_info.json").write_text(
+        (repo / "doc").mkdir(parents=True)
+        (repo / "doc" / "xc_spce_info.json").write_text(
             json.dumps({"game_id": "42355", "project_profile": "game-mahjong"}), encoding="utf-8"
         )
         commands = repo / ".opencode" / "commands"
@@ -854,8 +854,8 @@ class WebRoleTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         root = Path(self.tmp.name)
         repo = root / "repo"
-        (repo / workspace_root() / "doc").mkdir(parents=True)
-        (repo / workspace_root() / "doc" / "xc_spce_info.json").write_text(
+        (repo / "doc").mkdir(parents=True)
+        (repo / "doc" / "xc_spce_info.json").write_text(
             json.dumps({"game_id": "42355", "project_profile": "game-mahjong"}), encoding="utf-8"
         )
         commands = repo / ".opencode" / "commands"

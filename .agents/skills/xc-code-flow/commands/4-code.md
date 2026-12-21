@@ -16,17 +16,17 @@ description: "4-code：按 lane 并行 cmd 写代码。闸门：phase=detailed �
 
 ## 执行
 
-1. 闸门：`py -3 xc/tools/common/tool-common-check-lane.py --stage 3-design --lane <lane> --or-phase detailed`（非 0 则停在 4-code，原样报告闸门输出。禁止重跑上一阶段以及更早的阶段，禁止修改前面流程已经落下的全部产物。单端时校验对应 lane 的快照，双端时校验两端）
+1. 闸门：`py -3 <技能包根>/xc/tools/common/tool-common-check-lane.py --stage 3-design --lane <lane> --or-phase detailed`（非 0 则停在 4-code，原样报告闸门输出。禁止重跑上一阶段以及更早的阶段，禁止修改前面流程已经落下的全部产物。单端时校验对应 lane 的快照，双端时校验两端）
    （**阻断、不回退 phase**）：
 2. **增量闭环**：只有显式传 `--atoms` 时才跑 `tool-common-inc-affected.py`；未传直接走全量。
-   `py -3 xc/tools/common/tool-common-inc-affected.py --module-dir xtemp/<module> --atoms <atoms>`，
+   `py -3 <技能包根>/xc/tools/common/tool-common-inc-affected.py --module-dir xtemp/<module> --atoms <atoms>`，
    读 `runtime/affected.json` 的 `types`；按 `types` 顺序逐个执行 `code-skill --phase <type>`（串行、不并行），再进收口；禁止只生成清单就结束。
-3. 运行开始：`py -3 xc/tools/common/tool-common-stage-run.py start --stage 4-code --lane <lane> --module-dir xtemp/<module>`；lane 含 server 时再 `py -3 xc/tools/common/tool-common-code-ownership.py --module-dir xtemp/<module> --stage 4-code`（读/刷新动态代码归属与修复上限）；再 `py -3 xc/tools/common/tool-common-run-manifest.py create --module-dir xtemp/<module> --stage 4-code --lane <lane>`；再读取 `skills/4-code/code-skill/SKILL.md` 并执行，透传参数。子技能都在 `skills/4-code/` 下，按文件路径读取。严格按 skill 步骤调用执行，直到成功。解析后端别是 `both`、`three` 或逗号组合且在 Windows：执行 `py -3 skills/4-code/code-skill/scripts/run_code.py --lane <lane> --detach`。启动成功后只执行一次同脚本 `--wait <编排目录>`，由该进程阻塞到 `result.json` 写出或编排器退出。禁止主会话循环读取 `result.json`、`lane-*.done`、PID 或进程命令行。这次等待被用户打断时，先结束等待，再执行同脚本 `--stop <编排目录>`。单端不加 `--detach`，这一次脚本调用自己阻塞到结束。脚本见到所选端 `lane-*.done` 即成功，无需等关 TUI
-   - **服务端写码前先快照（缺快照即停）**：lane 含 server 时执行 `py -3 skills/4-code/6-code-analyze-compile-skill/scripts/tool-ci-check-existing-code.py --module-dir xtemp/<module> --code-root <code_root> --series <series> --game <game> --snapshot`
+3. 运行开始：`py -3 <技能包根>/xc/tools/common/tool-common-stage-run.py start --stage 4-code --lane <lane> --module-dir xtemp/<module>`；lane 含 server 时再 `py -3 <技能包根>/xc/tools/common/tool-common-code-ownership.py --module-dir xtemp/<module> --stage 4-code`（读/刷新动态代码归属与修复上限）；再 `py -3 <技能包根>/xc/tools/common/tool-common-run-manifest.py create --module-dir xtemp/<module> --stage 4-code --lane <lane>`；再读取 `skills/4-code/code-skill/SKILL.md` 并执行，透传参数。子技能都在 `skills/4-code/` 下，按文件路径读取。严格按 skill 步骤调用执行，直到成功。解析后端别是 `both`、`three` 或逗号组合且在 Windows：执行 `py -3 <技能包根>/skills/4-code/code-skill/scripts/run_code.py --lane <lane> --detach`。启动成功后只执行一次同脚本 `--wait <编排目录>`，由该进程阻塞到 `result.json` 写出或编排器退出。禁止主会话循环读取 `result.json`、`lane-*.done`、PID 或进程命令行。这次等待被用户打断时，先结束等待，再执行同脚本 `--stop <编排目录>`。单端不加 `--detach`，这一次脚本调用自己阻塞到结束。脚本见到所选端 `lane-*.done` 即成功，无需等关 TUI
+   - **服务端写码前先快照（缺快照即停）**：lane 含 server 时执行 `py -3 <技能包根>/skills/4-code/6-code-analyze-compile-skill/scripts/tool-ci-check-existing-code.py --module-dir xtemp/<module> --code-root <code_root> --series <series> --game <game> --snapshot`
    - **先看归属再改**：读 `4-code/runtime/code_ownership.yaml`（`tool-common-code-ownership.py` 已生成）。`readonly`（系列/框架）禁止改；需要改则写 `4-code/runtime/compile_escalation.md`、记 `status=upstream_blocked`，不授权、不询问。`writable`（本玩法目录；`series_state=new` 才含系列公共层）改动前逐文件写 `4-code/runtime/code_auth_allow.yaml`（path/action/evidence）；无授权行禁止改写。
-   - **写前单文件归属（阻断）**：各 code 实现器在每次写/改源码前跑 `py -3 skills/4-code/6-code-analyze-compile-skill/scripts/tool-ci-check-existing-code.py --module-dir xtemp/<module> --code-root <code_root> --series <series> --game <game> --check-file <target> --action modify`；非 0 即停：readonly → `upstream_blocked`；writable 缺 auth → 只写 `xtemp/<module>/4-code/runtime/code_auth_allow.yaml`；路径不在系列根 → 停。`--module-dir` 禁止写成 `xtemp` 根。
+   - **写前单文件归属（阻断）**：各 code 实现器在每次写/改源码前跑 `py -3 <技能包根>/skills/4-code/6-code-analyze-compile-skill/scripts/tool-ci-check-existing-code.py --module-dir xtemp/<module> --code-root <code_root> --series <series> --game <game> --check-file <target> --action modify`；非 0 即停：readonly → `upstream_blocked`；writable 缺 auth → 只写 `xtemp/<module>/4-code/runtime/code_auth_allow.yaml`；路径不在系列根 → 停。`--module-dir` 禁止写成 `xtemp` 根。
 4. 预检：lane 含 server 时只跑 Step state 唯一性（重复即停，禁止编译/回归）：
-   `py -3 skills/4-code/7-code-coverage-skill/scripts/tool-ir-extract.py --code-root <code_root> --series <series> --init <code_root>/src/game_<series>/<game>_server/game_init.cpp --module-dir xtemp/<module> --check-state --gate`
+   `py -3 <技能包根>/skills/4-code/7-code-coverage-skill/scripts/tool-ir-extract.py --code-root <code_root> --series <series> --init <code_root>/src/game_<series>/<game>_server/game_init.cpp --module-dir xtemp/<module> --check-state --gate`
    （init 不在该路径时先探测实际 `game_init.cpp`，再传 `--init`，禁止臆造路径。）
    同一 state 被两个 `CreateStep<T>` 占用时，`DragonMah::AddStep` 会析构前一个 Step（use-after-free）；发现即按基座语义改 `GetStateEnum` 或派生基类，禁止带病编译。
    本步不写运行记录，不跑 `tool-common-phase-gate.py`。分析报告、编译证据、覆盖率、质量报告要等第 3 步 `code-skill` 的分析与覆盖率完成才存在；写码未完成时禁止用缺这些产物判失败。
@@ -35,11 +35,11 @@ description: "4-code：按 lane 并行 cmd 写代码。闸门：phase=detailed �
    每轮 exit 0、日志出现“游戏流程执行完毕”、无 `LOGE/ERROR/达到最大帧数`；任一轮失败即停，修好前不得进入收口。
 6. 收口：lane 含 server 时，回归完成后按本次实际端别收口。不生成 `metrics_code.json`。主流程 `/xc-flow` 的 `--lane` 是 `server|client|both|three` 或逗号组合，没有 `auto`，缺省 `three`。`three` 在本阶段只收服务端和客户端。
    - `server` 或 `client`：本端检查技能已经 `stage-run mark --lane <lane>` 并 `phase-gate --lane <lane> --set-phase`。本次只有这一端的开始记录时，该命令写全局 `implemented`。另一端也已开始时，只写本端 `lane_done`。记录已在就不要再跑。缺 `runtime/lane_done/4-code.<lane>.json` 时才补跑这两条。
-   - `both` 或 `three`：不要 `stage-run mark --lane both`，不要重跑服务端或客户端检查。各端只写自己的 `runtime/lane_done/4-code.<lane>.json`。主流程只跑 `py -3 xc/tools/common/tool-common-phase-gate.py --module <module> --stage 4-code --lane <lane> --set-phase --clear-stale`。这条命令只核两端记录，都有效才写 `implemented`；缺任一端就停，不补跑该端检查。红则读 `runtime/phase_gate/4-code.md`。
+   - `both` 或 `three`：不要 `stage-run mark --lane both`，不要重跑服务端或客户端检查。各端只写自己的 `runtime/lane_done/4-code.<lane>.json`。主流程只跑 `py -3 <技能包根>/xc/tools/common/tool-common-phase-gate.py --module <module> --stage 4-code --lane <lane> --set-phase --clear-stale`。这条命令只核两端记录，都有效才写 `implemented`；缺任一端就停，不补跑该端检查。红则读 `runtime/phase_gate/4-code.md`。
    `summary` 前对 `4-code/reports/coverage_report.md`、`4-code/reports/quality_report.md`、`4-code/runtime/compile_evidence.md` 逐项
-   `py -3 xc/tools/common/tool-common-run-manifest.py link --module-dir xtemp/<module> --stage 4-code --artifact <相对路径>`；最后 `py -3 xc/tools/common/tool-common-run-manifest.py summary --module-dir xtemp/<module> --stage 4-code`。
+   `py -3 <技能包根>/xc/tools/common/tool-common-run-manifest.py link --module-dir xtemp/<module> --stage 4-code --artifact <相对路径>`；最后 `py -3 <技能包根>/xc/tools/common/tool-common-run-manifest.py summary --module-dir xtemp/<module> --stage 4-code`。
 7. **人工验收（可选，冻结下一轮基线；identity 在 phase-gate 输出与 `runtime/phase_gate/<stage>.md` 可见）**：确认交付后运行
-   `py -3 xc/tools/common/tool-common-baseline-accept.py --module-dir xtemp/<module> --reviewer <name>`；
+   `py -3 <技能包根>/xc/tools/common/tool-common-baseline-accept.py --module-dir xtemp/<module> --reviewer <name>`；
    工作区不干净时拒绝，`--allow-dirty` 只用于试点并写 `unverified`。未运行则 identity 保持 unverified。
     能力清单优先读 `<module>/2-arch/runtime/baseline_manifest.yaml`，缺则回落 `xtemp/stable/<series>/<module>/baseline_manifest.yaml`，再缺回落 `<module>/1-spec/runtime/baseline_manifest.yaml`。
     人工阶段是回修起点：确认交付时若发现缺口，从缺口所在阶段起重新交卷，不在此前的自动执行中回修上游。

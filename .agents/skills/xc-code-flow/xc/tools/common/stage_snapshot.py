@@ -24,7 +24,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
 
 import hashlib
 import json
@@ -189,7 +189,7 @@ def _module_change(module_dir: Path) -> dict:
     change = _read_yaml(module_dir / "change.yaml")
     if change:
         return change
-    return _read_yaml(ROOT / workspace_root() / "xtemp" / "change.yaml")
+    return _read_yaml(workspace_root() / "xtemp" / "change.yaml")
 
 
 def _client_res_id(module_dir: Path) -> str:
@@ -212,7 +212,7 @@ def _client_code_root(module_dir: Path) -> Path | None:
     if not raw:
         return None
     path = Path(raw)
-    return path if path.is_absolute() else (ROOT / path).resolve()
+    return path if path.is_absolute() else resolve_workspace_path(raw)
 
 
 def _code_root(module_dir: Path) -> tuple[Path | None, str]:
@@ -223,7 +223,7 @@ def _code_root(module_dir: Path) -> tuple[Path | None, str]:
     if not raw:
         return None, series
     root = Path(raw)
-    return (root if root.is_absolute() else (ROOT / root).resolve()), series
+    return (root if root.is_absolute() else resolve_workspace_path(raw)), series
 
 
 def _expand(module_dir: Path, patterns: list[str]) -> list[Path]:

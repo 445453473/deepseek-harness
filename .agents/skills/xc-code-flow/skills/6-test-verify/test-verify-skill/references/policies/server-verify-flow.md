@@ -34,7 +34,7 @@ server lane:
 调 `ensure_localdev_stack.py`：
 
 ```bash
-py -3 xc/tools/test-verify/ensure_localdev_stack.py \
+py -3 <技能包根>/xc/tools/test-verify/ensure_localdev_stack.py \
   --game-id <id> --game-name <logic_game>_server --client-res-id <ui> [--series <series>]
 ```
 
@@ -111,7 +111,7 @@ stack 登记后、编译前，调 `ensure_cmake_games_dir.py` 检查 `CMakeLists
 `UNIFIED_GAMES_DIR` 是否指向当前 `logic_series` 对应的游戏目录。
 
 ```bash
-py -3 xc/tools/test-verify/ensure_cmake_games_dir.py \
+py -3 <技能包根>/xc/tools/test-verify/ensure_cmake_games_dir.py \
   --module-dir xtemp/<module>
 ```
 
@@ -136,7 +136,7 @@ CMake 预检后、编译前，调 `sync_logic_host_protocol.py` 检查 logic-hos
 引用了与 本系列目录 协议定义不配对的旧命名，自动替换。
 
 ```bash
-py -3 xc/tools/test-verify/sync_logic_host_protocol.py \
+py -3 <技能包根>/xc/tools/test-verify/sync_logic_host_protocol.py \
   --module-dir xtemp/<module>
 ```
 
@@ -158,7 +158,7 @@ logic-host 的 `host_table.cpp` / `series_<series>.cpp` 可能仍引用旧命名
 ## Step 2a.1 — 编译检查
 
 ```bash
-py -3 xc/tools/test-verify/compile_server.py \
+py -3 <技能包根>/xc/tools/test-verify/compile_server.py \
   --module-dir xtemp/<module>
 ```
 
@@ -204,7 +204,7 @@ Report / Phase / profiler finalize**。
 ## Step 2c.0 — Docker 日志获取
 
 ```bash
-py -3 xc/tools/test-verify/collect_docker_logs.py \
+py -3 <技能包根>/xc/tools/test-verify/collect_docker_logs.py \
   --module-dir xtemp/<module> --since <start_ts>
 ```
 

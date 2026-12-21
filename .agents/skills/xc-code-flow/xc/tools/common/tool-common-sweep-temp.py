@@ -100,7 +100,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     root = Path(__file__).resolve().parents[3]
-    module_dir = root / workspace_root() / "xtemp" / args.module
+    module_dir = workspace_root() / "xtemp" / args.module
     if not module_dir.is_dir():
         print("[sweep] module 目录不存在：%s" % module_dir.as_posix(), flush=True)
         return 0

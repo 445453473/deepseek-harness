@@ -17,7 +17,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from bootstrap import workspace_root,  read_project_profile, repo_root as _repo_root
+from bootstrap import resolve_workspace_path, workspace_root,  read_project_profile, repo_root as _repo_root
 from profile_yaml import normalize_profile
 
 _CLIENT_DEFAULT_TEMPLATE_ID = "10001"
@@ -58,7 +58,7 @@ def _mapping(value) -> dict:
 
 
 def _change_data(root: Path, change_yaml: Path | None = None) -> tuple[Path, dict]:
-    path = change_yaml or (root / workspace_root() / "xtemp" / "change.yaml")
+    path = change_yaml or (workspace_root() / "xtemp" / "change.yaml")
     return path, _load_yaml(path)
 
 
@@ -87,7 +87,7 @@ def knowledge_root(
         profile = _change_profile(change_path, change)
         raw = str(_profile_data(r, profile).get("knowledge_root") or "").strip()
     if not raw:
-        spce = _load_yaml(r / workspace_root() / "doc" / "xc_spce_info.json")
+        spce = _load_yaml(workspace_root() / "doc" / "xc_spce_info.json")
         raw = str(_mapping(spce.get("project_info")).get("knowledge_root_path") or "").strip()
     raw = raw or "xc/knowledge"
     path = Path(raw)
@@ -106,11 +106,11 @@ def client_code_root(
         profile = _change_profile(change_path, change)
         raw = str(_profile_data(r, profile).get("client_code_root") or "").strip()
     if not raw:
-        spce = _load_yaml(r / workspace_root() / "doc" / "xc_spce_info.json")
+        spce = _load_yaml(workspace_root() / "doc" / "xc_spce_info.json")
         raw = str(_mapping(spce.get("project_info")).get("client_code_root") or "").strip()
     raw = raw or "xcodeDev/game/client"
     path = Path(raw)
-    return path if path.is_absolute() else (r / path)
+    return path if path.is_absolute() else resolve_workspace_path(raw)
 
 
 def client_kb_root(
@@ -157,7 +157,7 @@ def client_template_dir(
 ) -> Path:
     """Client KB template dir: `<knowledge>/frameworks/client/<profile>/<template_id>`."""
     r = root or repo_root()
-    change_path = change_yaml or (r / workspace_root() / "xtemp" / "change.yaml")
+    change_path = change_yaml or (workspace_root() / "xtemp" / "change.yaml")
     tid = (template_id or client_template_id(profile, r, change_path)).strip()
     return client_kb_root(profile, r, change_path) / tid
 
@@ -200,7 +200,7 @@ def client_card_path(
 ) -> Path:
     """Resolve a client card path and follow `@template-ref` to real content."""
     r = root or repo_root()
-    change_path = change_yaml or (r / workspace_root() / "xtemp" / "change.yaml")
+    change_path = change_yaml or (workspace_root() / "xtemp" / "change.yaml")
     card = client_template_dir(profile, template_id, r, change_path) / rel_path
     return resolve_template_ref(card, client_kb_root(profile, r, change_path))
 
@@ -232,7 +232,7 @@ def client_resource_template_id(
     if kind not in _CLIENT_RESOURCE_KINDS:
         raise ValueError("unknown client resource kind: %s" % kind)
     r = root or repo_root()
-    change_path = change_yaml or (r / workspace_root() / "xtemp" / "change.yaml")
+    change_path = change_yaml or (workspace_root() / "xtemp" / "change.yaml")
     preferred = (template_id or client_template_id(root=r, change_yaml=change_path)).strip()
     client_root = client_code_root(r, change_path)
     for candidate in (preferred, _CLIENT_DEFAULT_TEMPLATE_ID):
@@ -250,7 +250,7 @@ def client_asset_source(
 ) -> dict:
     """Resolve source `assets/<template_id>` + `<template_id>.meta`, each with 10001 fallback."""
     r = root or repo_root()
-    change_path = change_yaml or (r / workspace_root() / "xtemp" / "change.yaml")
+    change_path = change_yaml or (workspace_root() / "xtemp" / "change.yaml")
     client_root = client_code_root(r, change_path)
     asset_tid = client_resource_template_id("assets", template_id, r, change_path)
     meta_tid = client_resource_template_id("assets_meta", asset_tid, r, change_path)
@@ -269,7 +269,7 @@ def client_fgui_source(
 ) -> dict:
     """Resolve source `fgui_game_<template_id>` with 10001 fallback."""
     r = root or repo_root()
-    change_path = change_yaml or (r / workspace_root() / "xtemp" / "change.yaml")
+    change_path = change_yaml or (workspace_root() / "xtemp" / "change.yaml")
     client_root = client_code_root(r, change_path)
     fgui_tid = client_resource_template_id("fgui", template_id, r, change_path)
     return {
@@ -284,7 +284,7 @@ def client_template_sources(
 ) -> dict:
     """One-stop client template resource resolution for a run."""
     r = root or repo_root()
-    change_path = change_yaml or (r / workspace_root() / "xtemp" / "change.yaml")
+    change_path = change_yaml or (workspace_root() / "xtemp" / "change.yaml")
     tid = client_template_id(root=r, change_yaml=change_path)
     return {
         "template_id": tid,

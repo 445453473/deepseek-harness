@@ -29,7 +29,12 @@ import yaml
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-PROJECT_ROOT = SCRIPT_DIR.parents[3]  # skills/4-code/1-code-client-protocol-skill/scripts → 项目根
+PROJECT_ROOT = SCRIPT_DIR.parents[4]  # skills/4-code/1-code-client-protocol-skill/scripts → 技能包
+_COMMON = PROJECT_ROOT / "xc" / "tools" / "common"
+if str(_COMMON) not in sys.path:
+    sys.path.insert(0, str(_COMMON))
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
+WORKSPACE = workspace_root()
 SPCE_INFO_JSON_REL = "doc/xc_spce_info.json"
 
 GATE_ID = "CLIENT_GEN_PROTO"
@@ -81,14 +86,14 @@ def _load_spce_info(module_dir: Path | None = None) -> dict:
     candidates = []
     if module_dir is not None:
         candidates.append(Path(module_dir) / "change.yaml")
-    candidates.append(PROJECT_ROOT / "xtemp/change.yaml")
+    candidates.append(WORKSPACE / "xtemp/change.yaml")
     for change in candidates:
         if not change.is_file():
             continue
         data = yaml.safe_load(change.read_text(encoding="utf-8")) or {}
         if data.get("project_info"):
             return data
-    p = PROJECT_ROOT / SPCE_INFO_JSON_REL
+    p = WORKSPACE / SPCE_INFO_JSON_REL
     if not p.is_file():
         raise FileNotFoundError("找不到 xc_spce_info.json: %s" % p)
     with open(p, encoding="utf-8") as fh:
@@ -256,7 +261,7 @@ def template_roots(client_code_root: Path, project_info: dict | None) -> list[Pa
     if template_code:
         path = Path(template_code)
         if not path.is_absolute():
-            path = PROJECT_ROOT / path
+            path = resolve_workspace_path(str(path))
         found.append(path)
     baseline_id = str(project.get("baseline_game_id") or project.get("template_id") or "10001").strip() or "10001"
     found.append(client_code_root / "assets" / baseline_id)
@@ -469,8 +474,8 @@ def main(argv: list[str] | None = None) -> int:
         gi = spce_info["game_info"]
         game_id = gi["game_id"]
         client_res_id = str(gi.get("client_res_id") or game_id)
-        client_code_root = (PROJECT_ROOT / spce_info["project_info"]["client_code_root"]).resolve()
-        server_code_root = (PROJECT_ROOT / spce_info["project_info"]["server_code_root"]).resolve()
+        client_code_root = (WORKSPACE / spce_info["project_info"]["client_code_root"]).resolve()
+        server_code_root = (WORKSPACE / spce_info["project_info"]["server_code_root"]).resolve()
         _ensure_protobuf_global(client_code_root)
     except Exception as exc:
         return _fail("[FAIL] 读 xc_spce_info.json 失败: %s" % exc)
@@ -480,7 +485,7 @@ def main(argv: list[str] | None = None) -> int:
         name = "protoc.exe" if sys.platform == "win32" else "protoc"
         candidates = [
             server_code_root.parents[1] / "lib" / "tools3rd" / name,
-            PROJECT_ROOT / "xcodeDev/game/server/lib/tools3rd" / name,
+            WORKSPACE / "xcodeDev/game/server/lib/tools3rd" / name,
             client_code_root / "dts/protoc/node_modules/protoc/bin" / name,
         ]
         found = shutil.which("protoc")
@@ -492,7 +497,7 @@ def main(argv: list[str] | None = None) -> int:
     except Exception as exc:
         return _fail("[FAIL] 解析 code_root 失败: %s" % exc)
 
-    proto_dir = (PROJECT_ROOT / "xtemp" / game_id / "2-arch/protocol").resolve()
+    proto_dir = (WORKSPACE / "xtemp" / game_id / "2-arch/protocol").resolve()
     server_src = (server_code_root / "src").resolve()
     output_dir = (client_code_root / "assets" / client_res_id / "script/protocol").resolve()
     baselines = template_roots(client_code_root, spce_info.get("project_info"))

@@ -24,8 +24,8 @@ change / spec / arch / 知识库 / 阶梯 / format 散落，下游会猜。
 跑 source adapter，把上游收成锁定副本。下游只读 `1-sources/`，不回读原件。
 
 ```bash
-python3 xc/tools/xc-test/cli.py sources --module <module> --init   # 无 test-config.yaml 时先起草
-python3 xc/tools/xc-test/cli.py sources --module <module>
+python3 <技能包根>/xc/tools/xc-test/cli.py sources --module <module> --init   # 无 test-config.yaml 时先起草
+python3 <技能包根>/xc/tools/xc-test/cli.py sources --module <module>
 ```
 
 `--init` 写 `3-design/test/test-config.yaml`（与人读规格同目录；其余 `3-design/test/` 以 md 为主）。模式轴取值：`none` / `fixed` / `flip`，按 `sources --init` 输出，来源是游戏定义能力声明；推不出 → 报错；基座不支持的模式打印警告，由 Agent 决定是否保留。`test-config.yaml` 只认 `3-design/test/`；若发现 `3-design/test-config.yaml`，加载时挪到该路径并告警。

@@ -35,7 +35,7 @@ user-invocable: false
 5. 闸门：
 
 ```bash
-py -3 skills/3-design-detail/5-design-detail-ai-skill/scripts/tool-dd-check-ai.py \
+py -3 <技能包根>/skills/3-design-detail/5-design-detail-ai-skill/scripts/tool-dd-check-ai.py \
   --module-dir xtemp/<module>
 ```
 

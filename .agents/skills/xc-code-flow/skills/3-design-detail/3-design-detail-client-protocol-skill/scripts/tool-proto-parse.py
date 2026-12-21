@@ -9,13 +9,12 @@ import sys
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-# 向上查找包含 .xflow 目录的根目录
-PROJECT_ROOT = SCRIPT_DIR
-for _ in range(10):
-    if (PROJECT_ROOT / ".xflow").is_dir():
-        break
-    PROJECT_ROOT = PROJECT_ROOT.parent
-XFLOW = PROJECT_ROOT / "xc"
+_COMMON = next(p / "xc" / "tools" / "common" for p in SCRIPT_DIR.parents if (p / "xc" / "tools" / "common").is_dir())
+if str(_COMMON) not in sys.path:
+    sys.path.insert(0, str(_COMMON))
+from bootstrap import skill_root, workspace_root  # noqa: E402
+PROJECT_ROOT = skill_root()
+XFLOW = workspace_root()
 
 CONFIG_PATH = SCRIPT_DIR.parent / "references" / "yaml" / "proto-parse.yaml"
 
@@ -494,13 +493,13 @@ def main():
     # module 缺省取 xc_spce_info.json 的 game_info.game_id（见 fw-rules-spce-info-mapping.md）
     module = module or info["game_id"]
 
-    xtemp = XFLOW / "xtemp" / module
+    xtemp = workspace_root() / "xtemp" / module
     hld_path = xtemp / "2-arch" / "hld_proto.md"
     series_proto = xtemp / "2-arch" / "protocol" / f"{info['series']}_protocol.proto"
     game_proto = xtemp / "2-arch" / "protocol" / f"{info['game']}_protocol.proto"
     if not series_proto.is_file():
         candidates = sorted(
-            (XFLOW / "xcodeDev" / "game" / "server").rglob(f"{info['series']}_protocol.proto")
+            (workspace_root() / "xcodeDev" / "game" / "server").rglob(f"{info['series']}_protocol.proto")
         )
         if candidates:
             series_proto = candidates[0]

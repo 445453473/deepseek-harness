@@ -44,14 +44,14 @@ user-invocable: false
 2. 从 `xtemp/change.yaml` 读取 `game_info.game_id` + `game_info.client_res_id` + `project_info.client_code_root`（缺失回退 `xc_spce_info.json`）；客户端 bundle = `client_res_id`（ResBundle）；`code_root` 即 `project_info.client_code_root`
 3. **生成 Cmd 文件**（脚本，内部读 `M-client-protocol.md` + `cmd/{MsgName}.md` + `client_scope.yaml`）：
    ```bash
-   py -3 skills/4-code/4-code-client-cmd-skill/scripts/tool-cmd-gen.py \
+   py -3 <技能包根>/skills/4-code/4-code-client-cmd-skill/scripts/tool-cmd-gen.py \
      --module-dir xtemp/<module> \
      --scope xtemp/<module>/3-design/runtime/client_scope.yaml
    ```
    只生成 `代码动作=create/regenerate` 的 Cmd；`no-change` 跳过；`edit` 已存在则保留原文件，按 `symbol_plans` 的 `how_union/anchor` 修改。不在 scope、但 §4.1 已点名且 `cmd/{Msg}.md` 存在时：文件不存在就按详设生成，文件已存在就保留给本步改内容，这不是失败。脚本缺 proto/详设时返回非 0，必须检查 JSON `status`，不得把跳过当成功。
 4. **只删声明的文件**：读本 skill 切片 `4-code/runtime/client_action_plan.cmd.json`，仅删除 `action=delete` 列出的文件；**禁止清空 `recoverCmd/` 目录**。默认无删除项。
-5. **生成 Controller + 重连 Cmd + 基座 View 监听**（Agent 派发，5 步全链路）：先跑切片：`py -3 xc/tools/client/tool-client-action.py plan --module-dir xtemp/<module> --for-skill cmd --slice-only --brief`，只 Read `4-code/runtime/client_action_plan.cmd.json` 的 `symbol_plans`（禁止读全量 plan）；再跑 `py -3 xc/tools/client/tool-client-stage.py atoms --module-dir xtemp/<module> --for-skill cmd`，只读 `4-code/runtime/client_atoms.cmd.md`（禁止读全量 `3-design/client/stages/*.md`），按 `action/merge_mode/anchor` 行动：`no-change` 不写，`edit` 只改声明插入点，`create` 才新建。`from_module_doc` 的符号按详设写：文件已在快照里就改内容，不在就新建。每个 Controller/Cmd/监听符号写前必须跑 `tool-client-action.py prewrite --module-dir <module> --file <file> --symbol <Class.member> --op <action>`。需求或详设要求改这个已有符号时，prewrite 非 0 仍改代码，记入本步报告，不回 3-design，不停本步，也不要为此向用户提问。再读 `references/agents/cmd-implementer.md` 标准模板，注入以下路径，贴收尾硬卡，派发 `Task`。
-   - 先跑 `py -3 xc/tools/client/tool-client-skill-config.py resolve --skill <本 skill 目录> --module-dir xtemp/<module>`，按下面取值注入模板变量（禁止手抄 `bundle.yaml`）：
+5. **生成 Controller + 重连 Cmd + 基座 View 监听**（Agent 派发，5 步全链路）：先跑切片：`py -3 <技能包根>/xc/tools/client/tool-client-action.py plan --module-dir xtemp/<module> --for-skill cmd --slice-only --brief`，只 Read `4-code/runtime/client_action_plan.cmd.json` 的 `symbol_plans`（禁止读全量 plan）；再跑 `py -3 <技能包根>/xc/tools/client/tool-client-stage.py atoms --module-dir xtemp/<module> --for-skill cmd`，只读 `4-code/runtime/client_atoms.cmd.md`（禁止读全量 `3-design/client/stages/*.md`），按 `action/merge_mode/anchor` 行动：`no-change` 不写，`edit` 只改声明插入点，`create` 才新建。`from_module_doc` 的符号按详设写：文件已在快照里就改内容，不在就新建。每个 Controller/Cmd/监听符号写前必须跑 `tool-client-action.py prewrite --module-dir <module> --file <file> --symbol <Class.member> --op <action>`。需求或详设要求改这个已有符号时，prewrite 非 0 仍改代码，记入本步报告，不回 3-design，不停本步，也不要为此向用户提问。再读 `references/agents/cmd-implementer.md` 标准模板，注入以下路径，贴收尾硬卡，派发 `Task`。
+   - 先跑 `py -3 <技能包根>/xc/tools/client/tool-client-skill-config.py resolve --skill <本 skill 目录> --module-dir xtemp/<module>`，按下面取值注入模板变量（禁止手抄 `bundle.yaml`）：
      | 模板变量 | 值来源 |
      | --- | --- |
      | `{input_files}` | `resolve` 输出的 `modules[].input_files`（含编码规则卡：coding / eslint / naming / cmd，必须 Read） |

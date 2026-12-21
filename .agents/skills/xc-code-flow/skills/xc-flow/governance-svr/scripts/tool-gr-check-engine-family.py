@@ -33,7 +33,7 @@ def main() -> int:
     ap.add_argument("--gate", action="store_true")
     args = ap.parse_args()
     root = Path(args.root).resolve() if args.root else repo_root()
-    base = root / ".opencode" / "skills" / "sdd"
+    base = root / "skills"
     profiles = registered_profiles(root)
     hits: list[str] = []
     scanned = 0
@@ -66,7 +66,13 @@ def main() -> int:
             if any(t in low for t in TOKENS):
                 hits.append(f"{rel}:{lineno}: {line.strip()[:120]}")
 
-    report = root / args.out
+    common = next(p / "xc" / "tools" / "common" for p in Path(__file__).resolve().parents if (p / "xc" / "tools" / "common").is_dir())
+    import sys
+    if str(common) not in sys.path:
+        sys.path.insert(0, str(common))
+    from bootstrap import workspace_root
+    out = Path(args.out)
+    report = out if out.is_absolute() else workspace_root() / out
     report.parent.mkdir(parents=True, exist_ok=True)
     lines = ["# 引擎家族硬编码检查", "", "| 指标 | 数量 |", "| --- | --- |", f"| 扫描文件 | {scanned} |", f"| 命中文件 | {hit_files} |", f"| 命中行 | {len(hits)} |", ""]
     lines.extend("- " + h for h in hits[:200]) if hits else lines.append("通过")

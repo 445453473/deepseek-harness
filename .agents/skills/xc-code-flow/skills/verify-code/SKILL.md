@@ -22,8 +22,8 @@ verify-code --module <module> [--profile <profile>] [--lane auto|server|client|b
 
 ## 执行
 
-1. 部署模板：`py -3 xc/tools/test-verify/deploy_template.py`（将 4-code-template 覆盖到 server / client 目标目录）
-2. 闸门：`py -3 xc/tools/common/tool-common-check-phase.py implemented`（软检查，非 0 仅警告、不阻断、不回退 phase）
+1. 部署模板：`py -3 <技能包根>/xc/tools/test-verify/deploy_template.py`（将 4-code-template 覆盖到 server / client 目标目录）
+2. 闸门：`py -3 <技能包根>/xc/tools/common/tool-common-check-phase.py implemented`（软检查，非 0 仅警告、不阻断、不回退 phase）
 3. 调 `test-verify-skill`，透传参数。严格按 skill 步骤调用执行，直到成功
 4. 全部通过后写 phase：写 `phase=verified`
 

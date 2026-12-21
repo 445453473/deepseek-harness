@@ -52,7 +52,7 @@ _NO_SCRIPTS_RE = re.compile(
     re.I,
 )
 _PY_CMD_RE = re.compile(
-    r"(?:py\s+-3|python3)\s+((?:\.opencode|\.xflow)[^\s`\\]+?\.py)",
+    r"(?:py\s+-3|python3)\s+((?:skills|commands|xc/tools)[^\s`\\]+?\.py)",
     re.I,
 )
 _YAML_TPL_RE = re.compile(
@@ -566,19 +566,19 @@ def _filter_errs(errs: list[str], targets: set[str]) -> list[str]:
 
 
 def _sdd(repo: Path) -> Path:
-    return repo / ".opencode" / "skills" / "sdd"
+    return repo / "skills"
 
 
 def _sdd1(repo: Path) -> Path:
-    return _sdd(repo) / "1-spec"
+    return _sdd(repo) / "1-spec-clarify"
 
 
 def _sdd2(repo: Path) -> Path:
-    return _sdd(repo) / "2-arch"
+    return _sdd(repo) / "2-design-arch"
 
 
 def _sdd3(repo: Path) -> Path:
-    return _sdd(repo) / "3-design"
+    return _sdd(repo) / "3-design-detail"
 
 
 def _sdd4(repo: Path) -> Path:
@@ -1481,7 +1481,7 @@ def _check_knowledge_body(repo: Path, errs: list[str]) -> None:
     try:
         _profile, kb = load_profile(repo)
     except SystemExit as exc:
-        info = repo / workspace_root() / "doc" / "xc_spce_info.json"
+        info = workspace_root() / "doc" / "xc_spce_info.json"
         _profile_err(repo, errs, _rel(repo, info), exc)
         return
     base = kb / "base"

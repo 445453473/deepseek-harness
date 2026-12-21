@@ -21,7 +21,7 @@ def _ensure_common() -> Path:
 
 _ensure_common()
 
-from bootstrap import workspace_root,  repo_root  # noqa: E402
+from bootstrap import resolve_workspace_path, workspace_root,  repo_root  # noqa: E402
 from profile_yaml import resolve_skill_yaml  # noqa: E402
 
 _BUNDLE = resolve_skill_yaml(Path(__file__).resolve().parents[1], "scaffold.yaml")
@@ -88,4 +88,9 @@ def bundle_block(profile: str, key: str, root: Path | None = None) -> dict[str, 
 
 def resolve_repo_path(raw: str, root: Path | None = None) -> Path:
     p = Path(raw)
-    return p if p.is_absolute() else ((root or repo_root()) / p)
+    if p.is_absolute():
+        return p
+    text = str(raw).replace("\\", "/")
+    if text.startswith(("xc/", "skills/", "commands/")):
+        return (root or repo_root()) / p
+    return resolve_workspace_path(raw)

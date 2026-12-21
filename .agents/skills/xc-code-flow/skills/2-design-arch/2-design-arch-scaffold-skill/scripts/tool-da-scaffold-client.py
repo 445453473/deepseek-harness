@@ -61,7 +61,7 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         code_root = resolve_repo_path(str(block["code_root"]))
     template_id = client_template_id()
-    change_path = repo_root() / workspace_root() / "xtemp" / "change.yaml"
+    change_path = workspace_root() / "xtemp" / "change.yaml"
 
     print(
         "[scaffold-client] profile=%s module=%s"
@@ -98,7 +98,7 @@ def main(argv: list[str] | None = None) -> int:
         "--code-root",
         str(code_root),
         "--spce-info",
-        str(repo_root() / workspace_root() / "doc" / "xc_spce_info.json"),
+        str(workspace_root() / "doc" / "xc_spce_info.json"),
         "--change",
         str(change_path),
         "--template-id",

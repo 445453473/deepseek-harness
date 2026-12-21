@@ -15,7 +15,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import resolve_workspace_path, workspace_relative, workspace_root  # noqa: E402
 
 import argparse
 import json
@@ -26,8 +26,8 @@ import yaml
 
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_CONFIG = REPO_ROOT / workspace_root() / "doc" / "xc_spce_info.json"
-CHANGE_YAML = REPO_ROOT / workspace_root() / "xtemp" / "change.yaml"
+DEFAULT_CONFIG = workspace_root() / "doc" / "xc_spce_info.json"
+CHANGE_YAML = workspace_root() / "xtemp" / "change.yaml"
 CLIENT_FRAMEWORKS = REPO_ROOT / "xc" / "knowledge" / "frameworks" / "client"
 DEFAULT_TEMPLATE_ID = "10001"
 
@@ -40,17 +40,11 @@ from profile_yaml import normalize_profile  # noqa: E402
 
 
 def repo_relative(path: Path) -> str:
-    try:
-        return path.relative_to(REPO_ROOT).as_posix()
-    except ValueError:
-        return path.as_posix()
+    return workspace_relative(path)
 
 
 def resolve_repo_path(raw: str) -> Path:
-    path = Path(raw.strip())
-    if not path.is_absolute():
-        path = REPO_ROOT / path
-    return path
+    return resolve_workspace_path(raw)
 
 
 def overlay_fields(config: dict) -> dict:
@@ -170,7 +164,7 @@ def main() -> int:
         print("ERROR: game_id, project_profile, and spec_path must be non-empty", file=sys.stderr)
         return 2
 
-    source = (REPO_ROOT / ".xflow" / spec_path).resolve()
+    source = resolve_workspace_path(spec_path)
     if not source.is_dir():
         print(f"ERROR: spec_path is not a directory: {source}", file=sys.stderr)
         return 2

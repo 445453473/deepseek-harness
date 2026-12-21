@@ -19,6 +19,7 @@ _COMMON = next(
 if _COMMON and str(_COMMON) not in sys.path:
     sys.path.insert(0, str(_COMMON))
 from profile_yaml import load_unit_config, project_profile, repo_root, resolve_skill_yaml  # noqa: E402
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
 
 
 def unit_id_from_token(token: str) -> str:
@@ -157,7 +158,7 @@ def repo_root() -> Path:
     for parent in here.parents:
         if (parent / "xc" / "knowledge").is_dir() or (parent / "opencode.json").is_file():
             return parent
-    return here.parents[3]
+    return here.parents[4]
 
 
 def read_text(path: Path) -> str:
@@ -183,7 +184,7 @@ def as_list(value) -> list[str]:
 
 
 def game_id(repo: Path) -> str:
-    change = repo / "xtemp/change.yaml"
+    change = workspace_root() / "xtemp/change.yaml"
     for raw in read_text(change).splitlines():
         if raw.strip().startswith("game_id:"):
             return raw.split(":", 1)[1].split("#", 1)[0].strip().strip("'\"")
@@ -194,9 +195,9 @@ def module_root(repo: Path, raw: str | None) -> Path:
     if raw:
         path = Path(raw)
         if not path.is_absolute():
-            path = (repo / path).resolve()
+            path = (workspace_root() / path).resolve()
         return path.parent if path.name == "2-arch" else path
-    return repo / "xtemp" / game_id(repo)
+    return workspace_root() / "xtemp" / game_id(repo)
 
 
 def default_unit_entries(default_units: dict, existing: dict) -> dict:
@@ -258,7 +259,7 @@ def check_input_freshness(module: Path, manifest: dict, repo: Path) -> list[str]
         for chunk in manifest.get("chunks", []):
             path = Path(chunk["path"])
             if not path.is_absolute():
-                path = repo / path
+                path = resolve_workspace_path(str(path))
             data = json.loads(read_text(path))
             atoms = data["atoms"]
             digest = route_fingerprint(module, atoms)
@@ -310,7 +311,7 @@ def main() -> int:
         return report(runtime, freshness_errors)
     chunk_atoms: dict[str, dict] = {}
     for chunk in manifest.get("chunks", []):
-        path = repo / chunk["path"] if not Path(chunk["path"]).is_absolute() else Path(chunk["path"])
+        path = resolve_workspace_path(str(chunk["path"])) if not Path(chunk["path"]).is_absolute() else Path(chunk["path"])
         data = json.loads(read_text(path))
         for atom in data.get("atoms", []):
             chunk_atoms[atom["id"]] = atom

@@ -103,7 +103,7 @@ test-verify-skill [--module <m>] --lane auto|server|client|both [--profile <p>]
 ### Step 1.1 — 生成执行计划（主 Agent，强制）
 
 ```bash
-py -3 xc/tools/test-verify/build_verify_plan.py --lane auto --write --json
+py -3 <技能包根>/xc/tools/test-verify/build_verify_plan.py --lane auto --write --json
 ```
 
 - 读 `change.yaml` + `profile.yaml` + `references/yaml/verify.yaml`，解析 effective lanes、profile 路径、拓扑分层。
@@ -114,9 +114,9 @@ py -3 xc/tools/test-verify/build_verify_plan.py --lane auto --write --json
 ### Step 1.2 — 阶段运行记录开始（主 Agent，强制）
 
 ```bash
-py -3 xc/tools/common/tool-common-run-manifest.py create --module-dir xtemp/<module> --stage 6-test-verify
-py -3 xc/tools/common/tool-common-stage-run.py start --stage 6-test-verify --lane <lane> --module-dir xtemp/<module>
-py -3 xc/tools/common/tool-common-pipeline-timer.py start --module <module> --stage 6
+py -3 <技能包根>/xc/tools/common/tool-common-run-manifest.py create --module-dir xtemp/<module> --stage 6-test-verify
+py -3 <技能包根>/xc/tools/common/tool-common-stage-run.py start --stage 6-test-verify --lane <lane> --module-dir xtemp/<module>
+py -3 <技能包根>/xc/tools/common/tool-common-pipeline-timer.py start --module <module> --stage 6
 ```
 
 子 Agent 不创建 stage run / run manifest；只有主 Agent 收口。
@@ -132,7 +132,7 @@ py -3 xc/tools/common/tool-common-pipeline-timer.py start --module <module> --st
 
 ### Step 1.6 — Client 预览前置（client / both lane）
 
-0. 先跑 `py -3 xc/tools/client/tool-client-compile-ready.py --module-dir xtemp/<module> --strict`；非 0 停，先修 `compile.config` / bundle meta / protobuf type shim / tsconfig / splash。
+0. 先跑 `py -3 <技能包根>/xc/tools/client/tool-client-compile-ready.py --module-dir xtemp/<module> --strict`；非 0 停，先修 `compile.config` / bundle meta / protobuf type shim / tsconfig / splash。
 1. `settings/v2/packages/builder.json` 的 `splash-setting.url` 不能为空，且指向存在的相对路径（如 `assets/loading/res/texture/splash/*.jpg`）。为空或路径不存在 → `splash_config_missing`，先修再预览；重启编辑器使配置生效。
 2. 自动对局 URL 必须跳过登录页：`quick=1`（或 `autotest=1`）。`run_preview_and_auto.py` 已默认补 `quick=1`；手工传 `--query-extra` 时不要覆盖掉。
 3. 先启动 auto_play 服务（5004），再加载/刷新预览页。旧预览页先 `cdp-cli close`，避免 `cocoscli previewscene` 复用旧页面导致脚本未更新。
@@ -172,7 +172,7 @@ py -3 xc/tools/common/tool-common-pipeline-timer.py start --module <module> --st
 | client-runtime-verifier | [`agents/client-runtime-verifier.md`](references/agents/client-runtime-verifier.md) | browserlogs + 运行时修复（≤2 轮）+ 牌局结束验收 |
 | 修复记录汇总 | （主 Agent 内联） | 汇总 fix-report → verify-repair-record.md |
 | 原子需求校对 | [`agents/atom-runtime-auditor.md`](references/agents/atom-runtime-auditor.md) | 审计脚本确定性判定 + 仅对 failed/inconclusive 做根因分类（不改代码、不写 phase） |
-| 归档fix-report | （主 Agent 内联） | 复制 fix-report + meta.json → references/fixs/<时间戳>/ |
+| 归档fix-report | （主 Agent 内联） | 复制 fix-report + meta.json → `xtemp/<module>/6-test-verify/runtime/fixs/<时间戳>/` |
 | report-aggregator | [`agents/report-aggregator.md`](references/agents/report-aggregator.md) | 汇总标准结果 → `report_meta.json` |
 
 **闸门规则**：
@@ -190,7 +190,7 @@ py -3 xc/tools/common/tool-common-pipeline-timer.py start --module <module> --st
 - 子 Agent 按 [`publish/verify-result.md`](references/publish/verify-result.md) 模板写标准结果 JSON
 - 每个编译/运行时 Agent 每轮修复后更新对应 fix-report.md（repair_log_path）
 - 修复记录汇总读取 4 份 fix-report + 4 份 result JSON，合并为 verify-repair-record.md
-- 归档fix-report 复制 4 份 fix-report + meta.json 到 `references/fixs/<时间戳>/`，供后续执行历史修复参考
+- 归档fix-report 复制 4 份 fix-report + meta.json 到工作区 `xtemp/<module>/6-test-verify/runtime/fixs/<时间戳>/`，供后续执行历史修复参考
 
 ### Step 2.5 — 修复记录汇总（主 Agent）
 
@@ -200,9 +200,9 @@ py -3 xc/tools/common/tool-common-pipeline-timer.py start --module <module> --st
 ### Step 2.6 — 归档 fix-report（主 Agent）
 
 主 Agent 派发归档 Agent，复制 fix-report + `meta.json`（含 module/lane/checks 摘要）
-到 `references/fixs/<时间戳>/`。归档失败不阻断主流程。
+到工作区 `xtemp/<module>/6-test-verify/runtime/fixs/<时间戳>/`。归档失败不阻断主流程。
 
-后续执行的编译/运行时 Agent 可扫描 `references/fixs/*/meta.json` 匹配历史问题，
+后续执行的编译/运行时 Agent 可扫描工作区 `xtemp/<module>/6-test-verify/runtime/fixs/*/meta.json`，以及技能包遗留的 `references/fixs/*/meta.json`，匹配历史问题，
 读对应 fix-report.md 提取历史修复方案优先尝试。
 
 ### Step 2.7 — 原子需求运行时校对（主 Agent，只读可选）
@@ -210,7 +210,7 @@ py -3 xc/tools/common/tool-common-pipeline-timer.py start --module <module> --st
 在 server 自测之后、修复记录汇总之前执行：
 
 ```bash
-py -3 xc/tools/test-verify/tool-verify-atom-runtime-audit.py \
+py -3 <技能包根>/xc/tools/test-verify/tool-verify-atom-runtime-audit.py \
   --module-dir xtemp/<module> --since "<start_ts>"
 ```
 
@@ -225,8 +225,8 @@ py -3 xc/tools/test-verify/tool-verify-atom-runtime-audit.py \
 主 Agent 调 report-aggregator 写 `report_meta.json`，再依次调脚本渲染：
 
 ```bash
-py -3 xc/tools/test-verify/generate_report_md.py --module-dir xtemp/<module>
-py -3 xc/tools/test-verify/generate_report_html.py --module-dir xtemp/<module>
+py -3 <技能包根>/xc/tools/test-verify/generate_report_md.py --module-dir xtemp/<module>
+py -3 <技能包根>/xc/tools/test-verify/generate_report_html.py --module-dir xtemp/<module>
 ```
 
 字段表 + artifacts + 模板说明见 [`references/policies/report-policy.md`](references/policies/report-policy.md)。
@@ -259,7 +259,7 @@ Gate 清单：`xc/tools/common/phase_gates/6-test-verify.yaml`（step-timings / 
 
 Hard Block 只负责 `hard_block=true` + 停后续验证 + 进 Report，**不直接写 phase**。Hard Block **永远不跳 Report / 收口 / profiler finalize**。
 
-**最后一步（必须）**：跑 `py -3 xc/tools/profiler-usage/trace_mark.py --step command.complete` finalize profiler trace。
+**最后一步（必须）**：跑 `py -3 <技能包根>/xc/tools/profiler-usage/trace_mark.py --step command.complete` finalize profiler trace。
 
 ## Runner 执行（强制）
 
@@ -308,7 +308,7 @@ Hard Block 只负责 `hard_block=true` + 停后续验证 + 进 Report，**不直
 | `references/agents/atom-runtime-auditor.md` | 失败 AT 根因分类子 Agent 模板 |
 | `references/policies/report-policy.md` | 报告策略（report_meta.json 字段 + artifacts + 模板） |
 | `xc/tools/test-verify/check_proto_consistency.py` | 协议一致性检查（server .proto vs client .ts，独立工具，不在 workflow 内） |
-| `references/fixs/` | fix-report 历史归档目录（各时间戳子文件夹 + meta.json） |
+| `xtemp/<module>/6-test-verify/runtime/fixs/` | fix-report 历史归档目录（各时间戳子文件夹 + meta.json）；技能包 `references/fixs/` 只保留迁移前旧档 |
 | `xc/tools/test-verify/ensure_localdev_stack.py` | stack 登记（六步事务） |
 | `xc/tools/test-verify/ensure_cmake_games_dir.py` | CMake 预检 UNIFIED_GAMES_DIR |
 | `xc/tools/test-verify/sync_logic_host_protocol.py` | logic-host 协议命名同步（旧命名自动替换） |

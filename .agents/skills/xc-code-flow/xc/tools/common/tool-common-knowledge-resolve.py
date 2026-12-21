@@ -119,10 +119,20 @@ def knowledge_family(mod: Path) -> Path:
     return root / "frameworks" / "client" / profile
 
 
+def _resolve_client_root(raw: str) -> Path:
+    import sys
+    common = Path(__file__).resolve().parent
+    if str(common) not in sys.path:
+        sys.path.insert(0, str(common))
+    from bootstrap import resolve_workspace_path
+    path = Path(raw)
+    return path if path.is_absolute() else resolve_workspace_path(raw)
+
+
 def _client_root(ident: dict) -> Path:
     root = Path(ident.get("client_code_root") or DEFAULT_CLIENT_ROOT)
     if not root.is_absolute():
-        root = L.repo_root() / root
+        root = _resolve_client_root(str(root))
     return root
 
 

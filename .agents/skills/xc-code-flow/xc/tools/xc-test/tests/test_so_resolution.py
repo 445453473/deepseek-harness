@@ -33,10 +33,10 @@ def _touch(path: Path) -> Path:
 
 def test_resolve_missing_so(tmp_path, monkeypatch):
     root = tmp_path / "repo"
-    mod = root / workspace_root() / "xtemp" / "99999"
+    mod = root / "xtemp" / "99999"
     mod.mkdir(parents=True)
     monkeypatch.setattr(assets.paths, "ROOT", root)
-    monkeypatch.setattr(assets.paths, "module_dir", lambda m: root / workspace_root() / "xtemp" / m)
+    monkeypatch.setattr(assets.paths, "module_dir", lambda m: root / "xtemp" / m)
     doc = assets.resolve_so("99999", "99999")
     assert doc["status"] == "missing"
     assert "2-so" in doc["reason"]
@@ -45,10 +45,10 @@ def test_resolve_missing_so(tmp_path, monkeypatch):
 
 def test_resolve_from_2so_without_manifest(tmp_path, monkeypatch):
     root = tmp_path / "repo"
-    mod = root / workspace_root() / "xtemp" / "99999"
+    mod = root / "xtemp" / "99999"
     debug = _touch(mod / "5-test-rule" / "2-so" / "lib99999-debug-Logic.1.0.0.so")
     monkeypatch.setattr(assets.paths, "ROOT", root)
-    monkeypatch.setattr(assets.paths, "module_dir", lambda m: root / workspace_root() / "xtemp" / m)
+    monkeypatch.setattr(assets.paths, "module_dir", lambda m: root / "xtemp" / m)
     doc = assets.resolve_so("99999", "99999")
     assert doc["status"] == "ok"
     assert doc["source"] == "2-so"
@@ -59,10 +59,10 @@ def test_resolve_from_2so_without_manifest(tmp_path, monkeypatch):
 
 def test_resolve_legacy_1so_compatible(tmp_path, monkeypatch):
     root = tmp_path / "repo"
-    mod = root / workspace_root() / "xtemp" / "99999"
+    mod = root / "xtemp" / "99999"
     debug = _touch(mod / "5-test-rule" / "1-so" / "lib99999-debug-Logic.1.0.0.so")
     monkeypatch.setattr(assets.paths, "ROOT", root)
-    monkeypatch.setattr(assets.paths, "module_dir", lambda m: root / workspace_root() / "xtemp" / m)
+    monkeypatch.setattr(assets.paths, "module_dir", lambda m: root / "xtemp" / m)
     doc = assets.resolve_so("99999", "99999")
     assert doc["status"] == "ok"
     assert doc["source"] == "1-so"
@@ -71,22 +71,22 @@ def test_resolve_legacy_1so_compatible(tmp_path, monkeypatch):
 
 def test_resolve_json_only_missing(tmp_path, monkeypatch):
     root = tmp_path / "repo"
-    mod = root / workspace_root() / "xtemp" / "99999"
+    mod = root / "xtemp" / "99999"
     leftover = mod / "5-test-rule" / "2-so" / "note.json"
     leftover.parent.mkdir(parents=True)
     leftover.write_text("{}\n", encoding="utf-8")
     monkeypatch.setattr(assets.paths, "ROOT", root)
-    monkeypatch.setattr(assets.paths, "module_dir", lambda m: root / workspace_root() / "xtemp" / m)
+    monkeypatch.setattr(assets.paths, "module_dir", lambda m: root / "xtemp" / m)
     doc = assets.resolve_so("99999", "99999")
     assert doc["status"] == "missing"
 
 
 def test_resolve_release_only_missing(tmp_path, monkeypatch):
     root = tmp_path / "repo"
-    mod = root / workspace_root() / "xtemp" / "99999"
+    mod = root / "xtemp" / "99999"
     _touch(mod / "5-test-rule" / "2-so" / "lib99999-release-Logic.1.0.0.so")
     monkeypatch.setattr(assets.paths, "ROOT", root)
-    monkeypatch.setattr(assets.paths, "module_dir", lambda m: root / workspace_root() / "xtemp" / m)
+    monkeypatch.setattr(assets.paths, "module_dir", lambda m: root / "xtemp" / m)
     doc = assets.resolve_so("99999", "99999", require_debug=True)
     assert doc["status"] == "missing"
 

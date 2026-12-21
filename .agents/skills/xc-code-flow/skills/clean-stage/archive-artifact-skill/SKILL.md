@@ -18,13 +18,13 @@ description: >
 
 ```text
 # 预检：只算不写（默认行为）
-py -3 skills/clean-stage/archive-artifact-skill/scripts/tool-ar-archive-run.py --module <module>
+py -3 <技能包根>/skills/clean-stage/archive-artifact-skill/scripts/tool-ar-archive-run.py --module <module>
 
 # 正式归档：必须显式 --formal
-py -3 skills/clean-stage/archive-artifact-skill/scripts/tool-ar-archive-run.py --module <module> --formal
+py -3 <技能包根>/skills/clean-stage/archive-artifact-skill/scripts/tool-ar-archive-run.py --module <module> --formal
 
 # 覆盖已有归档
-py -3 skills/clean-stage/archive-artifact-skill/scripts/tool-ar-archive-run.py --module <module> --formal --force
+py -3 <技能包根>/skills/clean-stage/archive-artifact-skill/scripts/tool-ar-archive-run.py --module <module> --formal --force
 ```
 
 `--module` 缺省读 `xtemp/change.yaml` 的 `game_id`。**默认不归档**：不带 `--formal` 只输出 `READY` 与清单统计，不写盘。归档目标已存在时必须 `--force`。

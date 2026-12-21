@@ -36,7 +36,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[3]
-CHANGE = ROOT / workspace_root() / "xtemp" / "change.yaml"
+CHANGE = workspace_root() / "xtemp" / "change.yaml"
 COMMON = Path(__file__).resolve().parent
 if str(COMMON) not in sys.path:
     sys.path.insert(0, str(COMMON))
@@ -179,7 +179,7 @@ def main(argv=None) -> int:
         return 2
     args.lane = resolve_lane(args.stage, args.lane, profile_lanes(profile))
     module_dir = assert_under_xtemp(
-        Path(args.module_dir) if args.module_dir else (ROOT / workspace_root() / "xtemp" / module),
+        Path(args.module_dir) if args.module_dir else (workspace_root() / "xtemp" / module),
         "--module-dir",
     )
 

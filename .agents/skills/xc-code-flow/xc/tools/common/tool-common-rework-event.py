@@ -37,7 +37,7 @@ def repo_root() -> Path:
     for parent in here.parents:
         if (parent / "xc" / "knowledge").is_dir() or (parent / "opencode.json").is_file():
             return parent
-    return here.parents[4]
+    return here.parents[3]
 
 
 def main() -> int:
@@ -70,7 +70,11 @@ def main() -> int:
     ap.add_argument("--phase", choices=("trigger", "execute", "recheck", "finish"), default="", help="修复链阶段")
     args = ap.parse_args()
 
-    path = repo_root() / "xtemp" / args.module / "runtime" / "rework_events.jsonl"
+    common = Path(__file__).resolve().parent
+    if str(common) not in sys.path:
+        sys.path.insert(0, str(common))
+    from bootstrap import workspace_root
+    path = workspace_root() / "xtemp" / args.module / "runtime" / "rework_events.jsonl"
     if args.kind == "gate" and (not args.owner.strip() or not args.run_id.strip()):
         print("FAIL gate 事件须提供 owner 与 run-id", file=sys.stderr)
         return 2
@@ -93,7 +97,7 @@ def main() -> int:
                        ("event_id", args.event_id), ("phase", args.phase)):
         if value not in (None, "", []):
             rec[key] = value
-    module_dir = repo_root() / "xtemp" / args.module
+    module_dir = workspace_root() / "xtemp" / args.module
     env_module = os.environ.get("XC_FLOW_MODULE_DIR", "").strip()
     same_module = bool(env_module and Path(env_module).resolve() == module_dir.resolve())
     pipeline_id = os.environ.get("XC_FLOW_PIPELINE_ID", "").strip() if same_module else ""

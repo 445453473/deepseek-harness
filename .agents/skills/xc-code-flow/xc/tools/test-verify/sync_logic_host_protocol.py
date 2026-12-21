@@ -28,7 +28,13 @@ from datetime import datetime, timezone, timedelta
 _BJT = timezone(timedelta(hours=8))
 
 _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-_PROJECT_ROOT = os.path.abspath(os.path.join(_SCRIPT_DIR, "..", "..", "..", ".."))
+_SKILL_ROOT = os.path.abspath(os.path.join(_SCRIPT_DIR, "..", "..", ".."))
+_COMMON = os.path.join(_SKILL_ROOT, "xc", "tools", "common")
+if _COMMON not in sys.path:
+    sys.path.insert(0, _COMMON)
+from bootstrap import workspace_root
+
+_PROJECT_ROOT = str(workspace_root())
 
 _DEFAULT_LOGIC_HOST = os.path.join(
     _PROJECT_ROOT,

@@ -22,6 +22,7 @@ _SCRIPTS = str(Path(__file__).resolve().parent)
 if _SCRIPTS not in sys.path:
     sys.path.insert(0, _SCRIPTS)
 from profile_yaml import load_unit_config, resolve_skill_yaml  # noqa: E402
+from bootstrap import workspace_root  # noqa: E402
 from merge_unit_routes import allowed_unit_ids  # noqa: E402
 import requirement_cards as cards  # noqa: E402
 from server import hld_proto_contract  # noqa: E402
@@ -34,7 +35,7 @@ def repo_root() -> Path:
     for parent in here.parents:
         if (parent / "xc" / "knowledge").is_dir() or (parent / "opencode.json").is_file():
             return parent
-    return here.parents[3]
+    return here.parents[4]
 
 
 def read_text(path: Path) -> str:
@@ -64,7 +65,7 @@ def as_list(value) -> list[str]:
 
 
 def game_id(repo: Path) -> str:
-    change = repo / "xtemp/change.yaml"
+    change = workspace_root() / "xtemp/change.yaml"
     for raw in read_text(change).splitlines():
         if raw.strip().startswith("game_id:"):
             return raw.split(":", 1)[1].split("#", 1)[0].strip().strip("'\"")
@@ -75,11 +76,11 @@ def resolve_module(repo: Path, raw: str | None) -> Path:
     if raw:
         path = Path(raw)
         if not path.is_absolute():
-            path = (repo / path).resolve()
+            path = (workspace_root() / path).resolve()
         if (path / "2-arch").is_dir():
             return path
         return path
-    return repo / "xtemp" / game_id(repo)
+    return workspace_root() / "xtemp" / game_id(repo)
 
 
 def ledger_atoms(spec_dir: Path) -> set[str]:

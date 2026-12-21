@@ -56,7 +56,7 @@ Y 只认详设清单；禁止在写码时重判差量。
 - 生成的 `*.pb.h` / `*.pb.cc` 必须按新 `.proto` 重新生成，禁止沿用旧生成物
 - 交卷前必须跑一致性检查（退出码 0 才算交卷）：
   ```bash
-  py -3 xc/tools/common/tool-common-check-proto-refs.py \
+  py -3 <技能包根>/xc/tools/common/tool-common-check-proto-refs.py \
     --series-dir <series_dir> \
     --extra-proto-dir <frame_dir>/protocol \
     --scan-subdir common_game --scan-subdir <game_subdir>

@@ -29,15 +29,14 @@ import sys
 from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# task/ -> tools/ -> xc/ -> .xflow/ -> repo
+# task/ -> tools/ -> xc/ -> skill package
 REPO_ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-CHANGE_PHASE = os.path.join(REPO_ROOT, "xc", "tools", "change_phase.py")
-CHANGE_YAML = os.path.join(str(workspace_root() / "xtemp"), "change.yaml")
-
 _COMMON = Path(HERE).resolve().parent / "common"
 if str(_COMMON) not in sys.path:
     sys.path.insert(0, str(_COMMON))
 from bootstrap import workspace_root,  read_project_profile  # noqa: E402
+CHANGE_PHASE = os.path.join(REPO_ROOT, "xc", "tools", "change_phase.py")
+CHANGE_YAML = os.path.join(str(workspace_root() / "xtemp"), "change.yaml")
 from bundle_gate_runner import run_bundle_gates  # noqa: E402
 
 
@@ -47,7 +46,7 @@ def resolve_change_yaml(arg: str):
     new_norm = CHANGE_YAML.replace("\\", "/")
     if norm == new_norm:
         return CHANGE_YAML, False
-    if "/.xflow/" not in norm:
+    if "/xtemp/change.yaml" not in norm and "/.xflow/" not in norm:
         print(
             f"⚠️  旧入参已弃用:{arg} — 自 0-init-env 起 change.yaml 主落点是 "
             f"{CHANGE_YAML}(committed)。",

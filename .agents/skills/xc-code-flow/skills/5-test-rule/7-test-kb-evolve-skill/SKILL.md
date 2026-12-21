@@ -37,9 +37,9 @@ user-invocable: false
 | `pending` | 说不清功能项 | **不写盘** |
 
 ```bash
-python3 xc/tools/xc-test/cli.py promote --module <module> --kind CASE=confirm|fix|add
-python3 xc/tools/xc-test/cli.py promote --module <module> --apply
-python3 xc/tools/xc-test/cli.py kb --check
+python3 <技能包根>/xc/tools/xc-test/cli.py promote --module <module> --kind CASE=confirm|fix|add
+python3 <技能包根>/xc/tools/xc-test/cli.py promote --module <module> --apply
+python3 <技能包根>/xc/tools/xc-test/cli.py kb --check
 ```
 
 ## 硬边界（正说）

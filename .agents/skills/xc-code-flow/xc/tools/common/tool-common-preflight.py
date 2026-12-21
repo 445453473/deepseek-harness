@@ -30,7 +30,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
 
 import argparse
 import importlib.util
@@ -111,7 +111,7 @@ def configured_reference(data: dict, root: Path, code_root: Path) -> tuple[Path 
         return None, False
     path = Path(raw.replace("{code_root}", str(code_root)))
     if not path.is_absolute():
-        path = root / path
+        path = resolve_workspace_path(str(path))
     return (path if path.is_dir() else None), True
 
 
@@ -126,7 +126,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     root = repo_root()
-    change_path = root / workspace_root() / "xtemp" / "change.yaml"
+    change_path = workspace_root() / "xtemp" / "change.yaml"
     change = read_yaml(change_path)
     game_info = change.get("game_info") or {}
     module = args.module or str(game_info.get("game_id") or "").strip()
@@ -166,7 +166,7 @@ def main(argv: list[str] | None = None) -> int:
             catalog = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(catalog)
             issues = catalog.stage_errors(root, stage_key)
-        except (ImportError, OSError, SyntaxError, AttributeError) as exc:
+        except Exception as exc:  # noqa: BLE001
             issues = ["闸门目录检查器无法加载：%s" % exc]
         add(checks, "gate-catalog", "fail" if issues else "ok",
             "；".join(issues) if issues else "阶段清单与引用源码存在",
@@ -181,7 +181,7 @@ def main(argv: list[str] | None = None) -> int:
     code_root = None
     if "server" in lanes:
         code_root_raw = str(data.get("code_root") or "").strip()
-        code_root = (root / code_root_raw).resolve() if code_root_raw else None
+        code_root = resolve_workspace_path(code_root_raw) if code_root_raw else None
         if not code_root or not code_root.is_dir():
             add(checks, "code_root", "fail", "code_root 不存在: %s" % code_root_raw, "修 profile.code_root")
             code_root = None
@@ -243,7 +243,7 @@ def main(argv: list[str] | None = None) -> int:
             or data.get("client_code_root")
             or ""
         ).strip()
-        client_root = (root / client_root_raw).resolve() if client_root_raw else None
+        client_root = resolve_workspace_path(client_root_raw) if client_root_raw else None
         if not client_root or not client_root.is_dir():
             add(checks, "client_code_root", "fail",
                 "client_code_root 不存在: %s" % client_root_raw, "修 profile.client_code_root")
@@ -316,7 +316,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.strict and counts["warn"]:
         status = "fail"
 
-    runtime = root / workspace_root() / "xtemp" / module / "runtime" if module else root / workspace_root() / "xtemp" / "runtime"
+    runtime = workspace_root() / "xtemp" / module / "runtime" if module else workspace_root() / "xtemp" / "runtime"
     runtime.mkdir(parents=True, exist_ok=True)
     payload = {"version": 1, "module": module, "stage": args.stage, "lane": lane,
                "status": status, "counts": counts, "checks": checks}

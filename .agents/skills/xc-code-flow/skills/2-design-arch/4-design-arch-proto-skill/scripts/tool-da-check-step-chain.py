@@ -17,6 +17,7 @@ _DA_COMMON_DIR = next((p / "xc" / "tools" / "common" for p in Path(__file__).res
 if _DA_COMMON_DIR and str(_DA_COMMON_DIR) not in sys.path:
     sys.path.insert(0, str(_DA_COMMON_DIR))
 from tool_da_common import read_text, cells, write_report  # noqa: E402
+from bootstrap import workspace_root  # noqa: E402
 from profile_yaml import repo_root as _py_repo_root, project_profile as _py_project_profile  # noqa: E402
 
 
@@ -204,10 +205,11 @@ def main() -> int:
     parser.add_argument("--profile", default="", help="家族 profile 覆盖（排障/契约测试）；默认读 xc_spce_info.json")
     args = parser.parse_args()
     repo = resolve_repo(args.repo_root)
-    arch = Path(args.module_dir) if args.module_dir else repo / "xtemp"
+    data_root = Path(args.repo_root).resolve() if args.repo_root else workspace_root()
+    arch = Path(args.module_dir) if args.module_dir else data_root / "xtemp"
     arch = arch if arch.name == "2-arch" else arch / "2-arch"
     if not arch.is_absolute():
-        arch = (repo / arch).resolve()
+        arch = (data_root / arch).resolve()
     runtime = arch / "runtime"
 
     policy, policy_errors = load_policy(repo, resolve_profile(repo, args.profile))

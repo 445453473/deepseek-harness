@@ -17,7 +17,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import resolve_workspace_path, skill_root, workspace_relative, workspace_root  # noqa: E402
 
 import argparse
 import glob
@@ -38,7 +38,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[4]
 SKILLS = ROOT / "skills" / "2-design-arch"
 FLOW = SKILLS / "design-arch-skill" / "references" / "yaml" / "flow.yaml"
-CHANGE = ROOT / workspace_root() / "xtemp" / "change.yaml"
+CHANGE = workspace_root() / "xtemp" / "change.yaml"
 TIMER = ROOT / "xc" / "tools" / "common" / "tool-common-pipeline-timer.py"
 
 _COMMON = ROOT / "xc" / "tools" / "common"
@@ -102,7 +102,7 @@ def read_yaml(path: Path) -> dict:
 
 def read_module() -> str:
     if not CHANGE.is_file():
-        raise SystemExit("[ERR] 缺少 %s" % CHANGE.relative_to(ROOT))
+        raise SystemExit("[ERR] 缺少 %s" % CHANGE)
     data = read_yaml(CHANGE)
     info = data.get("game_info") if isinstance(data.get("game_info"), dict) else {}
     module = str(info.get("game_id") or "").strip()
@@ -119,14 +119,19 @@ def repo_path(path: str, module: str, series: str, game: str, profile: str = "")
         .replace("<profile>", profile)
     )
     if expanded.startswith("knowledge/"):
-        expanded = ".xflow/xc/" + expanded
+        return str((skill_root() / "xc" / expanded).resolve())
     return expanded
 
 
 def item_outputs(item: dict, module: str, series: str, game: str, profile: str = "") -> list[Path]:
     raw = item["output"]
     names = [raw] if isinstance(raw, str) else list(raw)
-    return [module_dir(module) / repo_path(str(name), module, series, game, profile) for name in names]
+    paths = []
+    for name in names:
+        expanded = repo_path(str(name), module, series, game, profile)
+        path = Path(expanded)
+        paths.append(path if path.is_absolute() else module_dir(module) / expanded)
+    return paths
 
 
 def format_template(template: str, values: dict[str, str]) -> str:
@@ -134,7 +139,7 @@ def format_template(template: str, values: dict[str, str]) -> str:
 
 
 def module_dir(module: str) -> Path:
-    return ROOT / workspace_root() / "xtemp" / module / "2-arch"
+    return workspace_root() / "xtemp" / module / "2-arch"
 
 
 def game_series() -> str:
@@ -155,7 +160,7 @@ def expand_input_paths(raw_inputs, module, series, game, profile, code_root, tem
         if re.search(r"<[^>]+>", value):
             raise ValueError(f"无法展开输入占位符：{value}")
         path = Path(value)
-        value = str(path if path.is_absolute() else ROOT / path)
+        value = str(path if path.is_absolute() else resolve_workspace_path(str(path)))
         if glob.has_magic(value):
             matches = sorted(match for match in glob.glob(value, recursive=True) if Path(match).is_file())
             if not matches:
@@ -163,7 +168,7 @@ def expand_input_paths(raw_inputs, module, series, game, profile, code_root, tem
             result.extend(str(Path(match).resolve()) for match in matches)
         else:
             if not path.is_absolute():
-                path = ROOT / path
+                path = resolve_workspace_path(str(path))
             if not path.is_file():
                 raise ValueError(f"输入文件不存在：{path}")
             client_root = (ROOT / "xc/knowledge/frameworks/client" / profile).resolve()
@@ -199,7 +204,7 @@ def build_tasks(module: str, phase: str, selected_wave: int | None = None) -> li
         raise ValueError("profile 缺 code_root")
     code_root = Path(raw_root)
     if not code_root.is_absolute():
-        code_root = ROOT / code_root
+        code_root = resolve_workspace_path(str(raw_root))
     template_id = str((info.get("project_info") or {}).get("baseline_game_id") or "10001")
     modules = config.get("modules", [])
     tasks: list[LeafTask] = []
@@ -269,6 +274,7 @@ def standalone_opencode_env() -> dict[str, str]:
     env = os.environ.copy()
     for name in OPENCODE_SERVER_ENV:
         env.pop(name, None)
+    env["XC_WORKSPACE"] = str(workspace_root())
     return env
 
 
@@ -377,7 +383,7 @@ def run_cmd_wave(opencode_bin: str, model: str, run_dir: Path, tasks: list[LeafT
             raise RuntimeError("runner=cmd 仅支持 Windows CMD 与 macOS Terminal.app")
         if dry_run:
             pid_path.write_text("dry-run\n", encoding="ascii")
-            print(f"[DRY-RUN] {task.phase}-{task.kind} launcher={launcher_path.relative_to(ROOT)}", flush=True)
+            print(f"[DRY-RUN] {task.phase}-{task.kind} launcher={workspace_relative(launcher_path)}", flush=True)
             continue
         context = flow_log.safe_launch_context(run_dir.parent.parent.parent, "2-arch", "shared", "cmd", f"{task.phase}-{task.kind}")
         contexts[(task.phase, task.kind)] = context
@@ -386,18 +392,18 @@ def run_cmd_wave(opencode_bin: str, model: str, run_dir: Path, tasks: list[LeafT
         if os.name == "nt":
             process = subprocess.Popen(
                 ["cmd.exe", "/c", str(launcher_path)],
-                cwd=ROOT,
+                cwd=workspace_root(),
                 env=env,
                 creationflags=subprocess.CREATE_NEW_CONSOLE | subprocess.CREATE_NEW_PROCESS_GROUP,
             )
         else:
             process = subprocess.Popen(
                 ["open", "-n", "-a", "Terminal", str(launcher_path)],
-                cwd=ROOT,
+                cwd=workspace_root(),
                 env=env,
             )
         pid_path.write_text(f"{process.pid}\n", encoding="ascii")
-        print(f"[START] {task.phase}-{task.kind} launcher={launcher_path.relative_to(ROOT)}", flush=True)
+        print(f"[START] {task.phase}-{task.kind} launcher={workspace_relative(launcher_path)}", flush=True)
         launches.append((task, process, status_path))
         _agent_event(run_dir, task, "start")
 
@@ -454,7 +460,7 @@ def run_wave(
         if dry_run:
             pid_path.write_text("dry-run\n", encoding="ascii")
             log_path.write_text("[DRY-RUN] 未启动 OpenCode CLI\n", encoding="utf-8")
-            print(f"[DRY-RUN] {task.phase}-{task.kind} prompt={prompt_path.relative_to(ROOT)}", flush=True)
+            print(f"[DRY-RUN] {task.phase}-{task.kind} prompt={workspace_relative(prompt_path)}", flush=True)
             continue
         key = (task.phase, task.kind)
         context = flow_log.safe_launch_context(run_dir.parent.parent.parent, "2-arch", "shared", "cli", f"{task.phase}-{task.kind}")
@@ -472,7 +478,7 @@ def run_wave(
                 f"design-arch-{task.phase}-{task.kind}",
                 task.prompt,
             ],
-            cwd=ROOT,
+                cwd=workspace_root(),
             env={**standalone_opencode_env(), **context},
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
@@ -480,7 +486,7 @@ def run_wave(
         )
         captures[key] = flow_log.capture_process(context, process, log_path)
         pid_path.write_text(f"{process.pid}\n", encoding="ascii")
-        print(f"[START] {task.phase}-{task.kind} pid={process.pid} model={model} prompt={prompt_path.relative_to(ROOT)}", flush=True)
+        print(f"[START] {task.phase}-{task.kind} pid={process.pid} model={model} prompt={workspace_relative(prompt_path)}", flush=True)
         processes.append((task, process, log_path))
         _agent_event(run_dir, task, "start")
 
@@ -492,7 +498,7 @@ def run_wave(
             thread.join()
         flow_log.safe_finish_launch(contexts.get(key, {}), "passed" if code == 0 else "failed", int((time.monotonic() - starts[key]) * 1000), f"exit={code}")
         if code:
-            failed.append(f"{task.phase}-{task.kind} exit={code} log={log_path.relative_to(ROOT)}")
+            failed.append(f"{task.phase}-{task.kind} exit={code} log={workspace_relative(log_path)}")
         else:
             print(f"[OK] {task.phase}-{task.kind}", flush=True)
     for task in tasks:
@@ -524,28 +530,28 @@ def validate_wave(module: str, tasks: list[LeafTask]) -> None:
                 outputs = [path for path in outputs if path != module_dir(module) / "protocol" / f"{series}_protocol.proto"]
         for output in outputs:
             if not output.is_file() or not output.read_text(encoding="utf-8").strip():
-                missing.append(f"{task.phase}-{task.kind}: 缺少或为空 {output.relative_to(ROOT)}")
+                missing.append(f"{task.phase}-{task.kind}: 缺少或为空 {workspace_relative(output)}")
                 continue
             content = output.read_text(encoding="utf-8")
             if "{{" in content or "TBD" in content:
-                missing.append(f"{task.phase}-{task.kind}: 产物含模板占位 {output.relative_to(ROOT)}")
+                missing.append(f"{task.phase}-{task.kind}: 产物含模板占位 {workspace_relative(output)}")
             if task.phase == "other" and task.kind == "flow":
                 leftover = "{kGameExStateXxx}" in content or "| `{N}` |" in content
                 has_ex = bool(FLOW_EX_STATE.search(content))
                 has_none = FLOW_NONE in content
                 if leftover:
-                    missing.append(f"{task.phase}-{task.kind}: 仍含模板占位 {output.relative_to(ROOT)}")
+                    missing.append(f"{task.phase}-{task.kind}: 仍含模板占位 {workspace_relative(output)}")
                 elif has_ex and has_none:
-                    missing.append(f"{task.phase}-{task.kind}: 同时有业务宏与「无新增」声明 {output.relative_to(ROOT)}")
+                    missing.append(f"{task.phase}-{task.kind}: 同时有业务宏与「无新增」声明 {workspace_relative(output)}")
                 elif not has_ex and not has_none:
                     missing.append(
-                        f"{task.phase}-{task.kind}: 空表 {output.relative_to(ROOT)}："
+                        f"{task.phase}-{task.kind}: 空表 {workspace_relative(output)}："
                         "须有 kGameExState* 业务行，或写「本玩法无新增流程阶段宏」"
                     )
             if task.phase == "other" and task.kind == "fan":
                 leftover = "{fan_name}" in content or "{kFTXxx}" in content or "{mult}" in content
                 if leftover:
-                    missing.append(f"{task.phase}-{task.kind}: 仍含模板占位 {output.relative_to(ROOT)}")
+                    missing.append(f"{task.phase}-{task.kind}: 仍含模板占位 {workspace_relative(output)}")
     if missing:
         raise RuntimeError("产物闸门失败：\n" + "\n".join(missing))
 
@@ -553,7 +559,7 @@ def validate_wave(module: str, tasks: list[LeafTask]) -> None:
 def run_scaffold() -> None:
     for script in ("tool-da-scaffold-server.py", "tool-da-scaffold-client.py"):
         path = SKILLS / "2-design-arch-scaffold-skill" / "scripts" / script
-        subprocess.run([sys.executable, str(path)], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, str(path)], cwd=workspace_root(), check=True)
 
 
 def proto_runtime_ids() -> tuple[str, str, str, Path]:
@@ -568,7 +574,7 @@ def proto_runtime_ids() -> tuple[str, str, str, Path]:
     code_root = bundle_block(str(info["project_profile"]), "scaffold").get("code_root")
     if not code_root:
         raise RuntimeError("scaffold.code_root 未声明，无法执行 proto compute/sync/validate")
-    return series, game, str(info["project_profile"]), ROOT / code_root
+    return series, game, str(info["project_profile"]), resolve_workspace_path(str(code_root))
 
 
 def run_proto_compute(module: str) -> None:
@@ -587,7 +593,7 @@ def run_proto_compute(module: str) -> None:
             "--game",
             game,
         ],
-        cwd=ROOT,
+                cwd=workspace_root(),
         check=True,
     )
 
@@ -610,7 +616,7 @@ def run_proto_gate(module: str) -> None:
                 "--game",
                 game,
             ],
-            cwd=ROOT,
+                cwd=workspace_root(),
             check=True,
         )
 
@@ -635,7 +641,7 @@ def run_gate(script: str, module: str, extra: list[str] | None = None) -> None:
     cmd = [sys.executable, str(path), "--module-dir", str(module_dir(module))]
     if extra:
         cmd.extend(extra)
-    subprocess.run(cmd, cwd=ROOT, check=True)
+    subprocess.run(cmd, cwd=workspace_root(), check=True)
 
 
 def finish_module_skill(skill: str, module: str, tasks: list[LeafTask], dry_run: bool) -> None:
@@ -788,7 +794,7 @@ def main() -> int:
         json.dumps({"module": module, "pid": os.getpid(), "phase": args.phase}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"[RUN] module={module} orchestration={run_dir.relative_to(ROOT)}", flush=True)
+    print(f"[RUN] module={module} orchestration={workspace_relative(run_dir)}", flush=True)
     try:
         execute_flow(module, opencode_bin, run_dir, args.dry_run, flow, args.phase)
     except BaseException:

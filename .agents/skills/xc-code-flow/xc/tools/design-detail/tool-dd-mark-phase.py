@@ -32,15 +32,14 @@ import sys
 from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# design-detail/ → tools/ → xc/ → .xflow/ → repo
+# design-detail/ → tools/ → xc/ → skill package
 REPO_ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-CHANGE_PHASE = os.path.join(REPO_ROOT, "xc", "tools", "change_phase.py")
-CHANGE_YAML = os.path.join(str(workspace_root() / "xtemp"), "change.yaml")
-
 _COMMON = Path(HERE).resolve().parent / "common"
 if str(_COMMON) not in sys.path:
     sys.path.insert(0, str(_COMMON))
 from bootstrap import workspace_root,  read_project_profile  # noqa: E402
+CHANGE_PHASE = os.path.join(REPO_ROOT, "xc", "tools", "change_phase.py")
+CHANGE_YAML = os.path.join(str(workspace_root() / "xtemp"), "change.yaml")
 from bundle_gate_runner import run_bundle_gates  # noqa: E402
 
 
@@ -50,7 +49,7 @@ def resolve_change_yaml(arg: str):
     new_norm = CHANGE_YAML.replace("\\", "/")
     if norm == new_norm:
         return CHANGE_YAML, False
-    if "/.xflow/" not in norm:
+    if "/xtemp/change.yaml" not in norm and "/.xflow/" not in norm:
         print(
             "⚠️  旧入参已弃用:%s — 主落点是 %s" % (arg, CHANGE_YAML),
             file=sys.stderr,
@@ -121,7 +120,7 @@ def main() -> int:
 
     if explicit_path:
         change_yaml = os.path.abspath(explicit_path)
-        if "/.xflow/" not in change_yaml.replace("\\", "/"):
+        if "/xtemp/change.yaml" not in change_yaml.replace("\\", "/") and "/.xflow/" not in change_yaml.replace("\\", "/"):
             print(
                 "⚠️  --path 旧路径已弃用:%s — 推荐用 %s"
                 % (change_yaml, CHANGE_YAML),

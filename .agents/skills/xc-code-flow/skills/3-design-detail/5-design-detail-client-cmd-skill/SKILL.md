@@ -17,11 +17,11 @@ user-invocable: false
 # design-detail-client-cmd-skill
 ## 0-stage 前置与写后校验（强制）
 
-1. 跑 `py -3 xc/tools/client/tool-client-stage.py verify-done --module-dir xtemp/<module> --strict`；非 0 即停，回 `0-design-detail-client-stage-skill`。
-2. 跑 `py -3 xc/tools/client/tool-client-stage.py verify-filter --module-dir xtemp/<module> --module cmd --strict`；非 0 先回 0-stage `accept` 重新生成。Read `3-design/runtime/stages/by_module/cmd.md`；产物为“本次无新增内容”时写 `> 本次无变更` 并结束本模块；否则按本文件后续执行步骤生成完整模块文档。需要回查时用 `py -3 xc/tools/client/tool-client-stage.py show-atom --module-dir xtemp/<module> --atom <原卡 ID>` 只读对应原子，不读整份 stage。
+1. 跑 `py -3 <技能包根>/xc/tools/client/tool-client-stage.py verify-done --module-dir xtemp/<module> --strict`；非 0 即停，回 `0-design-detail-client-stage-skill`。
+2. 跑 `py -3 <技能包根>/xc/tools/client/tool-client-stage.py verify-filter --module-dir xtemp/<module> --module cmd --strict`；非 0 先回 0-stage `accept` 重新生成。Read `3-design/runtime/stages/by_module/cmd.md`；产物为“本次无新增内容”时写 `> 本次无变更` 并结束本模块；否则按本文件后续执行步骤生成完整模块文档。需要回查时用 `py -3 <技能包根>/xc/tools/client/tool-client-stage.py show-atom --module-dir xtemp/<module> --atom <原卡 ID>` 只读对应原子，不读整份 stage。
 3. 有新增/修改时按 publish 生成完整 5 步链路（覆盖 `M-client-protocol.md` §4 gameCmd 清单的全部 S→C 消息，排除 Relink）；stage 的 `归属=新增` 行只用于区分新增/修改与沿用，不把基座行写成变更。
 4. 为每个业务行分配语义行 ID（`C-{符号}`）；业务表只加 `ID` 列，不写需求覆盖索引/变更索引。
-5. 写完跑 `py -3 xc/tools/client/tool-client-stage.py module-check --module-dir xtemp/<module> --module cmd --strict`；非 0 只补缺口行。
+5. 写完跑 `py -3 <技能包根>/xc/tools/client/tool-client-stage.py module-check --module-dir xtemp/<module> --module cmd --strict`；非 0 只补缺口行。
 
 ## 重写展开（强制）
 
@@ -39,7 +39,7 @@ user-invocable: false
 
 1. 确认参数；硬阻断：`3-design/client/M-client-define.md`、`3-design/client/M-client-game-data.md`、`3-design/client/M-client-protocol.md` 或 `3-design/client/M-client-interaction.md` 不存在则停
 2. 解析配置（唯一机器可读源，不要手抄输入清单）：
-   `py -3 xc/tools/client/tool-client-skill-config.py resolve --skill <本 skill 目录> --module-dir xtemp/<module>`，按输出的 `input_files` / `lookup_paths` / `publish` / `outputs` 派 Agent；`PROBLEM` 非空即停。`lookup_paths` 按题检索，路径必须存在，不整份读，不贴正文。
+   `py -3 <技能包根>/xc/tools/client/tool-client-skill-config.py resolve --skill <本 skill 目录> --module-dir xtemp/<module>`，按输出的 `input_files` / `lookup_paths` / `publish` / `outputs` 派 Agent；`PROBLEM` 非空即停。`lookup_paths` 按题检索，路径必须存在，不整份读，不贴正文。
 3. 读 `<module>/change.yaml`（缺失则 `xtemp/change.yaml`）：`play_mode_id` 存在且不同于 `game_id` 为 overlay。overlay=yes 时 `baseline_code` 取 `project_info.template_client_code`（空或目录不存在则停）。把 `overlay` / `baseline_label` / `game_name` / `baseline_code` / `ResBundle` 注入子 Agent（`ResBundle` 取 `game_info.client_res_id`，客户端资产路径一律 `assets/<ResBundle>`，禁止用 `game_id` 代替），禁止手写玩法名。
 3.1 跑 `tool-client-scope.py evidence --module-dir xtemp/<module> --doc cmd --strict`；`missing/ambiguous` 非空即停。
 4. 派 1 个 Agent：填 `references/agents/cmd-designer.md` 标准模板（注入 `publish` + `publish_msg` 路径、overlay 四字段、evidence / baseline_index），贴收尾硬卡，派发 `Task`（`cmd-designer`）

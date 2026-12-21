@@ -11,11 +11,11 @@
 
 ```bash
 # 1. md 报告（读模板 + meta + artifacts → test_verify_report.md）
-py -3 xc/tools/test-verify/generate_report_md.py \
+py -3 <技能包根>/xc/tools/test-verify/generate_report_md.py \
   --module-dir xtemp/<module>
 
 # 2. HTML 报告（读 meta + artifacts → test_verify_report.html + 浏览器打开）
-py -3 xc/tools/test-verify/generate_report_html.py \
+py -3 <技能包根>/xc/tools/test-verify/generate_report_html.py \
   --module-dir xtemp/<module>
 ```
 

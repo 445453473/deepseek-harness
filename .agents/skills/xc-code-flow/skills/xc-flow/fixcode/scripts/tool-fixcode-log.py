@@ -26,15 +26,15 @@ from pathlib import Path
 def find_repo():
     here = Path(__file__).resolve()
     for parent in here.parents:
-        if (parent / "xc" / "knowledge").is_dir() and (parent / ".opencode").is_dir():
+        if (parent / "xc" / "knowledge").is_dir() and (parent / "skills").is_dir():
             return parent
     raise SystemExit("找不到仓库根")
 
 
 REPO = find_repo()
-LOG_DIR = REPO / workspace_root() / "xtemp" / "logs" / "fixcode"
-REQ_DIFF_DIR = REPO / workspace_root() / "xtemp" / "fixcode" / "req-diff"
-NORM_DIR = REPO / workspace_root() / "xtemp" / "fixcode" / "norm-check"
+LOG_DIR = workspace_root() / "xtemp" / "logs" / "fixcode"
+REQ_DIFF_DIR = workspace_root() / "xtemp" / "fixcode" / "req-diff"
+NORM_DIR = workspace_root() / "xtemp" / "fixcode" / "norm-check"
 
 
 def stamp_path(directory, suffix):

@@ -35,13 +35,13 @@ design-arch-other-module-skill --module <module> [--profile <profile>] [--type <
 2.1 按 `other.yaml` 的 `wave` 分批；同波可并行，上一波全部落盘后再派下一波。每批（含 step 3 的 config）派发前单独运行一条 `wave-start`，记下打印的波次 ID；该批完成后单独运行一条 `wave-end`。身份取本阶段 `runtime/stage_runs/2-arch.start.json` 的 `pipeline_id`、`run_id`，以及当前任务和会话。缺身份报错只记未采集，不阻断本批，不猜 ID。参数写在同一条 `py` 上：
 
 ```bash
-py -3 xc/tools/common/tool-common-flow-log.py wave-start --module-dir xtemp/<module> --pipeline-id <pipeline_id> --stage-run-id <run_id> --task-id <task_id> --session-id <session_id> --stage 2-arch --lane shared --name 概要-<wave>
-py -3 xc/tools/common/tool-common-flow-log.py wave-end --module-dir xtemp/<module> --pipeline-id <pipeline_id> --stage-run-id <run_id> --task-id <task_id> --session-id <session_id> --wave-id <波次ID>
+py -3 <技能包根>/xc/tools/common/tool-common-flow-log.py wave-start --module-dir xtemp/<module> --pipeline-id <pipeline_id> --stage-run-id <run_id> --task-id <task_id> --session-id <session_id> --stage 2-arch --lane shared --name 概要-<wave>
+py -3 <技能包根>/xc/tools/common/tool-common-flow-log.py wave-end --module-dir xtemp/<module> --pipeline-id <pipeline_id> --stage-run-id <run_id> --task-id <task_id> --session-id <session_id> --wave-id <波次ID>
 ```
 3. `type: config` 按 `input_files` 派 config-architect 写 `hld_config.md`，校验：
 
 ```bash
-py -3 skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-config-spec.py \
+py -3 <技能包根>/skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-config-spec.py \
   --module-dir xtemp/<module>/2-arch
 
 ```
@@ -52,10 +52,10 @@ key 优先级：代码已有（`SetXxx`）> 知识库已点名 > 拼音兜底（
 5. 校验各 `output` 存在、非空、无占位；config / fan 须含冻结表；flow 禁空表。再跑闸门（非 0 即本步未完成，只按报告修）：
 
 ```bash
-py -3 skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-fan-freeze.py \
+py -3 <技能包根>/skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-fan-freeze.py \
   --module-dir xtemp/<module>/2-arch
 
-py -3 skills/2-design-arch/3-design-arch-other-module-skill/scripts/tool-da-check-hld-define.py \
+py -3 <技能包根>/skills/2-design-arch/3-design-arch-other-module-skill/scripts/tool-da-check-hld-define.py \
   --module-dir xtemp/<module> --gate
 ```
 
@@ -71,7 +71,7 @@ py -3 skills/2-design-arch/3-design-arch-other-module-skill/scripts/tool-da-chec
 5.1 `flow` 落盘后追加两道闸门（非 0 即本步未完成，回派 flow 子 Agent 只修缺口 1 次，禁止代写）：
 
 ```bash
-py -3 skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-step-chain.py \
+py -3 <技能包根>/skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-step-chain.py \
   --module-dir xtemp/<module>/2-arch
 ```
 

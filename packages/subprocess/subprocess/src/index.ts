@@ -54,6 +54,15 @@ export type {
 export const SENSITIVE_ENV_PATTERN = /KEY|PASSWORD|SECRET|TOKEN/i
 
 /**
+ * Git's indexed command-line configuration. `GIT_CONFIG_KEY_n` matches the
+ * credential heuristic because the name contains `KEY`, but dropping only the
+ * key leaves `GIT_CONFIG_COUNT` and `GIT_CONFIG_VALUE_n` behind. Git then
+ * exits before reading any config file: `missing config key GIT_CONFIG_KEY_n`.
+ * The whole group has to travel together.
+ */
+const GIT_COMMAND_LINE_CONFIG = /^GIT_CONFIG_(?:COUNT|PARAMETERS|KEY_\d+|VALUE_\d+)$/i
+
+/**
  * The ambient parent environment minus credential-shaped names and minus all
  * `DSH_*` names — the canonical base every harness child starts from. `PATH`,
  * `HOME`, locale, and proxy variables survive, so child CLIs run normally;
@@ -73,7 +82,8 @@ export const SENSITIVE_ENV_PATTERN = /KEY|PASSWORD|SECRET|TOKEN/i
 export function scrubbedParentEnv(): Record<string, string> {
   const env: Record<string, string> = {}
   for (const [key, value] of Object.entries(process.env)) {
-    if (value !== undefined && !SENSITIVE_ENV_PATTERN.test(key) && !key.toUpperCase().startsWith(DSH_ENV_PREFIX)) env[key] = value
+    if (value === undefined || key.toUpperCase().startsWith(DSH_ENV_PREFIX)) continue
+    if (GIT_COMMAND_LINE_CONFIG.test(key) || !SENSITIVE_ENV_PATTERN.test(key)) env[key] = value
   }
   // A child Node ignores the inherited proxy variables unless the flag this adds is set, so an MCP
   // stdio server or subagent CLI would connect directly while its parent proxies. The same overlay

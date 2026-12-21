@@ -71,7 +71,7 @@ def _setup_identity(tmp_path, monkeypatch, module="99055", series="demo"):
     monkeypatch.setattr(paths, "ROOT", tmp_path)
     monkeypatch.setattr(paths, "XFLOW", tmp_path / "xc")
     monkeypatch.setattr(paths, "PROFILES", tmp_path / "xc" / "profiles")
-    monkeypatch.setattr(paths, "CHANGE", tmp_path / workspace_root() / "xtemp" / "change.yaml")
+    monkeypatch.setattr(paths, "CHANGE", tmp_path / "xtemp" / "change.yaml")
     monkeypatch.setattr(so_prep, "DOCKER_BUILD", tmp_path / "tool-ci-run-docker-build.py")
     so_prep.DOCKER_BUILD.write_text("# stub\n", encoding="utf-8")
 
@@ -101,7 +101,7 @@ def test_resolve_identity_uses_global_change(tmp_path, monkeypatch):
     monkeypatch.setattr(paths, "ROOT", tmp_path)
     monkeypatch.setattr(paths, "XFLOW", tmp_path / "xc")
     monkeypatch.setattr(paths, "PROFILES", tmp_path / "xc" / "profiles")
-    monkeypatch.setattr(paths, "CHANGE", tmp_path / workspace_root() / "xtemp" / "change.yaml")
+    monkeypatch.setattr(paths, "CHANGE", tmp_path / "xtemp" / "change.yaml")
     paths.CHANGE.parent.mkdir(parents=True)
     (tmp_path / "cr").mkdir()
     artifacts.write_yaml(paths.CHANGE, {
@@ -262,7 +262,7 @@ def test_prepare_rejects_missing_series(tmp_path, monkeypatch):
     monkeypatch.setattr(paths, "ROOT", tmp_path)
     monkeypatch.setattr(paths, "XFLOW", tmp_path / "xc")
     monkeypatch.setattr(paths, "PROFILES", tmp_path / "xc" / "profiles")
-    monkeypatch.setattr(paths, "CHANGE", tmp_path / workspace_root() / "xtemp" / "change.yaml")
+    monkeypatch.setattr(paths, "CHANGE", tmp_path / "xtemp" / "change.yaml")
     monkeypatch.setattr(so_prep, "DOCKER_BUILD", tmp_path / "tool-ci-run-docker-build.py")
     so_prep.DOCKER_BUILD.write_text("# stub\n", encoding="utf-8")
     module = "99055"

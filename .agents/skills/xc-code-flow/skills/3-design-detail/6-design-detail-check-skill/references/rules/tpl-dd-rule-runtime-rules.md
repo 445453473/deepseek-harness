@@ -124,10 +124,10 @@ decisions:
 ## 生成与校验
 
 ```bash
-py -3 skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-seed-runtime-rules.py \
+py -3 <技能包根>/skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-seed-runtime-rules.py \
   --module-dir xtemp/<module>
 
-py -3 skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-runtime-rules.py \
+py -3 <技能包根>/skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-runtime-rules.py \
   --module-dir xtemp/<module>
 ```
 

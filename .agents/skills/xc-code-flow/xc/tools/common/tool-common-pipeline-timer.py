@@ -60,11 +60,11 @@ def repo_root() -> Path:
     for parent in here.parents:
         if (parent / "xc" / "knowledge").is_dir() or (parent / "opencode.json").is_file():
             return parent
-    return here.parents[5]
+    return here.parents[3]
 
 
 def timer_path(module: str) -> Path:
-    return repo_root() / workspace_root() / "xtemp" / module / "runtime" / "pipeline_timer.json"
+    return workspace_root() / "xtemp" / module / "runtime" / "pipeline_timer.json"
 
 
 def load(path: Path, *, prefer_projection: bool = False) -> dict:
@@ -127,7 +127,7 @@ def save(path: Path, data: dict) -> bool:
 
 
 def steps_md_path(module: str) -> Path:
-    return repo_root() / workspace_root() / "xtemp" / module / "runtime" / "step_timings.md"
+    return workspace_root() / "xtemp" / module / "runtime" / "step_timings.md"
 
 
 def _clock(ts: float) -> str:
@@ -193,7 +193,7 @@ def write_steps_md(module: str, data: dict) -> Path:
 
 
 def agents_md_path(module: str) -> Path:
-    return repo_root() / workspace_root() / "xtemp" / module / "runtime" / "agent_timings.md"
+    return workspace_root() / "xtemp" / module / "runtime" / "agent_timings.md"
 
 
 def write_agents_md(module: str, data: dict) -> Path:
@@ -239,7 +239,7 @@ ARCH_GATE_STEP = "5-design-arch-gate-skill"
 
 def arch_gate_block(module: str) -> str:
     """概要收口步骤不能在聚合闸门通过前记结束。未通过时只点名失败项。"""
-    path = repo_root() / workspace_root() / "xtemp" / module / "runtime" / "phase_gate" / "2-arch.json"
+    path = workspace_root() / "xtemp" / module / "runtime" / "phase_gate" / "2-arch.json"
     if not path.is_file():
         return "缺聚合闸门结果。先跑 phase-gate，通过后再结束 5-design-arch-gate-skill"
     try:
@@ -669,7 +669,7 @@ def _log_timer(args: list[str], module: str, rc: int) -> None:
     action = args[0]
     if action not in ("start", "end", "event", "cancel", "pause", "resume", "gate"):
         return
-    module_dir = repo_root() / workspace_root() / "xtemp" / module
+    module_dir = workspace_root() / "xtemp" / module
     stage_number = option("--stage")
     stage_name = {"1": "1-spec", "2": "2-arch", "3": "3-design", "4": "4-code", "5": "5-test-rule", "6": "6-test-verify"}.get(stage_number, "")
     env_dir = os.environ.get("XC_FLOW_MODULE_DIR", "").strip()

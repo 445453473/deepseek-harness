@@ -33,9 +33,10 @@ from pathlib import Path
 
 import yaml
 import flow_log
+from bootstrap import resolve_workspace_path
 
 REPO = next(
-    (p for p in Path(__file__).resolve().parents if (p / ".xflow").is_dir()),
+    (p for p in Path(__file__).resolve().parents if (p / "xc" / "tools" / "common").is_dir()),
     Path(__file__).resolve().parents[3],
 )
 
@@ -85,7 +86,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--report-dir", default="")
     args = ap.parse_args(argv)
 
+    if args.module_dir and not Path(args.module_dir).is_absolute():
+        args.module_dir = str(resolve_workspace_path(args.module_dir))
     manifest_path = Path(args.manifest)
+    if not manifest_path.is_absolute():
+        skill_manifest = REPO / manifest_path
+        manifest_path = skill_manifest if skill_manifest.is_file() else resolve_workspace_path(str(manifest_path))
     log_context = flow_log.environment_context(Path(args.module_dir)) if args.module_dir else {}
     if not manifest_path.is_file():
         print("FAIL 缺清单：%s" % manifest_path, file=sys.stderr)
@@ -147,7 +153,7 @@ def main(argv: list[str] | None = None) -> int:
 
     failed = [n for n, rc in results if rc != 0]
     report_dir = Path(args.report_dir) if args.report_dir else (
-        Path(args.module_dir) / "runtime" if args.module_dir else REPO
+        Path(args.module_dir) / "runtime" if args.module_dir else resolve_workspace_path("xtemp")
     )
     report_dir.mkdir(parents=True, exist_ok=True)
     report = report_dir / ("gate_%s.md" % (args.group or args.check))

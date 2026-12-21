@@ -4,7 +4,7 @@
 flow: 5-test-rule
 skill: test-gamelogic-rule-skill
 command: >-
-  python3 xc/tools/xc-test/cli.py
+  python3 <技能包根>/xc/tools/xc-test/cli.py
   advance --module <module> [--mode advance|rerun_all]
 entry: env
 terminal: kb_evolve

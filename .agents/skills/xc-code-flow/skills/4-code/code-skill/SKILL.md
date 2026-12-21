@@ -21,11 +21,11 @@ user-invocable: false
 ## 反定制前置（强制）
 
 客户端 lane 开跑前执行：
-`py -3 xc/tools/client/tool-client-skill-generic-check.py --module-dir xtemp/<module> --fail-on P0 --out xtemp/<module>/4-code/runtime/skill_generic_check.md --json-out xtemp/<module>/4-code/runtime/skill_generic_check.json`
-非 0 即停（2=配置错误，3=扫描覆盖不完整）。游戏专属 ID / 名称 / 业务符号只能写到 `xc/knowledge/frameworks/client/<profile>/<game_id>/client-delta.md`，禁止写回 `skills/sdd/**/client`。
+`py -3 <技能包根>/xc/tools/client/tool-client-skill-generic-check.py --module-dir xtemp/<module> --fail-on P0 --out xtemp/<module>/4-code/runtime/skill_generic_check.md --json-out xtemp/<module>/4-code/runtime/skill_generic_check.json`
+非 0 即停（2=配置错误，3=扫描覆盖不完整）。游戏专属 ID / 名称 / 业务符号只能写到 `xc/knowledge/frameworks/client/<profile>/<game_id>/client-delta.md`，禁止写回 `skills/3-design-detail/**/client` 与 `skills/4-code/**/client`。
 
 同一位置再跑配置一致性校验：
-`py -3 xc/tools/client/tool-client-skill-config.py check`
+`py -3 <技能包根>/xc/tools/client/tool-client-skill-config.py check`
 非 0 即停：bundle.yaml 与 SKILL.md / flow-client.yaml 不一致（孤儿配置、模板缺失、skill 顺序漂移）时不许开跑；先修配置，不要靠改脚本绕过。
 
 ## 变更集前置（强制）
@@ -40,7 +40,7 @@ client lane 开跑前：
 ## 归属前置（服务端，强制）
 
 server lane 开工先跑
-`py -3 xc/tools/common/tool-common-code-ownership.py --module-dir xtemp/<module> --stage 4-code`。
+`py -3 <技能包根>/xc/tools/common/tool-common-code-ownership.py --module-dir xtemp/<module> --stage 4-code`。
 写码只认 `4-code/runtime/code_ownership.yaml`：`readonly`（系列/框架）禁止改，写 `compile_escalation.md` + `status=upstream_blocked`；`writable` 改已有文件前必须写 `code_auth_allow.yaml`。每个 code implementer 写/改前跑 `tool-ci-check-existing-code.py --check-file <target> --action modify`；非 0 即停。不授权、不询问、不卡住。
 
 ## 调用
@@ -53,17 +53,17 @@ code-skill [--lane auto|server|client|both] [--phase <skill>] [--opencode-bin <p
 
 `opencode` / `cmd`：不带 `--phase` 按 yaml 启动所选端；`--phase` 只用于单 skill 重跑（须在该端 `phases[]` 里）。端内校验通过后写 `lane-{server|client}.done`（内容 `0`）；编排器等全部所选端的 `.done`，无需等用户关终端。`--lane both` 且在 Windows 时，脚本加 `--detach`，启动成功后主会话只执行一次同脚本 `--wait <编排目录>`，不循环读 `result.json`、`.done` 或 PID；这次等待被打断时先结束等待，再 `--stop <编排目录>`。单端不加 `--detach`，这一次调用自己阻塞到结束。可视化终端启动失败即失败停止，**禁止**降级为后台 `opencode run`。重派或续跑已开过可视化终端的某一端时，禁止主会话执行 `opencode run` / `opencode.CMD run`（含 `-s`、`--session`、`--format json`，以及把输出收进当前工具）。只能在该端原来的 CMD 里续跑，或再开一个可视化 CMD；开不出来就停并报告。
 
-`runner: main`：开跑前 `py -3 xc/tools/common/tool-common-pipeline-timer.py start --module <module> --stage 4`；结束（成功/失败）必须 `end --stage 4`，`end` 会打印本阶段耗时 + 全流程总耗时（2→3→4）。每个 phase 前后另跑 `start|end --stage 4 --step <子 skill 名>`，步骤耗时落 `runtime/step_timings.md`。同名步骤已结束再 start 只留最新一次，可在端内 `--scope` 重跑时覆盖同名行；还在计时再 start 保留第一次开始。
+`runner: main`：开跑前 `py -3 <技能包根>/xc/tools/common/tool-common-pipeline-timer.py start --module <module> --stage 4`；结束（成功/失败）必须 `end --stage 4`，`end` 会打印本阶段耗时 + 全流程总耗时（2→3→4）。每个 phase 前后另跑 `start|end --stage 4 --step <子 skill 名>`，步骤耗时落 `runtime/step_timings.md`。同名步骤已结束再 start 只留最新一次，可在端内 `--scope` 重跑时覆盖同名行；还在计时再 start 保留第一次开始。
 
 收尾统一 BOM（PowerShell 5.1 读 .md 不乱码）：
-`py -3 xc/tools/common/tool-common-utf8-bom.py --root xtemp/<module>
-py -3 xc/tools/common/tool-common-check-md-encoding.py --root xtemp/<module>`
+`py -3 <技能包根>/xc/tools/common/tool-common-utf8-bom.py --root xtemp/<module>
+py -3 <技能包根>/xc/tools/common/tool-common-check-md-encoding.py --root xtemp/<module>`
 
 收尾返工报告（必须把结论贴给用户）：
-`py -3 xc/tools/common/tool-common-rework-report.py --module <module> --stage 4`
+`py -3 <技能包根>/xc/tools/common/tool-common-rework-report.py --module <module> --stage 4`
 
 ```bash
-python3 skills/4-code/code-skill/scripts/run_code.py \
+python3 <技能包根>/skills/4-code/code-skill/scripts/run_code.py \
   [--lane server|client|both] \
   [--phase <skill>] \
   [--opencode-bin "$OPENCODE_BIN"] \

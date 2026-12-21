@@ -31,8 +31,8 @@ import common
 from flow_console import Console, ConsoleError
 
 PAGE = Path(common.TEMPLATES_DIR) / "flow-console.html"
-JOBS = Path(common.REPO_ROOT) / workspace_root() / "xtemp" / "flow-console" / "jobs"
-DRIVER = Path(common.REPO_ROOT) / ".opencode" / "xc-flow-driver"
+JOBS = workspace_root() / "xtemp" / "flow-console" / "jobs"
+DRIVER = Path(common.REPO_ROOT) / "xc-flow-driver"
 
 
 def make_console() -> Console:

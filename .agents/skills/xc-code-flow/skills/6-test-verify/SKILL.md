@@ -22,7 +22,7 @@ description: "6-test-verify：按 --lane 做验收验证。闸门：phase 软检
 
 ## 执行
 
-1. 闸门：`py -3 xc/tools/common/tool-common-check-phase.py implemented`（软检查，非 0 仅警告、不阻断、不回退 phase）
+1. 闸门：`py -3 <技能包根>/xc/tools/common/tool-common-check-phase.py implemented`（软检查，非 0 仅警告、不阻断、不回退 phase）
 2. 读取 `skills/6-test-verify/test-verify-skill/SKILL.md` 并执行，透传参数。子技能都在本目录下，按文件路径读取。严格按 skill 步骤调用执行，直到成功
 3. 全部通过后写 phase：写 `phase=verified`
 

@@ -20,7 +20,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
 
 import argparse
 import json
@@ -52,7 +52,7 @@ def repo_root() -> Path:
 
 
 def spec_dir(root: Path) -> Path:
-    change = root / workspace_root() / "xtemp" / "change.yaml"
+    change = workspace_root() / "xtemp" / "change.yaml"
     text = change.read_text(encoding="utf-8-sig") if change.is_file() else ""
     match = re.search(r"(?m)^\s*spec_path:\s*(.+?)\s*$", text)
     if not match:
@@ -60,8 +60,7 @@ def spec_dir(root: Path) -> Path:
     raw = match.group(1).strip().strip("'\"")
     path = Path(raw)
     if not path.is_absolute():
-        cand = root / path
-        path = cand if cand.is_dir() else root / ".xflow" / path
+        path = resolve_workspace_path(raw)
     if not path.is_dir():
         raise SystemExit("FAIL 需求目录不存在：%s" % path)
     return path
@@ -152,7 +151,7 @@ def main(argv: list[str] | None = None) -> int:
     root = repo_root()
     module_dir = Path(args.module_dir)
     if not module_dir.is_absolute():
-        module_dir = root / module_dir
+        module_dir = resolve_workspace_path(str(module_dir))
     payload = check_pool(root, module_dir) if args.action == "check-pool" else repair_pool(module_dir)
     text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
     if args.write:

@@ -38,7 +38,7 @@ design-arch-proto-skill --module <module> [--profile <profile>]
 0. **基础概要即输入**：不再生成槽位/名册。先跑 hint 生成 `runtime/relink_fields_hint.md`，按 hint 当前阶段序与必带字段写 `runtime/relink_fields.yaml`（`base` + `state_stage` + `one_off` 三段）。本步不依赖 `xyid_window.md` / `hld_proto.md`，禁止在本步跑 `check-relink`；hint 若提示无规则来源，按知识卡与 `hld_flow` 补全，禁止把空表当完整依据。Relink 落哪一层、几只，认注入的协议知识卡，不在本步另定。系列未定型时 Relink 在系列 proto，③ 不建 Relink。系列已定型时，玩法层若有增量才恰好一只，不拆 `RelinkOn<阶段>`。父协议由上面的 hint 按系列归属选好，消息名和全部字段在 hint 的「父 Relink 字段」。不得把脚手架 Relink 当父层已有。父层非 Idle Relink 写入 `parent_covers`，每只至少一项 `{stage, message, fields}`，`fields` 照该节全量写入。整只嵌入或逐字段覆盖仍按知识卡。该节为空时，再按系列 common proto；其中没有非 Idle 的 Relink，或该 Relink 号不在 `relink_begin`，改用框架 `lml_protocol.proto`，禁止改读 `game_simple`。整只嵌入另写 `field`（类型就是这只父消息）；逐字段覆盖不写 `field`，父字段名逐个出现在本层消息上。每个流程阶段至少一项。缺父消息、缺阶段、缺字段即停，再进入 step 4.1。
 
 ```bash
-py -3 skills/2-design-arch/1-design-arch-registry-skill/scripts/tool-da-relink-fields-hint.py \
+py -3 <技能包根>/skills/2-design-arch/1-design-arch-registry-skill/scripts/tool-da-relink-fields-hint.py \
   --module-dir xtemp/<module>
 ```
 
@@ -49,14 +49,14 @@ py -3 skills/2-design-arch/1-design-arch-registry-skill/scripts/tool-da-relink-f
 - 禁止读外部仓库 proto；同名消息/字段只增不削，禁止另造平行消息；helper 命名 `*Item`/`*Record`，禁止 `Msg` 前缀且无 MSGID 的 helper；既有 helper 禁止改名。
 1. **开号**（禁止读脚本源码；产出 `runtime/xyid_window.md`，缺此文件不准派写）。全量重跑前先移走 `code_root` 里本玩法上一轮 sync 的旧 proto；否则普通号接着旧号，validate 报 `RELINK_XYID_BAND`：
    ```bash
-   py -3 skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-compute-proto-xyid.py \
+   py -3 <技能包根>/skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-compute-proto-xyid.py \
      --module-dir xtemp/<module>/2-arch \
      --code-root <code_root> \
      --series <logic_series> --game <logic_game>
    ```
 2. **emit 两份窗空壳**（玩法 + 系列 `FIRST`/`LAST`；禁止读脚本源码）：
    ```bash
-py -3 skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-emit-proto-shell.py \
+py -3 <技能包根>/skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-emit-proto-shell.py \
   --module-dir xtemp/<module>/2-arch \
   --series <logic_series> --game <logic_game> --play-only \
   --code-root <code_root>
@@ -66,7 +66,7 @@ py -3 skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-emit-proto-
 4.1 **Relink 对账**（开号与 relink 行落盘后）：
 
 ```bash
-py -3 skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-relink.py \
+py -3 <技能包根>/skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-relink.py \
   --module-dir xtemp/<module>/2-arch --ir-only \
     --parent-proto <父协议>
 ```
@@ -78,20 +78,20 @@ py -3 skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-relin
 > 统一入口：本段闸门用一条命令按清单顺序跑（单查仍可用 `--check <name>`）。跑之前若还没有系列基线，先执行 6.5 的 `--action freeze`。系列已有的 ② 消息留在系列 proto，靠基线放行，不复制进玩法 proto。
 >
 > ```bash
-> py -3 xc/tools/common/tool-common-stage-gate.py \
+> py -3 <技能包根>/xc/tools/common/tool-common-stage-gate.py \
 >   --manifest skills/2-design-arch/4-design-arch-proto-skill/references/yaml/gate.yaml --group proto --module-dir xtemp/<module> --code-root <code_root> --series <logic_series> --game <logic_game>
 > ```
 >
 > relink 项必须带上 `code_root` 与 `series`。检查器按 `code_ownership.yaml` 的 `series_state` 解析父协议：`new` 使用基类，`existing` 优先使用已有系列；与 step 4.1 的 `--parent-proto` 同一只。单条 Relink 没读到父协议不得通过。
 6.1.3 **承载闸门**（变体提交的提交消息与字段必须落在 hld_proto）：
    ```bash
-   py -3 skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-slot-capacity.py \
+   py -3 <技能包根>/skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-slot-capacity.py \
        --module-dir xtemp/<module>/2-arch
    ```
    非 0 ⇒ 本步未完成。只按 `runtime/slot_capacity_check.md` 修 `hld_proto.md` 的变体提交表。
 
 6.1.4 **IR ↔ proto 对账闸门**（②/③ 全量：Relink 双向严格，普通消息 IR ⊆ proto）：   ```bash
-   py -3 skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-ir-proto.py \
+   py -3 <技能包根>/skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-ir-proto.py \
        --module-dir xtemp/<module>/2-arch
    ```
    非 0 ⇒ 本步未完成。只按 `runtime/ir_proto_check.md` 补 proto 或补/收 IR，禁止只改一侧。
@@ -99,7 +99,7 @@ py -3 skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-relin
 6.1.6 **消息来源闸门**（检查 HLD 原卡承接、冻结消息及来源依据）：
 
 ```bash
-py -3 skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-message-source.py \
+py -3 <技能包根>/skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-message-source.py \
     --module-dir xtemp/<module>/2-arch
 ```
 
@@ -108,7 +108,7 @@ py -3 skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-messa
 6.1.5 **① 枚举表闸门**（有 ① 枚举字段必过；缺行 / 缺常量即非 0）：
 
 ```bash
-py -3 skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-proto-enums.py \
+py -3 <技能包根>/skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-proto-enums.py \
     --module-dir xtemp/<module>
 ```
 
@@ -116,7 +116,7 @@ py -3 skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-proto
 
 6.2 **Relink 闸门**（禁止读脚本源码；缺只数 / 顺序 / 必嵌字段 / 漏父消息一律非 0）。单跑也要带父协议，与聚合闸门同一只：
    ```bash
-   py -3 skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-relink.py \
+   py -3 <技能包根>/skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-relink.py \
        --module-dir xtemp/<module>/2-arch \
        --code-root <code_root> --series <logic_series> \
        --parent-proto <父协议>
@@ -124,14 +124,14 @@ py -3 skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-proto
    非 0 ⇒ 本步未完成。只按 `runtime/relink_check.md` 修 Relink 行、`parent_covers` 与 proto。漏一条父消息、漏一个字段、嵌错类型都要改到报错消失，禁止只改报告。
 6.1.2 **焊环步骤闸门**（按家族 `step_chain` 声明的 hub/终点/入口/衔接 + 结构事实）：
    ```bash
-   py -3 skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-step-chain.py \
+   py -3 <技能包根>/skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-step-chain.py \
        --module-dir xtemp/<module>/2-arch
    ```
    非 0 ⇒ 本步未完成。只按 `runtime/step_chain_check.md` 修 `hld_flow.md`。
 
 6.3 **系列共享保留闸门**（合回实际工程前必跑 `--strict`；本仓脚手架跑不带 ref）：
    ```bash
-   py -3 skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-series-shared.py \
+   py -3 <技能包根>/skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-series-shared.py \
        --module-dir xtemp/<module>/2-arch \
        --ref-root <实际工程 src> [--strict]
    ```
@@ -143,13 +143,13 @@ py -3 skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-proto
    - 基线每次从 `code_root` 现存系列 proto 重新冻结到 `xtemp/stable/<series>/<module>/proto_baseline.json`，覆盖上一份。不归档、不读 `stable/series/<series>/proto_baseline.json`。豁免清单仍可归档。旧位置 `2-arch/runtime/proto_baseline.json` 仅在本轮 staging 还没有时兼容读取。
    - 写 proto 之前先冻结（已有基线也覆盖）：
      ```bash
-     py -3 skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-proto-baseline.py \
+     py -3 <技能包根>/skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-proto-baseline.py \
        --module-dir xtemp/<module>/2-arch \
        --code-root <code_root> --series <logic_series> --action freeze
      ```
    - 同步前校验候选 proto 只增不削（含结算 / 配置 / 流水袋字段；改名字按删除计）：
      ```bash
-     py -3 skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-proto-baseline.py \
+     py -3 <技能包根>/skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-proto-baseline.py \
        --module-dir xtemp/<module>/2-arch \
        --code-root <code_root> --series <logic_series> --action check --gate
      ```
@@ -157,7 +157,7 @@ py -3 skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-proto
 
 7. **sync**（禁止读脚本源码）：
    ```bash
-   py -3 skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-sync-proto-to-code-root.py \
+   py -3 <技能包根>/skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-sync-proto-to-code-root.py \
      --module-dir xtemp/<module>/2-arch \
      --code-root <code_root> \
      --series <logic_series> --game <logic_game>
@@ -165,7 +165,7 @@ py -3 skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-proto
    > 已有实现系列不生成/复制 `<series>_protocol.proto`；sync 默认跳过已存在的系列文件。新建系列 / 脚手架确需同步系列文件时加 `--allow-series-overwrite`。
 8. **validate**（非 0 ⇒ 本步未完成）：
    ```bash
-   py -3 skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-validate-proto-artifacts.py \
+   py -3 <技能包根>/skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-validate-proto-artifacts.py \
      --module-dir xtemp/<module>/2-arch \
      --code-root <code_root> \
      --series <logic_series> --game <logic_game>

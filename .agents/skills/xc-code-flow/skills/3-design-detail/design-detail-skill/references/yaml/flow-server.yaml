@@ -9,11 +9,9 @@ phases:
   - skill: 1-design-detail-data-skill
     mode: sequential
     runner: main
-    model: biangfeng-gateway/deepseek-v4.1-flash-official
   - skill: 2-design-detail-core-skill
     mode: sequential
     runner: main
-    model: biangfeng-gateway/deepseek-v4.1-flash-official
   # step 先写：环上每只都出详设并自判 ①/②；logic 的 init 后焊，照 step_strategy 对账。
   - skill: 3-design-detail-step-skill
     mode: sequential
@@ -21,11 +19,9 @@ phases:
   - skill: 4-design-detail-logic-skill
     mode: sequential
     runner: main
-    model: biangfeng-gateway/deepseek-v4.1-flash-official
   - skill: 5-design-detail-ai-skill
     mode: sequential
     runner: main
-    model: biangfeng-gateway/deepseek-v4.1-flash-official
   - skill: 6-design-detail-check-skill
     mode: sequential
     runner: main

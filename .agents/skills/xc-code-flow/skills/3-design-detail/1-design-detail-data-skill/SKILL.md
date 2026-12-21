@@ -46,7 +46,7 @@ design-detail-data-skill --module <module> [--profile <profile>] [--type <类>]
    **每条派 1 个 Agent**：prompt 填 `agents/data-designer.md`，注入本条 `input_files`、已展开的 `lookup_paths`、`3-design/runtime/code_ownership.yaml` 与本 yaml 的 `code_root`；子 Agent 按切片覆盖全部必读 `input_files`，`lookup_paths` 按需定位并读必要上下文；禁止读另一 type 的模板/规则。prompt 末贴本 agent「收尾硬卡」；按 publish 落盘
 5. 本波回来后校验本波各 `output` 存在、非空、无占位；新增行都有原子项 ID 和一句话。子 Agent 打印的 ✅ / `path=` **不算**完成。「已探索 N 次读取」**不算**进度。缺文件或空：只重派该条一次做首写。已有非空正文：禁止删除全文，禁止整份 Write，禁止兜底覆盖；只按报告锚点 StrReplace。禁止主 Agent 自判缺编号 / 缺格子 / 缺符号。必须先跑第 6 步 `--file`；只认该分报告里的 type / 符号。未跑脚本 / 无报告 / 报告正文「无」→ 禁止派补跑。禁止把闸门怎么验反推成待写清单，禁止用对话分析加符号，禁止因「两篇要对齐」绑派其它 type。闸门 `REDISPATCH` / 【补跑】一律只修该分报告缺口。同一缺口最多 5 波，到顶仍不齐则停手并报告剩余缺口，禁止再派，禁止兜底重写。未失败禁止代写
 6. 对本波已落盘 `output` 分别验（禁止扫其它 type；禁止读脚本源码）：
-   `py -3 skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-blueprint.py --module-dir xtemp/<module> --file <该条 output 绝对路径>`
+   `py -3 <技能包根>/skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-blueprint.py --module-dir xtemp/<module> --file <该条 output 绝对路径>`
    非 0 → Read 该分报告，只按报告 `- 缺` / `- 须补符号` / `- 原文` 重派只修该条，再验一次。补跑必须带 6-design-detail-check-skill【补跑】段，禁止套首写「knowledge 必读且全读」，禁止贴补法 / hint。禁止用第 5 步自判清单。同一缺口最多 5 波；到顶仍不齐则停手并报告，禁止兜底重写全文。本波仍红 → 停手，禁止派下一波
    退出码 0 = 该条结构完成。禁止在编号 skill 并进未点名（留给第五步整包收口）
 7. 本波第 6 步过了才派下一波，重复第 4～6 步

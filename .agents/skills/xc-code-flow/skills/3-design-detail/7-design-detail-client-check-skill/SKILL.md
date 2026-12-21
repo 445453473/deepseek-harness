@@ -26,7 +26,7 @@ user-invocable: false
 ## 调用
 
 ```text
-py -3 xc/tools/client/tool-client-verify.py \
+py -3 <技能包根>/xc/tools/client/tool-client-verify.py \
     --module-dir xtemp/<module> --stage design
 ```
 
@@ -38,7 +38,7 @@ py -3 xc/tools/client/tool-client-verify.py \
 - 排障可以单跑底层脚本（退出码/报告口径完全一致）：
 
 ```text
-py -3 skills/3-design-detail/7-design-detail-client-check-skill/scripts/tool-client-check.py \
+py -3 <技能包根>/skills/3-design-detail/7-design-detail-client-check-skill/scripts/tool-client-check.py \
     --module-dir xtemp/<module>
 ```
 
@@ -87,7 +87,7 @@ py -3 skills/3-design-detail/7-design-detail-client-check-skill/scripts/tool-cli
    | client-cmd | `5-design-detail-client-cmd-skill` |
    | client-interaction | `6-design-detail-client-interaction-skill` |
    | client-scope | 回 stage 原子链路补对应原子的 `归属=新增` 行与 `行为/本次改动`（按缺口原子定位） |
-   | client-skill | 停手，先修 `skills/sdd/{3-design,4-code}/client` 里的游戏定制，移入 `xc/knowledge/frameworks/client/<profile>/<baseline_game_id>/client-delta.md` |
+   | client-skill | 停手，先修 `skills/3-design-detail` 与 `skills/4-code` 客户端技能里的游戏定制，移入 `xc/knowledge/frameworks/client/<profile>/<baseline_game_id>/client-delta.md` |
    | client-change-set | 回 stage 原子链路补对应原子的 `归属=新增` 行与 `行为/本次改动`；不改 7-check 脚本 |
    | client-stage | 回 `0-design-detail-client-stage-skill`；只补缺失 stage 文件、FP/AT、原子需求/实现方式/链路或 `.stage-done`，不改 1-spec |
    | client-compile | 停手，先修 `compile.config.json` / `assets/<client_res_id>.meta` / `tsconfig.json` / `dts/protobuf-global.d.ts` / splash 配置；不改详设正文 |
@@ -114,7 +114,7 @@ py -3 skills/3-design-detail/7-design-detail-client-check-skill/scripts/tool-cli
    {该 type 在报告里的缺口原文}
    ```
 
-4. 复跑前记账：`py -3 xc/tools/common/tool-common-rework-event.py --module <module> --stage 3 --kind gate --name <缺口 type> --owner <type 与根因> --run-id <runtime/stage_runs/3-design.client.start.json 的 run_id> --status fail --detail <轮次与依据>`。命令失败即停，不复跑。然后**必须复跑第 1 步**验收（runner 会自动累计轮次）。退出码 0 → 完成。
+4. 复跑前记账：`py -3 <技能包根>/xc/tools/common/tool-common-rework-event.py --module <module> --stage 3 --kind gate --name <缺口 type> --owner <type 与根因> --run-id <runtime/stage_runs/3-design.client.start.json 的 run_id> --status fail --detail <轮次与依据>`。命令失败即停，不复跑。然后**必须复跑第 1 步**验收（runner 会自动累计轮次）。退出码 0 → 完成。
 5. `ROUND_LIMIT`：把仍缺的 type / 文件 / 行号打出来，停手并失败，不进 4-code；禁止 `--reset` 刷轮次。
 
 ## 禁止

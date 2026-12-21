@@ -27,6 +27,10 @@ from pathlib import Path
 HERE = Path(__file__).parent
 SKILL_ROOT = HERE.parent
 STAGES_YAML = SKILL_ROOT / "references" / "yaml" / "stages.yaml"
+_COMMON = next(p / "xc" / "tools" / "common" for p in Path(__file__).resolve().parents if (p / "xc" / "tools" / "common").is_dir())
+if str(_COMMON) not in sys.path:
+    sys.path.insert(0, str(_COMMON))
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
 
 
 def _find_repo_root() -> Path:
@@ -41,15 +45,15 @@ def _find_repo_root() -> Path:
             if (p / "xc").is_dir():
                 found.append(p)
     if not found:
-        raise SystemExit("[ERR] cannot find repo root containing .xflow/xc")
+        raise SystemExit("[ERR] cannot find skill package root containing xc/")
     for p in found:
-        if (p / ".opencode" / "skills" / "delete" / "clean-artifact-skill").exists():
+        if (p / "skills" / "clean-stage" / "clean-artifact-skill").exists():
             return p
     return found[0]
 
 
 REPO_ROOT = _find_repo_root()
-XTEMP = REPO_ROOT / workspace_root() / "xtemp"
+XTEMP = workspace_root() / "xtemp"
 CHANGE_YAML = XTEMP / "change.yaml"
 CHANGE_PHASE = REPO_ROOT / "xc" / "tools" / "common" / "tool-common-change-phase.py"
 
@@ -87,7 +91,7 @@ def default_module(change_yaml: Path = CHANGE_YAML) -> str | None:
 
 def _resolve_repo_path(p: str | Path) -> Path:
     path = Path(p)
-    return path if path.is_absolute() else (REPO_ROOT / path).resolve()
+    return path if path.is_absolute() else resolve_workspace_path(str(path))
 
 
 def resolve_stage(cfg: dict, raw: str) -> dict:
@@ -245,7 +249,7 @@ def profile_archive_root() -> str:
     if env:
         return env
     try:
-        spce = json.loads((REPO_ROOT / workspace_root() / "doc" / "xc_spce_info.json").read_text(encoding="utf-8"))
+        spce = json.loads((workspace_root() / "doc" / "xc_spce_info.json").read_text(encoding="utf-8"))
         profile = str(spce.get("project_profile") or "").strip()
         if not profile:
             return ""
@@ -261,11 +265,11 @@ def resolve_archive_root(cfg: dict, override: str = "") -> Path:
         raise ValueError("archive.root 未配置；设置 XFLOW_ARCHIVE_ROOT 或传 --archive-root，禁止备份到当前目录")
     path = Path(raw)
     if not path.is_absolute():
-        path = REPO_ROOT / path
+        path = resolve_workspace_path(raw)
     root = path.resolve()
-    repo = REPO_ROOT.resolve()
-    if _is_relative_to(root, repo):
-        raise ValueError("禁止备份到当前仓库内: %s" % root)
+    for banned in (REPO_ROOT.resolve(), workspace_root().resolve()):
+        if _is_relative_to(root, banned):
+            raise ValueError("禁止备份到当前仓库内: %s" % root)
     return root
 
 
@@ -466,7 +470,7 @@ def _read_change_field(pattern: re.Pattern[str], json_key: str) -> str:
     m = pattern.search(text)
     if m:
         return m.group(1)
-    info = REPO_ROOT / workspace_root() / "doc" / "xc_spce_info.json"
+    info = workspace_root() / "doc" / "xc_spce_info.json"
     if info.is_file():
         common = REPO_ROOT / "xc" / "tools" / "common"
         if str(common) not in sys.path:
@@ -974,7 +978,7 @@ def _default_active_games(profile: str | None) -> Path | None:
     if not rel:
         return None
     p = Path(str(rel))
-    return p if p.is_absolute() else (REPO_ROOT / p).resolve()
+    return p if p.is_absolute() else resolve_workspace_path(str(p))
 
 
 def clean_all(module_dir: Path, cfg: dict, args, keep_global: set[str]) -> int:

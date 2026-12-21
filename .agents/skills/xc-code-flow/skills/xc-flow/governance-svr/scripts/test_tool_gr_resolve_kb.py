@@ -59,7 +59,7 @@ class ResolveTests(unittest.TestCase):
     def test_other_profile_not_hand_passed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            info = root / workspace_root() / "doc" / "xc_spce_info.json"
+            info = root / "doc" / "xc_spce_info.json"
             info.parent.mkdir(parents=True)
             info.write_text(
                 json.dumps(
@@ -96,7 +96,7 @@ class ResolveTests(unittest.TestCase):
     def test_expand_other_profile(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            info = root / workspace_root() / "doc" / "xc_spce_info.json"
+            info = root / "doc" / "xc_spce_info.json"
             info.parent.mkdir(parents=True)
             info.write_text(
                 json.dumps(

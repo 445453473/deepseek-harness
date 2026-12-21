@@ -136,11 +136,8 @@ def _game_dir(code_root: Path, series: str, game: str) -> Path:
 def load_dd_check():
     path = (
         _repo_root()
-        / ".opencode"
         / "skills"
-        / "sdd"
-        / "3-design"
-        / "server"
+        / "3-design-detail"
         / "6-design-detail-check-skill"
         / "scripts"
         / "tool-dd-check-blueprint.py"

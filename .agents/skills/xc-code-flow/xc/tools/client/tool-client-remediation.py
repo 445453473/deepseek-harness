@@ -145,7 +145,7 @@ def collect(module: Path) -> dict:
     res = str(ident.get("client_res_id") or "")
     client_root = Path(str(ident.get("client_code_root") or ""))
     if not client_root.is_absolute():
-        client_root = REPO_ROOT / client_root
+        client_root = Path(ident.get("client_code_root") or client_root)
     change_set = _load_yaml(rt3 / "client_change_set.yaml")
     index = change_index(change_set)
     files: dict[str, list[dict]] = defaultdict(list)
@@ -255,19 +255,19 @@ def main(argv=None) -> int:
 
     module = Path(args.module_dir)
     if not module.is_absolute():
-        module = REPO_ROOT / module
+        module = L.module_dir(str(module))
     if not module.is_dir():
         print("[ERROR] 模块目录不存在: %s" % module)
         return 2
     result = collect(module)
     out = Path(args.out) if args.out else module / "4-code/runtime/client_remediation.md"
     if not out.is_absolute():
-        out = REPO_ROOT / out
+        out = module / out if not Path(out).is_absolute() else out
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(render(result, args.top), encoding="utf-8")
     json_out = Path(args.json_out) if args.json_out else module / "4-code/runtime/client_remediation.json"
     if not json_out.is_absolute():
-        json_out = REPO_ROOT / json_out
+        json_out = module / json_out if not Path(json_out).is_absolute() else json_out
     json_out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("READ %s" % out)
     print("  %d 项 / %d 个文件" % (sum(result["totals"].values()), len(result["files"])))

@@ -17,7 +17,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
 
 import argparse
 import shutil
@@ -101,7 +101,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     repo = Path(__file__).resolve().parents[4]
-    change = read_change(repo / workspace_root() / "xtemp" / "change.yaml")
+    change = read_change(workspace_root() / "xtemp" / "change.yaml")
     info = change.get("game_info") or {}
     project = change.get("project_info") or {}
     series = args.series or str(info.get("logic_series") or "")
@@ -116,7 +116,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     code_root = Path(raw_root)
     if not code_root.is_absolute():
-        code_root = repo / code_root
+        code_root = resolve_workspace_path(str(code_root))
     if not series or not game or not code_root.is_dir():
         print("FAIL 缺 series / game / code_root")
         return 2

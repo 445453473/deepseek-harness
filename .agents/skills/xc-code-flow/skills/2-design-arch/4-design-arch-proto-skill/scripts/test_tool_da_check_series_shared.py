@@ -34,8 +34,8 @@ def load_mod():
 
 
 def build(tmp_path: Path) -> Path:
-    (tmp_path / workspace_root() / "xtemp").mkdir(parents=True, exist_ok=True)
-    (tmp_path / workspace_root() / "xtemp" / "change.yaml").write_text(
+    (tmp_path / "xtemp").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "xtemp" / "change.yaml").write_text(
         'project_info:\n  game_info:\n    logic_series: "hzmj"\n    logic_game: "xiaoshanmj"\n',
         encoding="utf-8",
     )

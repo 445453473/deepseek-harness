@@ -13,13 +13,15 @@ class FlowPhaseTest(unittest.TestCase):
     def test_missing_model_is_empty(self):
         self.assertEqual(flow_phase.phase_model({"skill": "a", "mode": "sequential", "runner": "main"}), "")
 
-    def test_unknown_model_stops(self):
-        with self.assertRaises(flow_phase.PhaseError) as caught:
-            flow_phase.require_known_model("no/such", "opencode", "demo", known={"biangfeng-gateway/deepseek-v4.1-flash-official"})
-        self.assertIn("demo 的 model 不存在：no/such", str(caught.exception))
-
-    def test_known_model_passes(self):
-        flow_phase.require_known_model("biangfeng-gateway/deepseek-v4.1-flash-official", "opencode", "demo", known={"biangfeng-gateway/deepseek-v4.1-flash-official"})
+    def test_check_does_not_call_opencode(self):
+        flow_phase.check_flow({
+            "phases": [{
+                "skill": "a",
+                "mode": "sequential",
+                "runner": "main",
+                "model": "biangfeng-gateway/deepseek-v4.1-flash-official",
+            }],
+        })
 
     def test_bad_mode_stops(self):
         with self.assertRaises(flow_phase.PhaseError):

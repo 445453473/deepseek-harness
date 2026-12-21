@@ -24,7 +24,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import skill_root, workspace_root  # noqa: E402
 
 import argparse
 import io
@@ -75,16 +75,14 @@ def load(path):
         return {"__error__": str(exc)}
 
 
-PROFILE_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), *([".."] * 7)))
+PROFILE_ROOT = str(skill_root())
 
 
 def sec_path(rel):
     """知识库相对路径：base/... 拼到 xc/knowledge/frameworks/server/<profile>/ 下。"""
     rel = rel.replace("\\", "/")
-    if rel.startswith(".xflow/"):
-        return rel
     if rel.startswith("knowledge/"):
-        return ".xflow/xc/" + rel
+        return "xc/" + rel
     return "xc/knowledge/frameworks/server/" + PROFILE + "/" + rel
 
 

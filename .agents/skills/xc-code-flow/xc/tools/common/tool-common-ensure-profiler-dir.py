@@ -63,12 +63,13 @@ def repo_root() -> Path:
 
 
 def main() -> int:
-    base = repo_root() / workspace_root() / "xtemp" / "profiler-usage-result"
+    workspace = workspace_root()
+    base = workspace / "xtemp" / "profiler-usage-result"
     reports = base / "reports"
     base.mkdir(parents=True, exist_ok=True)
     reports.mkdir(parents=True, exist_ok=True)
-    print(f"[ensure] {base.relative_to(repo_root()).as_posix()}")
-    print(f"[ensure] {reports.relative_to(repo_root()).as_posix()}")
+    print(f"[ensure] {base.relative_to(workspace).as_posix()}")
+    print(f"[ensure] {reports.relative_to(workspace).as_posix()}")
     return 0
 
 

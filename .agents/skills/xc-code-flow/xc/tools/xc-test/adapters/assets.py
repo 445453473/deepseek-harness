@@ -88,13 +88,7 @@ def resolve_so(
     if explicit:
         path = Path(explicit)
         if not path.is_absolute():
-            candidate = paths.ROOT / path
-            if not candidate.exists():
-                text = path.as_posix()
-                if text.startswith("xtemp/"):
-                    alt = paths.ROOT / "xc" / text
-                    if alt.exists():
-                        candidate = alt
+            candidate = paths.resolve_data(path)
             path = candidate
         if path.is_dir():
             raise AssetError("--so 须为文件（不再支持目录内挑 SO）: %s" % path)

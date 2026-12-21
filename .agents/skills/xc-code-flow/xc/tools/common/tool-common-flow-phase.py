@@ -1,10 +1,8 @@
 # -*- coding: utf-8 -*-
-"""检查 flow.yaml 的 phase：字段齐全；写了 model 时，id 必须在 opencode models 里。"""
+"""检查 flow.yaml 的 phase 字段。不调用 OpenCode，不读取技能包和工作区以外的目录。"""
 from __future__ import annotations
 
 import argparse
-import shutil
-import subprocess
 import sys
 from pathlib import Path
 
@@ -74,39 +72,12 @@ def parse_phase(phase: dict) -> tuple[list[str], str, str, str]:
     return phase_skills(phase), phase_mode(phase), phase_runner(phase), phase_model(phase)
 
 
-def list_models(opencode_bin: str) -> set[str]:
-    binary = shutil.which(opencode_bin) or (opencode_bin if Path(opencode_bin).is_file() else "")
-    if not binary:
-        raise PhaseError(f"找不到 OpenCode CLI：{opencode_bin}")
-    completed = subprocess.run([binary, "models"], check=False, capture_output=True, text=True)
-    if completed.returncode != 0:
-        detail = (completed.stderr or completed.stdout or "").strip()
-        raise PhaseError(f"无法读取模型列表：{detail or completed.returncode}")
-    return {line.strip() for line in completed.stdout.splitlines() if line.strip()}
-
-
-def require_known_model(model: str, opencode_bin: str, label: str, known: set[str] | None = None) -> None:
-    if not model:
-        return
-    ids = list_models(opencode_bin) if known is None else known
-    if model not in ids:
-        raise PhaseError(f"{label} 的 model 不存在：{model}")
-
-
-def check_flow(flow: dict, opencode_bin: str) -> None:
+def check_flow(flow: dict) -> None:
     phases = flow.get("phases") if isinstance(flow, dict) else None
     if not isinstance(phases, list) or not phases:
         raise PhaseError("flow 缺少 phases")
-    needed: list[tuple[str, str]] = []
     for phase in phases:
-        skills, _mode, _runner, model = parse_phase(phase)
-        if model:
-            needed.append((",".join(skills), model))
-    if not needed:
-        return
-    known = list_models(opencode_bin)
-    for label, model in needed:
-        require_known_model(model, opencode_bin, label, known)
+        parse_phase(phase)
 
 
 def model_args(model: str) -> list[str]:
@@ -117,12 +88,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="检查一份 flow yaml 的 phase")
     parser.add_argument("command", choices=("check",))
     parser.add_argument("--flow", required=True)
-    parser.add_argument("--opencode-bin", default="opencode")
     args = parser.parse_args(argv)
     path = Path(args.flow)
     try:
         flow = yaml.safe_load(path.read_text(encoding="utf-8"))
-        check_flow(flow, args.opencode_bin)
+        check_flow(flow)
     except (OSError, yaml.YAMLError, PhaseError) as exc:
         print(f"[ERR] {exc}", file=sys.stderr)
         return 1

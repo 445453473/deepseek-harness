@@ -19,6 +19,11 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
+import sys as _xc_sys
+_COMMON_BOOT = ROOT / "xc" / "tools" / "common"
+if str(_COMMON_BOOT) not in _xc_sys.path:
+    _xc_sys.path.insert(0, str(_COMMON_BOOT))
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
 COMPILE_SERVER = ROOT / "xc" / "tools" / "test-verify" / "compile_server.py"
 ERROR_RE = re.compile(r"(?m)^(.+?:\d+:\d+):\s*(?:error|fatal error):\s*(.+)$")
 
@@ -104,7 +109,7 @@ def main(argv: list[str] | None = None) -> int:
     data = profile_data(ROOT, project_profile(ROOT))
     code_root_raw = str(data.get("code_root") or "").strip()
     if code_root_raw:
-        cleaned = clean_stale_build((ROOT / code_root_raw).resolve())
+        cleaned = clean_stale_build(resolve_workspace_path(code_root_raw))
         if cleaned:
             print("[clean] stale build cache: %s" % ", ".join(cleaned))
 
@@ -113,11 +118,11 @@ def main(argv: list[str] | None = None) -> int:
         cmd.extend(["--game-id", args.game_id])
     if code_root_raw:
         # 与 so-prep / 6-test-verify 同一源码根（xcodeDev），不再隐式编基线
-        cmd.extend(["--server-code-root", str((ROOT / code_root_raw).resolve())])
+        cmd.extend(["--server-code-root", str(resolve_workspace_path(code_root_raw))])
         cmd.extend(["--context-stage", stage, "--export-so"])
     if args.up:
         cmd.append("--up")
-    proc = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True, errors="replace")
+    proc = subprocess.run(cmd, cwd=str(workspace_root()), capture_output=True, text=True, errors="replace")
     log = (proc.stdout or "") + "\n" + (proc.stderr or "")
     first, code = first_error(log)
     rounds = runtime / "build_rounds"

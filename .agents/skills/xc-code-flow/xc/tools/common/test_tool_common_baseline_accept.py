@@ -41,11 +41,11 @@ class TestBaselineAccept(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
-        self.module = self.root / workspace_root() / "xtemp" / "m"
+        self.module = self.root / "xtemp" / "m"
         self.module.mkdir(parents=True)
         (self.module / "change.yaml").write_text(
             "game_info:\n  logic_series: s\n", encoding="utf-8")
-        stable = self.root / workspace_root() / "xtemp" / "stable" / "s" / "m"
+        stable = self.root / "xtemp" / "stable" / "s" / "m"
         stable.mkdir(parents=True)
         (stable / "baseline_manifest.yaml").write_text(yaml.safe_dump({
             "version": 1, "scopes": {"framework": "src/f"}, "capabilities": [{"id": "class:A"}],
@@ -65,7 +65,7 @@ class TestBaselineAccept(unittest.TestCase):
     def test_clean_verified(self):
         with patch.object(ba, "git_state", return_value=("abc", True)):
             self.assertEqual(self.run_tool(), 0)
-        ref = yaml.safe_load((self.root / workspace_root() / "xtemp" / "stable" / "s" / "m" /
+        ref = yaml.safe_load((self.root / "xtemp" / "stable" / "s" / "m" /
                               "baseline_ref.yaml").read_text(encoding="utf-8"))
         self.assertEqual(ref["identity_status"], "verified")
         self.assertEqual(ref["accepted_version"]["reviewer"], "tester")
@@ -77,7 +77,7 @@ class TestBaselineAccept(unittest.TestCase):
     def test_dirty_allowed_unverified(self):
         with patch.object(ba, "git_state", return_value=("abc", False)):
             self.assertEqual(self.run_tool("--allow-dirty"), 0)
-        ref = yaml.safe_load((self.root / workspace_root() / "xtemp" / "stable" / "s" / "m" /
+        ref = yaml.safe_load((self.root / "xtemp" / "stable" / "s" / "m" /
                               "baseline_ref.yaml").read_text(encoding="utf-8"))
         self.assertEqual(ref["identity_status"], "unverified")
 
@@ -89,13 +89,13 @@ class TestBaselineAccept(unittest.TestCase):
         }, allow_unicode=True), encoding="utf-8")
         with patch.object(ba, "git_state", return_value=("abc", True)):
             self.assertEqual(self.run_tool(), 0)
-        ref = yaml.safe_load((self.root / workspace_root() / "xtemp" / "stable" / "s" / "m" /
+        ref = yaml.safe_load((self.root / "xtemp" / "stable" / "s" / "m" /
                               "baseline_ref.yaml").read_text(encoding="utf-8"))
         self.assertEqual(ref["source_manifest"],
                          "xtemp/m/2-arch/runtime/baseline_manifest.yaml")
 
     def test_manifest_falls_back_to_1spec_runtime(self):
-        stable = self.root / workspace_root() / "xtemp" / "stable" / "s" / "m"
+        stable = self.root / "xtemp" / "stable" / "s" / "m"
         (stable / "baseline_manifest.yaml").unlink()
         fallback = self.module / "1-spec" / "runtime"
         fallback.mkdir(parents=True)

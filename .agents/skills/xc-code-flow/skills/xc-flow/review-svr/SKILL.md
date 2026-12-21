@@ -55,7 +55,7 @@ review-svr fix --lane arch|design|code [--module <module>]
 - 口径：[`references/compare-rules.md`](references/compare-rules.md)。
 
 ```text
-py -3 skills/xc-flow/review-svr/scripts/tool-ac-svr-compare-artifacts.py --module <module>
+py -3 <技能包根>/skills/xc-flow/review-svr/scripts/tool-ac-svr-compare-artifacts.py --module <module>
 ```
 
 完成后给出备份路径。禁止把备份当生成 input / 冻结源。

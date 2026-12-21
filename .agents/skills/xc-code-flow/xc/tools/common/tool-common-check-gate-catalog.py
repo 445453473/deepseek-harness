@@ -17,7 +17,7 @@ def repo_root() -> Path:
     for parent in here.parents:
         if (parent / "xc" / "knowledge").is_dir():
             return parent
-    return here.parents[5]
+    return here.parents[3]
 
 
 def read_yaml(path: Path):
@@ -38,11 +38,31 @@ def flatten_cmd(value) -> list[str]:
     return str(value or "").split()
 
 
+STAGE_SKILL_DIR = {
+    "1-spec": "1-spec-clarify",
+    "2-arch": "2-design-arch",
+    "3-design": "3-design-detail",
+    "4-code": "4-code",
+    "5-test-rule": "5-test-rule",
+    "6-test-verify": "6-test-verify",
+}
+STAGE_COMMAND = {
+    "1-spec": "1-spec-clarify.md",
+    "2-arch": "2-design-arch.md",
+    "3-design": "3-design-detail.md",
+    "4-code": "4-code.md",
+    "5-test-rule": "5-test-rule.md",
+    "6-test-verify": "6-test-verify.md",
+}
+
+
 def script_ok(root: Path, raw: str) -> bool:
     raw = raw.strip().strip("'\"")
     if not (raw.endswith(".py") or raw.endswith(".js")):
         return True
-    if not (raw.startswith(".opencode/") or raw.startswith(".xflow/") or raw.startswith("/")):
+    if raw.startswith("/") or Path(raw).is_absolute():
+        return Path(raw).is_file()
+    if not raw.startswith(("xc/", "skills/", "commands/", ".opencode/", ".xflow/")):
         return True
     return resolve(root, raw).is_file()
 
@@ -131,9 +151,10 @@ def stage_errors(root: Path, stage: str) -> list[str]:
     if not path.is_file():
         return ["缺 phase gate：%s" % path]
     check_phase_gate(root, path, {}, errors)
-    refs = re.compile(r"(?:\.opencode|\xc/tools)/[^\s`\"'()\[\]，。；、]+\.py")
-    skills = root / ".opencode" / "skills" / "sdd" / stage
-    commands = root / ".opencode" / "commands" / (stage + ".md")
+    refs = re.compile(r"(?:skills|commands|xc/tools)/[^\s`\"'()\[\]，。；、]+\.py")
+    skill_name = STAGE_SKILL_DIR.get(stage, stage)
+    skills = root / "skills" / skill_name
+    commands = root / "commands" / STAGE_COMMAND.get(stage, stage + ".md")
     docs = list(skills.rglob("SKILL.md")) if skills.is_dir() else []
     if commands.is_file():
         docs.append(commands)
@@ -166,7 +187,7 @@ def main(argv: list[str] | None = None) -> int:
             phase_paths = []
         manifest_paths = []
     else:
-        manifest_paths = sorted((root / ".opencode" / "skills" / "sdd").rglob("references/yaml/gate.yaml"))
+        manifest_paths = sorted((root / "skills").rglob("references/yaml/gate.yaml"))
         for mp in manifest_paths:
             manifests[mp] = check_manifest(root, mp, errors)
         phase_paths = sorted(phase_dir.glob("*.yaml"))
@@ -174,7 +195,15 @@ def main(argv: list[str] | None = None) -> int:
     for pp in phase_paths:
         check_phase_gate(root, pp, manifests, errors)
 
-    report = resolve(root, args.report)
+    report_path = Path(args.report)
+    if report_path.is_absolute():
+        report = report_path
+    else:
+        common = Path(__file__).resolve().parent
+        if str(common) not in sys.path:
+            sys.path.insert(0, str(common))
+        from bootstrap import workspace_root
+        report = workspace_root() / report_path
     report.parent.mkdir(parents=True, exist_ok=True)
     lines = ["# 闸门目录校验", "", "结果：%s" % ("通过" if not errors else "失败"), "",
              "- stage: %s" % (args.stage or "all"), "- manifests: %d" % len(manifests), "- phase_gates: %d" % len(phase_paths), ""]

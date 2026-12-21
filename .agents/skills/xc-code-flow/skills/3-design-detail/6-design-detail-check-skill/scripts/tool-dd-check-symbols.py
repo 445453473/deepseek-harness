@@ -30,7 +30,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
 
 import argparse
 import sys
@@ -71,7 +71,7 @@ def find_repo_root() -> Path:
 
 
 def read_change(repo: Path) -> dict:
-    p = repo / workspace_root() / "xtemp" / "change.yaml"
+    p = workspace_root() / "xtemp" / "change.yaml"
     if not p.is_file():
         return {}
     try:
@@ -396,7 +396,7 @@ def main(argv: list[str] | None = None) -> int:
     repo = find_repo_root()
     module_dir = Path(args.module_dir)
     if not module_dir.is_absolute():
-        module_dir = (repo / module_dir).resolve()
+        module_dir = resolve_workspace_path(str(module_dir)).resolve()
     dd_dir = module_dir / "3-design" / "server"
     if not dd_dir.is_dir():
         print("[ERR] missing %s" % dd_dir)
@@ -410,7 +410,7 @@ def main(argv: list[str] | None = None) -> int:
         src = None
         if raw_root:
             p = Path(raw_root)
-            src = (p if p.is_absolute() else (repo / p)) / "src"
+            src = (p if p.is_absolute() else resolve_workspace_path(str(p))) / "src"
         registry, syms = cross_check(module_dir, dd_dir, src)
         report = _write_cross(module_dir, registry)
         print("cross definitions=%d unresolved=%d report=%s"
@@ -455,7 +455,7 @@ def main(argv: list[str] | None = None) -> int:
         raw_root = str(profile_data().get("code_root") or "")
     code_root = Path(raw_root)
     if not code_root.is_absolute():
-        code_root = (repo / code_root).resolve()
+        code_root = resolve_workspace_path(str(code_root)).resolve()
     src = code_root / "src"
     if not src.is_dir():
         print("[ERR] missing src %s" % src)

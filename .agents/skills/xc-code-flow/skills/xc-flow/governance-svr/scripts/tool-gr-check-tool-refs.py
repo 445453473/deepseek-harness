@@ -7,7 +7,7 @@ import re
 import sys
 from pathlib import Path
 
-REF = re.compile(r"(?P<path>(?:\.opencode|\xc/tools)/[^\s`\"'()\[\]，。；、]+\.py)")
+REF = re.compile(r"(?P<path>(?:skills|commands|xc/tools)/[^\s`\"'()\[\]，。；、]+\.py)")
 
 
 def _glob_like(rel: str) -> bool:
@@ -19,12 +19,12 @@ def repo_root() -> Path:
     for parent in here.parents:
         if (parent / "xc" / "knowledge").is_dir() or (parent / "opencode.json").is_file():
             return parent
-    return here.parents[3]
+    return here.parents[4]
 
 
 def docs(root: Path) -> list[Path]:
     out: list[Path] = []
-    skills = root / ".opencode" / "skills"
+    skills = root / "skills"
     if skills.is_dir():
         for path in skills.rglob("*"):
             if not path.is_file() or path.suffix not in (".md", ".yaml", ".yml"):
@@ -32,7 +32,7 @@ def docs(root: Path) -> list[Path]:
             parts = path.parts
             if path.name == "SKILL.md" or "references" in parts or "agents" in parts:
                 out.append(path)
-    commands = root / ".opencode" / "commands"
+    commands = root / "commands"
     if commands.is_dir():
         out.extend(p for p in commands.glob("*.md") if p.is_file())
     return sorted(out)
@@ -59,7 +59,7 @@ def main() -> int:
     ap.add_argument("--gate", action="store_true")
     args = ap.parse_args()
     root = Path(args.root).resolve() if args.root else repo_root()
-    skills = root / ".opencode" / "skills"
+    skills = root / "skills"
     if not skills.is_dir():
         print("SKIP no skills dir: %s" % skills)
         return 0

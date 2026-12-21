@@ -147,8 +147,9 @@ def _game_info(module_dir: Path) -> dict:
         data = json.loads(path.read_text(encoding="utf-8")) or {}
     except (OSError, ValueError):
         return {}
-    common = path.parents[3] / "xc" / "tools" / "common"
-    if common.is_dir() and str(common) not in sys.path:
+    common = next((p / "xc" / "tools" / "common" for p in Path(__file__).resolve().parents
+                   if (p / "xc" / "tools" / "common").is_dir()), None)
+    if common is not None and common.is_dir() and str(common) not in sys.path:
         sys.path.insert(0, str(common))
     try:
         from game_identity import load_spce_file

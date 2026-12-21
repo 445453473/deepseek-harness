@@ -29,7 +29,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import workspace_relative, workspace_root  # noqa: E402
 
 import json
 import os
@@ -57,7 +57,7 @@ for _stream in (sys.stdout, sys.stderr):
 
 ROOT = Path(__file__).resolve().parents[3]
 TIMER = ROOT / "xc" / "tools" / "common" / "tool-common-pipeline-timer.py"
-CHANGE = ROOT / workspace_root() / "xtemp" / "change.yaml"
+CHANGE = workspace_root() / "xtemp" / "change.yaml"
 RUNNERS = ("main", "agent", "opencode", "cmd")
 DEFAULT_LOG_STAGE = "3-design"
 TRANSPORT_RETRIES = 3
@@ -110,7 +110,7 @@ def resolve_lane(requested: str) -> str:
 
 def read_module() -> str:
     if not CHANGE.is_file():
-        raise SystemExit("[ERR] 缺少 %s" % CHANGE.relative_to(ROOT))
+        raise SystemExit("[ERR] 缺少 %s" % workspace_relative(CHANGE))
     data = read_yaml(CHANGE)
     info = data.get("game_info") if isinstance(data.get("game_info"), dict) else {}
     module = str(info.get("game_id") or "").strip()
@@ -396,32 +396,28 @@ def run_cmd_wave(
             raise RuntimeError("runner=cmd 仅支持 Windows CMD 与 macOS Terminal.app")
         if dry_run:
             pid_path.write_text("dry-run\n", encoding="ascii")
-            try:
-                shown = launcher_path.relative_to(ROOT)
-            except ValueError:
-                shown = launcher_path
-            print(f"[DRY-RUN] {task.phase}-{task.kind} launcher={shown} done={done_path.relative_to(ROOT)}", flush=True)
+            print(f"[DRY-RUN] {task.phase}-{task.kind} launcher={workspace_relative(launcher_path)} done={workspace_relative(done_path)}", flush=True)
             continue
         module_root = run_dir.parent.parent.parent
         context = flow_log.safe_launch_context(module_root, log_stage, task.kind, "cmd", f"{task.phase}-{task.kind}")
         contexts[task.kind] = context
         started_at[task.kind] = time.monotonic()
-        env = {**os.environ, **context}
+        env = {**os.environ, **context, "XC_WORKSPACE": str(workspace_root())}
         try:
             if os.name == "nt":
                 process = subprocess.Popen(
                     ["cmd.exe", "/c", str(launcher_path)],
-                    cwd=ROOT,
+                    cwd=workspace_root(),
                     env=env,
                     creationflags=subprocess.CREATE_NEW_CONSOLE | subprocess.CREATE_NEW_PROCESS_GROUP,
                 )
             else:
-                process = subprocess.Popen(["open", "-n", "-a", "Terminal", str(launcher_path)], cwd=ROOT, env=env)
+                process = subprocess.Popen(["open", "-n", "-a", "Terminal", str(launcher_path)], cwd=workspace_root(), env=env)
         except OSError as exc:
             flow_log.safe_finish_launch(context, "failed", int((time.monotonic() - started_at[task.kind]) * 1000), str(exc))
             raise
         pid_path.write_text(f"{process.pid}\n", encoding="ascii")
-        print(f"[START] {task.phase}-{task.kind} launcher={launcher_path.relative_to(ROOT)}", flush=True)
+        print(f"[START] {task.phase}-{task.kind} launcher={workspace_relative(launcher_path)}", flush=True)
         launches.append((task, process, status_path, done_path))
         _agent_event(run_dir, task, "start")
 
@@ -493,7 +489,7 @@ def run_wave(
         if dry_run:
             pid_path.write_text("dry-run\n", encoding="ascii")
             log_path.write_text("[DRY-RUN] 未启动 OpenCode CLI\n", encoding="utf-8")
-            print(f"[DRY-RUN] {task.phase}-{task.kind} prompt={prompt_path.relative_to(ROOT)}", flush=True)
+            print(f"[DRY-RUN] {task.phase}-{task.kind} prompt={workspace_relative(prompt_path)}", flush=True)
             continue
         context = flow_log.safe_launch_context(run_dir.parent.parent.parent, log_stage, task.kind, "cli", f"{task.phase}-{task.kind}")
         contexts[task.kind] = context
@@ -510,8 +506,8 @@ def run_wave(
                 f"{cli_title_prefix}-{task.phase}-{task.kind}",
                 task.prompt,
                 ]),
-                cwd=ROOT,
-                env={**os.environ, **context},
+                cwd=workspace_root(),
+                env={**os.environ, **context, "XC_WORKSPACE": str(workspace_root())},
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 start_new_session=True,
@@ -521,7 +517,7 @@ def run_wave(
             raise
         captures[task.kind] = flow_log.capture_process(context, process, log_path)
         pid_path.write_text(f"{process.pid}\n", encoding="ascii")
-        print(f"[START] {task.phase}-{task.kind} pid={process.pid} model={model} prompt={prompt_path.relative_to(ROOT)}", flush=True)
+        print(f"[START] {task.phase}-{task.kind} pid={process.pid} model={model} prompt={workspace_relative(prompt_path)}", flush=True)
         processes.append((task, process, log_path))
         _agent_event(run_dir, task, "start")
 
@@ -533,7 +529,7 @@ def run_wave(
         done_path = run_dir / f"lane-{task.kind}.done"
         flow_log.safe_finish_launch(contexts.get(task.kind, {}), "passed" if code == 0 and done_path.is_file() else "failed", int((time.monotonic() - started_at[task.kind]) * 1000), f"exit={code}")
         if code:
-            failed.append(f"{task.phase}-{task.kind} exit={code} log={log_path.relative_to(ROOT)}")
+            failed.append(f"{task.phase}-{task.kind} exit={code} log={workspace_relative(log_path)}")
             continue
         if not done_path.is_file():
             failed.append(f"{task.phase}-{task.kind} exit=0 但未写 {done_path.name}")
@@ -654,7 +650,7 @@ def launch_worker(script: Path, run_dir: Path, args: list[str]) -> int:
     with (run_dir / "runner.log").open("ab") as log:
         process = subprocess.Popen(
             [sys.executable, str(script), *args],
-            cwd=ROOT,
+            cwd=workspace_root(),
             stdin=subprocess.DEVNULL,
             stdout=log,
             stderr=subprocess.STDOUT,

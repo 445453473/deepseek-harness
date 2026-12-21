@@ -18,7 +18,7 @@
 
 【只读范围】
 - 只读本片 inputs；禁止改 registry / bindings / hld_* / proto。
-- 系列代码和基类代码要查。事实以基线清单为准，不整份 Read。查符号只用 `py -3 skills/2-design-arch/5-design-arch-gate-skill/scripts/tool-da-symbol-lookup.py --module-dir <module> --symbol <名> --exact --json`。类上的方法名也在这份清单里。命中后可以打开返回的 `file` 核对签名和字段，只读该符号附近。禁止 `Get-ChildItem -Recurse` 扫仓库、`.opencode` 或 `code_root`，禁止读脚本源码，禁止移动或删除 `runtime/logs`。
+- 系列代码和基类代码要查。事实以基线清单为准，不整份 Read。查符号只用 `py -3 <技能包根>/skills/2-design-arch/5-design-arch-gate-skill/scripts/tool-da-symbol-lookup.py --module-dir <module> --symbol <名> --exact --json`。类上的方法名也在这份清单里。命中后可以打开返回的 `file` 核对签名和字段，只读该符号附近。禁止 `Get-ChildItem -Recurse` 扫仓库、`.opencode` 或 `code_root`，禁止读脚本源码，禁止移动或删除 `runtime/logs`。
 - `count=0` 才记 unknowns。未跑查询不得写「禁止读代码」或「无法确认基线」。
 - 大输入按需读：先用 `1-spec/source_manifest.json` 定位本片相关原卡，再 Read 命中文件，禁止把 `1-spec/stages` 整目录通读；HLD 只读与核对项相关的章节和锚点，除非跨文件一致性必须通读。
 - 禁止把其它玩法、历史版本、其它工作区当对错标准。这不等于不读本系列和基类。

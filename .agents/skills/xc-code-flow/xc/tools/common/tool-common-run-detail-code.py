@@ -31,7 +31,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import workspace_relative, workspace_root  # noqa: E402
 
 import argparse
 from dataclasses import replace
@@ -70,7 +70,7 @@ from lane_window_lib import (  # noqa: E402
     write_terminal_launcher,
 )
 
-DESIGN_SKILL_ROOT = ROOT / ".opencode" / "skills" / "sdd" / "3-design" / "design-detail-skill"
+DESIGN_SKILL_ROOT = ROOT / "skills" / "3-design-detail" / "design-detail-skill"
 FLOW = DESIGN_SKILL_ROOT / "references" / "yaml" / "flow.yaml"
 LANES = ("server", "client", "test")
 LANE_FLOW = {
@@ -81,7 +81,7 @@ LANE_FLOW = {
 
 
 def module_dir(module: str) -> Path:
-    return ROOT / workspace_root() / "xtemp" / module / "3-design"
+    return workspace_root() / "xtemp" / module / "3-design"
 
 
 def enabled_lanes() -> list[str]:
@@ -394,7 +394,7 @@ def launch_detached(run_dir: Path, lane: str, opencode_bin: str) -> int:
         process = subprocess.Popen(
             [sys.executable, str(Path(__file__).resolve()), "--lane", lane,
              "--opencode-bin", opencode_bin, "--worker-run-dir", str(run_dir)],
-            cwd=ROOT, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
+            cwd=workspace_root(), stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
             creationflags=flags,
         )
     return process.pid
@@ -445,7 +445,7 @@ def main() -> int:
         + "\n",
         encoding="utf-8",
     )
-    print(f"[RUN] module={module} lane={args.lane} orchestration={run_dir.resolve().relative_to(ROOT)}", flush=True)
+    print(f"[RUN] module={module} lane={args.lane} orchestration={workspace_relative(run_dir)}", flush=True)
     if args.detach:
         try:
             pid = launch_detached(run_dir, args.lane, opencode_bin)
@@ -462,7 +462,7 @@ def main() -> int:
         (run_dir / "result.json").write_text(json.dumps({"status": "failed", "reason": str(exc)}, ensure_ascii=False) + "\n", encoding="utf-8")
         raise
     _pipeline_timer("end", module, "3")
-    timer_path = ROOT / workspace_root() / "xtemp" / module / "runtime" / "pipeline_timer.json"
+    timer_path = workspace_root() / "xtemp" / module / "runtime" / "pipeline_timer.json"
     if timer_path.is_file():
         try:
             stage4 = (json.loads(timer_path.read_text(encoding="utf-8")).get("stages") or {}).get("4") or {}

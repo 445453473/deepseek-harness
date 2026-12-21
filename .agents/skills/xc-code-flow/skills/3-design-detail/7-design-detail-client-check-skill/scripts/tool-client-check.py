@@ -164,7 +164,11 @@ def _gap(kind: str, detail: str) -> dict:
 
 def _client_identity() -> tuple[str, str]:
     """从 change.yaml 取 PlayKey 与协议层玩法 token（logic_game 的 PascalCase）。"""
-    change = _repo_root() / "xtemp/change.yaml"
+    common = _repo_root() / "xc/tools/common"
+    if str(common) not in sys.path:
+        sys.path.insert(0, str(common))
+    from bootstrap import workspace_root
+    change = workspace_root() / "xtemp/change.yaml"
     if yaml is None or not change.is_file():
         return "", ""
     try:
@@ -423,7 +427,8 @@ def _event_names() -> set:
         return set()
     root = root_dir / "xc/knowledge/frameworks/client" / (family or profile)
     path = None
-    change = root_dir / "xtemp/change.yaml"
+    from bootstrap import workspace_root
+    change = workspace_root() / "xtemp/change.yaml"
     baseline = ""
     if yaml is not None and change.is_file():
         try:
@@ -1196,7 +1201,7 @@ def _client_root(module_dir: Path) -> Path:
     ident = L.identity(module_dir)
     root = Path(ident["client_code_root"])
     if not root.is_absolute():
-        root = L.repo_root() / root
+        root = Path(ident["client_code_root"])
     return root
 
 

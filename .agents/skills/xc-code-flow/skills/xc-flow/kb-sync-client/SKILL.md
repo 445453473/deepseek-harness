@@ -50,7 +50,7 @@ user-invocable: false
 ## 调用
 
 ```text
-py -3 skills/xc-flow/kb-sync-client/scripts/tool-kb-sync-check.py \
+py -3 <技能包根>/skills/xc-flow/kb-sync-client/scripts/tool-kb-sync-check.py \
     --module-dir xtemp/<module> --mode check
 ```
 

@@ -12,7 +12,7 @@
 | 改码对象 | server C++ 源码 | server C++ 源码 | client Cocos 工程脚本 | client Cocos 工程脚本 |
 | 重跑命令 | `compile_server.py` | `restart_services.py --stack` → `collect_docker_logs.py` | `cocoscli compile` | `run_preview_and_auto.py` → `run_browserlogs.py` |
 | fix-report | `server-compile-fix-report.md` | `server-runtime-fix-report.md` | `client-compile-fix-report.md` | `client-runtime-fix-report.md` |
-| 历史参考 | `references/fixs/*/server-compile-fix-report.md` | `references/fixs/*/server-runtime-fix-report.md` | `references/fixs/*/client-compile-fix-report.md` | `references/fixs/*/client-runtime-fix-report.md` |
+| 历史参考 | `xtemp/<module>/6-test-verify/runtime/fixs/*/server-compile-fix-report.md` | `xtemp/<module>/6-test-verify/runtime/fixs/*/server-runtime-fix-report.md` | `xtemp/<module>/6-test-verify/runtime/fixs/*/client-compile-fix-report.md` | `xtemp/<module>/6-test-verify/runtime/fixs/*/client-runtime-fix-report.md` |
 
 ## before_ts 机制
 
@@ -121,12 +121,12 @@ phase 写什么由 **Gate Policy**（Step 4）决定：
 
 ### 归档 fix-report
 
-归档 Agent 复制 4 份 fix-report + `meta.json` 到 `references/fixs/<时间戳>/`。
+归档 Agent 复制 4 份 fix-report + `meta.json` 到工作区 `xtemp/<module>/6-test-verify/runtime/fixs/<时间戳>/`。
 `meta.json` 含 module / lane / timestamp / checks 摘要。归档失败不阻断主流程。
 
 ## 历史修复参考
 
-编译/运行时 Agent 发现报错后，先扫描 `references/fixs/` 下各时间戳文件夹的
+编译/运行时 Agent 发现报错后，先扫描工作区 `xtemp/<module>/6-test-verify/runtime/fixs/` 与技能包遗留 `references/fixs/` 下各时间戳文件夹的
 `meta.json`，匹配 `problems` 中含相同报错关键词的条目。读对应 fix-report.md
 提取历史修复方案，优先尝试历史成功修复方案，再自行分析。无历史时正常自行分析，
 不影响流程。

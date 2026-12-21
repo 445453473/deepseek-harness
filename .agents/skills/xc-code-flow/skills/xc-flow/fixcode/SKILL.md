@@ -45,8 +45,8 @@ fixcode check [--profile <profile>] [--module <module>] [--series <series>] [--l
 1. 开工先记日志，结束时补上结果。两次都要跑，路径以脚本打印的为准：
 
 ```text
-py -3 skills/xc-flow/fixcode/scripts/tool-fixcode-log.py start --module <module> --request "<用户原话>"
-py -3 skills/xc-flow/fixcode/scripts/tool-fixcode-log.py finish --log <上一步打印的路径> --status 完成 --requirements "<读过的需求文件>" --knowledge "<读过的知识库文件>" --req-diff "<需求偏差记录或无>" --log-pull "<拉了哪份日志或未拉>" --files "<改过的文件>"
+py -3 <技能包根>/skills/xc-flow/fixcode/scripts/tool-fixcode-log.py start --module <module> --request "<用户原话>"
+py -3 <技能包根>/skills/xc-flow/fixcode/scripts/tool-fixcode-log.py finish --log <上一步打印的路径> --status 完成 --requirements "<读过的需求文件>" --knowledge "<读过的知识库文件>" --req-diff "<需求偏差记录或无>" --log-pull "<拉了哪份日志或未拉>" --files "<改过的文件>"
 ```
 
 2. 按 rules §1 定这次的 profile、玩法、端和代码目录。

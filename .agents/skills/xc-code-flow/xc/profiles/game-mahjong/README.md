@@ -2,7 +2,7 @@
 
 ## 状态
 
-- 沿用原麻将流程；`pipeline` / `flows` 走共享 `skills/sdd/**/references/yaml/flow*.yaml`。
+- 沿用原麻将流程；`pipeline` / `flows` 走共享 `skills/**/references/yaml/flow*.yaml`。
 - 代码路径、`layout`、`files`、`ai` 在 `profile.yaml`。
 - 统一入口索引：`../index.yaml`；迁移去向见 `../README.md`。
 

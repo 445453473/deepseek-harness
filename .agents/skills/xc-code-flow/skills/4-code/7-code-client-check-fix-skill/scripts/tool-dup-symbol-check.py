@@ -25,7 +25,7 @@ MERGE_MODES = ("stacked-listen", "rename", "merge-body", "overload-extend", "add
 
 def _client_root(ident: dict) -> Path:
     root = Path(ident.get("client_code_root") or "")
-    return root if root.is_absolute() else REPO_ROOT / root
+    return root if root.is_absolute() else Path(ident.get("client_code_root") or root)
 
 
 def _iter_files(root: Path):

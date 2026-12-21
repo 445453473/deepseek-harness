@@ -35,7 +35,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
 
 import argparse
 import json
@@ -77,11 +77,11 @@ def _repo_root() -> Path:
     for parent in Path(__file__).resolve().parents:
         if (parent / "xc").is_dir():
             return parent
-    raise SystemExit("FAIL 找不到仓库根（.xflow/xc）")
+    raise SystemExit("FAIL 找不到技能包根（xc/）")
 
 
 def _change(repo: Path) -> dict:
-    path = repo / workspace_root() / "xtemp" / "change.yaml"
+    path = workspace_root() / "xtemp" / "change.yaml"
     if not path.is_file():
         raise SystemExit("FAIL 缺 change.yaml：%s" % path)
     return yaml.safe_load(_read_text(path)) or {}
@@ -131,7 +131,7 @@ def build(repo: Path, module_dir: Path) -> dict:
         raise SystemExit("FAIL change.yaml 缺 logic_series / logic_game")
     code_root = Path(str((cfg.get("project_info") or {}).get("server_code_root") or ""))
     if not code_root.is_absolute():
-        code_root = repo / code_root
+        code_root = resolve_workspace_path(str(code_root))
     src = code_root / "src"
     game_dir = layout_path(code_root, "game_dir", series=series, game=game)
     common_dir = layout_path(code_root, "common_dir", series=series)
@@ -207,7 +207,7 @@ def main() -> int:
     repo = _repo_root()
     module_dir = Path(a.module_dir)
     if not module_dir.is_absolute():
-        module_dir = repo / module_dir
+        module_dir = resolve_workspace_path(str(module_dir))
     if a.stage == "2-arch" or a.owner_of:
         doc = build(repo, module_dir)
     else:

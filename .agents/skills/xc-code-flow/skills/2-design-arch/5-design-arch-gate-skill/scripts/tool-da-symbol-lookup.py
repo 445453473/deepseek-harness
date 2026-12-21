@@ -51,7 +51,7 @@ if _COMMON and str(_COMMON) not in sys.path:
     sys.path.insert(0, str(_COMMON))
 from tool_da_common import module_root, read_text  # noqa: E402
 
-ROOT = _COMMON.parents[3] if _COMMON else Path.cwd()
+ROOT = _COMMON.parents[2] if _COMMON else Path.cwd()
 
 
 def load_yaml(path: Path) -> dict:
@@ -76,7 +76,7 @@ def baseline_path(module: Path) -> Path:
     series = str(info.get("logic_series") or "").strip()
     game = str(info.get("game_id") or module.name).strip()
     if series and game:
-        return ROOT / workspace_root() / "xtemp" / "stable" / series / game / "baseline_manifest.yaml"
+        return workspace_root() / "xtemp" / "stable" / series / game / "baseline_manifest.yaml"
     return legacy
 
 

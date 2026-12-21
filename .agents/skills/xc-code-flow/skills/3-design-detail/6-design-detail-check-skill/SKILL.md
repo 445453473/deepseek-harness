@@ -41,12 +41,12 @@ design-detail-check-skill --module <module>
 > 结构检查统一入口（不做分片分析，单查仍可用 `--check <name>`）：
 >
 > ```bash
-> py -3 xc/tools/common/tool-common-stage-gate.py \
+> py -3 <技能包根>/xc/tools/common/tool-common-stage-gate.py \
 >   --manifest skills/3-design-detail/6-design-detail-check-skill/references/yaml/gate.yaml --group design_structure --module-dir xtemp/<module>
 > ```
 >
 > 接口定义→引用校验（step/logic 引用的接口必须落到 dd 定义 / baseline / 协议；默认只报不阻断）：
-> `py -3 skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-symbols.py --module-dir xtemp/<module> --cross`
+> `py -3 <技能包根>/skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-symbols.py --module-dir xtemp/<module> --cross`
 > 未解析引用写入 `3-design/runtime/interface_registry.md`，只作结构缺口，不拿去对原卡。
 >
 0. **不做分片、不逐张对需求**：
@@ -56,7 +56,7 @@ design-detail-check-skill --module <module>
 1. 跑脚本（禁止读脚本源码）：
 
 ```bash
-py -3 skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-blueprint.py \
+py -3 <技能包根>/skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-blueprint.py \
     --module-dir xtemp/<module>
 ```
 
@@ -88,7 +88,7 @@ py -3 skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-b
 ```
 
    同波可并发。别改其它 type。每波必须改脚本扫的那一层（同号同入口闸=§2 步骤）。
-4. 每波复检前记账：`py -3 xc/tools/common/tool-common-rework-event.py --module <module> --stage 3 --kind gate --name <失败 type> --owner <type 与根因> --run-id <runtime/stage_runs/3-design.server.start.json 或 3-design.start.json 的 run_id> --status fail --detail <轮次与依据>`。命令失败即停，不复检。然后对修改文件运行第 1 步命令并加 `--file <文件名>`；只按新分文件报告重修仍红的 type，最多 5 波。跨篇影响由主 Agent 确定，同步复检受影响文件。分文件通过后才整包验一次，处理整包发现的跨篇缺口。
+4. 每波复检前记账：`py -3 <技能包根>/xc/tools/common/tool-common-rework-event.py --module <module> --stage 3 --kind gate --name <失败 type> --owner <type 与根因> --run-id <runtime/stage_runs/3-design.server.start.json 或 3-design.start.json 的 run_id> --status fail --detail <轮次与依据>`。命令失败即停，不复检。然后对修改文件运行第 1 步命令并加 `--file <文件名>`；只按新分文件报告重修仍红的 type，最多 5 波。跨篇影响由主 Agent 确定，同步复检受影响文件。分文件通过后才整包验一次，处理整包发现的跨篇缺口。
 5. 仍失败：禁止再派该缺口；读取最终报告，记录未解决 type / 符号 / reason 和已完成项。继续本阶段不依赖该闸门的检查与诊断，缺前置的检查记录为阻塞；最后汇总全部卡点并报告失败。结构未通过不得执行要求结构通过的收口，不进写码。结构已过关才允许并进一次。
 5.9 **真实符号（强制）**：详设点名的类 / 方法 / 字段必须在本轮源码或框架里存在。写前 Grep 验证，禁止用常量/宏/AutoProperty getter 冒充 method，禁止为过闸门新增硬编码符号；不存在即上游闸门缺口：登记阻塞，禁止下游回改 2-arch。不为此另写 `rule_ledger.yaml`。
 6. 口径检查（阻断；有前置依赖的按序，互不依赖的继续执行并汇总）。不生成断言账本，不派 rule-ledger-writer。
@@ -96,7 +96,7 @@ py -3 skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-b
    6.0 符号存在性预检（阻断）：dd 点名的类 / 方法 / 字段必须在本轮源码或框架里存在。
 
 ```bash
-py -3 skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-symbols.py \
+py -3 <技能包根>/skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-symbols.py \
   --module-dir xtemp/<module> --declared-only
 ```
 
@@ -105,7 +105,7 @@ py -3 skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-s
    6-a 阶段口径表：`settle_matrix.yaml` / `zhuang_fsm.yaml` / `window_matrix.yaml` 放 `3-design/runtime/`。
 
 ```bash
-py -3 skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-runtime-rules.py \
+py -3 <技能包根>/skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-runtime-rules.py \
   --module-dir xtemp/<module>
 ```
 
@@ -114,7 +114,7 @@ py -3 skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-r
    6-c 引用回溯：详设里出现的 `MSG-*` 必须是本轮 2-arch 冻结核准的 id。不另写 `assertions.yaml`。
 
 ```bash
-py -3 skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-truth-index.py \
+py -3 <技能包根>/skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-truth-index.py \
   --module-dir xtemp/<module>
 ```
 
@@ -123,7 +123,7 @@ py -3 skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-t
    6-e 设计裁定表：冲突逐条给出 authority / decision / landing / evidence。
 
 ```bash
-py -3 skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-decisions.py \
+py -3 <技能包根>/skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-decisions.py \
   --module-dir xtemp/<module> --stage 3-design
 ```
 
@@ -132,7 +132,7 @@ py -3 skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-d
 6.1 **字段契约核对（与本步同批，动态脚本 + 阻断）**：先跑脚本（秒级，全量 dd 约 1 秒，不猜不改）：
 
 ```bash
-py -3 skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-field-contract.py \
+py -3 <技能包根>/skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-field-contract.py \
     --module-dir xtemp/<module>
 ```
 
@@ -157,8 +157,8 @@ py -3 skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-f
 结构和基础内容通过之后、打印完成之前跑。禁止 `mark_phase.py`。
 
 ```bash
-py -3 xc/tools/common/tool-common-stage-run.py mark --stage 3-design --lane server --module-dir xtemp/<module> --skip-analysis
-py -3 xc/tools/common/tool-common-phase-gate.py --module <module> --stage 3-design --lane server --set-phase --clear-stale --skip-check-ids structure,truth-index
+py -3 <技能包根>/xc/tools/common/tool-common-stage-run.py mark --stage 3-design --lane server --module-dir xtemp/<module> --skip-analysis
+py -3 <技能包根>/xc/tools/common/tool-common-phase-gate.py --module <module> --stage 3-design --lane server --set-phase --clear-stale --skip-check-ids structure,truth-index
 ```
 
 服务端这条运行记录不写 `analysis_passed` / `analysis_skipped`。分片栏只留在需求和概要；客户端记录仍用 `analysis_skipped`。本次开始记录只有服务端时，这条闸门写全局 `detailed`。客户端也已开始时，只写 `runtime/lane_done/3-design.server.json`，不写全局 phase。缺这份记录不得打印完成。结构和引用本技能已经跑过，闸门复用报告；状态机和阶段公共检查仍由这条闸门跑。不做分片分析，不写断言账本。

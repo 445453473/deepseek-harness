@@ -32,6 +32,7 @@ _COMMON = next(
 if _COMMON and str(_COMMON) not in sys.path:
     sys.path.insert(0, str(_COMMON))
 from profile_yaml import layout_path, profile_data, repo_root  # noqa: E402
+from bootstrap import resolve_workspace_path  # noqa: E402
 import waivers as waiver_lib  # noqa: E402
 
 
@@ -101,7 +102,7 @@ def main(argv: list[str] | None = None) -> int:
         if local_root:
             local = Path(local_root)
             if not local.is_absolute():
-                local = repo_root() / local
+                local = resolve_workspace_path(str(local))
             so_dirs.append(local / "so" / "compiled" / game_id)
         for so in so_dirs:
             if so.is_dir():

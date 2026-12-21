@@ -12,4 +12,4 @@
 10. **身份分端**：只读 `doc/xc_spce_info.json`。客户端类名/包名取 `play_key`（缺省才从 `game_key` 推导）；服务端仍用 `game_key` / `logic_game`。禁止用 `play_key` 改服务端。`play_mode_id` 只选同一客户端包内的模式，不新开客户端。
 11. **客户端 overlay 先基线后差异**：3-design 客户端 overlay 必须先读 `project_info.template_client_code` 基线源码。基线行为保持不变；只写各自分支差。相同写「沿用基座」，禁止重写基线设计。overlay 无新建 FGUI 包时不跑 AutoGen。
 12. **xc-flow 连续执行硬卡**：`/xc-flow` 启动后必须连续执行到所选范围全部阶段通过对应闸门或出现真实失败为止。禁止以工作量、进度、等待用户确认为由中途暂停或询问；只有闸门失败、参数非法、身份不一致等明确阻断条件才停，并报告阶段与原因。
-13. **打断即停干净**：用户打断本轮即视为「停止全部」。恢复后第一个动作是取消在跑的子 Agent 会话，并按编排目录的 `run.json` / `lane-*.pid` 登记执行 `py -3 xc/tools/common/tool-common-run-detail-code.py --stop <编排目录>` 终止整个进程树，核实无残留后才可继续。禁止把用户打断当暂停、以后台仍在运行为由默认续跑。
+13. **打断即停干净**：用户打断本轮即视为「停止全部」。恢复后第一个动作是取消在跑的子 Agent 会话，并按编排目录的 `run.json` / `lane-*.pid` 登记执行 `py -3 <技能包根>/xc/tools/common/tool-common-run-detail-code.py --stop <编排目录>` 终止整个进程树，核实无残留后才可继续。禁止把用户打断当暂停、以后台仍在运行为由默认续跑。

@@ -4,3 +4,5 @@ input_files:
 input_dir: stages
 output: spec_check_report.md
 publish: references/publish/spec_check_report.md
+max_agents_per_stage: 16
+max_dispatch_per_agent: 5

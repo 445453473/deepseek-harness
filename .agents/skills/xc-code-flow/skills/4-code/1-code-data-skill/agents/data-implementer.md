@@ -22,7 +22,7 @@
 - 落盘相对注入的 `{code_root}/src/`。禁止自己找 `code_root`。
 - 搜源码认 input 里的 how-readonly，最多 3 次。禁止 Shell；禁止自己探名单。
 - 写前归属：对每个即将写/改的源码目标跑
-  `py -3 skills/4-code/6-code-analyze-compile-skill/scripts/tool-ci-check-existing-code.py --module-dir xtemp/<module> --code-root {code_root} --series {series} --game {game} --check-file <target> --action modify`。
+  `py -3 <技能包根>/skills/4-code/6-code-analyze-compile-skill/scripts/tool-ci-check-existing-code.py --module-dir xtemp/<module> --code-root {code_root} --series {series} --game {game} --check-file <target> --action modify`。
   非 0 即停并回报 reason：readonly → `status=upstream_blocked`；writable 缺 auth → 只写 `xtemp/<module>/4-code/runtime/code_auth_allow.yaml`；路径不在系列根 → 停。`--module-dir` 禁止写成 `xtemp` 根。此命令是本 Agent 唯一允许的 Shell。
 - 禁止 AskQuestion。格子已写的步骤按格子写，禁止另造。格子没有的口按 how + 本条详设补，立刻写盘。
 - 源文件 UTF-8；注释禁止 ???。

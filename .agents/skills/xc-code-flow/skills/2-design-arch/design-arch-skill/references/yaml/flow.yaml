@@ -10,11 +10,9 @@ phases:
 - skill: 3-design-arch-other-module-skill
   mode: sequential
   runner: main
-  model: biangfeng-gateway/deepseek-v4.1-flash-official
 - skill: 4-design-arch-proto-skill
   mode: sequential
   runner: main
-  model: biangfeng-gateway/deepseek-v4.1-flash-official
 - skill: 5-design-arch-gate-skill
   mode: sequential
   runner: main

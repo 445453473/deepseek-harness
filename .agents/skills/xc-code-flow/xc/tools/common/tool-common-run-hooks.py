@@ -16,7 +16,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
 
 import argparse
 import importlib.util
@@ -50,7 +50,7 @@ def load_plugin(entry: Path):
 
 
 def read_change(root: Path) -> dict:
-    path = root / workspace_root() / "xtemp" / "change.yaml"
+    path = workspace_root() / "xtemp" / "change.yaml"
     if not path.is_file():
         return {}
     data = {}
@@ -80,12 +80,12 @@ def main(argv: list[str] | None = None) -> int:
     change = read_change(root)
     module = args.module or change.get("game_id", "")
     module_dir = Path(args.module_dir).resolve() if args.module_dir else (
-        root / workspace_root() / "xtemp" / module
+        workspace_root() / "xtemp" / module
     )
     code_root = profile_data_value.get("code_root") or ""
     ctx = {
         "module_dir": str(module_dir),
-        "code_root": str((root / code_root).resolve() if code_root and not Path(code_root).is_absolute() else code_root),
+        "code_root": str(resolve_workspace_path(code_root) if code_root and not Path(code_root).is_absolute() else code_root),
         "series": change.get("logic_series", ""),
         "game": change.get("logic_game", ""),
         "profile": profile,

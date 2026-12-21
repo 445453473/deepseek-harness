@@ -19,7 +19,7 @@ runner: `main`（编排主 Agent 直接跑 CLI 并读 `next`/`schedule`；无子
 ## 功能
 
 ```bash
-python3 xc/tools/xc-test/cli.py check --module <module>
+python3 <技能包根>/xc/tools/xc-test/cli.py check --module <module>
 ```
 
 | 设计闸 | 失败则禁止 |

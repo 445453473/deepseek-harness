@@ -36,7 +36,7 @@ MODULE = "__timer_contract_test__"
 
 
 def _cleanup() -> None:
-    root = _MOD.repo_root() / workspace_root() / "xtemp" / MODULE
+    root = workspace_root() / "xtemp" / MODULE
     shutil.rmtree(root, ignore_errors=True)
     shutil.rmtree(root.parent / "logs" / MODULE, ignore_errors=True)
 

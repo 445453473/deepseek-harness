@@ -37,8 +37,8 @@ import subprocess
 from pathlib import Path
 
 TOOLS_DIR = Path(__file__).resolve().parent  # xc/tools/profiler-usage/
-REPO = TOOLS_DIR.parent.parent.parent.parent  # profiler-usage/ -> tools/ -> xc/ -> .xflow/ -> repo
-TRACES_BASE = REPO / workspace_root() / "xtemp" / "profiler-usage-result"
+REPO = TOOLS_DIR.parent.parent.parent  # profiler-usage/ -> tools/ -> xc/ -> 技能包
+TRACES_BASE = workspace_root() / "xtemp" / "profiler-usage-result"
 
 
 def find_latest_trace():

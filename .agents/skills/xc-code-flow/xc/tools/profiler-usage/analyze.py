@@ -40,8 +40,8 @@ from datetime import datetime, timezone, timedelta
 # 北京时间 UTC+8
 _BJT = timezone(timedelta(hours=8))
 
-REPO = Path(__file__).resolve().parent.parent.parent.parent  # profiler-usage/ -> tools/ -> xc/ -> .xflow/ -> repo
-RUNS_FILE = REPO / workspace_root() / "xtemp" / "profiler-usage-result" / "runs.jsonl"
+REPO = Path(__file__).resolve().parents[3]  # profiler-usage/ -> tools/ -> xc/ -> 技能包
+RUNS_FILE = workspace_root() / "xtemp" / "profiler-usage-result" / "runs.jsonl"
 TOOLS_DIR = Path(__file__).resolve().parent
 
 

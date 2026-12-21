@@ -58,7 +58,7 @@
 改法和需求不一致时，先记下来，再停下来问：按需求改，还是按这次说的改。没得到选择之前不改代码。`finish --status 待确认`。用户选定按这次说的改之后，照改，禁止再因需求对不上而拒绝。选定按需求改，就按需求改。
 
 ```text
-py -3 skills/xc-flow/fixcode/scripts/tool-fixcode-log.py req-diff --module <module> --call-log <调用日志> --requirement "<需求文件>" --requirement-text "<需求里的写法>" --change "<这次实际改法>" --files "<改动文件>"
+py -3 <技能包根>/skills/xc-flow/fixcode/scripts/tool-fixcode-log.py req-diff --module <module> --call-log <调用日志> --requirement "<需求文件>" --requirement-text "<需求里的写法>" --change "<这次实际改法>" --files "<改动文件>"
 ```
 
 记录在 `xtemp/fixcode/req-diff/`。`finish` 的 `--req-diff` 填这条路径。没有偏差就写「无」。
@@ -70,7 +70,7 @@ py -3 skills/xc-flow/fixcode/scripts/tool-fixcode-log.py req-diff --module <modu
 对照 §2 读到的 `how-*`，以及同一 lane 的 `_common/`。只报对得上的硬卡，对不上的问不记成不符合。
 
 ```text
-py -3 skills/xc-flow/fixcode/scripts/tool-fixcode-log.py norm-check --module <module> --profile <profile> --knowledge "<spec-index 路径>" --scope "<检查范围>" --findings "<不符合的文件、硬卡、差异>"
+py -3 <技能包根>/skills/xc-flow/fixcode/scripts/tool-fixcode-log.py norm-check --module <module> --profile <profile> --knowledge "<spec-index 路径>" --scope "<检查范围>" --findings "<不符合的文件、硬卡、差异>"
 ```
 
 结果在 `xtemp/fixcode/norm-check/`。没有不符合时 `--findings` 写「无」。
@@ -106,8 +106,8 @@ py -3 skills/xc-flow/fixcode/scripts/tool-fixcode-log.py norm-check --module <mo
 改了服务端 Logic（含 `game_<series>` / `ai_model` / 影响 debug Logic 的源）且本次 `finish --status 完成` 时，必须立刻：
 
 ```bash
-python3 xc/tools/xc-test/cli.py env --module <module>
-python3 xc/tools/xc-test/cli.py so-prep --module <module> --rebuild
+python3 <技能包根>/xc/tools/xc-test/cli.py env --module <module>
+python3 <技能包根>/xc/tools/xc-test/cli.py so-prep --module <module> --rebuild
 ```
 
 开轮前 `replay_ready` 移交：以 `runtime/1-env/replay-defects.json` 为清单；修完同样先 `env`（须 `replay_ready=pass`），再 `so-prep`（改了 Logic 用 `--rebuild`）。

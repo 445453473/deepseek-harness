@@ -56,14 +56,14 @@ clean-stage --all [--module <module>] [--keep-code] [--series-dir <dir>]
 2. 跑（解释器一律 `py -3`）：
 
 ```bash
-py -3 skills/clean-stage/clean-artifact-skill/scripts/tool-del-clean-artifacts.py \
+py -3 <技能包根>/skills/clean-stage/clean-artifact-skill/scripts/tool-del-clean-artifacts.py \
   --from <stage> [--module <module>] [--type <子步>] [--lane server|client] [--dry-run] [--backup]
 ```
 
 需要连脚手架目录一起清时（仅 `--from 2`）：
 
 ```bash
-py -3 skills/clean-stage/clean-artifact-skill/scripts/tool-del-clean-artifacts.py \
+py -3 <技能包根>/skills/clean-stage/clean-artifact-skill/scripts/tool-del-clean-artifacts.py \
   --from 2 --module <module> --with-code \
   --series-dir <code_root>/src/game_<series>
 ```

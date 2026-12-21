@@ -39,7 +39,7 @@ def assets_root(module_dir: Path) -> Path | None:
     ident = L.identity(module_dir)
     root = Path(ident.get("client_code_root") or "")
     if not root.is_absolute():
-        root = REPO_ROOT / root
+        root = Path(ident.get("client_code_root") or root)
     res = str(ident.get("client_res_id") or "")
     if not res:
         return None
@@ -96,7 +96,7 @@ def main(argv=None) -> int:
 
     module_dir = Path(args.module_dir)
     if not module_dir.is_absolute():
-        module_dir = REPO_ROOT / module_dir
+        module_dir = L.module_dir(str(module_dir))
     root = assets_root(module_dir)
     if root is None:
         print("[ERROR] 找不到 FGUI assets（检查 project_info.client_code_root / game_info.client_res_id）")
@@ -105,7 +105,7 @@ def main(argv=None) -> int:
     if args.out:
         out = Path(args.out)
         if not out.is_absolute():
-            out = REPO_ROOT / out
+            out = module_dir / out
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if args.json:

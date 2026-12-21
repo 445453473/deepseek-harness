@@ -20,6 +20,12 @@ import re
 import sys
 from pathlib import Path
 
+_COMMON = next((p / "xc" / "tools" / "common" for p in Path(__file__).resolve().parents
+                if (p / "xc" / "tools" / "common").is_dir()), None)
+if _COMMON and str(_COMMON) not in sys.path:
+    sys.path.insert(0, str(_COMMON))
+from bootstrap import resolve_workspace_path  # noqa: E402
+
 ROOT = Path(__file__).resolve()
 for _p in ROOT.parents:
     if (_p / "xc").is_dir():
@@ -58,7 +64,7 @@ def main() -> int:
                     help="严格模式：有缺口即非 0；默认只告警不阻断流程")
     args = ap.parse_args()
 
-    module = (ROOT / args.module_dir).resolve() if not Path(args.module_dir).is_absolute() else Path(args.module_dir)
+    module = resolve_workspace_path(str(args.module_dir)).resolve() if not Path(args.module_dir).is_absolute() else Path(args.module_dir)
     design = module / "3-design" / "server"
     errors: list[str] = []
     if not design.is_dir():

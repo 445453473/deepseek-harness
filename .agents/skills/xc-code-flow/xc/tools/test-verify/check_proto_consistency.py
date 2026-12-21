@@ -23,7 +23,13 @@ from datetime import datetime, timezone, timedelta
 _BJT = timezone(timedelta(hours=8))
 
 _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-_PROJECT_ROOT = os.path.abspath(os.path.join(_SCRIPT_DIR, "..", "..", "..", ".."))
+_SKILL_ROOT = os.path.abspath(os.path.join(_SCRIPT_DIR, "..", "..", ".."))
+_COMMON = os.path.join(_SKILL_ROOT, "xc", "tools", "common")
+if _COMMON not in sys.path:
+    sys.path.insert(0, _COMMON)
+from bootstrap import workspace_root
+
+_PROJECT_ROOT = str(workspace_root())
 
 import _paths
 
@@ -59,11 +65,11 @@ def log(msg):
 
 def read_spce_info(project_root):
     """从目标 game_id 的 games/<id>.yaml 读 logic_series + logic_game + game_id + client_res_id"""
-    common = os.path.join(project_root, "xc", "tools", "common")
+    common = os.path.join(_SKILL_ROOT, "xc", "tools", "common")
     if common not in sys.path:
         sys.path.insert(0, common)
     from game_identity import load_spce
-    data = load_spce(project_root)
+    data = load_spce(_SKILL_ROOT)
     gi = dict(data.get("game_info") or {})
     sv = data.get("server") or {}
     if data.get("game_id"):

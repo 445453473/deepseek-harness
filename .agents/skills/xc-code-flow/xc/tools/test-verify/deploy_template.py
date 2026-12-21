@@ -38,9 +38,8 @@ from datetime import datetime, timezone, timedelta
 
 _BJT = timezone(timedelta(hours=8))
 
-# 项目根（脚本向上 5 级：test-verify -> tools -> xc -> .xflow -> xc-flow）
 _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-_PROJECT_ROOT = os.path.abspath(os.path.join(_SCRIPT_DIR, "..", "..", "..", ".."))
+_PROJECT_ROOT = str(workspace_root())
 
 # 源模板根（可被 --template-dir 覆盖）
 _DEFAULT_TEMPLATE_DIR = os.path.join(str(workspace_root() / "xtemp"), "4-code-template")
@@ -48,9 +47,7 @@ _DEFAULT_TEMPLATE_DIR = os.path.join(str(workspace_root() / "xtemp"), "4-code-te
 import _paths
 
 # client 工程根
-_CLIENT_ROOT = os.path.join(
-    _PROJECT_ROOT, "xcodeDev", "game", "client"
-)
+_CLIENT_ROOT = os.path.join(str(workspace_root()), "xcodeDev", "game", "client")
 
 
 def _server_root():

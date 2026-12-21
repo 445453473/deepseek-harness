@@ -12,10 +12,11 @@ import yaml
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / "xc/tools/common").is_dir())
 sys.path.insert(0, str(ROOT / "xc/tools/common"))
 import requirement_cards as cards
+from bootstrap import resolve_workspace_path, skill_root, workspace_root
 
 
 def baseline_roots():
-    change_path = ROOT / "xtemp/change.yaml"
+    change_path = workspace_root() / "xtemp/change.yaml"
     if not change_path.is_file():
         return []
     change = yaml.safe_load(change_path.read_text(encoding="utf-8-sig")) or {}
@@ -23,7 +24,7 @@ def baseline_roots():
     game_id = str((change.get("game_info") or {}).get("game_id") or "")
     if not profile or not game_id:
         return []
-    game_file = ROOT / "xc/profiles" / profile / "games" / f"{game_id}.yaml"
+    game_file = skill_root() / "xc/profiles" / profile / "games" / f"{game_id}.yaml"
     if not game_file.is_file():
         return []
     data = yaml.safe_load(game_file.read_text(encoding="utf-8-sig")) or {}
@@ -35,9 +36,7 @@ def baseline_roots():
         raw = str(item.get("path") or "")
         if not raw:
             continue
-        path = Path(raw)
-        if not path.is_absolute():
-            path = ROOT / path
+        path = resolve_workspace_path(raw)
         if path.is_dir():
             roots.append((str(item.get("name") or path.name), path))
     return roots
@@ -242,21 +241,17 @@ def main():
     parser.add_argument("--scope", choices=("full", "source", "duty"), default="full")
     args = parser.parse_args()
     try:
-        change_path = ROOT / "xtemp/change.yaml"
+        change_path = workspace_root() / "xtemp/change.yaml"
         change = yaml.safe_load(change_path.read_text(encoding="utf-8-sig")) if change_path.is_file() else {}
         module = args.module or str((change.get("game_info") or {}).get("game_id") or "")
         if not args.output and not module:
             raise ValueError("缺少 --output 或 module")
-        output = Path(args.output) if args.output else ROOT / "xtemp" / module / "1-spec"
+        output = Path(args.output) if args.output else workspace_root() / "xtemp" / module / "1-spec"
         if args.action in ("inventory", "copy"):
             source = args.source or str((change.get("spec_info") or {}).get("spec_path") or "")
             if not source:
                 raise ValueError("缺少需求目录")
-            source_path = Path(source)
-            if not source_path.is_absolute():
-                source_path = ROOT / source_path
-                if not source_path.is_dir():
-                    source_path = ROOT / ".xflow" / source
+            source_path = resolve_workspace_path(source)
             if args.action == "inventory":
                 print(json.dumps(cards.source_inventory(source_path), ensure_ascii=False, indent=2))
                 return 0

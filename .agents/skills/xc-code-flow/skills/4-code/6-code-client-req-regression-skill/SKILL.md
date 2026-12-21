@@ -60,19 +60,19 @@ user-invocable: false
 
 ## 执行
 
-1. 需求目录取 `spec_info.spec_path`。相对路径先按仓库根，不是目录再试 `.xflow/` + 该路径。目录不存在即停。
+1. 需求目录取 `spec_info.spec_path`。相对路径按工作区 `doc/` 解析。目录不存在即停。
 2. 列出原文件（不含 `index.md`）：
    ```text
-   py -3 skills/1-spec-clarify/1-spec-source-skill/scripts/tool-sc-cards.py inventory --module <module>
+   py -3 <技能包根>/skills/1-spec-clarify/1-spec-source-skill/scripts/tool-sc-cards.py inventory --module <module>
    ```
    只用 `files[].path`。其中 `cards` 为空，不能当派发清单。无 `####` 卡的文件跳过。
 3. 配置唯一来源是 `references/yaml/bundle.yaml`。解析本步配置，`PROBLEM` 非空即停：
    ```text
-   py -3 xc/tools/client/tool-client-skill-config.py resolve --skill <本 skill 目录> --module-dir xtemp/<module>
+   py -3 <技能包根>/xc/tools/client/tool-client-skill-config.py resolve --skill <本 skill 目录> --module-dir xtemp/<module>
    ```
 4. 先生成核对清单，再按清单派发。禁止主 Agent 自己重新分组：
    ```text
-   py -3 xc/tools/client/tool-client-req-regression.py check-pool --module-dir xtemp/<module> --write
+   py -3 <技能包根>/xc/tools/client/tool-client-req-regression.py check-pool --module-dir xtemp/<module> --write
    ```
    清单在 `4-code/runtime/client_req_regression_check_pool.json`。每项已按文件内 `####` 顺序切成最多 4 张卡。填 `references/agents/req-regression.md` 的核对模板，注入该组卡号、原文件完整路径、`client_code_root`、`client_res_id`，以及 resolve 的 `input_files` / `publish`。
 5. 调度硬卡：读取 `bundle.yaml` 中 `execution_plan.phases` 的 `client-req-regression`。`concurrency` 缺失、非正整数或超过平台上限即停。原卡文件相同不是串行理由。各组按批派出，每批个数 = min(剩余组数, concurrency)，同批一次并发派出。禁止等一组返回再派下一组，禁止写出「正在等待该组返回」后再派同文件的下一组。并行不可用即停。核对 Agent 只核对、只写本组报告，不改客户端代码。禁止主 Agent 自己逐卡改代码。
@@ -80,11 +80,11 @@ user-invocable: false
 7. 核对 Agent 把本组写到 `4-code/runtime/client_req_regression/<原文件名>__<首卡号>.json`。`pass` 必须有 `chain`。缺报告，或 `pass` 没有 `chain`，只重派该组一次。全部核对批返回前，不派修复。
 8. 全部核对批返回后，生成修复清单再派发：
    ```text
-   py -3 xc/tools/client/tool-client-req-regression.py repair-pool --module-dir xtemp/<module> --write
+   py -3 <技能包根>/xc/tools/client/tool-client-req-regression.py repair-pool --module-dir xtemp/<module> --write
    ```
    清单在 `4-code/runtime/client_req_regression_repair_pool.json`。没有 `gap` 则 `items` 为空，不派修复。有 `gap` 时每项最多 4 张 gap 卡，填同一份 `req-regression.md` 的修复模板。同一原文件的各项共用报告路径，同批不能并行；不同原文件按 `concurrency` 并发。禁止把不同原文件的修复排成一条长队。每个要改的符号先跑：
    ```text
-   py -3 xc/tools/client/tool-client-action.py prewrite --module-dir xtemp/<module> --for-skill req-regression --file <file> --symbol <Class.member> --op edit
+   py -3 <技能包根>/xc/tools/client/tool-client-action.py prewrite --module-dir xtemp/<module> --for-skill req-regression --file <file> --symbol <Class.member> --op edit
    ```
    `--for-skill req-regression` 不查设计计划，禁止为此回 3-design 或 `--reset` 快照。修复前必须 Read 该卡 `chain` 和 `note` 点名的方法体，对照原卡再改；禁止只按 note 改。只改本玩法已有 `script`。改成后把该卡改为 `fixed`，`chain` 按改完后的真实调用重写，并补上 `files`。前一个修复已经改过的方法，后面的修复要读改完后的方法体。改不动保持 `gap`，`note` 仍只写缺少或写反的行为。
 9. 主 Agent 汇总为 `4-code/runtime/client_req_regression.json`。有 `gap` 时 `status` 保持 `fail`，并列出卡号。然后仍进入 `7-code-client-check-fix-skill`。禁止为了继续把 `gap` 改成 `pass`。

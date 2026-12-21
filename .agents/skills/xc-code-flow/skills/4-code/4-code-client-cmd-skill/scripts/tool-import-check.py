@@ -27,7 +27,12 @@ from pathlib import Path
 import yaml
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-PROJECT_ROOT = SCRIPT_DIR.parents[3]
+PROJECT_ROOT = SCRIPT_DIR.parents[4]
+_COMMON = PROJECT_ROOT / "xc" / "tools" / "common"
+if str(_COMMON) not in sys.path:
+    sys.path.insert(0, str(_COMMON))
+from bootstrap import workspace_root  # noqa: E402
+WORKSPACE = workspace_root()
 SPCE_INFO_JSON_REL = "doc/xc_spce_info.json"
 
 IMPORT_RE = re.compile(
@@ -41,14 +46,14 @@ def _load_spce_info(module_dir: Path | None = None) -> dict:
     candidates = []
     if module_dir is not None:
         candidates.append(Path(module_dir) / "change.yaml")
-    candidates.append(PROJECT_ROOT / "xtemp/change.yaml")
+    candidates.append(WORKSPACE / "xtemp/change.yaml")
     for change in candidates:
         if not change.is_file():
             continue
         data = yaml.safe_load(change.read_text(encoding="utf-8")) or {}
         if data.get("project_info"):
             return data
-    p = PROJECT_ROOT / SPCE_INFO_JSON_REL
+    p = WORKSPACE / SPCE_INFO_JSON_REL
     if not p.is_file():
         raise FileNotFoundError("找不到 xc_spce_info.json: %s" % p)
     with open(p, encoding="utf-8") as fh:
@@ -99,7 +104,7 @@ def main(argv: list[str] | None = None) -> int:
         spce_info = _load_spce_info(module_dir)
         gi = spce_info["game_info"]
         client_res_id = str(gi.get("client_res_id") or gi["game_id"])
-        client_code_root = (PROJECT_ROOT / spce_info["project_info"]["client_code_root"]).resolve()
+        client_code_root = (WORKSPACE / spce_info["project_info"]["client_code_root"]).resolve()
     except Exception as exc:
         print("[FAIL] 读 spce_info 失败: %s" % exc, flush=True)
         return 2

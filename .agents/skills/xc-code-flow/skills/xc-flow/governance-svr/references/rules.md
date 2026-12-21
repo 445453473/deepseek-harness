@@ -367,7 +367,7 @@ description: 第三人称。写清 WHAT + WHEN + 触发词。
 同一条判定（分层、编号、字段归属、复用判断等）只允许**一处实现**；其余位置改为调用/读取该实现产出的规划文件（如 `runtime/proto_plan.yaml`）。禁止在每个闸门各写一遍。
 
 ```text
-py -3 skills/xc-flow/governance-svr/scripts/tool-gr-check-duplicate-logic.py --root skills --gate
+py -3 <技能包根>/skills/xc-flow/governance-svr/scripts/tool-gr-check-duplicate-logic.py --root skills --gate
 ```
 
 - 存量重复登记在 `references/yaml/duplicate_logic_baseline.yaml` 的 `allow_funcs`，**只减不增**。
@@ -407,4 +407,4 @@ skill 内有 `tpl-*` / 完整 `tool-*` **合格**，不再要求迁去 `template
 - skill / 脚本禁止以路径方式读取下游阶段目录；下游校验由下游阶段调用。
 - 跨阶段能力必须参数化（如 `--checks` / `--out` / `--verify-dir`），由调用方显式传入；缺省只读本阶段。
 - 路径常量（映射表里的下游路径）不算读取；禁止隐式读取下游文件。
-- 探针：`py -3 xc/tools/common/tool-common-check-stage-direction.py --gate`
+- 探针：`py -3 <技能包根>/xc/tools/common/tool-common-check-stage-direction.py --gate`

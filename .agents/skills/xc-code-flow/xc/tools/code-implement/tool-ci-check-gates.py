@@ -157,7 +157,6 @@ def _resolve_entry(opts: dict[str, str | None]) -> Path:
     # also try bundle next to scripts
     bundle = (
         repo_root()
-        / ".xflow"
         / "xc"
         / "knowledge"
         / "template"

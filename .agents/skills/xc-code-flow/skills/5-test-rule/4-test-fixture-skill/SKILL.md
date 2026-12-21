@@ -25,8 +25,8 @@ FAN 编码红（超张 / 缺win法行 / 规则键）先回改 `3-data`（业务�
 ## 脚本
 
 ```bash
-python3 xc/tools/xc-test/cli.py fixtures --module <module> --stage <stage_id>
-python3 xc/tools/xc-test/cli.py check --module <module>
+python3 <技能包根>/xc/tools/xc-test/cli.py fixtures --module <module> --stage <stage_id>
+python3 <技能包根>/xc/tools/xc-test/cli.py check --module <module>
 # 回放前另：env → so-prep → run
 ```
 

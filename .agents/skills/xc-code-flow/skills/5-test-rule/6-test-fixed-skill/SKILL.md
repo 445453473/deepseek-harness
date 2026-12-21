@@ -36,12 +36,12 @@ user-invocable: false
 平台/环境崩溃 → `blocked`+`reason`，不分类。
 
 ```bash
-python3 xc/tools/xc-test/cli.py record --module <module> --stage <stage_id> --diagnosis <diagnosis.json>
-python3 xc/tools/xc-test/cli.py run --rerun --module <module> --stage <stage_id> --case <case_id>
+python3 <技能包根>/xc/tools/xc-test/cli.py record --module <module> --stage <stage_id> --diagnosis <diagnosis.json>
+python3 <技能包根>/xc/tools/xc-test/cli.py run --rerun --module <module> --stage <stage_id> --case <case_id>
 # 程序类：fixcode 完成后（不在本步改源）
-python3 xc/tools/xc-test/cli.py so-prep --module <module> --rebuild
-python3 xc/tools/xc-test/cli.py env --module <module>
-python3 xc/tools/xc-test/cli.py run --rerun --module <module> --stage <stage_id>
+python3 <技能包根>/xc/tools/xc-test/cli.py so-prep --module <module> --rebuild
+python3 <技能包根>/xc/tools/xc-test/cli.py env --module <module>
+python3 <技能包根>/xc/tools/xc-test/cli.py run --rerun --module <module> --stage <stage_id>
 ```
 
 ## 硬边界

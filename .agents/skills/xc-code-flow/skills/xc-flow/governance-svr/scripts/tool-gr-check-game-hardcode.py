@@ -44,9 +44,9 @@ def iter_files(root: Path) -> list[Path]:
     tools = root / "xc" / "tools"
     if tools.is_dir():
         files.extend(sorted(tools.rglob("*.py")))
-    sdd = root / ".opencode" / "skills" / "sdd"
-    if sdd.is_dir():
-        files.extend(sorted(p for p in sdd.rglob("*.py") if "/server/" in p.as_posix()))
+    skills = root / "skills"
+    if skills.is_dir():
+        files.extend(sorted(p for p in skills.rglob("*.py") if p.is_file() and not p.name.startswith("test")))
     return [p for p in files if p.is_file() and not p.name.startswith("test")]
 
 
@@ -91,7 +91,12 @@ def main() -> int:
 
     report = Path(args.out)
     if not report.is_absolute():
-        report = root / report
+        common = next(p / "xc" / "tools" / "common" for p in Path(__file__).resolve().parents if (p / "xc" / "tools" / "common").is_dir())
+        import sys
+        if str(common) not in sys.path:
+            sys.path.insert(0, str(common))
+        from bootstrap import workspace_root
+        report = workspace_root() / report
     report.parent.mkdir(parents=True, exist_ok=True)
     lines = ["# 引擎玩法字面量检查", "", "| 指标 | 数量 |", "| --- | --- |",
              "| 扫描文件 | %d |" % scanned, "| 命中行 | %d |" % len(hits), ""]

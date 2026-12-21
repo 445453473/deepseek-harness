@@ -63,6 +63,33 @@ import stat
 import subprocess
 import sys
 
+
+def scrub_git_config_env() -> None:
+    """Drop a broken GIT_CONFIG_* override before any git command.
+
+    A count without the matching key makes git exit immediately with
+    ``missing config key GIT_CONFIG_KEY_*``. This only edits the current
+    process environment. It does not read or write git config files.
+    """
+    try:
+        count = int(os.environ.get("GIT_CONFIG_COUNT", "0") or "0")
+    except ValueError:
+        count = 0
+    broken = "GIT_CONFIG_COUNT" in os.environ and any(
+        not os.environ.get("GIT_CONFIG_KEY_%d" % index) for index in range(count)
+    )
+    if not broken:
+        return
+    removed = []
+    for key in list(os.environ):
+        if key == "GIT_CONFIG_COUNT" or key.startswith("GIT_CONFIG_KEY_") or key.startswith("GIT_CONFIG_VALUE_"):
+            os.environ.pop(key, None)
+            removed.append(key)
+    print("[git] 已忽略损坏的环境变量: %s" % ", ".join(removed))
+
+
+scrub_git_config_env()
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 XCODEDEV = str(workspace_root() / "xcodeDev")
 
@@ -420,7 +447,26 @@ def init_profile(profile_key: str, force: bool, update: bool) -> None:
     print(f"\n✅ {cfg['label']} 完成: {base}")
 
 
+def require_config_confirmation() -> None:
+    """0-init-env must ask the user before this clone runs."""
+    import hashlib
+    from pathlib import Path
+
+    workspace = workspace_root()
+    config = workspace / "doc" / "xc_spce_info.json"
+    marker = workspace / "xtemp" / ".xc-init-config-confirmed"
+    if not config.is_file() or not marker.is_file():
+        print("⛔ 当前配置尚未确认。先运行 tool-common-seed-workspace.py，询问用户配置是否已修改，确认后再加 --config-confirmed。")
+        sys.exit(3)
+    digest = hashlib.sha256(config.read_bytes()).hexdigest()
+    if marker.read_text(encoding="utf-8").strip() != digest:
+        print("⛔ doc/xc_spce_info.json 在确认后又有改动。重新询问用户，确认后再继续。")
+        sys.exit(3)
+    del Path
+
+
 def main():
+    require_config_confirmation()
     ap = argparse.ArgumentParser(description="xcodedev 环境初始化/更新")
     ap.add_argument(
         "--force",

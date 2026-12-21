@@ -29,7 +29,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
 
 import argparse
 import ast
@@ -358,7 +358,7 @@ def all_lanes_done(module_dir: Path, stage: str, lanes: set[str], clean_entry: d
 def spec_ui_enabled(flows: dict, root: Path) -> bool:
     rows = (flows or {}).get("spec")
     if rows is None:
-        path = root / ".opencode" / "skills" / "sdd" / "1-spec" / "spec-clarify-skill" / "references" / "yaml" / "flow.yaml"
+        path = root / "skills" / "1-spec-clarify" / "spec-clarify-skill" / "references" / "yaml" / "flow.yaml"
         try:
             rows = (read_yaml(path).get("phases") or [])
         except Exception:  # noqa: BLE001
@@ -712,12 +712,12 @@ _IMPORT_PARSE_CACHE: dict[tuple[str, int, int], tuple] = {}
 
 
 def _base_script_roots(root: Path) -> list[Path]:
-    """本地模块搜索根：common、common/server、.opencode；调用方再补脚本自身目录。"""
+    """本地模块搜索根：common、common/server、skills；调用方再补脚本自身目录。"""
     roots: list[Path] = []
     for candidate in (
         root / "xc" / "tools" / "common",
         root / "xc" / "tools" / "common" / "server",
-        root / ".opencode",
+        root / "skills",
     ):
         try:
             candidate = candidate.resolve()
@@ -989,7 +989,7 @@ def _manifest_rows(doc: dict, group: str, check: str) -> list | None:
 def _combo_expand(value: str, ctx: dict) -> str:
     """组合清单 inputs 同时接受 {name} 与 <name> 占位（后者供治理检查识别动态 profile）。"""
     text = expand(str(value), ctx)
-    for key in ("repo", "module", "module_dir", "code_root", "client_code_root",
+    for key in ("repo", "workspace", "module", "module_dir", "code_root", "client_code_root",
                 "series", "game", "profile", "client_res_id"):
         token = "<%s>" % key
         if token in text:
@@ -1168,7 +1168,7 @@ def newest_mtime(patterns: list[str], root: Path) -> float | None:
     env_module = os.environ.get("XC_FLOW_MODULE_DIR", "").strip()
     context = flow_log.environment_context(Path(env_module)) if env_module else {}
     for pat in patterns or []:
-        expanded = expand(pat, {"repo": str(root)})
+        expanded = expand(pat, {"repo": str(root), "workspace": str(workspace_root())})
         started = time.monotonic()
         try:
             hits = glob.glob(expanded, recursive=True)
@@ -1311,7 +1311,7 @@ def baseline_identity(root: Path, module_dir: Path) -> tuple[str, str]:
     series = str(info.get("logic_series") or "")
     if not series:
         return "unverified", "缺 logic_series，未读取 baseline_ref"
-    path = root / workspace_root() / "xtemp" / "stable" / series / module_dir.name / "baseline_ref.yaml"
+    path = workspace_root() / "xtemp" / "stable" / series / module_dir.name / "baseline_ref.yaml"
     if not path.is_file():
         return "unverified", "baseline_ref 未生成（未跑 baseline-accept）"
     doc = read_yaml(path)
@@ -1358,7 +1358,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     root = repo_root()
-    change = read_yaml(root / workspace_root() / "xtemp" / "change.yaml")
+    change = read_yaml(workspace_root() / "xtemp" / "change.yaml")
     game_info = change.get("game_info") or {}
     global_module = str(game_info.get("game_id") or "").strip()
     module = args.module or global_module
@@ -1394,12 +1394,12 @@ def main(argv: list[str] | None = None) -> int:
     lane = resolve_lane(stage, args.lane, {}, data.get("lanes"))
     required = required_lanes(stage, {}, data.get("lanes"))
     code_root_raw = str(data.get("code_root") or "").strip()
-    code_root = str((root / code_root_raw).resolve()) if code_root_raw else ""
+    code_root = str(resolve_workspace_path(code_root_raw)) if code_root_raw else ""
     client_root_raw = str(data.get("client_code_root") or "").strip()
-    client_code_root = str((root / client_root_raw).resolve()) if client_root_raw else ""
+    client_code_root = str(resolve_workspace_path(client_root_raw)) if client_root_raw else ""
     client_res_id = str(game_info.get("client_res_id") or module).strip()
-    module_dir = root / workspace_root() / "xtemp" / module
-    ctx = {"repo": str(root), "module": module, "client_res_id": client_res_id,
+    module_dir = workspace_root() / "xtemp" / module
+    ctx = {"repo": str(root), "workspace": str(workspace_root()), "module": module, "client_res_id": client_res_id,
            "module_dir": str(module_dir),
            "code_root": code_root, "client_code_root": client_code_root,
            "series": series, "game": game, "profile": profile}
@@ -1433,7 +1433,7 @@ def main(argv: list[str] | None = None) -> int:
                         "stdout": (out or err).strip()[-2000:], "hint": "先修 preflight.md 的环境缺口"})
 
     rc, out, err = run_cmd([sys.executable, str(COMMON / "tool-common-check-stray-artifacts.py"),
-                            "--repo", str(root), "--report", str(module_dir / "runtime" / "stray_artifacts.md"),
+                            "--repo", str(workspace_root()), "--report", str(module_dir / "runtime" / "stray_artifacts.md"),
                             "--gate"], root, 60)
     results.append({"id": "stray-artifacts", "status": "pass" if rc == 0 else "fail", "exit": rc,
                     "report": str(module_dir / "runtime" / "stray_artifacts.md"),

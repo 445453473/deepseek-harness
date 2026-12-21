@@ -202,7 +202,12 @@ def test_full_gen_flow():
     """端到端: 跑 gen_poco_script.py --game-id 10000,验证产物文件存在且有效。"""
     import subprocess
     here = os.path.dirname(os.path.abspath(__file__))
-    output_dir = os.path.join(here, "..", "..", "xtemp", "test-verify-run")
+    common = os.path.abspath(os.path.join(here, "..", "common"))
+    import sys
+    if common not in sys.path:
+        sys.path.insert(0, common)
+    from bootstrap import workspace_root
+    output_dir = str(workspace_root() / "xtemp" / "test-verify-run")
     gen_script = os.path.join(here, "gen_poco_script.py")
 
     result = subprocess.run(

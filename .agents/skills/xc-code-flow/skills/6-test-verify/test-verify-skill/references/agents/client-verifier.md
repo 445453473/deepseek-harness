@@ -60,23 +60,23 @@
    若文件不存在或 includePath 已正确，跳过。
  3. 前置校验：
     a. profile == game-mahjong、工程根含 assets/ + settings/、cocoscli 副本完整
-    b. py -3 xc/tools/test-verify/check_bundle_meta.py --dir <dir> --res-id <client_res_id> --fix
+    b. py -3 <技能包根>/xc/tools/test-verify/check_bundle_meta.py --dir <dir> --res-id <client_res_id> --fix
        - 检查 assets/<res_id>.meta 的 userData.isBundle 是否为 true
        - --fix 自动修复(写入 isBundle: true)
        - 返回码 2(已修复)时需重跑 cocoscli close -> open -> wait_mcp_ready 刷新编辑器
-    c. py -3 xc/tools/test-verify/fix_missing_quote.py --root <client_code_root>/assets/<client_res_id> --apply
+    c. py -3 <技能包根>/xc/tools/test-verify/fix_missing_quote.py --root <client_code_root>/assets/<client_res_id> --apply
        - 修复 import 语句丢失的闭合引号（from "...common_game/...; → from "...common_game/...";）
        - 防止 browser preview 报 Module "common_game/..." not found
        - 无匹配则跳过（不产生 false positive）
- 4. py -3 xc/tools/test-verify/install_cocoscli.py（幂等安装）
+ 4. py -3 <技能包根>/xc/tools/test-verify/install_cocoscli.py（幂等安装）
  5. cocoscli doctor → 必需项全过才继续
  6. cocoscli open <dir> → 已开则跳过
- 7. py -3 xc/tools/test-verify/wait_mcp_ready.py --dir <dir>
+ 7. py -3 <技能包根>/xc/tools/test-verify/wait_mcp_ready.py --dir <dir>
  8. cocoscli compile <dir>
     - 第 4 条失败：close → open → wait_mcp_ready → 重试（≤2 次）
     - 有 error → before_ts → 最小改 → 重跑 compile（≤{compile_max} 轮）
     - 达上限仍有 error → sticky_failure=true
- 9. py -3 xc/tools/test-verify/run_preview_and_auto.py --scene <scene> --dir <dir> [--auto-script xtemp]
+ 9. py -3 <技能包根>/xc/tools/test-verify/run_preview_and_auto.py --scene <scene> --dir <dir> [--auto-script xtemp]
     - compile-only 模式 → 跳过此步，直接到 10
     - --auto-script xtemp 使用配置驱动脚本(需先生成),缺省 default 用写死脚本
     - 退出码 0（正常结束）→ ok

@@ -20,7 +20,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import resolve_workspace_path, workspace_relative, workspace_root  # noqa: E402
 
 import argparse
 import datetime as dt
@@ -48,27 +48,37 @@ def read_yaml(path: Path) -> dict:
 
 
 def change_info(module: Path) -> dict:
-    for path in (module / "change.yaml", ROOT / workspace_root() / "xtemp" / "change.yaml"):
+    for path in (module / "change.yaml", workspace_root() / "xtemp" / "change.yaml"):
         if path.is_file():
             return read_yaml(path)
     return {}
 
 
+def git_root() -> Path:
+    server = workspace_root() / "xcodeDev" / "game" / "server"
+    if (server / ".git").exists():
+        return server
+    return workspace_root()
+
+
 def submodule_url() -> str:
-    path = ROOT / ".gitmodules"
-    if not path.is_file():
-        return ""
-    text = path.read_text(encoding="utf-8", errors="replace")
-    m = re.search(r'\[submodule "server"\][^\[]*?url\s*=\s*(\S+)', text, re.S)
-    return m.group(1) if m else ""
+    for path in (workspace_root() / ".gitmodules", git_root() / ".gitmodules"):
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")
+        m = re.search(r'\[submodule "server"\][^\[]*?url\s*=\s*(\S+)', text, re.S)
+        if m:
+            return m.group(1)
+    return ""
 
 
 def git_state() -> tuple[str, bool]:
+    root = git_root()
     try:
-        commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"],
+        commit = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"],
                                 capture_output=True, text=True, timeout=10)
         sha = commit.stdout.strip() if commit.returncode == 0 else "unverified"
-        status = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain"],
+        status = subprocess.run(["git", "-C", str(root), "status", "--porcelain"],
                                 capture_output=True, text=True, timeout=10)
         clean = status.returncode == 0 and status.stdout.strip() == ""
         return sha, clean
@@ -84,7 +94,7 @@ def main() -> int:
     args = ap.parse_args()
     module = Path(args.module_dir)
     if not module.is_absolute():
-        module = ROOT / module
+        module = resolve_workspace_path(str(module))
 
     change = change_info(module)
     info = change.get("game_info") or {}
@@ -92,7 +102,7 @@ def main() -> int:
     if not series:
         print("[FAIL] change.yaml 缺 logic_series", file=sys.stderr)
         return 2
-    stable = ROOT / workspace_root() / "xtemp" / "stable" / series / module.name
+    stable = workspace_root() / "xtemp" / "stable" / series / module.name
     manifest_candidates = [
         module / "2-arch" / "runtime" / "baseline_manifest.yaml",
         stable / "baseline_manifest.yaml",
@@ -126,7 +136,7 @@ def main() -> int:
             "reviewer": args.reviewer,
             "accepted_at": dt.datetime.now().isoformat(timespec="seconds"),
         },
-        "source_manifest": manifest_file.relative_to(ROOT).as_posix(),
+        "source_manifest": workspace_relative(manifest_file),
         "capabilities": len(manifest.get("capabilities") or []),
     }
     payload = json.dumps(ref, ensure_ascii=False, sort_keys=True).encode("utf-8")

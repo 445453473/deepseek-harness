@@ -43,7 +43,7 @@ def repo_root() -> Path:
     for parent in here.parents:
         if (parent / "xc" / "knowledge").is_dir() or (parent / "opencode.json").is_file():
             return parent
-    return here.parents[4]
+    return here.parents[3]
 
 
 def read_text(path: Path) -> str:
@@ -67,7 +67,12 @@ def fmt(sec: float) -> str:
 
 
 def yaml_module_dir(root: Path, module: str) -> Path:
-    return root / "xtemp" / module
+    del root
+    common = Path(__file__).resolve().parent
+    if str(common) not in sys.path:
+        sys.path.insert(0, str(common))
+    from bootstrap import workspace_root
+    return workspace_root() / "xtemp" / module
 
 
 def load_json(path: Path) -> dict:

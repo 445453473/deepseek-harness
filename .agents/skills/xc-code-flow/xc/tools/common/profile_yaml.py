@@ -32,7 +32,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
 
 import json
 import re
@@ -54,7 +54,7 @@ def repo_root(start: Path | None = None) -> Path:
 
 def project_profile(root: Path | None = None) -> str:
     r = root or repo_root()
-    path = r / workspace_root() / "doc" / "xc_spce_info.json"
+    path = workspace_root() / "doc" / "xc_spce_info.json"
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -105,7 +105,7 @@ def normalize_profile(data: dict) -> dict:
 
 def _change_path_override(r: Path) -> dict:
     """读 xtemp/change.yaml 的 project_info 路径覆盖；缺失或空值回落 profile。"""
-    path = r / workspace_root() / "xtemp" / "change.yaml"
+    path = workspace_root() / "xtemp" / "change.yaml"
     if yaml is None or not path.is_file():
         return {}
     try:
@@ -161,14 +161,14 @@ def reference_root(code_root: Path | None = None) -> tuple[Path | None, bool]:
         if raw_code:
             code_root = Path(raw_code)
             if not code_root.is_absolute():
-                code_root = repo_root() / code_root
+                code_root = resolve_workspace_path(raw_code)
     if "{code_root}" in raw:
         if code_root is None:
             return None, True
         raw = raw.replace("{code_root}", str(code_root))
     path = Path(raw)
     if not path.is_absolute():
-        path = repo_root() / path
+        path = resolve_workspace_path(raw)
     return (path if path.is_dir() else None), True
 
 
@@ -357,7 +357,7 @@ def contract_variables(
     profile = profile or project_profile(r)
     change = {}
     try:
-        change = load_yaml(r / workspace_root() / "xtemp" / "change.yaml") or {}
+        change = load_yaml(workspace_root() / "xtemp" / "change.yaml") or {}
     except Exception:  # noqa: BLE001
         change = {}
     gi = change.get("game_info") or {}
@@ -503,7 +503,12 @@ def verify_context(
             missing.append("%s=%s" % (key, value))
             continue
         path = Path(value)
-        paths[key] = str(path if path.is_absolute() else (r / path).resolve())
+        if path.is_absolute():
+            paths[key] = str(path.resolve())
+        elif value.replace("\\", "/").startswith(("xc/", "skills/", "commands/")):
+            paths[key] = str((r / path).resolve())
+        else:
+            paths[key] = str(resolve_workspace_path(value))
 
     # change.yaml.project_info 的单模块路径覆盖：同步替换 server/client 侧派生路径前缀
     override = _change_path_override(r)
@@ -514,7 +519,7 @@ def verify_context(
          ("client_project_root", "client_script_root")),
     ):
         old = paths.get(key)
-        new = str((Path(new_value) if Path(new_value).is_absolute() else (r / new_value)).resolve()) \
+        new = str((Path(new_value) if Path(new_value).is_absolute() else resolve_workspace_path(new_value)).resolve()) \
             if new_value else ""
         if old and new:
             for sub in root_keys:

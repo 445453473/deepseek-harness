@@ -92,7 +92,7 @@ user-invocable: false
 - 统一执行：
 
 ```text
-py -3 xc/tools/common/tool-common-run-hooks.py --stage <stage> --hook <hook> --module <id>
+py -3 <技能包根>/xc/tools/common/tool-common-run-hooks.py --stage <stage> --hook <hook> --module <id>
 ```
 
 插件 `entry` 指向 py，暴露 `run(ctx)` 返回 findings；`severity=P0` 阻断，报告落 `xtemp/<id>/<stage>/runtime/hooks_<hook>.md`。
@@ -100,7 +100,7 @@ py -3 xc/tools/common/tool-common-run-hooks.py --stage <stage> --hook <hook> --m
 - 新玩法接入前先跑契约预检：
 
 ```text
-py -3 xc/tools/common/tool-common-check-profile-contract.py --profile <profile> --gate
+py -3 <技能包根>/xc/tools/common/tool-common-check-profile-contract.py --profile <profile> --gate
 ```
 
 检查 profile 必填、frame 代码/协议、知识库、家族 yaml；缺 frame 或家族 yaml 为 error，series/game 产物缺失为 warning（供开号前）。
@@ -108,7 +108,7 @@ py -3 xc/tools/common/tool-common-check-profile-contract.py --profile <profile> 
 - 模拟器配置由 proto 生成，不手写：
 
 ```text
-py -3 skills/4-code/6-code-analyze-compile-skill/scripts/tool-cc-gen-simulator-client.py --module-dir xtemp/<id>/2-arch --code-root <code_root> --series <series> --game <game>
+py -3 <技能包根>/skills/4-code/6-code-analyze-compile-skill/scripts/tool-cc-gen-simulator-client.py --module-dir xtemp/<id>/2-arch --code-root <code_root> --series <series> --game <game>
 ```
 
 ## 调用
@@ -125,7 +125,7 @@ governance-svr check [--target <path>]
 知识库根只认 `doc/xc_spce_info.json` 的 `project_profile`。yaml 写 `knowledge/frameworks/server/<profile>/...`，禁止写死夹名。展开：
 
 ```text
-py -3 skills/xc-flow/governance-svr/scripts/tool-gr-resolve-kb.py --expand-path <raw>
+py -3 <技能包根>/skills/xc-flow/governance-svr/scripts/tool-gr-resolve-kb.py --expand-path <raw>
 ```
 
 缺档或缺目录 → 停手。编号 `SKILL.md` 只用 `{input_files}`，禁止写死卡名。禁止 Glob `base/**`。`2-arch` 禁 how（槽 C 与本阶段落盘写法除外）；`4-code` 禁 `fact-*`。只灌 fact 却要写 how 句 → 补灌 how。有详设产物的 4-code type 必须灌本 type 对应 `dd_*`；有概要产物的 3-design type 必须灌本 type 对应 `hld_*`。要用邻模块冻结 ident，还要灌那张邻模块的详设 / 概要。`.proto` 只进协议 / Context / 创房袋对号的 type，禁止灌进 Step。compile / verify 不算。
@@ -152,22 +152,22 @@ py -3 skills/xc-flow/governance-svr/scripts/tool-gr-resolve-kb.py --expand-path 
 1. 读 rules。
 2. 机械（skill 目录 / 编排 / 脚本所有权 / frameworks 路径 / 知识库正文互指）：
    ```text
-   py -3 skills/xc-flow/governance-svr/scripts/tool-gr-check-skill-layout.py --scope <scope>
+   py -3 <技能包根>/skills/xc-flow/governance-svr/scripts/tool-gr-check-skill-layout.py --scope <scope>
    ```
    `--target` 指向单个 skill 时 `--scope` 取该 skill 所在阶段。
 
    文档引用的脚本必须存在（脚本删了文档没删 → P0）：
    ```text
-   py -3 skills/xc-flow/governance-svr/scripts/tool-gr-check-tool-refs.py --gate
+   py -3 <技能包根>/skills/xc-flow/governance-svr/scripts/tool-gr-check-tool-refs.py --gate
    ```
 
    通用性（skill / 知识库 / 工具脚本禁止出现本局标识）：
    ```text
-   py -3 skills/xc-flow/governance-svr/scripts/tool-gr-check-genericity.py --scope all
+   py -3 <技能包根>/skills/xc-flow/governance-svr/scripts/tool-gr-check-genericity.py --scope all
    ```
    P0 非 0 = 改动不通用，禁止 ✅；本局数据只准落 `<module>/runtime/*.yaml` 与详设 / 代码。
    ```text
-   py -3 skills/xc-flow/governance-svr/scripts/tool-gr-check-kb-staleness.py \
+   py -3 <技能包根>/skills/xc-flow/governance-svr/scripts/tool-gr-check-kb-staleness.py \
      --kb xc/knowledge/frameworks/server/<profile> \
      --src <project_info.server_code_root>/src
    ```
@@ -175,18 +175,18 @@ py -3 skills/xc-flow/governance-svr/scripts/tool-gr-resolve-kb.py --expand-path 
 
    阶段单向（skill/脚本禁止以路径读取下游阶段目录）：
    ```text
-   py -3 xc/tools/common/tool-common-check-stage-direction.py --gate
+   py -3 <技能包根>/xc/tools/common/tool-common-check-stage-direction.py --gate
    ```
    家族 yaml 完整性与引擎家族硬编码：
    ```text
-   py -3 skills/xc-flow/governance-svr/scripts/tool-gr-check-family-yaml.py
-   py -3 skills/xc-flow/governance-svr/scripts/tool-gr-check-engine-family.py [--gate]
+   py -3 <技能包根>/skills/xc-flow/governance-svr/scripts/tool-gr-check-family-yaml.py
+   py -3 <技能包根>/skills/xc-flow/governance-svr/scripts/tool-gr-check-engine-family.py [--gate]
    ```
    完整性必须 0；引擎家族硬编码默认只报，清零后加 `--gate` 阻断。
 
    重复逻辑（单一实现）：
    ```text
-   py -3 skills/xc-flow/governance-svr/scripts/tool-gr-check-duplicate-logic.py --root skills --gate
+   py -3 <技能包根>/skills/xc-flow/governance-svr/scripts/tool-gr-check-duplicate-logic.py --root skills --gate
    ```
    同一条判定（分层/编号/字段归属/复用判断）只准一处实现；P0 新增重复必须收敛，存量只在 `references/yaml/duplicate_logic_baseline.yaml` 登记、只减不增。
 3. 内容：对照 rules §1 槽位归属 + §2～§4，对 `--target`（或本轮新写文件）打 P0/P1。脚本钉不准的假好必须补判并打码，禁止当过。改了 `knowledge` / `rules` / `agents` / 编号 `SKILL.md` 时：对本轮新增或改写的句子逐句报「判据几、为何不是更前判据」。有一条错层或 `SK_SLOT_*` = 未完成，即使脚本 P0=0 也禁止 ✅。写/改 `knowledge` 还必须报源头三问与 `spec-format` 格式码。宁严勿漏。

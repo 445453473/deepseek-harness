@@ -135,7 +135,7 @@ def main(argv=None) -> int:
                 change[key] = m.group(1)
     game_id = change.get("game_id", module.name)
     game = change.get("logic_game", "")
-    local_dev = root / workspace_root() / "xcodeDev" / "game-mahjong" / "local-dev"
+    local_dev = workspace_root() / "xcodeDev" / "game" / "local-dev"
     env_file = local_dev / (".env.%s" % game) if game else local_dev / ".env"
     env = read_env(env_file)
     stack = env.get("COMPOSE_PROJECT_NAME") or game
@@ -227,7 +227,7 @@ def main(argv=None) -> int:
         phases=selftest.get("phases") or [],
         problems=selftest.get("problems") or []))
 
-    client_root = root / workspace_root() / "xcodeDev" / "game-mahjong" / "client"
+    client_root = workspace_root() / "xcodeDev" / "game" / "client"
     logs = sorted(glob.glob(str(client_root / ".cocoscli" / "logs" / "compile" / "compile-log-*.json")))
     client_ok = False
     detail = "缺 compile log"

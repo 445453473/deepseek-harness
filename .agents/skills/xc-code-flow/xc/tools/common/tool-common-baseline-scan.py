@@ -22,7 +22,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
 
 import argparse
 import json
@@ -79,8 +79,8 @@ def load_yaml(path: Path) -> dict:
 
 def module_change(module: str) -> dict:
     root = profile_yaml.repo_root()
-    candidates = [root / workspace_root() / "xtemp" / module / "change.yaml",
-                  root / workspace_root() / "xtemp" / "change.yaml"]
+    candidates = [workspace_root() / "xtemp" / module / "change.yaml",
+                  workspace_root() / "xtemp" / "change.yaml"]
     for path in candidates:
         if path.is_file():
             try:
@@ -379,7 +379,7 @@ def resolve_dirs(profile: dict, code_root: Path, series: str, game: str,
     ref = str(profile.get("reference_root") or "").replace("{code_root}", str(code_root))
     dirs["reference"] = Path(ref) if ref else None
     if dirs["reference"] is not None and not dirs["reference"].is_absolute():
-        dirs["reference"] = profile_yaml.repo_root() / dirs["reference"]
+        dirs["reference"] = resolve_workspace_path(str(dirs["reference"]))
     series_dir = str(layout.get("series_dir") or "").format(series=series, game=game)
     dirs["series"] = (code_root / series_dir) if (series_dir and series) else None
     if game_dir_override is not None:
@@ -505,13 +505,13 @@ def main() -> int:
         return 2
     code_root = Path(code_root_raw)
     if not code_root.is_absolute():
-        code_root = root / code_root
+        code_root = resolve_workspace_path(code_root_raw)
     override_raw = str((change.get("project_info") or {}).get("template_server_code") or "").strip()
     game_dir_override = None
     if override_raw:
         game_dir_override = Path(override_raw)
         if not game_dir_override.is_absolute():
-            game_dir_override = root / game_dir_override
+            game_dir_override = resolve_workspace_path(override_raw)
 
     try:
         data = scan(profile, code_root, series, game, root, game_dir_override, shared_only=args.shared_only)
@@ -525,7 +525,7 @@ def main() -> int:
         if not module:
             print("[ERR] need --module or --out", file=sys.stderr)
             return 2
-        out = root / workspace_root() / "xtemp" / "stable" / (series or "unknown") / module / "baseline_manifest.yaml"
+        out = workspace_root() / "xtemp" / "stable" / (series or "unknown") / module / "baseline_manifest.yaml"
 
     text = dump_data(data, out)
     if args.check:

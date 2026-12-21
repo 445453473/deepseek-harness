@@ -27,7 +27,7 @@ user-invocable: false
 0. 从已冻结产物生成真值索引（只转写，不做语义判断）：
 
 ```bash
-py -3 skills/2-design-arch/5-design-arch-gate-skill/scripts/tool-arch-truth-index.py --module-dir xtemp/<module>
+py -3 <技能包根>/skills/2-design-arch/5-design-arch-gate-skill/scripts/tool-arch-truth-index.py --module-dir xtemp/<module>
 ```
 
 - `truth_index.yaml` + `truth_index_check.md`：本轮冻结的消息 / 字段 / 配置 key / 阶段登记成唯一来源，并做跨文件闭合（②/③ 消息必须在 proto 存在且 XYID 一致、配置 key 必须在配置袋字段里）。① 框架复用消息不参与 proto 存在性判定。
@@ -39,17 +39,17 @@ py -3 skills/2-design-arch/5-design-arch-gate-skill/scripts/tool-arch-truth-inde
    - **顺序硬卡**：先跑完第 1 步与 proto 组闸门、定稿全部 2-arch 产物，再跑本步；本步后禁止再改 hld_* / registry / proto（改了必须重跑命中分片并重 `merge`，禁止只改不动）。
    - 分析配置键：`context` 为全阶段共享注入，缺了停；`lookup_paths` 只按符号检索，禁止整份注入或整份读取，缺了停。
 - **truth_index 时点**：首轮 `prepare` 前生成；修复改变其源产物时，在本轮全部修复结束后重生一次，再 `prepare`。输入未变禁止为复检重复生成。
-   - 跑 `py -3 xc/tools/common/tool-common-analysis.py prepare --stage 2-arch --module-dir xtemp/<module>`；Read `2-arch/runtime/analysis/units.yaml`。
+   - 跑 `py -3 <技能包根>/xc/tools/common/tool-common-analysis.py prepare --stage 2-arch --module-dir xtemp/<module>`；Read `2-arch/runtime/analysis/units.yaml`。
    - **只派 `units.yaml.stale` 里的分片**；按批派发。每批前单独运行一条 `wave-start`，记下打印的波次 ID；该批完成后单独运行一条 `wave-end`。身份取 `runtime/stage_runs/2-arch.start.json` 的 `pipeline_id`、`run_id`，以及当前任务和会话。缺身份报错只记未采集，不阻断本批，不猜 ID。参数写在同一条 `py` 上：`wave-start --module-dir xtemp/<module> --pipeline-id <pipeline_id> --stage-run-id <run_id> --task-id <task_id> --session-id <session_id> --stage 2-arch --lane shared --name 概要分析-<批次>`，结束后 `wave-end` 再加 `--wave-id <波次ID>`。首次分析（`previous_output` 为空）用标准 Prompt。`previous_output` 非空的分片禁止再派标准 Prompt，只走定点复核；`check-shards` 和 `merge` 会拒绝没有 `targeted_receipt` 的整篇重写。`kept` 复用上轮结论；主 Agent 确认受影响时先用 `select-targeted` 登记。必需输入缺失即停。
     - 每个 Agent 只读本片 inputs，写 `analysis/shards/<id>.json`。严重程度、可修归属与放行裁定分别记录。未解决的上游或跨端问题不计 2-arch P0。分片 unknown 可以记 `needs_input`；主 Agent 收口时未决必须写 `blocked`，禁止写成 `accepted`。`check --gate` 见到未决口径、依据行仍留「原文未写」或「缺口」、或 `fix_plan` 要求删除的字还在该行，就不放行，不进详设。
-   - 分片返回后立刻跑 `py -3 xc/tools/common/tool-common-analysis.py check-shards --stage 2-arch --module-dir xtemp/<module> --shard <id>`；失败先定位并修正原因，只重派本片，修复后复检。全部通过后才 merge。
+   - 分片返回后立刻跑 `py -3 <技能包根>/xc/tools/common/tool-common-analysis.py check-shards --stage 2-arch --module-dir xtemp/<module> --shard <id>`；失败先定位并修正原因，只重派本片，修复后复检。全部通过后才 merge。
     - 全部分片完成后 `merge --stage 2-arch`；Read `analysis/fix_plan.md`，主 Agent 先核对并合并同一根因的全部落点，按文件集中修本轮 2-arch 产物，完成本轮修复后再统一复检。知识库已有确定口径的缺口直接落盘；非本阶段的冲突记 blocked，不另写开放项账，禁止回改 1-spec，禁止列成 2-arch 待确认。
     - 主 Agent 逐项对照需求、基线与产物核对影响实现的冲突和待确认项；本阶段可裁定的先修复并复检，无法裁定或需上游处理的记录阻塞，不以 P0 数量替代业务结论。不得按严重度批量接受；不得只引用受质疑的本轮设计证明其正确，涉及端侧职责须核对原卡与真实承接，声称沿用基线须核对实际基线。每项裁定写具体事实、依据和处理结果，不能用统一放行语代替核对。裁定只由 Agent 或人完成，禁止脚本按严重度批量生成业务结论。
     - 在已有 `2-arch/runtime/run_manifest.yaml` 写 `semantic_review`：`run_id` 取本阶段 start 记录，`findings_sha256` 为分析 findings 文件 SHA-256、`reviewer` 为核对者；`items` 对每条 finding 的 `id` 和每条 unknown 的 `unknown:<从0开始的序号>` 各写 `ref / status / decision / evidence`。`accepted` 只用于依据行已经没有「原文未写」或「缺口」、且和 `fix_plan` 是同一个动作。`decision` 里禁止再写待确认、needs_input、不得臆造、详设再复核。未决用 `blocked`，本阶段不过，不进详设。报告变化后重新核对。缺运行清单先用现有 run-manifest `create`。
-   - 本轮修复全部落盘后，按源文件变化刷新 truth_index，再运行一次 `prepare`。主 Agent 根据修复回执逐个核对变更接口、消息、字段、状态、需求及调用链，确定受影响范围；不凭关键词自动排除。旧依据漂移、无法定位或跨文件不明的项须列入复核，范围或依据无法确认则记阻塞。即使 `kept`，经确认受影响仍须先运行 `py -3 xc/tools/common/tool-common-analysis.py select-targeted --stage 2-arch --module-dir xtemp/<module> --shard <分片>` 再复核。
+   - 本轮修复全部落盘后，按源文件变化刷新 truth_index，再运行一次 `prepare`。主 Agent 根据修复回执逐个核对变更接口、消息、字段、状态、需求及调用链，确定受影响范围；不凭关键词自动排除。旧依据漂移、无法定位或跨文件不明的项须列入复核，范围或依据无法确认则记阻塞。即使 `kept`，经确认受影响仍须先运行 `py -3 <技能包根>/xc/tools/common/tool-common-analysis.py select-targeted --stage 2-arch --module-dir xtemp/<module> --shard <分片>` 再复核。
     - 每个失效且有旧结果的分片只派 `agents/arch-analyst.md` 的「定点复核 Prompt」，保留未点名 findings / unknowns；旧结果缺失时记阻塞，不以空结果交卷。禁止删除分片、归档、报告或代际记录以重置分析；禁止手改 `previous_output`、摘要或裁定绑定绕过校验。按 `generation.json` / `_generation` 核实可用旧证据；不能恢复则保留现场并阻断。`targeted` 成功后该分片离开 `stale`，禁止再派。全部返回后 `merge` 一次；复检发现新缺口才进入下一轮。
    - 每片写 `2-arch/runtime/analysis/recheck_<分片>.plan.json`：`scope` 为已确认接口和调用链，`symbols` 为已确认名称，`candidate_files` 为相关输入，`finding_indexes` / `unknown_indexes` / `region_indexes` / `dependency_file_indexes` 为旧结果中受影响项的零起始索引，`previous_sha256` 为旧结果 SHA-256。索引均为空时须核实受影响并写 `impact_confirmed: true`。先跑 `targeted-snapshot --stage 2-arch --module-dir xtemp/<module> --shard <分片> --plan <计划文件>`，派复核后跑 `targeted --stage 2-arch --module-dir xtemp/<module> --shard <分片> --plan <计划文件> --review <复核文件>`；均使用 `xc/tools/common/tool-common-analysis.py`。非 0 按报告补依据或记阻塞，不用脚本代替语义裁定。
-   - **复检记账**：Read `runtime/stage_runs/2-arch.start.json` 的 `started_at`；主 Agent 按证据判定同一分片与同一根因。每次修复后、复检前运行 `py -3 xc/tools/common/tool-common-rework-event.py --module <module> --stage 2 --kind gate --name <分片> --owner <分片与根因> --detail <轮次与依据>`；Read `runtime/rework_events.jsonl`，按 `ts>=started_at`、`stage=2`、`kind=gate` 和相同 `owner` 数轮。上限为 0 或达到上限仍失败则报告原因并升级处理，禁止进入下一阶段。根因无法确认时报告，不凭关键词合并或重置轮次。
+   - **复检记账**：Read `runtime/stage_runs/2-arch.start.json` 的 `started_at`；主 Agent 按证据判定同一分片与同一根因。每次修复后、复检前运行 `py -3 <技能包根>/xc/tools/common/tool-common-rework-event.py --module <module> --stage 2 --kind gate --name <分片> --owner <分片与根因> --detail <轮次与依据>`；Read `runtime/rework_events.jsonl`，按 `ts>=started_at`、`stage=2`、`kind=gate` 和相同 `owner` 数轮。上限为 0 或达到上限仍失败则报告原因并升级处理，禁止进入下一阶段。根因无法确认时报告，不凭关键词合并或重置轮次。
    - 记账命令追加 `--run-id <start.json 的 run_id> --limit <recheck_rounds>`；命令失败或缺事件即停，不派复检。分片与根因由主 Agent 裁定，禁止工具自行分类。
    - 修复前为本链和触发事件各生成唯一 ID（`py -3 -c "import uuid; print(uuid.uuid4().hex)"`），用上述命令记录 `--kind note --status fail --phase trigger --repair-id <链ID> --event-id <触发ID> --report <原报告>`，不要传 `--limit`。修复后的 gate 记账追加 `--phase execute --repair-id <链ID> --trigger-event-id <触发ID> --round <轮次>`，对实际修改文件逐个传 `--file <路径>`；复检后以 `--kind note --phase recheck`、同一链 ID、触发 ID、轮次及实际 `--status` 和 `--report` 记账，不传 `--limit`。无明确事实的字段留空，禁止推测。
     - 跑 `check --stage 2-arch --gate`；有 P0、未放行裁定或缺分片时记录阻塞，继续输入齐全的独立检查；阶段交卷时汇总阻塞，未通过不进详设。
@@ -57,7 +57,7 @@ py -3 skills/2-design-arch/5-design-arch-gate-skill/scripts/tool-arch-truth-inde
 1. 聚合闸门先于完成标记：
 
 ```bash
-py -3 xc/tools/common/tool-common-phase-gate.py --module <module> --stage 2-arch --set-phase --clear-stale
+py -3 <技能包根>/xc/tools/common/tool-common-phase-gate.py --module <module> --stage 2-arch --set-phase --clear-stale
 ```
 
 - 退出码 0 且 `runtime/phase_gate/2-arch.json` 的 `status=pass` 之后，才调用 `flow_step_receipt`（`stage=2-arch`、`lane=shared`、`skill=5-design-arch-gate-skill`），再 `pipeline-timer end --stage 2 --step 5-design-arch-gate-skill`，再打印 `✅ design-arch-gate 已完成`。
@@ -81,7 +81,7 @@ py -3 xc/tools/common/tool-common-phase-gate.py --module <module> --stage 2-arch
 `model.yaml` / `reuse_map.yaml` 缺失时，检查器从 `hld_flow` / `hld_config` / `hld_proto` 生成内存投影并严格校验；投影可重建，不落盘、不作第二权威。任选其一运行：
 
 ```bash
-py -3 xc/tools/common/server/tool-common-ir-check.py --module <module> --stage 2-arch
+py -3 <技能包根>/xc/tools/common/server/tool-common-ir-check.py --module <module> --stage 2-arch
 ```
 
 - 有 `model.yaml` 时按其校验节点/边/消息/配置 key/结算分项；无则用 HLD 投影。

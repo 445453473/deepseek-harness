@@ -126,7 +126,7 @@ def test_main_write():
 
 def test_real_module():
     """真实模块：178 条全覆盖且证据分布符合预期。"""
-    root = Path(HERE).parent.parent / "xtemp" / "42332"
+    root = workspace_root() / "xtemp" / "42332"
     if not root.is_dir():
         print("[跳过] 42332 不存在")
         return

@@ -23,13 +23,13 @@ user-invocable: false
 计时起点：
 
 ```text
-py -3 xc/tools/common/tool-common-pipeline-timer.py start \
+py -3 <技能包根>/xc/tools/common/tool-common-pipeline-timer.py start \
     --module <module> --stage 3 --step server-0-design-detail-unit-skill
 ```
 2. 准备分片：
 
 ```bash
-py -3 skills/3-design-detail/0-design-detail-unit-skill/scripts/prepare_unit_input.py \
+py -3 <技能包根>/skills/3-design-detail/0-design-detail-unit-skill/scripts/prepare_unit_input.py \
   --module-dir xtemp/<module> \
   --chunk-size 20
 ```
@@ -44,7 +44,7 @@ py -3 skills/3-design-detail/0-design-detail-unit-skill/scripts/prepare_unit_inp
 4. 合并路由：
 
 ```bash
-py -3 skills/3-design-detail/0-design-detail-unit-skill/scripts/merge_unit_routes.py \
+py -3 <技能包根>/skills/3-design-detail/0-design-detail-unit-skill/scripts/merge_unit_routes.py \
   --module-dir xtemp/<module>
 ```
 
@@ -56,7 +56,7 @@ py -3 skills/3-design-detail/0-design-detail-unit-skill/scripts/merge_unit_route
 5. 本步到路由为止，不派单元详设，不写 `unit_<type>.md`。原卡正文和知识卡留到 data / core / step / logic，按各步 `input_files` 与 `lookup_paths` 读取。闸门：
 
 ```bash
-py -3 skills/3-design-detail/0-design-detail-unit-skill/scripts/tool-dd-check-units.py \
+py -3 <技能包根>/skills/3-design-detail/0-design-detail-unit-skill/scripts/tool-dd-check-units.py \
   --module-dir xtemp/<module>
 ```
 
@@ -66,7 +66,7 @@ py -3 skills/3-design-detail/0-design-detail-unit-skill/scripts/tool-dd-check-un
 6.0 闸门报「无实现单元」时，先生成草稿再补 reason：
 
 ```bash
-py -3 skills/3-design-detail/0-design-detail-unit-skill/scripts/tool-dd-seed-unit-waivers.py \
+py -3 <技能包根>/skills/3-design-detail/0-design-detail-unit-skill/scripts/tool-dd-seed-unit-waivers.py \
   --module-dir xtemp/<module>
 ```
 
@@ -75,7 +75,7 @@ py -3 skills/3-design-detail/0-design-detail-unit-skill/scripts/tool-dd-seed-uni
 7. 收计时：
 
 ```text
-py -3 xc/tools/common/tool-common-pipeline-timer.py end \
+py -3 <技能包根>/xc/tools/common/tool-common-pipeline-timer.py end \
     --module <module> --stage 3 --step server-0-design-detail-unit-skill
 ```
 

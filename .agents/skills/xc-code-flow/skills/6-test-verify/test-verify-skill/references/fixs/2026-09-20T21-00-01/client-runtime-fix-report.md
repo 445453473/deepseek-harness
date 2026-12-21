@@ -21,7 +21,7 @@
 
 ### 阻塞 1：client_res_id 预检失败（缺根入口脚本）
 
-- 命令: `py -3 xc/tools/test-verify/run_preview_and_auto.py --scene loading-quick --dir <client_code_root>`
+- 命令: `py -3 <技能包根>/xc/tools/test-verify/run_preview_and_auto.py --scene loading-quick --dir <client_code_root>`
 - 结果: 预检报「资源包 assets/42272/ 缺入口脚本 Game42272.ts」，退出码 1，preview/browserlogs 未执行
 - 根因: 4-code 重新部署后 `assets/42272/` 只剩 `base_mahjong/` 与 `script/`，根入口 `Game42272.ts` 缺失；`script/Game42272.ts` 存在且末尾 `(window as any).Game42272 = XueZhanView;`，但 `Game.ts` 只读 `window["Game42272"]`，预检要求根入口存在
 

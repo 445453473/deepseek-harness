@@ -5,8 +5,8 @@
 ## 1. 生成基线清单
 
 ```bash
-py -3 xc/tools/common/tool-common-baseline-scan.py --module <module>
-py -3 xc/tools/common/tool-common-baseline-scan.py --module <module> --check
+py -3 <技能包根>/xc/tools/common/tool-common-baseline-scan.py --module <module>
+py -3 <技能包根>/xc/tools/common/tool-common-baseline-scan.py --module <module> --check
 ```
 
 - 2-arch 生成：`--out xtemp/<module>/2-arch/runtime/baseline_manifest.yaml`
@@ -18,10 +18,10 @@ py -3 xc/tools/common/tool-common-baseline-scan.py --module <module> --check
 ## 2. 运行清单
 
 ```bash
-py -3 xc/tools/common/tool-common-run-manifest.py create  --module-dir xtemp/<module> --stage <stage>
-py -3 xc/tools/common/tool-common-run-manifest.py link    --module-dir xtemp/<module> --stage <stage> --artifact <path>
-py -3 xc/tools/common/tool-common-run-manifest.py verify  --module-dir xtemp/<module> --stage <stage>
-py -3 xc/tools/common/tool-common-run-manifest.py summary --module-dir xtemp/<module> --stage <stage>
+py -3 <技能包根>/xc/tools/common/tool-common-run-manifest.py create  --module-dir xtemp/<module> --stage <stage>
+py -3 <技能包根>/xc/tools/common/tool-common-run-manifest.py link    --module-dir xtemp/<module> --stage <stage> --artifact <path>
+py -3 <技能包根>/xc/tools/common/tool-common-run-manifest.py verify  --module-dir xtemp/<module> --stage <stage>
+py -3 <技能包根>/xc/tools/common/tool-common-run-manifest.py summary --module-dir xtemp/<module> --stage <stage>
 ```
 
 - `stage-run` 固定文件名会覆盖，`summary` 明确标注“精确 / 仅最新”。
@@ -30,7 +30,7 @@ py -3 xc/tools/common/tool-common-run-manifest.py summary --module-dir xtemp/<mo
 ## 3. 验收冻结
 
 ```bash
-py -3 xc/tools/common/tool-common-baseline-accept.py \
+py -3 <技能包根>/xc/tools/common/tool-common-baseline-accept.py \
   --module-dir xtemp/<module> --reviewer <name>
 ```
 

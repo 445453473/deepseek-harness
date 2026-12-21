@@ -307,6 +307,6 @@ def input_files(module: str) -> list[Path]:
     cached = str((doc or {}).get("cached_at") or "")
     if not cached:
         return []
-    root = Path(cached) if Path(cached).is_absolute() else paths.ROOT / cached
+    root = Path(cached) if Path(cached).is_absolute() else paths.resolve_data(cached)
     rels = list(((doc or {}).get("files") or {}).values()) + list((doc or {}).get("extra_enums") or [])
     return [root / rel for rel in rels if (root / rel).is_file()]

@@ -30,7 +30,7 @@ from execution import autogp
 
 def test_resolve_so_accepts_xtemp_alias(tmp_path, monkeypatch):
     # 构造仓库根下 xtemp 布局不可行时，直接测 resolve 逻辑：xtemp/ 回退
-    so = tmp_path / workspace_root() / "xtemp" / "99999" / "lib99999-debug-Logic.1.0.0.so"
+    so = tmp_path / "xtemp" / "99999" / "lib99999-debug-Logic.1.0.0.so"
     so.parent.mkdir(parents=True)
     so.write_bytes(b"x")
     monkeypatch.setattr(assets.paths, "ROOT", tmp_path)

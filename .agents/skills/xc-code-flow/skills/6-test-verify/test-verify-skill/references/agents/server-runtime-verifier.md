@@ -58,7 +58,7 @@
    a) docker ps --filter name={stack} --format "{{.Names}} {{.Status}}"：两容器均 Up 且 (healthy)，最多轮询 60 秒（每 5 秒）
    b) curl http://127.0.0.1:{mock_port}/lobby/api/ping：HTTP 200 或有响应即 pass（仅证 HTTP 存活，不作业务通过依据）
    c) 从日志/健康输出确认 mock 业务标记（[ag-http] AuthLogin mock ok / 开始真 Logic 对局 / [from logic]）
-3. py -3 xc/tools/test-verify/collect_docker_logs.py --module-dir <module_dir> --since <start_ts>
+3. py -3 <技能包根>/xc/tools/test-verify/collect_docker_logs.py --module-dir <module_dir> --since <start_ts>
 4. 只读 mtime >= before_ts 的 docker-analysis-*.json
 5. 按 error_type 分流：
    - code_error → 记录 before_ts → 最小改 C++ → restart_services.py --stack <stack> → 重跑 collect → 回 4

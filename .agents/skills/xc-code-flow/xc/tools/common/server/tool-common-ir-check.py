@@ -59,7 +59,7 @@ def find_root() -> Path:
     for p in [Path.cwd(), *Path.cwd().parents]:
         if (p / "xc").is_dir():
             return p
-    raise SystemExit("[ERR] cannot find repo root containing .xflow/xc")
+    raise SystemExit("[ERR] cannot find skill package root containing xc/")
 
 
 def load(path: Path) -> dict:
@@ -70,7 +70,7 @@ def load(path: Path) -> dict:
 
 
 def module_id(root: Path) -> str:
-    change = root / workspace_root() / "xtemp" / "change.yaml"
+    change = workspace_root() / "xtemp" / "change.yaml"
     if change.is_file():
         m = ID_RE.search(change.read_text(encoding="utf-8", errors="replace"))
         if m:
@@ -303,13 +303,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.module_dir:
         module_dir = Path(args.module_dir)
         if not module_dir.is_absolute():
-            module_dir = (root / module_dir).resolve()
+            from bootstrap import resolve_workspace_path
+            module_dir = resolve_workspace_path(str(module_dir))
     else:
         mid = args.module.strip() or module_id(root)
         if not mid:
             print("[ERR] need --module / --module-dir", file=sys.stderr)
             return 2
-        module_dir = root / workspace_root() / "xtemp" / mid
+        module_dir = workspace_root() / "xtemp" / mid
 
     model = load(module_dir / "2-arch" / "ir" / "model.yaml") if args.stage != "1-spec" else {}
     reuse = load(module_dir / "2-arch" / "ir" / "reuse_map.yaml") if args.stage != "1-spec" else {}

@@ -1579,7 +1579,7 @@ def _evidence_files(evidence: Any) -> list[Path]:
     for v in values:
         if not isinstance(v, str) or not v.strip():
             continue
-        p = Path(v) if Path(v).is_absolute() else paths.ROOT / v
+        p = Path(v) if Path(v).is_absolute() else paths.resolve_data(v)
         out += [p] if p.is_file() else ([f for f in p.rglob("*") if f.is_file()] if p.is_dir() else [])
     return out
 

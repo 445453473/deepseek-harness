@@ -282,14 +282,14 @@ def main(argv=None) -> int:
     file_map = S._class_file_map(mod, ident)
     client_root = Path(ident["client_code_root"])
     if not client_root.is_absolute():
-        client_root = L.repo_root() / client_root
+        client_root = Path(ident["client_code_root"])
     target_files = sorted({str((r.get("target_ref") or {}).get("file") or "")
                            for r in rows if (r.get("target_ref") or {}).get("file")})
     facts = {}
     if target_files:
         try:
             facts = M.extract_facts(client_root, target_files,
-                                    out_path=L.repo_root() / "xc/tools/client/.cache/contract_migrate_facts.json")
+                                    out_path=mod / "3-design/runtime/contract_migrate_facts.json")
         except Exception as exc:  # noqa: BLE001
             print("[WARN] contract-migrate facts 不可用: %s" % exc)
     total = 0

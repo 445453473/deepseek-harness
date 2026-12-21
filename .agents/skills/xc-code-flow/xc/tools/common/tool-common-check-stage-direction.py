@@ -3,7 +3,7 @@
 """阶段单向检查：禁止上游阶段以路径引用下游阶段；顶层编排 / 命令可引用各阶段。
 
 判据：
-- 归属阶段：路径含 `sdd/<stage>/`、`tools/<stage>/` 或 `tools/common/phase_gates/<stage>.yaml`。
+- 归属阶段：路径含 `skills/<阶段技能目录>/`、`tools/<stage>/` 或 `tools/common/phase_gates/<stage>.yaml`。
 - 引用来源：`skills/`、`commands/`、`xc/tools/**`（含 workflows）。
 - 上游文件引用下游阶段 = 阻断（P0）；下游引用上游允许。
 - 顶层文件（命令 / tools/common / tools/workflows 等无阶段归属）引用各阶段只报告（REF），不阻断。
@@ -18,10 +18,25 @@ import re
 import sys
 from pathlib import Path
 
+_COMMON = Path(__file__).resolve().parent
+if str(_COMMON) not in sys.path:
+    sys.path.insert(0, str(_COMMON))
+from bootstrap import resolve_workspace_path  # noqa: E402
+
 STAGES = ["1-spec", "2-arch", "3-design", "4-code", "5-test-rule", "6-test-verify"]
+SKILL_DIR_STAGE = {
+    "1-spec-clarify": "1-spec",
+    "2-design-arch": "2-arch",
+    "3-design-detail": "3-design",
+    "4-code": "4-code",
+    "5-test-rule": "5-test-rule",
+    "6-test-verify": "6-test-verify",
+}
 _STAGE_ALT = "|".join(STAGES)
+_SKILL_DIR_ALT = "|".join(SKILL_DIR_STAGE)
 JOIN = re.compile(r"(?:/|os\.path\.join\([^)]*?,)\s*[\"'](%s)[\"']" % _STAGE_ALT)
-REF = re.compile(r"(?:\skills|\xc/tools|sdd|tools)/(%s)/" % _STAGE_ALT)
+REF = re.compile(r"(?:skills)/(%s)/" % _SKILL_DIR_ALT)
+STAGE_REF = re.compile(r"(?:sdd|tools|xc/tools)/(%s)/" % _STAGE_ALT)
 GATE_REF = re.compile(r"phase_gates/(%s)\.yaml" % _STAGE_ALT)
 CMD = re.compile(r"\b(py|python|python3)\b")
 MAP_KEY = re.compile(r"[\"'][A-Za-z_]\w*[\"']\s*:")
@@ -42,6 +57,9 @@ def stage_of(path: Path) -> str | None:
     m = GATE_REF.search(parts)
     if m:
         return m.group(1)
+    for skill_dir, stage in SKILL_DIR_STAGE.items():
+        if ("skills/%s/" % skill_dir) in parts:
+            return stage
     for st in STAGES:
         if ("sdd/%s/" % st) in parts or ("/tools/%s/" % st) in parts:
             return st
@@ -65,6 +83,8 @@ def _refs(path: Path) -> list[tuple[int, str]]:
         if suffix == ".md" and not CMD.search(line):
             continue
         for m in REF.finditer(line):
+            out.append((lineno, SKILL_DIR_STAGE[m.group(1)]))
+        for m in STAGE_REF.finditer(line):
             out.append((lineno, m.group(1)))
         for m in GATE_REF.finditer(line):
             out.append((lineno, m.group(1)))
@@ -109,11 +129,11 @@ def repo_root() -> Path:
 
 def collect(root: Path) -> list[Path]:
     paths: list[Path] = []
-    sdd = root / ".opencode" / "skills" / "sdd"
-    if sdd.is_dir():
-        paths += sorted(p for p in sdd.rglob("*.py") if p.is_file())
-        paths += sorted(p for p in sdd.rglob("*.md") if p.is_file())
-    commands = root / ".opencode" / "commands"
+    skills = root / "skills"
+    if skills.is_dir():
+        paths += sorted(p for p in skills.rglob("*.py") if p.is_file())
+        paths += sorted(p for p in skills.rglob("*.md") if p.is_file())
+    commands = root / "commands"
     if commands.is_dir():
         paths += sorted(p for p in commands.rglob("*.md") if p.is_file())
     tools = root / "xc" / "tools"
@@ -157,7 +177,7 @@ def main() -> int:
     if args.report:
         out = Path(args.report)
         if not out.is_absolute():
-            out = root / out
+            out = resolve_workspace_path(str(out))
         out.parent.mkdir(parents=True, exist_ok=True)
         lines = ["# 阶段单向检查", "", "结果：%s" % ("通过" if not issues else "失败"),
                  "阻断项 P0：%d，跨阶段引用（仅报告）：%d" % (len(issues), len(refs)), ""]

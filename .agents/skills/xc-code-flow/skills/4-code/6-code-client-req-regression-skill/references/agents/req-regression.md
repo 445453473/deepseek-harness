@@ -92,7 +92,7 @@
 【执行】
 1. Read 分组报告里这些 gap 卡、原文件里对应的卡，以及 chain、note 点名的方法体。方法体和原卡对不上就保持 gap，禁止只按 note 改
 2. 只改本玩法已有 script。每个要改的符号先跑：
-   py -3 xc/tools/client/tool-client-action.py prewrite --module-dir xtemp/{module} --for-skill req-regression --file <file> --symbol <Class.member> --op edit
+   py -3 <技能包根>/xc/tools/client/tool-client-action.py prewrite --module-dir xtemp/{module} --for-skill req-regression --file <file> --symbol <Class.member> --op edit
    非 0：不改这个符号，保持 gap
 3. 改成后把该卡改为 fixed，chain 按改完后的真实调用重写，并补上 files。改不动保持 gap，note 仍只写缺少或写反的行为
 4. 只改这些分组报告里的对应卡，不改其他卡

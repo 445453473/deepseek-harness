@@ -20,6 +20,7 @@ if _COMMON and str(_COMMON) not in sys.path:
     sys.path.insert(0, str(_COMMON))
 import requirement_cards as cards  # noqa: E402
 from server import hld_proto_contract  # noqa: E402
+from bootstrap import workspace_root  # noqa: E402
 
 
 def refresh_design_bindings(module: Path, design_path: Path) -> None:
@@ -46,7 +47,7 @@ def repo_root() -> Path:
     for parent in here.parents:
         if (parent / "xc" / "knowledge").is_dir() or (parent / "opencode.json").is_file():
             return parent
-    return here.parents[3]
+    return here.parents[4]
 
 
 def read_text(path: Path) -> str:
@@ -87,7 +88,7 @@ def route_fingerprint(module: Path, atoms: list[dict]) -> str:
 
 
 def game_id(repo: Path) -> str:
-    change = repo / "xtemp/change.yaml"
+    change = workspace_root() / "xtemp/change.yaml"
     for raw in read_text(change).splitlines():
         if raw.strip().startswith("game_id:"):
             return raw.split(":", 1)[1].split("#", 1)[0].strip().strip("'\"")
@@ -98,9 +99,9 @@ def module_root(repo: Path, raw: str | None) -> Path:
     if raw:
         path = Path(raw)
         if not path.is_absolute():
-            path = (repo / path).resolve()
+            path = (workspace_root() / path).resolve()
         return path.parent if path.name == "2-arch" else path
-    return repo / "xtemp" / game_id(repo)
+    return workspace_root() / "xtemp" / game_id(repo)
 
 
 def main() -> int:

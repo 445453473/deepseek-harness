@@ -17,7 +17,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import workspace_relative, workspace_root  # noqa: E402
 
 import argparse
 import json
@@ -45,7 +45,7 @@ import flow_phase
 SKILL_ROOT = ROOT / "skills" / "4-code" / "code-skill"
 FLOW = SKILL_ROOT / "references" / "yaml" / "flow.yaml"
 AGENT = SKILL_ROOT / "references" / "agents" / "lane-orchestrator.md"
-CHANGE = ROOT / workspace_root() / "xtemp" / "change.yaml"
+CHANGE = workspace_root() / "xtemp" / "change.yaml"
 TIMER = ROOT / "xc" / "tools" / "common" / "tool-common-pipeline-timer.py"
 
 
@@ -103,7 +103,7 @@ def resolve_lane(requested: str) -> str:
 
 def read_module() -> str:
     if not CHANGE.is_file():
-        raise SystemExit("[ERR] 缺少 %s" % CHANGE.relative_to(ROOT))
+        raise SystemExit("[ERR] 缺少 %s" % workspace_relative(CHANGE))
     data = read_yaml(CHANGE)
     info = data.get("game_info") if isinstance(data.get("game_info"), dict) else {}
     module = str(info.get("game_id") or "").strip()
@@ -113,7 +113,7 @@ def read_module() -> str:
 
 
 def module_dir(module: str) -> Path:
-    return ROOT / workspace_root() / "xtemp" / module / "4-code"
+    return workspace_root() / "xtemp" / module / "4-code"
 
 
 def format_template(template: str, values: dict[str, str]) -> str:
@@ -317,23 +317,23 @@ def run_cmd_wave(opencode_bin: str, model: str, run_dir: Path, tasks: list[LeafT
             raise RuntimeError("runner=cmd 仅支持 Windows CMD 与 macOS Terminal.app")
         if dry_run:
             pid_path.write_text("dry-run\n", encoding="ascii")
-            print(f"[DRY-RUN] {task.phase}-{task.kind} launcher={launcher_path.relative_to(ROOT)} done={done_path.relative_to(ROOT)}", flush=True)
+            print(f"[DRY-RUN] {task.phase}-{task.kind} launcher={workspace_relative(launcher_path)} done={workspace_relative(done_path)}", flush=True)
             continue
         context = flow_log.safe_launch_context(run_dir.parent.parent.parent, "4-code", task.kind, "cmd", f"{task.phase}-{task.kind}")
         contexts[task.kind] = context
         started_at[task.kind] = time.monotonic()
-        env = {**os.environ, **context}
+        env = {**os.environ, **context, "XC_WORKSPACE": str(workspace_root())}
         if os.name == "nt":
             process = subprocess.Popen(
                 ["cmd.exe", "/c", str(launcher_path)],
-                cwd=ROOT,
+                cwd=workspace_root(),
                 env=env,
                 creationflags=subprocess.CREATE_NEW_CONSOLE | subprocess.CREATE_NEW_PROCESS_GROUP,
             )
         else:
-            process = subprocess.Popen(["open", "-n", "-a", "Terminal", str(launcher_path)], cwd=ROOT, env=env)
+            process = subprocess.Popen(["open", "-n", "-a", "Terminal", str(launcher_path)], cwd=workspace_root(), env=env)
         pid_path.write_text(f"{process.pid}\n", encoding="ascii")
-        print(f"[START] {task.phase}-{task.kind} launcher={launcher_path.relative_to(ROOT)}", flush=True)
+        print(f"[START] {task.phase}-{task.kind} launcher={workspace_relative(launcher_path)}", flush=True)
         launches.append((task, process, status_path, done_path))
         _agent_event(run_dir, task, "start")
 
@@ -388,7 +388,7 @@ def run_wave(
         if dry_run:
             pid_path.write_text("dry-run\n", encoding="ascii")
             log_path.write_text("[DRY-RUN] 未启动 OpenCode CLI\n", encoding="utf-8")
-            print(f"[DRY-RUN] {task.phase}-{task.kind} prompt={prompt_path.relative_to(ROOT)}", flush=True)
+            print(f"[DRY-RUN] {task.phase}-{task.kind} prompt={workspace_relative(prompt_path)}", flush=True)
             continue
         context = flow_log.safe_launch_context(run_dir.parent.parent.parent, "4-code", task.kind, "cli", f"{task.phase}-{task.kind}")
         contexts[task.kind] = context
@@ -405,15 +405,15 @@ def run_wave(
                 f"code-{task.phase}-{task.kind}",
                 task.prompt,
             ],
-            cwd=ROOT,
-            env={**os.environ, **context},
+            cwd=workspace_root(),
+            env={**os.environ, **context, "XC_WORKSPACE": str(workspace_root())},
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             start_new_session=True,
         )
         captures[task.kind] = flow_log.capture_process(context, process, log_path)
         pid_path.write_text(f"{process.pid}\n", encoding="ascii")
-        print(f"[START] {task.phase}-{task.kind} pid={process.pid} model={model} prompt={prompt_path.relative_to(ROOT)}", flush=True)
+        print(f"[START] {task.phase}-{task.kind} pid={process.pid} model={model} prompt={workspace_relative(prompt_path)}", flush=True)
         processes.append((task, process, log_path))
         _agent_event(run_dir, task, "start")
 
@@ -425,7 +425,7 @@ def run_wave(
         done_path = run_dir / f"lane-{task.kind}.done"
         flow_log.safe_finish_launch(contexts.get(task.kind, {}), "passed" if code == 0 and done_path.is_file() else "failed", int((time.monotonic() - started_at[task.kind]) * 1000), f"exit={code}")
         if code:
-            failed.append(f"{task.phase}-{task.kind} exit={code} log={log_path.relative_to(ROOT)}")
+            failed.append(f"{task.phase}-{task.kind} exit={code} log={workspace_relative(log_path)}")
         else:
             print(f"[OK] {task.phase}-{task.kind}", flush=True)
     for task in tasks:
@@ -540,7 +540,7 @@ def main() -> int:
         + "\n",
         encoding="utf-8",
     )
-    print(f"[RUN] module={module} lane={args.lane} orchestration={run_dir.relative_to(ROOT)}", flush=True)
+    print(f"[RUN] module={module} lane={args.lane} orchestration={workspace_relative(run_dir)}", flush=True)
     if args.detach:
         worker_args = ["--lane", args.lane, "--opencode-bin", opencode_bin, "--worker-run-dir", str(run_dir.resolve())]
         if args.phase:

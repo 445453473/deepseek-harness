@@ -22,10 +22,10 @@ user-invocable: false
 ## 脚本
 
 ```bash
-python3 xc/tools/xc-test/cli.py run --module <module> --stage <stage_id> [--so <so>] [--case <case_id>]
-python3 xc/tools/xc-test/cli.py run --module <module> --regression [--stage <stage_id>] [--so <so>]
-python3 xc/tools/xc-test/cli.py record --module <module> --stage <stage_id> --results <results.json>
-python3 xc/tools/xc-test/cli.py report --module <module>
+python3 <技能包根>/xc/tools/xc-test/cli.py run --module <module> --stage <stage_id> [--so <so>] [--case <case_id>]
+python3 <技能包根>/xc/tools/xc-test/cli.py run --module <module> --regression [--stage <stage_id>] [--so <so>]
+python3 <技能包根>/xc/tools/xc-test/cli.py record --module <module> --stage <stage_id> --results <results.json>
+python3 <技能包根>/xc/tools/xc-test/cli.py report --module <module>
 ```
 
 - 证据：`5-run/replay/`；汇总：`run-result.json` / `state.json` / `report.md`。

@@ -6,7 +6,7 @@
 flow: 5-test-rule
 skill: 5-test-run-skill
 command: >-
-  python3 xc/tools/xc-test/cli.py
+  python3 <技能包根>/xc/tools/xc-test/cli.py
   {run|record|report}
   --module <module> [--stage <stage_id>] [--case <case_id>] [--so <so>]
 entry: run

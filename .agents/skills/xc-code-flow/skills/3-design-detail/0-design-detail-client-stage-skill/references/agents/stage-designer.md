@@ -36,7 +36,7 @@
 - 规则：{rule_path}
 - 协议字段：`paths.hld` 中的 `hld_proto.md`。按本 stage 出现的消息名读「协议冻结」和「协议字段字典」，不整份通读。链路、本次改动、`how` 里的 `data.<字段>` 必须与该消息的字段名逐字相同。需求里的「结果」「收齐」不是字段名。
 - 输出：{stage_output_path}
-- 符号查询：`py -3 xc/tools/client/tool-client-scope.py find --module-dir <module> --pattern <关键字>`
+- 符号查询：`py -3 <技能包根>/xc/tools/client/tool-client-scope.py find --module-dir <module> --pattern <关键字>`
 
 【要求】
 1. 先读输入包和 stage 原文。原子清单以输入包的 `atom_titles` 为准。需求标题规范是 `# ST-xxx 阶段名` 加 `#### 卡号 卡名`；设计产物写成 `### \`原卡 ID\` 卡名〔无改动|有改动：N〕`。`features` 非空才按功能点分组，为空则不写 `##`，也不当成无原子。

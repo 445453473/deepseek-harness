@@ -34,7 +34,7 @@ runner: `agent` · agent: [`agents/case-matcher.md`](agents/case-matcher.md)
 **优先脚手架（机械表行）：**
 
 ```bash
-python3 xc/tools/xc-test/cli.py cases scaffold --module <module> [--force]
+python3 <技能包根>/xc/tools/xc-test/cli.py cases scaffold --module <module> [--force]
 ```
 
 - 基座全覆盖 + 派生维表 + 锚点链。本游戏库已有同名功能项 → exact 那张，父卡不出 `-M01`。

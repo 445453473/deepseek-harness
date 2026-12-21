@@ -38,7 +38,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import resolve_module_dir as bootstrap_module_dir, resolve_workspace_path, workspace_relative, workspace_root  # noqa: E402
 
 import argparse
 import copy
@@ -65,8 +65,8 @@ for _s in (sys.stdout, sys.stderr):
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONFIG = Path(__file__).resolve().parent / "analysis" / "stages.yaml"
-CHANGE = ROOT / workspace_root() / "xtemp" / "change.yaml"
-SPCE = ROOT / workspace_root() / "doc" / "xc_spce_info.json"
+CHANGE = workspace_root() / "xtemp" / "change.yaml"
+SPCE = workspace_root() / "doc" / "xc_spce_info.json"
 
 KINDS = {"requirement", "design", "contract", "code"}
 SEVERITIES = ("P0", "P1", "P2")
@@ -112,10 +112,7 @@ def dump_json(path: Path, payload: dict) -> None:
 
 
 def rel(path: Path) -> str:
-    try:
-        return path.resolve().relative_to(ROOT).as_posix()
-    except ValueError:
-        return path.as_posix()
+    return workspace_relative(path)
 
 
 def cell(value) -> str:
@@ -176,7 +173,7 @@ def resolve_layer_config(args) -> Path | None:
     raw = str(getattr(args, "layer_config", "") or "").strip()
     if raw:
         p = Path(raw)
-        return p if p.is_absolute() else (ROOT / p)
+        return p if p.is_absolute() else resolve_workspace_path(raw)
     profile = str(change_data().get("project_profile") or "").strip()
     if not profile:
         return None
@@ -187,11 +184,11 @@ def resolve_layer_config(args) -> Path | None:
 def resolve_module_dir(raw: str) -> Path:
     if raw:
         p = Path(raw)
-        return p if p.is_absolute() else (ROOT / p).resolve()
+        return p if p.is_absolute() else bootstrap_module_dir(raw)
     game = str((change_data().get("game_info") or {}).get("game_id") or "").strip()
     if not game:
         raise SystemExit("FAIL 缺 --module-dir，且 change.yaml 无 game_info.game_id")
-    return (ROOT / workspace_root() / "xtemp" / str(game)).resolve()
+    return (workspace_root() / "xtemp" / str(game)).resolve()
 
 
 def stage_skill_root(stage: str, config: Path = DEFAULT_CONFIG) -> Path | None:
@@ -204,8 +201,8 @@ def stage_skill_root(stage: str, config: Path = DEFAULT_CONFIG) -> Path | None:
     if not rel:
         return None
     path = (ROOT / rel).resolve()
-    sdd = (ROOT / ".opencode" / "skills" / "sdd").resolve()
-    if not path.is_dir() or path == sdd or sdd not in path.parents:
+    skills = (ROOT / "skills").resolve()
+    if not path.is_dir() or path == skills or skills not in path.parents:
         return None
     return path
 
@@ -278,7 +275,7 @@ def resolve_input(module_dir: Path, raw: str) -> Path:
     cand = module_dir / raw
     if cand.exists():
         return cand
-    return ROOT / raw
+    return resolve_workspace_path(raw)
 
 
 _TEXT_SUFFIXES = {".md", ".yaml", ".yml", ".json"}
@@ -1175,7 +1172,7 @@ def cross_step_groups(module_dir: Path, inputs: list[str]) -> tuple[dict[str, se
         recorded = {}
         for raw, expected in artifacts.items():
             p = Path(raw)
-            candidates = [p] if p.is_absolute() else [ROOT / p, module_dir / p]
+            candidates = [p] if p.is_absolute() else [workspace_root() / p, ROOT / p, module_dir / p]
             found = False
             for candidate in candidates:
                 if candidate.is_file():
@@ -1692,14 +1689,14 @@ def code_root(module_dir: Path, explicit: str) -> str:
     explicit = str(explicit or "").strip()
     if explicit:
         p = Path(explicit)
-        return str(p if p.is_absolute() else (ROOT / p).resolve())
+        return str(p if p.is_absolute() else resolve_workspace_path(explicit))
     change = module_dir / "change.yaml"
     info = read_yaml(change if change.is_file() else CHANGE).get("project_info") or {}
     raw = str(info.get("server_code_root") or "").strip()
     if not raw:
         return ""
     p = Path(raw)
-    return str(p if p.is_absolute() else (ROOT / p).resolve())
+    return str(p if p.is_absolute() else resolve_workspace_path(raw))
 
 
 def expand_layers(cfg: dict, shard_ids: list[str]) -> tuple[list[dict], dict[str, dict], set[str], list[str]]:
@@ -2119,7 +2116,13 @@ def prepare(args) -> int:
         "",
         "## 派发",
         "",
-        "- 每个分片派 1 个只读分析 Agent；≤16 并发，>16 用 `plugins/index/workflow/sdd_pool.js` 池化。",
+        "- 每个分片派 1 个只读分析 Agent；每批最多 %d 个，超出分批。禁止调用 workflow 池化。"
+        % (16 if args.stage == "1-spec" else 8),
+        "- 每次派出前运行 `py -3 <技能包根>/xc/tools/common/tool-common-dispatch-budget.py take --module-dir xtemp/<module> --stage <stage> --key analyst:<分片id> --limit 5`，非 0 即停。同一分片累计派出达到 5 次即停，本步失败。",
+        "- 创建失败因为并发上限、且子 Agent 未启动时，运行同一脚本的 `release` 退回本次计数，结束本轮；下一轮再派剩余分片。",
+        "- 派出后结束本轮，等子 Agent 回传；禁止 sleep、poll、反复 wait。",
+        "- 子 Agent 返回后核对该分片 output 文件存在。缺失可重派，但同一分片累计派出不得超过 5 次。",
+        "- 分析 Agent 只读本分片 `inputs`，禁止读取其它分片或其它 stages 文件。",
         "- Agent 只读 `inputs` 与 `code_root`（4-code）；只允许写本分片 `output`，禁止修改业务/上游/其它文件。",
         "- 输出固定写到 `output`，必须原样回填 `inputs_hash`，字段见 `shards/_template.json`。",
         "- `checked` 必须覆盖 `checklist`；`unknowns` 必须逐项处置（accepted / needs_input / not_applicable + reason）。",
@@ -2140,7 +2143,10 @@ def prepare(args) -> int:
         print("SOURCE-REVIEW " + ",".join(source_reviews) + "（源码已变化：保留旧结果，须对源码走 targeted 或重新分析）")
     review = [sid for sid in stale if any(str(row.get("id") or "") == sid and str(row.get("previous_output") or "") for row in units["shards"])]
     if review:
-        print("REVIEW " + ",".join(review) + "（禁止整篇重写，走 targeted）")
+        if args.stage == "1-spec":
+            print("REVIEW " + ",".join(review) + "（按新指纹重写分片结果，禁止走 targeted）")
+        else:
+            print("REVIEW " + ",".join(review) + "（禁止整篇重写，走 targeted）")
     return 0
 
 
@@ -2311,7 +2317,7 @@ def validate_findings(findings: list[dict], where: str, issues: list[str]) -> No
 
 def norm_path(raw: str) -> str:
     p = Path(raw)
-    return str((p if p.is_absolute() else (ROOT / p)).resolve())
+    return str((p if p.is_absolute() else resolve_workspace_path(raw)).resolve())
 
 
 def norm_source_path(raw: str, code_root: str) -> str:
@@ -2620,7 +2626,7 @@ def shard_structure_issues(module_dir: Path, path: Path, unit: dict, stage: str,
                 ):
                     issues.append("%s: checked_files 不在本片 inputs 或文件不存在：%s" % (path.name, raw))
     has_prior = bool(str(unit.get("previous_output") or "")) or bool(data.get("findings") or data.get("checked"))
-    action = refresh_action(has_prior)
+    action = refresh_action(has_prior, stage)
     if allow_stale and str(data.get("inputs_hash") or "") != str(unit.get("inputs_hash") or ""):
         issues.append("%s: 旧结果摘要与清单不一致" % path.name)
     if not allow_stale and current_inputs_hash(module_dir, unit, checklist) != str(unit.get("inputs_hash") or ""):
@@ -2657,8 +2663,10 @@ def shard_structure_issues(module_dir: Path, path: Path, unit: dict, stage: str,
     return data, issues
 
 
-def refresh_action(has_prior: bool) -> str:
+def refresh_action(has_prior: bool, stage: str = "") -> str:
     """已有旧结论时禁止把哈希失效说成整篇重分析，否则会和「禁止整篇重写」对打成死循环。"""
+    if has_prior and stage == "1-spec":
+        return "已有旧结论，prepare 只做一次并按新指纹重写分片结果，禁止走 targeted，禁止整篇被拒后再 prepare"
     if has_prior:
         return "已有旧结论，prepare 只做一次并按 REVIEW 走 targeted 写回 inputs_hash，禁止整篇重写，禁止整篇被拒后再 prepare"
     return "需重新 prepare + 分析"
@@ -2688,8 +2696,10 @@ def retire_missing_stale_previous(previous_output: str, unit: dict, out_path: Pa
     return previous_output
 
 
-def full_rewrite_issue(unit: dict, data: dict, path: Path | None = None) -> str:
+def full_rewrite_issue(unit: dict, data: dict, path: Path | None = None, stage: str = "") -> str:
     """已有旧结论时，整篇重写会在修复后再次把全部分片打成重跑。复检只能走 targeted。"""
+    if stage == "1-spec":
+        return ""
     if (not unit.get("previous_output") and unit.get("dependency_scope") == "declared" and unit.get("result_sha256") and path and path.is_file()
             and file_sha256(path) != unit["result_sha256"]):
         return "%s: 分片与已登记结果快照不一致，须定点复核" % (unit.get("id") or "?")
@@ -2823,7 +2833,7 @@ def check_shards(args) -> int:
             issues.extend(initial_snapshot_issues(module_dir, paths, unit, data))
         else:
             issues.extend(initial_provenance_issues(module_dir, paths, unit, data, args.stage))
-        rewrite = full_rewrite_issue(unit, data, path)
+        rewrite = full_rewrite_issue(unit, data, path, args.stage)
         if rewrite:
             issues.append(rewrite)
     for item in issues:
@@ -2912,7 +2922,7 @@ def merge(args) -> int:
             issues.extend(initial_snapshot_issues(module_dir, paths, unit, data))
         else:
             issues.extend(initial_provenance_issues(module_dir, paths, unit, data, args.stage))
-        rewrite = full_rewrite_issue(unit, data, path)
+        rewrite = full_rewrite_issue(unit, data, path, args.stage)
         if rewrite:
             issues.append(rewrite)
         found_shards.add(shard_id)
@@ -3009,7 +3019,7 @@ def merge(args) -> int:
         if sid not in found_shards or not path.is_file():
             continue
         _, structural = shard_structure_issues(module_dir, path, shard, args.stage, checklist)
-        if structural or full_rewrite_issue(shard, slice_data.get(sid, {}), path):
+        if structural or full_rewrite_issue(shard, slice_data.get(sid, {}), path, args.stage):
             continue
         if (first_result_pending(args, shard)
                 and initial_snapshot_issues(module_dir, paths, shard, slice_data.get(sid, {}))):
@@ -3929,12 +3939,12 @@ def check(args) -> int:
             issues.extend(initial_provenance_issues(module_dir, paths, shard, data, args.stage))
             if args.stage == "3-design":
                 issues.extend("%s: %s" % (sid, error) for error in closed_unknown_anchor_issues(module_dir, shard, data))
-        rewrite = full_rewrite_issue(shard, data, shard_path)
+        rewrite = full_rewrite_issue(shard, data, shard_path, args.stage)
         if rewrite:
             issues.append(rewrite)
         current_hash = current_inputs_hash(module_dir, shard, checklist)
         has_prior = bool(str(shard.get("previous_output") or "")) or bool(data.get("findings") or data.get("checked"))
-        action = refresh_action(has_prior)
+        action = refresh_action(has_prior, args.stage)
         if current_hash != str(shard.get("inputs_hash") or ""):
             issues.append("%s: 输入已变更，%s" % (sid, action))
         if not shard_hash_matches(

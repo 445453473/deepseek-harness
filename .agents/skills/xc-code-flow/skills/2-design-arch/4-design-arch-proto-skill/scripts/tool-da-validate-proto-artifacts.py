@@ -1019,7 +1019,7 @@ def _repo_root() -> Path:
     for parent in here.parents:
         if (parent / "xc" / "knowledge").is_dir() or (parent / "opencode.json").is_file():
             return parent
-    return here.parents[3]
+    return here.parents[4]
 
 
 def _profile() -> str:
@@ -1028,7 +1028,8 @@ def _profile() -> str:
         return _PROFILE_OVERRIDE.strip()
     import json
 
-    info = _repo_root() / "doc/xc_spce_info.json"
+    from bootstrap import workspace_root
+    info = workspace_root() / "doc/xc_spce_info.json"
     try:
         return (json.loads(info.read_text(encoding="utf-8-sig")) or {}).get("project_profile") or ""
     except (OSError, ValueError):

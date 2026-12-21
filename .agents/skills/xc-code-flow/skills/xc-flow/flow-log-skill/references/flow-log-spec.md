@@ -18,8 +18,8 @@
 - 普通任务波次：一条命令只做一件事。`wave-start` 生成并打印波次 ID，调用方保存；`wave-end` 必须传这个 ID。身份不从文件名或上一轮失败记录猜测。缺身份报错，不记波次，也不阻断本批业务；记「未采集」后继续。
 
 ```text
-py -3 xc/tools/common/tool-common-flow-log.py wave-start --module-dir <模块目录> --pipeline-id <流程ID> --stage-run-id <阶段运行ID> --task-id <当前任务ID> --session-id <当前会话ID> --stage <阶段> --lane shared --name <批次名>
-py -3 xc/tools/common/tool-common-flow-log.py wave-end --module-dir <模块目录> --pipeline-id <流程ID> --stage-run-id <阶段运行ID> --task-id <当前任务ID> --session-id <当前会话ID> --wave-id <刚返回的波次ID>
+py -3 <技能包根>/xc/tools/common/tool-common-flow-log.py wave-start --module-dir <模块目录> --pipeline-id <流程ID> --stage-run-id <阶段运行ID> --task-id <当前任务ID> --session-id <当前会话ID> --stage <阶段> --lane shared --name <批次名>
+py -3 <技能包根>/xc/tools/common/tool-common-flow-log.py wave-end --module-dir <模块目录> --pipeline-id <流程ID> --stage-run-id <阶段运行ID> --task-id <当前任务ID> --session-id <当前会话ID> --wave-id <刚返回的波次ID>
 ```
 
 环境变量 `XC_FLOW_PIPELINE_ID`、`XC_FLOW_STAGE_RUN_ID`、`XC_FLOW_TASK_ID`、`XC_FLOW_STAGE`、`XC_FLOW_LANE` 已设置时，同名参数可省略。没有 `XC_FLOW_SESSION_ID`，`--session-id` 必须写在这条 `py` 命令上。
@@ -39,15 +39,15 @@ py -3 xc/tools/common/tool-common-flow-log.py wave-end --module-dir <模块目�
 以下以 Windows 为例，macOS 把 `py -3` 换成 `python3`；路径和身份以实际值为准。
 
 ```text
-py -3 xc/tools/common/tool-common-flow-log.py list --module-dir <模块目录>
-py -3 xc/tools/common/tool-common-flow-log.py summary --module-dir <模块目录> --pipeline-id <流程ID>
-py -3 xc/tools/common/tool-common-flow-log.py report --module-dir <模块目录> --pipeline-id <流程ID>
-py -3 xc/tools/common/tool-common-flow-log.py show --module-dir <模块目录> --pipeline-id <流程ID> --stage <阶段>
-py -3 xc/tools/common/tool-common-flow-log.py output --module-dir <模块目录> --pipeline-id <流程ID> --task-id <任务ID> --channel stdout
-py -3 xc/tools/common/tool-common-flow-log.py audit --module-dir <模块目录> --pipeline-id <流程ID>
-py -3 xc/tools/common/tool-common-flow-log.py recover --module-dir <模块目录> --pipeline-id <流程ID>
-py -3 xc/tools/common/tool-common-flow-log.py diagnostics --module-dir <模块目录> --pipeline-id <流程ID>
-py -3 xc/tools/common/tool-common-flow-log.py refresh-stage-index --module-dir <模块目录> --pipeline-id <流程ID> --stage-run-id <阶段运行ID>
+py -3 <技能包根>/xc/tools/common/tool-common-flow-log.py list --module-dir <模块目录>
+py -3 <技能包根>/xc/tools/common/tool-common-flow-log.py summary --module-dir <模块目录> --pipeline-id <流程ID>
+py -3 <技能包根>/xc/tools/common/tool-common-flow-log.py report --module-dir <模块目录> --pipeline-id <流程ID>
+py -3 <技能包根>/xc/tools/common/tool-common-flow-log.py show --module-dir <模块目录> --pipeline-id <流程ID> --stage <阶段>
+py -3 <技能包根>/xc/tools/common/tool-common-flow-log.py output --module-dir <模块目录> --pipeline-id <流程ID> --task-id <任务ID> --channel stdout
+py -3 <技能包根>/xc/tools/common/tool-common-flow-log.py audit --module-dir <模块目录> --pipeline-id <流程ID>
+py -3 <技能包根>/xc/tools/common/tool-common-flow-log.py recover --module-dir <模块目录> --pipeline-id <流程ID>
+py -3 <技能包根>/xc/tools/common/tool-common-flow-log.py diagnostics --module-dir <模块目录> --pipeline-id <流程ID>
+py -3 <技能包根>/xc/tools/common/tool-common-flow-log.py refresh-stage-index --module-dir <模块目录> --pipeline-id <流程ID> --stage-run-id <阶段运行ID>
 ```
 
 `report` 会写汇总文件，`recover` 会写入待恢复事件；其余查询不代表阶段闸门通过。Windows 已测试，macOS 尚未实测。

@@ -6,7 +6,7 @@
 flow: design
 skill: test-design-skill
 command: >-
-  python3 xc/tools/xc-test/cli.py
+  python3 <技能包根>/xc/tools/xc-test/cli.py
   {sources|check|draft}
   --module <module> [--stage <stage_id>]
 entry: sources

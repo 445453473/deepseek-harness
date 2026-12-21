@@ -17,7 +17,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import workspace_relative, workspace_root  # noqa: E402
 
 import argparse
 import glob
@@ -111,7 +111,7 @@ LANE_OUTPUTS = {
 
 
 def module_dir(module: str) -> Path:
-    return ROOT / workspace_root() / "xtemp" / module / "3-design"
+    return workspace_root() / "xtemp" / module / "3-design"
 
 
 def format_template(template: str, values: dict[str, str]) -> str:
@@ -189,7 +189,7 @@ def _client_skill_outputs(module: str) -> dict[str, list[Path]]:
     sys.modules.setdefault("xc_client_skill_config", mod)
     spec.loader.exec_module(mod)
     # bundle 的 output 是相对 module 根（3-design/client/...），不是相对 3-design/
-    base = ROOT / workspace_root() / "xtemp" / module
+    base = workspace_root() / "xtemp" / module
     out: dict[str, list[Path]] = {}
     for row in mod.list_skills("design").get("skills") or []:
         out[row["skill"]] = [base / rel for rel in row.get("outputs") or []]
@@ -218,16 +218,16 @@ def validate_wave(module: str, tasks: list[LeafTask]) -> None:
             for target in targets:
                 outputs = [Path(p) for p in glob.glob(str(target), recursive=True)] if glob.has_magic(str(target)) else [target]
                 if not outputs:
-                    missing.append(f"{task.kind}: 缺少或为空 {target.relative_to(ROOT)}")
+                    missing.append(f"{task.kind}: 缺少或为空 {workspace_relative(target)}")
                 for output in outputs:
                     if not output.is_file() or not output.read_text(encoding="utf-8-sig").strip():
-                        missing.append(f"{task.kind}: 缺少或为空 {output.relative_to(ROOT)}")
+                        missing.append(f"{task.kind}: 缺少或为空 {workspace_relative(output)}")
                         continue
                     content = output.read_text(encoding="utf-8-sig")
                     has_placeholder = (bool(client_check._placeholder_hits(output)) if task.kind == "client"
                                        else "TBD" in content or "{{" in content)
                     if has_placeholder:
-                        missing.append(f"{task.kind}: 产物含模板占位 {output.relative_to(ROOT)}")
+                        missing.append(f"{task.kind}: 产物含模板占位 {workspace_relative(output)}")
     if missing:
         raise RuntimeError("产物闸门失败：\n" + "\n".join(missing))
 
@@ -235,8 +235,8 @@ def validate_wave(module: str, tasks: list[LeafTask]) -> None:
 def run_server_check(module: str) -> None:
     script = DESIGN / "server" / "6-design-detail-check-skill" / "scripts" / "tool-dd-check-blueprint.py"
     subprocess.run(
-        [sys.executable, str(script), "--module-dir", str(ROOT / workspace_root() / "xtemp" / module)],
-        cwd=ROOT,
+        [sys.executable, str(script), "--module-dir", str(workspace_root() / "xtemp" / module)],
+        cwd=workspace_root(),
         check=True,
     )
 
@@ -365,7 +365,7 @@ def main() -> int:
         + "\n",
         encoding="utf-8",
     )
-    print(f"[RUN] module={module} lane={args.lane} orchestration={run_dir.resolve().relative_to(ROOT)}", flush=True)
+    print(f"[RUN] module={module} lane={args.lane} orchestration={workspace_relative(run_dir)}", flush=True)
     if args.detach:
         worker_args = ["--lane", args.lane, "--opencode-bin", opencode_bin, "--worker-run-dir", str(run_dir.resolve())]
         if args.phase:

@@ -3,9 +3,9 @@
 一条命令跑完某阶段的全部收口检查；全绿才允许写 phase。
 
 ```bash
-py -3 xc/tools/common/tool-common-preflight.py --module <id> --stage 3-design --lane server
-py -3 xc/tools/common/tool-common-phase-gate.py --module <id> --stage 3-design --lane server
-py -3 xc/tools/common/tool-common-phase-gate.py --module <id> --stage 4-code --lane both --set-phase
+py -3 <技能包根>/xc/tools/common/tool-common-preflight.py --module <id> --stage 3-design --lane server
+py -3 <技能包根>/xc/tools/common/tool-common-phase-gate.py --module <id> --stage 3-design --lane server
+py -3 <技能包根>/xc/tools/common/tool-common-phase-gate.py --module <id> --stage 4-code --lane both --set-phase
 ```
 
 - 清单：`phase_gates/<stage>.yaml`（`1-spec / 2-arch / 3-design / 4-code / 6-test-verify`）。`5-test-rule` 不写 phase，不占本清单。

@@ -61,7 +61,7 @@ from lane_lib import resolve_profile_lane  # noqa: E402
 from profile_yaml import profile_data, repo_root, verify_context  # noqa: E402
 
 STAGE = "6-test-verify"
-SKILL_DIR = ROOT / ".opencode" / "skills" / "sdd" / "6-test-verify" / "test-verify-skill"
+SKILL_DIR = ROOT / "skills" / "6-test-verify" / "test-verify-skill"
 YAML_DIR = SKILL_DIR / "references" / "yaml"
 TERMINAL = "all-executed"
 LANES = ("server", "client")
@@ -74,11 +74,11 @@ def read_yaml(path: Path) -> dict:
 
 
 def change_info() -> dict:
-    return read_yaml(ROOT / workspace_root() / "xtemp" / "change.yaml")
+    return read_yaml(workspace_root() / "xtemp" / "change.yaml")
 
 
 def module_dir_of(module: str) -> Path:
-    return ROOT / workspace_root() / "xtemp" / module
+    return workspace_root() / "xtemp" / module
 
 
 def nodes_path(family: str) -> Path:

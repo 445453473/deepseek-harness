@@ -34,7 +34,7 @@ code-analyze-compile-skill --module <module> [--scope full|sample] [--local-comp
 不生成对照详设的 source_map。编译通过后跑模拟器配置自检（防消息映射漂移）：
 
 ```bash
-py -3 skills/4-code/6-code-analyze-compile-skill/scripts/tool-ci-check-simulator.py \
+py -3 <技能包根>/skills/4-code/6-code-analyze-compile-skill/scripts/tool-ci-check-simulator.py \
   --code-root <code_root> --series <series> --game <game> --gate
 ```
 
@@ -49,7 +49,7 @@ py -3 skills/4-code/6-code-analyze-compile-skill/scripts/tool-ci-check-simulator
 3. **sync proto**：
 
 ```bash
-py -3 skills/4-code/6-code-analyze-compile-skill/scripts/tool-cc-sync-proto-to-code-root.py \
+py -3 <技能包根>/skills/4-code/6-code-analyze-compile-skill/scripts/tool-cc-sync-proto-to-code-root.py \
   --module-dir xtemp/<module>/2-arch \
   --code-root <code_root> --series <logic_series> --game <logic_game>
 ```
@@ -57,7 +57,7 @@ py -3 skills/4-code/6-code-analyze-compile-skill/scripts/tool-cc-sync-proto-to-c
 4. **生成 simulator_client.json**：
 
 ```bash
-py -3 skills/4-code/6-code-analyze-compile-skill/scripts/tool-cc-gen-simulator-client.py \
+py -3 <技能包根>/skills/4-code/6-code-analyze-compile-skill/scripts/tool-cc-gen-simulator-client.py \
   --module-dir xtemp/<module>/2-arch \
   --code-root <code_root> --series <logic_series> --game <logic_game>
 ```
@@ -65,7 +65,7 @@ py -3 skills/4-code/6-code-analyze-compile-skill/scripts/tool-cc-gen-simulator-c
 5. **生成 pb**：
 
 ```bash
-py -3 skills/4-code/6-code-analyze-compile-skill/scripts/tool-cc-gen-proto.py --code-root <code_root>
+py -3 <技能包根>/skills/4-code/6-code-analyze-compile-skill/scripts/tool-cc-gen-proto.py --code-root <code_root>
 ```
 
 任一步非 0 阻断依赖该构建结果的动作；其它独立检查继续并记录卡点。不手改 `.pb.h` / `.pb.cc`。
@@ -78,7 +78,7 @@ py -3 skills/4-code/6-code-analyze-compile-skill/scripts/tool-cc-gen-proto.py --
 2. **json 取值**（不对照详细设计，不跑基线能力）。失败只改代码，最多按 yaml `max_fix_rounds` 自动修，禁止改详设：
 
 ```bash
-py -3 xc/tools/common/tool-common-stage-gate.py \
+py -3 <技能包根>/xc/tools/common/tool-common-stage-gate.py \
   --manifest skills/4-code/6-code-analyze-compile-skill/references/yaml/gate.yaml \
   --check json-api --module-dir xtemp/<module> \
   --code-root <code_root> --series <logic_series> --game <logic_game>
@@ -89,7 +89,7 @@ py -3 xc/tools/common/tool-common-stage-gate.py \
 3. **协议引用**：
 
 ```bash
-py -3 xc/tools/common/tool-common-check-proto-refs.py --series-dir <series_dir> --extra-proto-dir <frame_dir>/protocol --scan-subdir common_game --scan-subdir <game_subdir> --module-dir xtemp/<module>
+py -3 <技能包根>/xc/tools/common/tool-common-check-proto-refs.py --series-dir <series_dir> --extra-proto-dir <frame_dir>/protocol --scan-subdir common_game --scan-subdir <game_subdir> --module-dir xtemp/<module>
 ```
 
 退出码 1 就改代码里的消息引用。不改协议概要，不改详设。
@@ -97,7 +97,7 @@ py -3 xc/tools/common/tool-common-check-proto-refs.py --series-dir <series_dir> 
 4. **Step 命名**：
 
 ```bash
-py -3 skills/3-design-detail/6-design-detail-check-skill/scripts/tool-step-naming.py --module <module> --stage code
+py -3 <技能包根>/skills/3-design-detail/6-design-detail-check-skill/scripts/tool-step-naming.py --module <module> --stage code
 ```
 
 上面第 2–4 步只改脚本点名的那一处，不重读写法卡，禁止顺手补玩法。
@@ -129,7 +129,7 @@ py -3 skills/3-design-detail/6-design-detail-check-skill/scripts/tool-step-namin
 ## Step 命名（唯一入口）
 
 ```bash
-py -3 skills/3-design-detail/6-design-detail-check-skill/scripts/tool-step-naming.py --module <module> --stage code
+py -3 <技能包根>/skills/3-design-detail/6-design-detail-check-skill/scripts/tool-step-naming.py --module <module> --stage code
 ```
 
 校验 `CreateStep<T>`、`class <系列类/玩法类> : public *Step` 和文件名；系列类前缀按家族 `step.yaml` / `ref-step-map.yaml`，命名规则只在本命令维护，其它 check 只做表/层级一致性。
@@ -143,7 +143,7 @@ json 取值、协议引用、Step 命名和需求对照都做完，并且这一�
 基线能力（不编译）。缺失按消失符号补回，禁止删快照。非 0 只改代码后再跑这一条，通过后才允许下面的编译。本段后面任何一轮改了源码，先重跑这条，通过后再编译：
 
 ```bash
-py -3 xc/tools/common/tool-common-stage-gate.py \
+py -3 <技能包根>/xc/tools/common/tool-common-stage-gate.py \
   --manifest skills/4-code/6-code-analyze-compile-skill/references/yaml/gate.yaml \
   --group baseline --module-dir xtemp/<module> \
   --code-root <code_root> --series <logic_series> --game <logic_game>
@@ -171,13 +171,13 @@ py -3 xc/tools/common/tool-common-stage-gate.py \
    - `exe`（Windows）：MSBuild（`simulator.sln`，`Debug_<game>_server`，x64），轮次/exit/首个 error 落 `4-code/runtime/compile_rounds.jsonl`：
 
 ```bash
-py -3 skills/4-code/6-code-analyze-compile-skill/scripts/tool-ci-run-build.py \
+py -3 <技能包根>/skills/4-code/6-code-analyze-compile-skill/scripts/tool-ci-run-build.py \
   --code-root <code_root> --series <series> --game <game> \
   --module-dir <module_dir> --round <N>
 ```
    - `docker`（macOS/Linux，或 Windows 显式指定）：调 `compile_server.py`，构建上下文写 `4-code/runtime/build_context/`，成功后把 debug Logic SO 导出到 `local-dev/so/compiled/<game_id>/`。轮次/exit 同样落 `compile_rounds.jsonl`（`mode: docker`）：
 ```bash
-py -3 skills/4-code/6-code-analyze-compile-skill/scripts/tool-ci-run-docker-build.py \
+py -3 <技能包根>/skills/4-code/6-code-analyze-compile-skill/scripts/tool-ci-run-docker-build.py \
   --module-dir <module_dir> --round <N> [--up]
 ```
 3. 成功 → 冒烟。冒烟超时、退出码非 0、停在某个 Step，都算失败，必须修了再跑，禁止记一笔就结束。
@@ -187,8 +187,8 @@ py -3 skills/4-code/6-code-analyze-compile-skill/scripts/tool-ci-run-docker-buil
    - 这 1 局通过后必须再跑 `--times 10 --timeout <timeout_seconds>`。两次的退出码、是否出现「游戏流程执行完毕」、停住位置都写入报告。禁止只跑 1 局，也禁止 `--times 10` 没有记录。
    - `docker`：`--up` 时检查 logic-host/mock-server 容器健康；Docker 模式不跑 Windows `run_random_loop.py`，在编译记录写 `docker_smoke` 结果；未启容器则记 `SKIP`，不得伪报通过。Windows 默认不走这条。
 
-   共享层变更检测：py -3 skills/4-code/6-code-analyze-compile-skill/scripts/tool-ci-check-shared-impact.py --module-dir {module_dir} --code-root {code_root} --series {series} --game {game}_server --run-adjacent。只跑同系列下其他已编译玩法；没有则报告写跳过，视为通过，不跑别的系列。
-4. 失败 → 读首个 error 文件:行。缺 include、签名不符、类型不对：只改这一处，不重读写法卡，禁止顺手补玩法。必须新写一段行为时，按执行第 6 步重读对应写码模块的 knowledge。改过源码后先重跑基线能力。回到编译前记账：`py -3 xc/tools/common/tool-common-rework-event.py --module <module> --stage 4 --kind gate --name compile --owner compile --run-id <runtime/stage_runs/4-code.server.start.json 的 run_id> --status fail --phase execute --detail <轮次与首个 error>`。`tool-ci-run-build.py` / `tool-ci-run-docker-build.py` 在退出码非 0 时已写一条 `--phase trigger`。命令失败即停，不进入下一轮编译。通过后再回到编译第 1 步
+   共享层变更检测：py -3 <技能包根>/skills/4-code/6-code-analyze-compile-skill/scripts/tool-ci-check-shared-impact.py --module-dir {module_dir} --code-root {code_root} --series {series} --game {game}_server --run-adjacent。只跑同系列下其他已编译玩法；没有则报告写跳过，视为通过，不跑别的系列。
+4. 失败 → 读首个 error 文件:行。缺 include、签名不符、类型不对：只改这一处，不重读写法卡，禁止顺手补玩法。必须新写一段行为时，按执行第 6 步重读对应写码模块的 knowledge。改过源码后先重跑基线能力。回到编译前记账：`py -3 <技能包根>/xc/tools/common/tool-common-rework-event.py --module <module> --stage 4 --kind gate --name compile --owner compile --run-id <runtime/stage_runs/4-code.server.start.json 的 run_id> --status fail --phase execute --detail <轮次与首个 error>`。`tool-ci-run-build.py` / `tool-ci-run-docker-build.py` 在退出码非 0 时已写一条 `--phase trigger`。命令失败即停，不进入下一轮编译。通过后再回到编译第 1 步
 5. 每轮记录 error signature（`file:line: error`）与改动文件集：
    - 同一 signature 再次出现，或这一轮没有改到文件：换一种修法继续，禁止停，禁止重复上一轮的改法
    - 修到 Step / 协议 / Data → 再跑 `tool-step-naming --stage code`；命名失败继续修代码，不对照详设
@@ -199,7 +199,7 @@ py -3 skills/4-code/6-code-analyze-compile-skill/scripts/tool-ci-run-docker-buil
 - 打印 `[HUMAN-INTERVENTION] compile loop stopped: reason=max_rounds rounds=<N>`
 - 写 `4-code/runtime/compile_escalation.md`，至少包含：轮次、最后 error signature、改动文件、已尝试修复、step naming 结果、建议人工判断点
 - 写 `4-code/reports/quality_report.md`（失败也要出）：
-  `py -3 skills/4-code/6-code-analyze-compile-skill/scripts/tool-ci-build-quality-report.py --module-dir xtemp/<module> --status fail --reason "<原因>" --change <改动文件>`
+  `py -3 <技能包根>/skills/4-code/6-code-analyze-compile-skill/scripts/tool-ci-build-quality-report.py --module-dir xtemp/<module> --status fail --reason "<原因>" --change <改动文件>`
 - 不打印完成，不进入 `7-code-coverage-skill`，不写 `phase=implemented`
 
 纯编译错误只修代码，不做详设对账。

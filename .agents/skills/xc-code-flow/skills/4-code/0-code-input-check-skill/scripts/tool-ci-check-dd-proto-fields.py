@@ -139,7 +139,7 @@ def main() -> int:
     module = Path(args.module_dir)
     code_root = Path(args.code_root)
     repo = next(
-        (x for x in Path(__file__).resolve().parents if (x / ".xflow").is_dir()),
+        (x for x in Path(__file__).resolve().parents if (x / "xc" / "tools" / "common").is_dir()),
         Path(__file__).resolve().parents[4],
     )
     input_errors = check_inputs(repo, module)

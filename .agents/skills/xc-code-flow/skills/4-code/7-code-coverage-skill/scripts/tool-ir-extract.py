@@ -27,7 +27,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
 
 import argparse
 import re
@@ -85,11 +85,11 @@ def find_root() -> Path:
     for p in [Path.cwd(), *Path.cwd().parents]:
         if (p / "xc").is_dir():
             return p
-    raise SystemExit("[ERR] cannot find repo root containing .xflow/xc")
+    raise SystemExit("[ERR] cannot find skill package root containing xc/")
 
 
 def module_id(root: Path) -> str:
-    change = root / workspace_root() / "xtemp" / "change.yaml"
+    change = workspace_root() / "xtemp" / "change.yaml"
     if change.is_file():
         m = ID_RE.search(change.read_text(encoding="utf-8", errors="replace"))
         if m:
@@ -98,7 +98,7 @@ def module_id(root: Path) -> str:
 
 
 def read_field(root: Path, key: str) -> str:
-    change = root / workspace_root() / "xtemp" / "change.yaml"
+    change = workspace_root() / "xtemp" / "change.yaml"
     if not change.is_file():
         return ""
     m = re.search(r"(?m)^\s*%s\s*:\s*['\"]?([A-Za-z0-9_][\w-]*)" % re.escape(key),
@@ -139,8 +139,8 @@ def find_init_file(src: Path, series: str) -> Path | None:
 def find_code_root(root: Path, explicit: str) -> Path | None:
     if explicit:
         p = Path(explicit)
-        return (root / p).resolve() if not p.is_absolute() else p.resolve()
-    bases = [root / workspace_root() / "xcodeDev"]
+        return resolve_workspace_path(explicit) if not p.is_absolute() else p.resolve()
+    bases = [workspace_root() / "xcodeDev"]
     for base in bases:
         if not base.is_dir():
             continue
@@ -531,13 +531,13 @@ def main(argv: list[str] | None = None) -> int:
     if args.module_dir:
         module_dir = Path(args.module_dir)
         if not module_dir.is_absolute():
-            module_dir = (root / module_dir).resolve()
+            module_dir = resolve_workspace_path(str(args.module_dir))
     else:
         mid = args.module.strip() or module_id(root)
         if not mid:
             print("[ERR] need --module / --module-dir", file=sys.stderr)
             return 2
-        module_dir = root / workspace_root() / "xtemp" / mid
+        module_dir = workspace_root() / "xtemp" / mid
 
     code_root = find_code_root(root, args.code_root)
     if code_root is None:
@@ -549,7 +549,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.init:
         init_file = Path(args.init)
         if not init_file.is_absolute():
-            init_file = (root / init_file).resolve()
+            init_file = resolve_workspace_path(str(args.init))
     else:
         init_file = find_init_file(src, series)
     if init_file is None or not init_file.is_file():
@@ -623,7 +623,7 @@ def main(argv: list[str] | None = None) -> int:
     }
     out = Path(args.out) if args.out else module_dir / "4-code" / "ir" / "actual.yaml"
     if not out.is_absolute():
-        out = (root / out).resolve()
+        out = resolve_workspace_path(str(args.out))
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(yaml.safe_dump(actual, allow_unicode=True, sort_keys=False), encoding="utf-8")
     print("[OK] actual -> %s steps=%d messages=%d" % (out, len(steps), len(actual["messages"])))

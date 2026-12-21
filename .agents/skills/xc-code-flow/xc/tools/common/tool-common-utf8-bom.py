@@ -24,7 +24,7 @@ def repo_root() -> Path:
     for parent in here.parents:
         if (parent / "xc" / "knowledge").is_dir() or (parent / "opencode.json").is_file():
             return parent
-    return here.parents[4]
+    return here.parents[3]
 
 
 def main() -> int:
@@ -35,7 +35,11 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    root = repo_root()
+    common = Path(__file__).resolve().parent
+    if str(common) not in sys.path:
+        sys.path.insert(0, str(common))
+    from bootstrap import workspace_root
+    root = workspace_root()
     if args.root:
         target = Path(args.root)
         if not target.is_absolute():

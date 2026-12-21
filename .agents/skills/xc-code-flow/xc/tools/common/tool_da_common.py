@@ -51,12 +51,22 @@ def write_report(report: Path, title: str, errors: list[str], stats: dict | None
     return report
 
 
+def _data_root() -> Path:
+    import sys
+    common = Path(__file__).resolve().parent
+    if str(common) not in sys.path:
+        sys.path.insert(0, str(common))
+    from bootstrap import workspace_root
+    return workspace_root()
+
+
 def game_id(repo: Path) -> str:
     """change.yaml.game_id（首个匹配行，去注释/空白）。"""
-    change = Path(repo) / "xtemp/change.yaml"
+    del repo
+    change = _data_root() / "xtemp/change.yaml"
     for raw in read_text(change).splitlines():
         if raw.strip().startswith("game_id:"):
-            return raw.split(":", 1)[1].split("#", 1)[0].strip()
+            return raw.split(":", 1)[1].split("#", 1)[0].strip().strip("'\"")
     return ""
 
 
@@ -65,13 +75,13 @@ def module_root(repo: Path, raw: str | None) -> Path:
     if raw:
         path = Path(raw)
         if not path.is_absolute():
-            path = (Path(repo) / path).resolve()
+            path = (_data_root() / path).resolve()
         return path.parent if path.name == "2-arch" else path
-    return Path(repo) / "xtemp" / game_id(repo)
+    return _data_root() / "xtemp" / game_id(repo)
 
 def code_root(repo: Path) -> Path | None:
     """server code_root：xc_spce_info.project_info.server_code_root，缺省回落 change.yaml。"""
-    info = Path(repo) / "doc/xc_spce_info.json"
+    info = _data_root() / "doc/xc_spce_info.json"
     raw = None
     if info.is_file():
         try:
@@ -79,7 +89,7 @@ def code_root(repo: Path) -> Path | None:
         except Exception:  # noqa: BLE001
             raw = None
     if not raw:
-        change = Path(repo) / "xtemp/change.yaml"
+        change = _data_root() / "xtemp/change.yaml"
         if change.is_file():
             try:
                 import yaml
@@ -89,7 +99,7 @@ def code_root(repo: Path) -> Path | None:
     if not raw:
         return None
     path = Path(raw)
-    return path if path.is_absolute() else (Path(repo) / path)
+    return path if path.is_absolute() else (_data_root() / path)
 
 
 def message_fields(text: str, name: str) -> set[str]:
@@ -144,11 +154,11 @@ def resolve_arch(repo: Path, raw: str | None) -> Path:
     if raw:
         path = Path(raw)
         if not path.is_absolute():
-            path = (Path(repo) / path).resolve()
+            path = (_data_root() / path).resolve()
         if (path / "2-arch" / "runtime").is_dir():
             return path / "2-arch"
         return path
-    return Path(repo) / "xtemp" / game_id(repo) / "2-arch"
+    return _data_root() / "xtemp" / game_id(repo) / "2-arch"
 
 
 def cells(line: str) -> list[str]:
@@ -341,7 +351,8 @@ def series_proto_messages(module_dir: Path) -> dict[str, list]:
         return {}
     code_root = Path(raw)
     if not code_root.is_absolute():
-        code_root = repo_root() / code_root
+        from bootstrap import resolve_workspace_path
+        code_root = resolve_workspace_path(raw)
     path = file_path(code_root, "common_proto", series=series)
     if path is None or not path.is_file():
         return {}

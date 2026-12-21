@@ -38,6 +38,7 @@ _COMMON = next((p / "xc" / "tools" / "common" for p in Path(__file__).resolve().
 if _COMMON and str(_COMMON) not in sys.path:
     sys.path.insert(0, str(_COMMON))
 import requirement_cards as cards  # noqa: E402
+from bootstrap import resolve_workspace_path  # noqa: E402
 from server import hld_proto_contract  # noqa: E402
 from server import hld_config_contract  # noqa: E402
 from server import fan_ident  # noqa: E402
@@ -113,7 +114,7 @@ def repo_root() -> Path:
     for parent in here.parents:
         if (parent / "xc" / "knowledge").is_dir() or (parent / "opencode.json").is_file():
             return parent
-    return here.parents[3]
+    return here.parents[4]
 
 
 def read_text(path: Path) -> str:
@@ -1307,7 +1308,7 @@ def main() -> int:
 
     module = Path(args.module_dir)
     if not module.is_absolute():
-        module = (repo_root() / module).resolve()
+        module = resolve_workspace_path(str(module)).resolve()
     if module.name == "server":
         module = module.parent.parent
     schema = load_schema(args.schema)

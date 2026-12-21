@@ -36,7 +36,7 @@ Write 的 filePath 必须逐字等于上一行；禁止把路径里的 `xtemp` �
 3. 定 复用 / 调整 / 新增 必须 Read 本步父类那一个 `.h`。其他源码按 `input_files` 与 `lookup_paths` 分流，范围认 how-readonly。禁止 Shell；禁止自己探名单；Read 失败禁止换路径再探。
 4. 已有基线类和目标文件沿用 units.yaml 的 step_landings；新增类依实际父类与命名依据决定，同一类跨单元时报告编排者统一。本单元承接口径须对照本篇。与已立项邻篇冲突时，停止该项并返回冲突文件、锚点、原子 ID、依据与受影响 type，交编排者裁定，不另造口径。焊环标了复用、父类方法体里没有本玩法要求的行为：只改本篇，策略写调整并写蓝图；不停步，不改 `hld_flow.md` 和其他概要产物。有出处才 Write。无出处：禁止 Write、禁止自造编号 / 符号 / 函数名。必读文件缺失：停手注明，禁止编造后落盘。磁盘无文件或空：有出处则 Write 整份。已有非空：只修 prompt 所贴报告失败点（仍须有出处），禁止整份覆盖。无报告节：禁止自造符号清单。禁止对产物目录 Grep / Glob / dir。正文只准进 Write 参数。
 5. Write 成功后立刻自检（必须，不新增往返）：
-   py -3 skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-blueprint.py \
+   py -3 <技能包根>/skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-blueprint.py \
      --module-dir xtemp/<module> --file {output_path}
    非 0 → Read 该分报告 `3-design/runtime/blueprint_gaps_<stem>.md`，只修报告点名的符号 / 编号 / 命名，修后重跑一次；仍非 0 停手并在返回里写明失败点。
 6. 新增行一句话带编号；无模板占位 / TBD

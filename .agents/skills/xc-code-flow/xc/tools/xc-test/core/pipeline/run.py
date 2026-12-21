@@ -133,7 +133,7 @@ def diagnose(module: str, sid: str, *, so: str | None = None, allow_temp_so: boo
         raise flow.FlowError("阶段无用例: %s" % sid)
     so_doc = _so(module, ctx, so, allow_temp_so, require_debug=require_debug)
     so_path = Path(so_doc["path"])
-    so_path = so_path if so_path.is_absolute() else paths.ROOT / so_path
+    so_path = so_path if so_path.is_absolute() else paths.resolve_data(so_path)
     proto = _proto(module, ctx)
     engine = backend or AutogpBackend(image=image)
     rows = []
@@ -250,7 +250,7 @@ def _engine_inputs(module: str, ctx: gates.Ctx, so: str | None,
                    require_debug: bool = True) -> tuple[dict[str, Any], Path, Path, bool]:
     so_doc = _so(module, ctx, so, allow_temp_so, require_debug=require_debug)
     so_path = Path(so_doc["path"])
-    so_path = so_path if so_path.is_absolute() else paths.ROOT / so_path
+    so_path = so_path if so_path.is_absolute() else paths.resolve_data(so_path)
     # 逻辑验证：debug（及显式非 temp）均算 formal_so；live_run=false 仍不算通过。
     formal = so_doc.get("source") != "temp" and bool(so_doc.get("gate_eligible"))
     return so_doc, so_path, _proto(module, ctx), formal

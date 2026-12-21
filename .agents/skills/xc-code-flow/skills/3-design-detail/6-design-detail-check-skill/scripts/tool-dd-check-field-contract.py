@@ -29,7 +29,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import resolve_workspace_path, skill_root, workspace_root  # noqa: E402
 
 import argparse
 import re
@@ -60,15 +60,13 @@ FIELD_DECL_RE = re.compile(r"^\s*(?:repeated\s+)?[\w.]+\s+(\w+)\s*=\s*\d+\s*;(?:
 
 
 def _repo_root(module: Path) -> Path:
-    for parent in [module, *module.parents]:
-        if (parent / "xc" / "knowledge").is_dir():
-            return parent
-    return module
+    del module
+    return skill_root()
 
 
 def _defaults(module: Path) -> tuple[Path | None, str]:
     root = _repo_root(module).resolve()
-    change_path = root / workspace_root() / "xtemp" / "change.yaml"
+    change_path = workspace_root() / "xtemp" / "change.yaml"
     if not change_path.is_file():
         return None, ""
     try:
@@ -80,7 +78,7 @@ def _defaults(module: Path) -> tuple[Path | None, str]:
     raw = str(info.get("server_code_root") or "").strip()
     code = Path(raw) if raw else None
     if code is not None and not code.is_absolute():
-        code = root / code
+        code = resolve_workspace_path(str(code))
     return code, str(game.get("logic_series") or "").strip()
 
 

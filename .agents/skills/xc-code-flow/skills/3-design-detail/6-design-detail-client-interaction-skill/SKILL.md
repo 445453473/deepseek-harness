@@ -17,11 +17,11 @@ user-invocable: false
 # design-detail-client-interaction-skill
 ## 0-stage 前置与写后校验（强制）
 
-1. 跑 `py -3 xc/tools/client/tool-client-stage.py verify-done --module-dir xtemp/<module> --strict`；非 0 即停，回 `0-design-detail-client-stage-skill`。
-2. 跑 `py -3 xc/tools/client/tool-client-stage.py verify-filter --module-dir xtemp/<module> --module interaction --strict`；非 0 先回 0-stage `accept` 重新生成。Read `3-design/runtime/stages/by_module/interaction-requirements.md`：这是全部 client/both 原子的触发条件、客户端交互、限制禁止、验收。步骤按「客户端交互」拆。每步写 `原文id：` `V-FAN-01`，只替换「原句照录」整段。条件、动作、控件和已拆开的分支照旧。Read `3-design/runtime/stages/by_module/interaction.md`：只取 `归属=新增` 且分类含 interaction 的行，用来填顺序和类方法；该文件为空不代表无变更。需要回查时用 `py -3 xc/tools/client/tool-client-stage.py show-atom --module-dir xtemp/<module> --atom <原卡 ID>`，不读整份 stage。全文里的「见 `<原子>`」再 show-atom；那一步的 `原文id` 写该原子，或单独成卡。条件、动作照旧写入，不另贴「原句照录」。
+1. 跑 `py -3 <技能包根>/xc/tools/client/tool-client-stage.py verify-done --module-dir xtemp/<module> --strict`；非 0 即停，回 `0-design-detail-client-stage-skill`。
+2. 跑 `py -3 <技能包根>/xc/tools/client/tool-client-stage.py verify-filter --module-dir xtemp/<module> --module interaction --strict`；非 0 先回 0-stage `accept` 重新生成。Read `3-design/runtime/stages/by_module/interaction-requirements.md`：这是全部 client/both 原子的触发条件、客户端交互、限制禁止、验收。步骤按「客户端交互」拆。每步写 `原文id：` `V-FAN-01`，只替换「原句照录」整段。条件、动作、控件和已拆开的分支照旧。Read `3-design/runtime/stages/by_module/interaction.md`：只取 `归属=新增` 且分类含 interaction 的行，用来填顺序和类方法；该文件为空不代表无变更。需要回查时用 `py -3 <技能包根>/xc/tools/client/tool-client-stage.py show-atom --module-dir xtemp/<module> --atom <原卡 ID>`，不读整份 stage。全文里的「见 `<原子>`」再 show-atom；那一步的 `原文id` 写该原子，或单独成卡。条件、动作照旧写入，不另贴「原句照录」。
 3. 和界面有关的都要设计。`FGUI交付` 写了组件、控制器或挂载实例的，按原子写 §1，一张卡一个原子，顺序与 1-spec 出现顺序一致。块里没有这三项的不写步骤、不造节点。没有 `FGUI交付`、但「客户端交互」写了位置、文案、颜色、显隐、底板或控件的，写入 §2，含无改动原子。控件和赋值抄该段原文，不私造控制器名。链路 `分类` 只有 `game-data` 时仍要写界面步骤。没有新增交互行时，`赋值` 写沿用的方法，或 `无（原因）`。仅当没有任何可赋值 `FGUI交付`、也没有上述可见界面时才写 `> 本次无变更`。
 4. 行 ID：§1 用 `{原子ID}-{n}`，§2 用 `I-{组名}-{n}`；`n` 与步骤序号一致。不另编 `UI-*`。业务表只加 `ID` 列，不写需求覆盖索引/变更索引。
-5. 写完跑 `py -3 xc/tools/client/tool-client-stage.py module-check --module-dir xtemp/<module> --module interaction --strict`；非 0 只补缺口行。
+5. 写完跑 `py -3 <技能包根>/xc/tools/client/tool-client-stage.py module-check --module-dir xtemp/<module> --module interaction --strict`；非 0 只补缺口行。
 
 ## 步骤展开（强制）
 
@@ -41,7 +41,7 @@ user-invocable: false
 
 1. 确认参数；硬阻断：`1-spec/stages/` 或 `3-design/client/M-client-protocol.md` 不存在则停
 2. 解析配置（唯一机器可读源，不要手抄输入清单）：
-   `py -3 xc/tools/client/tool-client-skill-config.py resolve --skill <本 skill 目录> --module-dir xtemp/<module>`，按输出的 `input_files` / `lookup_paths` / `publish` / `outputs` 派 Agent；`PROBLEM` 非空即停。`lookup_paths` 按题检索，路径必须存在，不整份读，不贴正文。
+   `py -3 <技能包根>/xc/tools/client/tool-client-skill-config.py resolve --skill <本 skill 目录> --module-dir xtemp/<module>`，按输出的 `input_files` / `lookup_paths` / `publish` / `outputs` 派 Agent；`PROBLEM` 非空即停。`lookup_paths` 按题检索，路径必须存在，不整份读，不贴正文。
 3. 读 `<module>/change.yaml`（缺失则 `xtemp/change.yaml`）：`play_mode_id` 存在且不同于 `game_id` 为 overlay。overlay=yes 时 `baseline_code` 取 `project_info.template_client_code`（空或目录不存在则停）。把 `overlay` / `baseline_label` / `game_name` / `baseline_code` / `ResBundle` 注入子 Agent（`ResBundle` 取 `game_info.client_res_id`，客户端资产路径一律 `assets/<ResBundle>`，禁止用 `game_id` 代替）。
 3.1 跑 `tool-client-scope.py evidence --module-dir xtemp/<module> --doc interaction --strict`；`missing/ambiguous` 非空即停（该工具的 interaction 解析已按有序步骤格式更新）。
 4. 派 1 个 Agent：填 `references/agents/interaction-designer.md` 标准模板（注入路径 + overlay 四字段 + evidence / baseline_index），贴收尾硬卡

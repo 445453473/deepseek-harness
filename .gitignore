@@ -26,6 +26,7 @@ coverage/
 oxlint-contract-*.ts
 .humanize/
 tmp/
+.tmp-xc-code-flow-bak/
 .claude/commands/
 .claude/launch.json
 .claude/settings.json

@@ -30,6 +30,7 @@ _DA_COMMON_DIR = next((p / "xc" / "tools" / "common" for p in Path(__file__).res
 if _DA_COMMON_DIR and str(_DA_COMMON_DIR) not in sys.path:
     sys.path.insert(0, str(_DA_COMMON_DIR))
 from tool_da_common import read_text  # noqa: E402
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
 
 
 def repo_root() -> Path:
@@ -37,13 +38,13 @@ def repo_root() -> Path:
     for parent in here.parents:
         if (parent / "xc" / "knowledge").is_dir() or (parent / "opencode.json").is_file():
             return parent
-    return here.parents[3]
+    return here.parents[4]
 def series_dir(src_root: Path, series: str) -> Path:
     return layout_path(src_root.parent, "series_dir", series=series) or (src_root / ("game_%s" % series))
 
 
 def series_of(repo: Path) -> tuple[str, str]:
-    change = repo / "xtemp/change.yaml"
+    change = workspace_root() / "xtemp/change.yaml"
     text = read_text(change) if change.is_file() else ""
     series = re.search(r"logic_series:\s*\"?([\w]+)", text)
     game = re.search(r"logic_game:\s*\"?([\w]+)", text)
@@ -69,7 +70,7 @@ def main() -> int:
     arch = Path(args.module_dir)
     arch = arch if arch.name == "2-arch" else arch / "2-arch"
     if not arch.is_absolute():
-        arch = (repo / arch).resolve()
+        arch = resolve_workspace_path(str(arch)).resolve()
     runtime = arch / "runtime"
     series, game = series_of(repo)
 
@@ -97,7 +98,7 @@ def main() -> int:
 
     ref = Path(args.ref_root)
     if not ref.is_absolute():
-        ref = (repo / ref).resolve()
+        ref = resolve_workspace_path(str(ref)).resolve()
     base = series_dir(ref, series)
     if not base.is_dir():
         base = ref

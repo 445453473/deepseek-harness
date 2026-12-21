@@ -64,7 +64,7 @@ code-data-skill --module <module> [--profile <profile>] [--type <类>]
 人工回修或新 run 时，仅成功且哈希全匹配的 type 可机械迁移旧 run 证据：
 
 ```text
-py -3 xc/tools/common/tool-common-migrate-wave.py --module-dir <module> --wave data [--dry-run]
+py -3 <技能包根>/xc/tools/common/tool-common-migrate-wave.py --module-dir <module> --wave data [--dry-run]
 ```
 
 迁移只带 `result` 成功且哈希全匹配的 type 写入新 `run_id` 并记 `migrated_from=<旧run>`；其余 `result` 非成功、缺失、哈希不匹配或字段不全的 type 不迁移，记入 `redo` 交回重派，不猜。原地迁移（默认，源即目标）写前把当前文件按代备份为 `<name>.pre_migrate.<old_run_id>.yaml`（用旧 run_id，同名已存在不覆盖）。连续多批 A→B、B→C 各留其写入前那一代（A、B），可按 run_id 恢复：`--restore <old_run_id>`（或把该备份复制回 `<name>.yaml`）。备份仅本模块 runtime 历史快照，非校验产品、不新增独立账本，随阶段清理或人工清理。非原地目标已存在则拒绝；`--dry-run` 只报不写、不产备份。迁移只证内容未变，不替代按 §11.2 复核。

@@ -906,7 +906,7 @@ class Console:
         self._reserved: dict[str, str] = {}
 
     def identity(self) -> dict:
-        path = self.repo / workspace_root() / "doc" / "xc_spce_info.json"
+        path = self.workspace_root() / "doc" / "xc_spce_info.json"
         if not path.is_file():
             raise ConsoleError("缺少身份文件：%s" % path)
         try:

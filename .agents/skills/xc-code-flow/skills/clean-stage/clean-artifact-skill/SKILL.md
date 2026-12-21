@@ -72,8 +72,8 @@ clean-artifact-skill --from <stage> --backup-only [--module <module>] [--type <�
 历史目录归一只改 `archive.root` 内的目录层级，默认干跑；确认后加 `--apply`。不认识的目录名只报 `[skip]`，不动：
 
 ```bash
-py -3 skills/clean-stage/clean-artifact-skill/scripts/tool-del-clean-artifacts.py --migrate-legacy
-py -3 skills/clean-stage/clean-artifact-skill/scripts/tool-del-clean-artifacts.py --migrate-legacy --apply
+py -3 <技能包根>/skills/clean-stage/clean-artifact-skill/scripts/tool-del-clean-artifacts.py --migrate-legacy
+py -3 <技能包根>/skills/clean-stage/clean-artifact-skill/scripts/tool-del-clean-artifacts.py --migrate-legacy --apply
 ```
 
 旧名映射：`<module>-clean-<stage>-<stamp>` / `<module>-<stage>-<stamp>` → `<module>/<stage>/<stamp>`；`<module>-clean-all-<stamp>` / `<module>-<stamp>` → `<module>/all/<stamp>`；`<module>_round_<stamp>` → `<module>/round/<stamp>`。
@@ -87,7 +87,7 @@ py -3 skills/clean-stage/clean-artifact-skill/scripts/tool-del-clean-artifacts.p
 2. 跑：
 
 ```bash
-py -3 skills/clean-stage/clean-artifact-skill/scripts/tool-del-clean-artifacts.py \
+py -3 <技能包根>/skills/clean-stage/clean-artifact-skill/scripts/tool-del-clean-artifacts.py \
   --from <stage> [--module <module>] [--type <子步>] [--lane server|client] [--dry-run] [--backup]
 ```
 
@@ -97,7 +97,7 @@ py -3 skills/clean-stage/clean-artifact-skill/scripts/tool-del-clean-artifacts.p
 只清骨架：
 
 ```bash
-py -3 skills/clean-stage/clean-artifact-skill/scripts/tool-del-clean-artifacts.py \
+py -3 <技能包根>/skills/clean-stage/clean-artifact-skill/scripts/tool-del-clean-artifacts.py \
   --from 2 --type scaffold --module <module>
 ```
 
@@ -135,7 +135,7 @@ IR 与其他阶段产物同一张清除表（`references/yaml/stages.yaml`）：
 按 `change.yaml` 的 `logic_series` / `logic_game` 清单游戏生成物，默认清代码：
 
 ```bash
-py -3 skills/clean-stage/clean-artifact-skill/scripts/tool-del-clean-game-code.py \
+py -3 <技能包根>/skills/clean-stage/clean-artifact-skill/scripts/tool-del-clean-game-code.py \
   --module <module> [--dry-run] [--backup-dir <仓库外目录>] [--with-shared]
 ```
 
@@ -150,7 +150,7 @@ py -3 skills/clean-stage/clean-artifact-skill/scripts/tool-del-clean-game-code.p
 先由 Agent 或人确定文件及精确修改，写 JSON 清单；脚本不判断代码归属。路径相对 `--root`，每项填写文件 `sha256`，动作是 `delete` 或 `replace`（`replacements` 为 `old` / `new` 文本数组，逐项唯一匹配）。先预检，再加 `--apply` 执行；执行前自动备份到仓库外目录。
 
 ```text
-py -3 skills/clean-stage/clean-artifact-skill/scripts/tool-del-clean-client.py --root <客户端目录> --plan <清单.json> --backup-dir <仓库外已有目录> [--apply]
+py -3 <技能包根>/skills/clean-stage/clean-artifact-skill/scripts/tool-del-clean-client.py --root <客户端目录> --plan <清单.json> --backup-dir <仓库外已有目录> [--apply]
 ```
 
 清单格式：`{"version":1,"items":[{"path":"相对路径","sha256":"文件SHA256","action":"delete"}]}`；共享文件修改用 `action: "replace"` 与 `replacements`。指纹不符、路径越界或替换不唯一即停止。

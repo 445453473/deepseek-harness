@@ -36,7 +36,7 @@ import yaml
 TOOL = Path(__file__).resolve().parents[1]
 REPO = TOOL.parents[3]
 KB = REPO / "xc" / "knowledge" / "frameworks" / "test" / "game-mahjong"
-XTEMP = REPO / workspace_root() / "xtemp"
+XTEMP = REPO / "xtemp"
 L1 = ("core", "cli.py", "execution", "adapters")
 L2 = ("features",)
 ID_RE = re.compile(r"\b[A-Z]+-[A-Z]{2}-[A-Z0-9-]+\b")

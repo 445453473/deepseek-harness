@@ -41,7 +41,7 @@ _TOOLS = Path(__file__).resolve().parent
 if str(_TOOLS) not in sys.path:
     sys.path.insert(0, str(_TOOLS))
 
-from bootstrap import repo_root, template_dir  # noqa: E402
+from bootstrap import repo_root, resolve_workspace_path, template_dir  # noqa: E402
 
 
 class CheckError(RuntimeError):
@@ -122,7 +122,7 @@ def main(argv: list[str] | None = None) -> int:
     root = Path(args.repo_root).resolve() if args.repo_root else repo_root()
     module_dir = Path(args.module_dir)
     if not module_dir.is_absolute():
-        module_dir = (root / module_dir).resolve()
+        module_dir = resolve_workspace_path(str(module_dir)).resolve()
 
     try:
         bundle = load_bundle(args.profile, args.stage, root)

@@ -15,6 +15,7 @@ _COMMON = Path(__file__).resolve().parent
 if str(_COMMON) not in sys.path:
     sys.path.insert(0, str(_COMMON))
 from path_guard import stray_stage_dirs  # noqa: E402
+from bootstrap import skill_root, workspace_root  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -25,11 +26,23 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     repo = Path(args.repo).resolve()
-    stray = stray_stage_dirs(repo)
+    roots = []
+    candidates = [repo, skill_root()]
+    try:
+        candidates.append(workspace_root())
+    except FileNotFoundError:
+        pass
+    for candidate in candidates:
+        resolved = candidate.resolve()
+        if resolved not in roots:
+            roots.append(resolved)
+    stray = []
+    for root in roots:
+        stray.extend(stray_stage_dirs(root))
     lines = ["# 仓库根阶段目录检查", "", "结果：%s" % ("失败" if stray else "通过"), ""]
     if stray:
         lines += ["- 阶段目录必须位于 `xtemp/<module>/`；仓库根发现："]
-        lines += ["  - `%s`" % p.relative_to(repo).as_posix() for p in stray]
+        lines += ["  - `%s`" % p.as_posix() for p in stray]
         lines += ["", "处理：删除该目录内容，产物改写到 `xtemp/<module>/`。"]
     else:
         lines.append("- 无")

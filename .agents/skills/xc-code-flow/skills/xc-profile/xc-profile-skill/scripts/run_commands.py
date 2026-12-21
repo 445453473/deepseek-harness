@@ -107,7 +107,7 @@ def _log_path(job_dir: Path, step: dict) -> Path:
 
 
 def fixes_path(repo: Path, module: str) -> Path:
-    return repo / workspace_root() / "xtemp" / module / "reports" / "auto_fixes.md"
+    return workspace_root() / "xtemp" / module / "reports" / "auto_fixes.md"
 
 
 def _prompt(repo: Path, module: str, lane: str, command_path: Path, receipt_path: Path) -> str:

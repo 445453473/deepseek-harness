@@ -39,9 +39,9 @@ def _write(path: Path, text: str) -> None:
 
 
 def _minimal(repo: Path, *, with_dd: bool = True, with_code: bool = True) -> None:
-    module = repo / workspace_root() / "xtemp" / "mod"
+    module = repo / "xtemp" / "mod"
     _write(
-        repo / workspace_root() / "xtemp" / "change.yaml",
+        repo / "xtemp" / "change.yaml",
         'project_info:\n'
         '  server_code_root: "xcodeDev/game/server/Logic/mahjong_server"\n',
     )
@@ -157,7 +157,7 @@ class ArchTests(unittest.TestCase):
             repo = Path(raw)
             _minimal(repo)
             _write(
-                repo / workspace_root() / "xtemp" / "mod" / "2-arch" / "hld_config.md",
+                repo / "xtemp" / "mod" / "2-arch" / "hld_config.md",
                 "| JSON 字段名 | 说明 |\n| --- | --- |\n| `foo` | unrelated |\n",
             )
             errs, _ = mod.check(repo, "mod", "arch")
@@ -169,7 +169,7 @@ class ArchTests(unittest.TestCase):
             repo = Path(raw)
             _minimal(repo)
             (
-                repo / workspace_root() / "xtemp" / "mod" / "2-arch" / "hld_fan.md"
+                repo / "xtemp" / "mod" / "2-arch" / "hld_fan.md"
             ).unlink()
             errs, _ = mod.check(repo, "mod", "arch")
             self.assertTrue(any(e.startswith("P0 HLD_FILE_MISSING") and "hld_fan.md" in e for e in errs))
@@ -179,7 +179,7 @@ class ArchTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as raw:
             repo = Path(raw)
             _minimal(repo)
-            path = repo / workspace_root() / "xtemp" / "mod" / "2-arch" / "hld_config.md"
+            path = repo / "xtemp" / "mod" / "2-arch" / "hld_config.md"
             _write(path, _read_plus(path, "\n## TestHu 五步\n"))
             errs, _ = mod.check(repo, "mod", "arch")
             self.assertTrue(any("LAYER_HLD" in e for e in errs))
@@ -190,7 +190,7 @@ class ArchTests(unittest.TestCase):
             repo = Path(raw)
             _minimal(repo)
             _write(
-                repo / workspace_root() / "xtemp" / "mod" / "2-arch" / "protocol" / "scmj_protocol.proto",
+                repo / "xtemp" / "mod" / "2-arch" / "protocol" / "scmj_protocol.proto",
                 "enum SCMJ_XYID { SCMJ_NONE = 0; }\n",
             )
             errs, _ = mod.check(repo, "mod", "arch")
@@ -211,7 +211,7 @@ class ArchTests(unittest.TestCase):
             repo = Path(raw)
             _minimal(repo)
             _write(
-                repo / workspace_root() / "xtemp" / "mod" / "2-arch" / "hld_flow.md",
+                repo / "xtemp" / "mod" / "2-arch" / "hld_flow.md",
                 "| 宏名 | 值 |\n| --- | --- |\n| `kGameExStateHuanZhang` | 26 |\n",
             )
             errs, _ = mod.check(repo, "mod", "arch")
@@ -224,7 +224,7 @@ class DesignTests(unittest.TestCase):
             repo = Path(raw)
             _minimal(repo)
             (
-                repo / workspace_root() / "xtemp" / "mod" / "3-design" / "server" / "dd_step_hu.md"
+                repo / "xtemp" / "mod" / "3-design" / "server" / "dd_step_hu.md"
             ).unlink()
             errs, _ = mod.check(repo, "mod", "design")
             self.assertTrue(any("ID_MISSING_DD" in e and "HU-014" in e for e in errs))
@@ -235,7 +235,7 @@ class DesignTests(unittest.TestCase):
             repo = Path(raw)
             _minimal(repo)
             path = (
-                repo / workspace_root() / "xtemp" / "mod" / "3-design" / "server" / "dd_fantype.md"
+                repo / "xtemp" / "mod" / "3-design" / "server" / "dd_fantype.md"
             )
             _write(path, _read_plus(path, "\n见 spec HU-014\n"))
             errs, _ = mod.check(repo, "mod", "design")
@@ -247,7 +247,7 @@ class DesignTests(unittest.TestCase):
             repo = Path(raw)
             _minimal(repo)
             _write(
-                repo / workspace_root() / "xtemp" / "mod" / "3-design" / "server" / "dd_algorithm.md",
+                repo / "xtemp" / "mod" / "3-design" / "server" / "dd_algorithm.md",
                 "## 1. 清单\n\n| 编号 | 符号 | 策略 |\n| --- | --- | --- |\n| FAN-012 | `IsFanTypeJiangJinGouDiao` | ③ |\n",
             )
             errs, _ = mod.check(repo, "mod", "design")
@@ -259,7 +259,7 @@ class DesignTests(unittest.TestCase):
             repo = Path(raw)
             _minimal(repo)
             _write(
-                repo / workspace_root() / "xtemp" / "mod" / "3-design" / "server" / "dd_fantype.md",
+                repo / "xtemp" / "mod" / "3-design" / "server" / "dd_fantype.md",
                 "## 1. 清单\n\n"
                 "| 编号 | 符号 | 策略 | 落点 |\n| --- | --- | --- | --- |\n"
                 "| FAN-012 | `IsFanTypeJiangJinGouDiao` | ③ | 系列 |\n\n"
@@ -282,7 +282,7 @@ class DesignTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as raw:
             repo = Path(raw)
             _minimal(repo)
-            dd = repo / workspace_root() / "xtemp" / "mod" / "3-design" / "server"
+            dd = repo / "xtemp" / "mod" / "3-design" / "server"
             _write(
                 dd / "dd_context.md",
                 "## 1. 清单\n\n"
@@ -303,7 +303,7 @@ class DesignTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as raw:
             repo = Path(raw)
             _minimal(repo)
-            dd = repo / workspace_root() / "xtemp" / "mod" / "3-design" / "server"
+            dd = repo / "xtemp" / "mod" / "3-design" / "server"
             _write(
                 dd / "dd_context.md",
                 "## 1. 清单\n\n"
@@ -324,7 +324,7 @@ class DesignTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as raw:
             repo = Path(raw)
             _minimal(repo)
-            dd = repo / workspace_root() / "xtemp" / "mod" / "3-design" / "server"
+            dd = repo / "xtemp" / "mod" / "3-design" / "server"
             _write(
                 dd / "dd_context.md",
                 "## 1. 清单\n\n"

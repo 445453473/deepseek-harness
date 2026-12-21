@@ -121,7 +121,11 @@ def test_main_error_paths():
         check("无 ui_probe 项 exit=2", rc == 2)
 
     # demo 模块有 ui_probe 卡但预览页指向真实 client，未开预览时 exit=1
-    demo = os.path.join(HERE, "..", "..", "..", "xtemp", "atom-audit-demo")
+    common = os.path.abspath(os.path.join(HERE, "..", "common"))
+    if common not in sys.path:
+        sys.path.insert(0, common)
+    from bootstrap import workspace_root
+    demo = str(workspace_root() / "xtemp" / "atom-audit-demo")
     demo = os.path.abspath(demo)
     if os.path.isdir(demo):
         rc = mod.main(["--module-dir", demo])

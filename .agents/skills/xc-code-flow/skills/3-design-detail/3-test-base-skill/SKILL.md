@@ -55,8 +55,8 @@ runner: `agent` · agent: [`agents/req-classifier.md`](agents/req-classifier.md)
 校验：
 
 ```bash
-PYTHONPATH=xc/tools/xc-test python3 xc/tools/xc-test/cli.py fan-match --module <module> --apply
-PYTHONPATH=xc/tools/xc-test python3 xc/tools/xc-test/cli.py check --module <module>
+PYTHONPATH=xc/tools/xc-test python3 <技能包根>/xc/tools/xc-test/cli.py fan-match --module <module> --apply
+PYTHONPATH=xc/tools/xc-test python3 <技能包根>/xc/tools/xc-test/cli.py check --module <module>
 ```
 
 ## 产物

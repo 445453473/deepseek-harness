@@ -47,7 +47,7 @@ def knowledge_path_issues(root: Path, data: dict, family: str) -> list[str]:
             expanded = raw.replace("<profile>", family)
             if "<" in expanded or any(ch in expanded for ch in "*?["):
                 continue
-            if not (root / ".xflow/xc" / expanded).is_file():
+            if not (root / "xc" / expanded).is_file():
                 issues.append("引用不存在：%s" % expanded)
     return issues
 
@@ -103,7 +103,7 @@ def main() -> int:
     ap.add_argument("--out", default="xtemp/governance/family_yaml_check.md")
     args = ap.parse_args()
     root = Path(args.root).resolve() if args.root else repo_root()
-    skills = root / ".opencode" / "skills" / "sdd"
+    skills = root / "skills"
     issues: list[str] = []
     checked = 0
     outputs_by_family = {family: arch_outputs(skills, family) for family in FAMILIES}
@@ -159,7 +159,17 @@ def main() -> int:
                             if not (m.get("publish") or default_publish) or not (m.get("rules") or default_rules):
                                 issues.append(f"{typ} publish/rules 为空：{rel}")
 
-    report = root / args.out
+    common = Path(__file__).resolve()
+    for parent in common.parents:
+        boot = parent / "xc" / "tools" / "common"
+        if boot.is_dir():
+            import sys
+            if str(boot) not in sys.path:
+                sys.path.insert(0, str(boot))
+            break
+    from bootstrap import workspace_root
+    out = Path(args.out)
+    report = out if out.is_absolute() else workspace_root() / out
     report.parent.mkdir(parents=True, exist_ok=True)
     lines = ["# 家族 yaml 完整性校验", "", "| 指标 | 数量 |", "| --- | --- |", f"| 校验文件 | {checked} |", f"| 问题 | {len(issues)} |", ""]
     lines.extend("- " + x for x in issues) if issues else lines.append("通过")

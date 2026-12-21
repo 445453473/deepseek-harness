@@ -20,7 +20,7 @@ user-invocable: false
 
 ## 调用
 
-**开工先确认归属**：执行 `py -3 xc/tools/common/tool-common-code-ownership.py --module-dir xtemp/<module> --stage 3-design`，读本阶段 `runtime/code_ownership.yaml`；失败即停。
+**开工先确认归属**：执行 `py -3 <技能包根>/xc/tools/common/tool-common-code-ownership.py --module-dir xtemp/<module> --stage 3-design`，读本阶段 `runtime/code_ownership.yaml`；失败即停。
 
 ```text
 design-detail-skill [--lane auto|server|client|test|both|three|server,test] [--phase <skill>] [--opencode-bin <path>] [--dry-run]
@@ -30,20 +30,20 @@ design-detail-skill [--lane auto|server|client|test|both|three|server,test] [--p
 
 `opencode` / `cmd`：不带 `--phase` 按 yaml 启动所选端；`--phase` 只用于单 skill 重跑（须在该端 `phases[]` 里）。端内校验通过后写 `lane-{server|client|test}.done`（内容 `0`）；编排器等全部所选端的 `.done`，无需等用户关终端。`--lane both`、`three` 或逗号组合且在 Windows 时，脚本加 `--detach`，启动成功后主会话只执行一次同脚本 `--wait <编排目录>`，不循环读 `result.json`、`.done` 或 PID；这次等待被打断时先结束等待，再 `--stop <编排目录>`。单端不加 `--detach`，这一次调用自己阻塞到结束。可视化终端启动失败即失败停止，**禁止**降级为后台 `opencode run`；须在有交互控制台的会话重跑。重派或续跑已开过可视化终端的某一端时，禁止主会话执行 `opencode run` / `opencode.CMD run`（含 `-s`、`--session`、`--format json`，以及把输出收进当前工具）。只能在该端原来的 CMD 里续跑，或再开一个可视化 CMD；开不出来就停并报告。
 
-`runner: main`：开跑前 `py -3 xc/tools/common/tool-common-pipeline-timer.py start --module <module> --stage 3`；结束（成功/失败）必须 `end --stage 3`，`end` 会打印本阶段耗时 + 全流程总耗时（2→3→4）。每个 phase 前后另跑 `start|end --stage 3 --step <子 skill 名>`，步骤耗时落 `runtime/step_timings.md`。同名步骤已结束再 start 只留最新一次；还在计时再 start 保留第一次开始。
+`runner: main`：开跑前 `py -3 <技能包根>/xc/tools/common/tool-common-pipeline-timer.py start --module <module> --stage 3`；结束（成功/失败）必须 `end --stage 3`，`end` 会打印本阶段耗时 + 全流程总耗时（2→3→4）。每个 phase 前后另跑 `start|end --stage 3 --step <子 skill 名>`，步骤耗时落 `runtime/step_timings.md`。同名步骤已结束再 start 只留最新一次；还在计时再 start 保留第一次开始。
 
 收尾统一 BOM（PowerShell 5.1 读 .md 不乱码）。客户端 0-stage 与 7-check 已在各自 accept 之前打过 BOM，这里再跑一次只跳过已有 BOM 的文件，不得在这次之后再 accept：
 
 ```text
-py -3 xc/tools/common/tool-common-utf8-bom.py --root xtemp/<module>
-py -3 xc/tools/common/tool-common-check-md-encoding.py --root xtemp/<module>
+py -3 <技能包根>/xc/tools/common/tool-common-utf8-bom.py --root xtemp/<module>
+py -3 <技能包根>/xc/tools/common/tool-common-check-md-encoding.py --root xtemp/<module>
 ```
 
 收尾返工报告（必须把结论贴给用户）：
-`py -3 xc/tools/common/tool-common-rework-report.py --module <module> --stage 3`
+`py -3 <技能包根>/xc/tools/common/tool-common-rework-report.py --module <module> --stage 3`
 
 ```bash
-python3 skills/3-design-detail/design-detail-skill/scripts/run_design_detail.py \
+python3 <技能包根>/skills/3-design-detail/design-detail-skill/scripts/run_design_detail.py \
   [--lane auto|server|client|test|both|three|server,test] \
   [--phase <skill>] \
   [--opencode-bin "$OPENCODE_BIN"] \

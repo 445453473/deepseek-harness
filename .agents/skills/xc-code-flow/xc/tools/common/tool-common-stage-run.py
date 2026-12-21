@@ -29,7 +29,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
 
 import argparse
 import json
@@ -52,7 +52,7 @@ from stage_snapshot import snapshot, content_hash  # noqa: E402
 import flow_log  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
-CHANGE = ROOT / workspace_root() / "xtemp" / "change.yaml"
+CHANGE = workspace_root() / "xtemp" / "change.yaml"
 ANALYSIS = _COMMON / "tool-common-analysis.py"
 ANALYSIS_CONFIG = _COMMON / "analysis" / "stages.yaml"
 PERF = _COMMON / "tool-common-perf-stats.py"
@@ -71,13 +71,13 @@ def read_yaml(path: Path) -> dict:
 def module_dir(raw: str) -> Path:
     if raw:
         p = Path(raw)
-        p = p if p.is_absolute() else (ROOT / p).resolve()
+        p = p if p.is_absolute() else resolve_workspace_path(raw)
         return assert_under_xtemp(p, "--module-dir")
     change = read_yaml(CHANGE)
     game = str((change.get("game_info") or {}).get("game_id") or "").strip()
     if not game:
         raise SystemExit("FAIL 缺 --module-dir，且 change.yaml 无 game_id")
-    return assert_under_xtemp(ROOT / workspace_root() / "xtemp" / game, "--module-dir")
+    return assert_under_xtemp(workspace_root() / "xtemp" / game, "--module-dir")
 
 
 def run_dir(module: Path) -> Path:
@@ -280,7 +280,7 @@ def cross_step_evidence_issues(module: Path, run_id: str) -> list[str]:
     matches = []
     for raw, expected in (manifest.get("artifacts") or {}).items():
         p = Path(raw)
-        candidates = [p] if p.is_absolute() else [ROOT / p, module / p]
+        candidates = [p] if p.is_absolute() else [workspace_root() / p, ROOT / p, module / p]
         if any(candidate.resolve() == result.resolve() for candidate in candidates):
             matches.append(str(expected))
         target = next((candidate for candidate in candidates if candidate.is_file()), None)

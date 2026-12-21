@@ -14,7 +14,7 @@
 - 硬规则：skills/5-test-rule/test-gamelogic-rule-skill/references/rules.md
 
 【执行】
-1. Read 上面文件。再跑 `py -3 xc/tools/common/tool-common-flow-phase.py check --flow {flow_path}`，非 0 即停。
+1. Read 上面文件。再跑 `py -3 <技能包根>/xc/tools/common/tool-common-flow-phase.py check --flow {flow_path}`，非 0 即停。
 2. 本端 flow 只有 `test-gamelogic-rule-skill`（runner=main）。Read `skills/5-test-rule/test-gamelogic-rule-skill/SKILL.md`，按**线头波次**自循环（亦可等价走 `xc/tools/workflows/test-rule/05-test-rule.js`）：
    - env、so-prep 各一次（env 先验回放通道）；
    - 每波：`cli.py check` → **只读** `schedule.wave_pool`（及带 `[repair]`/`[execute]` 的 `next_steps`）派叶子；

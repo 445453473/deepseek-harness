@@ -18,7 +18,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
 
 import argparse
 import datetime as dt
@@ -30,7 +30,7 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-XTEMP = REPO_ROOT / workspace_root() / "xtemp"
+XTEMP = workspace_root() / "xtemp"
 STAGES = ("1-spec", "2-arch", "3-design")
 SKIP_DIRS = {
     "runtime",
@@ -108,7 +108,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.module_dir:
         module_dir = Path(args.module_dir)
         if not module_dir.is_absolute():
-            module_dir = (REPO_ROOT / module_dir).resolve()
+            module_dir = resolve_workspace_path(str(module_dir)).resolve()
     else:
         module = args.module.strip() or _module_id(XTEMP)
         if not module:

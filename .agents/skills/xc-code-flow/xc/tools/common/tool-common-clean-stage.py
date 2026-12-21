@@ -37,11 +37,15 @@ from pathlib import Path
 
 import yaml
 
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = Path(__file__).resolve().parents[3]
-CHANGE_YAML = REPO_ROOT / workspace_root() / "xtemp" / "change.yaml"
+CHANGE_YAML = workspace_root() / "xtemp" / "change.yaml"
 CHANGE_PHASE = HERE / "tool-common-change-phase.py"
-XTEMP = REPO_ROOT / workspace_root() / "xtemp"
+XTEMP = workspace_root() / "xtemp"
 
 KEEP_DIRS = frozenset({"_meta", "ref_compare"})
 SPEC_CHECK_REPORT = "spec_check_report.md"
@@ -53,9 +57,8 @@ GAME_RE = re.compile(r"(?m)^\s*logic_game:\s*['\"]?([A-Za-z0-9_][\w-]*)")
 PHASE_LINE_RE = re.compile(r"(?m)^\s*phase\s*:\s*.+$")
 ARCHIVE_CFG = (
     REPO_ROOT
-    / ".opencode"
     / "skills"
-    / "delete"
+    / "clean-stage"
     / "clean-artifact-skill"
     / "references"
     / "yaml"
@@ -279,7 +282,7 @@ def _default_game_dir(meta: dict) -> Path | None:
 
 def _resolve_repo_path(p: str | Path) -> Path:
     path = Path(p)
-    return path if path.is_absolute() else (REPO_ROOT / path).resolve()
+    return path if path.is_absolute() else resolve_workspace_path(str(path))
 
 
 def _skip_spec_check_report(path: Path) -> bool:
@@ -473,7 +476,7 @@ def _default_active_games(profile: str | None) -> Path | None:
     if not rel:
         return None
     p = Path(str(rel))
-    return p if p.is_absolute() else (REPO_ROOT / p).resolve()
+    return p if p.is_absolute() else resolve_workspace_path(str(p))
 
 
 def _remove_game_id(active_games: Path, game_id: str, dry: bool) -> None:

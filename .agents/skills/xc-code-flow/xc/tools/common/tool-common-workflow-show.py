@@ -38,7 +38,7 @@ def repo_root() -> Path:
     for parent in here.parents:
         if (parent / "xc" / "knowledge").is_dir() or (parent / "opencode.json").is_file():
             return parent
-    return here.parents[4]
+    return here.parents[3]
 
 
 def load(path: Path) -> dict:

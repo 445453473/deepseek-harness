@@ -9,7 +9,6 @@ phases:
   - skill: 1-code-data-skill
     mode: sequential
     runner: main
-    model: biangfeng-gateway/deepseek-v4.1-flash-official
   - skill: 2-code-core-skill
     mode: sequential
     runner: main
@@ -19,11 +18,9 @@ phases:
   - skill: 4-code-logic-skill
     mode: sequential
     runner: main
-    model: biangfeng-gateway/deepseek-v4.1-flash-official
   - skill: 5-code-ai-skill
     mode: sequential
     runner: main
-    model: biangfeng-gateway/deepseek-v4.1-flash-official
   - skill: 6-code-analyze-compile-skill
     mode: sequential
     runner: main

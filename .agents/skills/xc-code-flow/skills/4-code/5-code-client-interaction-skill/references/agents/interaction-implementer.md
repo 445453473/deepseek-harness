@@ -43,7 +43,7 @@
 - spec：`4-code/runtime/client_spec.interaction.md`（按每步 `原文id` 取 1-spec 原卡；禁止读整份 `1-spec/stages/`。原卡补步骤卡没写上的条件、否则、不出现、禁止、结果、验收、文案格式。赋值以该步为准。两边句子冲突、同一控件多步排序或每行个数不一致、分支要打开面板但赋值没有另一个 Class.method 时，按原卡把行为写进代码并记缺口，不停本步。解除步写入关闭方法，不写入显示方法。文件里没有这张卡时用 `show-spec --atom <原文id>`）
 - client_res_id：{client_res_id}（客户端 bundle = `game_info.client_res_id`；落点一律 `assets/<client_res_id>/...`，禁止用服务端 `game_id`）
 - client_code_root：{client_code_root}
-- fgui 检索：`py -3 xc/tools/fgui/tool-fgui-find.py --module-dir <module> --pattern <控件名>`（可重复 --pattern；**禁止遍历整个 assets 目录**）
+- fgui 检索：`py -3 <技能包根>/xc/tools/fgui/tool-fgui-find.py --module-dir <module> --pattern <控件名>`（可重复 --pattern；**禁止遍历整个 assets 目录**）
 - publish：{publish_template_path}
 
 【执行】

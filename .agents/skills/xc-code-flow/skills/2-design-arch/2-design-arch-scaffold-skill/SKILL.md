@@ -25,8 +25,8 @@ user-invocable: false
 对应资源不存在时各自降级到 `10001`；目标始终落 `assets/<client_res_id>` / `fgui_game/fgui_game_<client_res_id>`（`client_res_id` 取 `change.yaml game_info.client_res_id`；play_mode 变体与 `game_id` 不同，不得新建 `assets/<game_id>`）。`code_root` 优先取 `change.yaml project_info.client_code_root`。客户端类名 token 取 `play_key`（缺省才 PascalCase(`game_key`)）；服务端脚手架仍用 `logic_series` / `logic_game`，不跟 `play_key`。
 
 ```bash
-py -3 skills/2-design-arch/2-design-arch-scaffold-skill/scripts/tool-da-scaffold-server.py
-py -3 skills/2-design-arch/2-design-arch-scaffold-skill/scripts/tool-da-scaffold-client.py
+py -3 <技能包根>/skills/2-design-arch/2-design-arch-scaffold-skill/scripts/tool-da-scaffold-server.py
+py -3 <技能包根>/skills/2-design-arch/2-design-arch-scaffold-skill/scripts/tool-da-scaffold-client.py
 ```
 
 完成后在 `/xc-flow` 中调用 `flow_step_receipt`：`stage=2-arch`、`lane=shared`、`skill=2-design-arch-scaffold-skill`，填写结论与逐项证据路径。

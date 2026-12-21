@@ -31,7 +31,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
 
 import argparse
 import re
@@ -137,7 +137,7 @@ def _spce_server_code_root(repo: Path) -> str:
     """change.yaml 没有 project_info 时，回落到 xc_spce_info.json 的 project_info。"""
     import json
 
-    path = repo / workspace_root() / "doc" / "xc_spce_info.json"
+    path = workspace_root() / "doc" / "xc_spce_info.json"
     try:
         info = json.loads(_read(path)) or {}
     except ValueError:
@@ -154,7 +154,7 @@ def _resolve_code_root(repo: Path, explicit: str | None = None) -> Path | None:
     if not raw:
         return None
     path = Path(raw)
-    return path if path.is_absolute() else (repo / path)
+    return path if path.is_absolute() else resolve_workspace_path(raw)
 
 
 def _add(errs: list[str], severity: str, code: str, rel: str, msg: str) -> None:
@@ -162,7 +162,7 @@ def _add(errs: list[str], severity: str, code: str, rel: str, msg: str) -> None:
 
 
 def _module_dir(repo: Path, module: str) -> Path:
-    return repo / workspace_root() / "xtemp" / module
+    return workspace_root() / "xtemp" / module
 
 
 def _first_existing(candidates: list[Path], fallback: Path) -> Path:
@@ -848,7 +848,7 @@ def main(argv: list[str] | None = None) -> int:
             module = module_dir.name
         # allow pointing at xtemp/<module> outside default layout via copy? keep module name
     if not module:
-        change = repo / workspace_root() / "xtemp" / "change.yaml"
+        change = workspace_root() / "xtemp" / "change.yaml"
         text = _read(change)
         match = re.search(r"game_id:\s*(\S+)", text)
         module = match.group(1).strip().strip("'\"") if match else ""

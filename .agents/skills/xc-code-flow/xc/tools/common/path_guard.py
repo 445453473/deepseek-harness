@@ -23,12 +23,12 @@ from bootstrap import workspace_root  # noqa: E402
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-XTEMP_DIR = ROOT / workspace_root() / "xtemp"
+XTEMP_DIR = workspace_root() / "xtemp"
 
 STAGE_DIRS = ("1-spec", "2-arch", "3-design", "4-code", "5-test-rule", "6-test-verify", "runtime")
 
 ROOT = Path(__file__).resolve().parents[3]
-XTEMP_ROOT = (ROOT / workspace_root() / "xtemp").resolve()
+XTEMP_ROOT = (workspace_root() / "xtemp").resolve()
 
 
 def assert_under_xtemp(artifact: Path | str, label: str = "--module-dir") -> Path:
@@ -40,7 +40,7 @@ def assert_under_xtemp(artifact: Path | str, label: str = "--module-dir") -> Pat
     if not text:
         raise SystemExit("FAIL %s 为空" % label)
     raw = Path(text)
-    cand = raw.resolve() if raw.is_absolute() else (ROOT / text).resolve()
+    cand = raw.resolve() if raw.is_absolute() else (workspace_root() / text).resolve()
     try:
         rel = cand.relative_to(XTEMP_ROOT)
     except ValueError:
@@ -54,7 +54,7 @@ def assert_under_xtemp(artifact: Path | str, label: str = "--module-dir") -> Pat
 def assert_under_xtemp(path: Path | str, label: str = "path") -> Path:
     """把 --module-dir 之类入参解析到 xtemp 下，逃逸即报错。"""
     p = Path(path)
-    cand = p.resolve() if p.is_absolute() else (ROOT / p).resolve()
+    cand = p.resolve() if p.is_absolute() else (workspace_root() / p).resolve()
     try:
         cand.relative_to(XTEMP_DIR.resolve())
     except ValueError:

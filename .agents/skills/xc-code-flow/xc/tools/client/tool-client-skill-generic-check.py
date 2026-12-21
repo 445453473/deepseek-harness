@@ -43,6 +43,9 @@ except ImportError:  # pragma: no cover
     yaml = None
 
 REPO = Path(__file__).resolve().parents[3]
+_COMMON = REPO / "xc" / "tools" / "common"
+if str(_COMMON) not in sys.path:
+    sys.path.insert(0, str(_COMMON))
 
 DEFAULT_ROOTS = [
     "skills/3-design-detail",
@@ -154,7 +157,8 @@ def _identity(root: Path, module_dir: Path | None) -> dict:
             return L.identity(module_dir)
         except Exception:  # noqa: BLE001
             pass
-    change = _load_yaml(root / "xtemp/change.yaml")
+    from bootstrap import workspace_root
+    change = _load_yaml(workspace_root() / "xtemp/change.yaml")
     gi = change.get("game_info") or {}
     pi = change.get("project_info") or {}
     return {
@@ -325,8 +329,10 @@ def _dynamic_rules(root: Path, profile: str, ident: dict, config: dict,
             if deny_cfg.get("cjk_from_delta", True):
                 _add_terms(rules, text, str(delta))
     if "baseline_index" in sources:
-        for idx in (root / "xtemp" / game_id / "3-design/runtime/client_baseline_index.json",
-                    root / "xtemp" / game_id / "4-code/runtime/client_baseline_index.json"):
+        from bootstrap import workspace_root
+        data_root = workspace_root()
+        for idx in (data_root / "xtemp" / game_id / "3-design/runtime/client_baseline_index.json",
+                    data_root / "xtemp" / game_id / "4-code/runtime/client_baseline_index.json"):
             if not idx.is_file():
                 continue
             data = _load_json(idx)
@@ -574,7 +580,8 @@ def main(argv=None) -> int:
     root = repo_root()
     module_dir = Path(args.module_dir) if args.module_dir else None
     if module_dir and not module_dir.is_absolute():
-        module_dir = root / module_dir
+        from bootstrap import resolve_workspace_path
+        module_dir = resolve_workspace_path(str(module_dir))
     ident = _identity(root, module_dir)
     if args.game_id:
         ident["game_id"] = args.game_id
@@ -693,10 +700,16 @@ def main(argv=None) -> int:
     text = "\n".join(md) + "\n"
     if args.out:
         out = Path(args.out)
+        if not out.is_absolute():
+            from bootstrap import resolve_workspace_path
+            out = resolve_workspace_path(str(out))
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(text, encoding="utf-8", newline="\n")
     if args.json_out:
         jout = Path(args.json_out)
+        if not jout.is_absolute():
+            from bootstrap import resolve_workspace_path
+            jout = resolve_workspace_path(str(jout))
         jout.parent.mkdir(parents=True, exist_ok=True)
         jout.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for f in blocking:

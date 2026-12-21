@@ -1978,7 +1978,7 @@ def _current_symbol_index(mod: Path) -> dict:
     ident = L.identity(mod)
     root = Path(ident.get("client_code_root") or "")
     if not root.is_absolute():
-        root = L.repo_root() / root
+        root = Path(ident.get("client_code_root") or root)
     prefix = str(ident.get("client_bundle") or ("assets/%s" % ident.get("client_res_id")))
     out = {"file_stems": set(), "top_symbols": set()}
     for rel in L.worktree_list_ts(root, prefix, excludes=("node_modules", "library", "temp")):

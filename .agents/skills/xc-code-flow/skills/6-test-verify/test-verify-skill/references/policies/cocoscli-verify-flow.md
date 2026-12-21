@@ -28,10 +28,10 @@
    由 `install_cocoscli.py` 检查产物完整性 + `npm link` 让全局命令可用。
    副本需事先到位（6-test-verify 不负责初始化）。
    client lane Step 3b.0 自动调
-   `py -3 xc/tools/test-verify/install_cocoscli.py`
+   `py -3 <技能包根>/xc/tools/test-verify/install_cocoscli.py`
    （幂等：已 link 跳过，未 link 则检查副本完整后 `npm link`；副本不完整 →
    直接阻断，不猜测获取路径）。手动操作：
-   `py -3 xc/tools/test-verify/install_cocoscli.py --force`（重 link）/
+   `py -3 <技能包根>/xc/tools/test-verify/install_cocoscli.py --force`（重 link）/
    `--check`（只检测）。
 4. **scene 参数**：`--scene` 缺省 `loading-quick`（对应
    `assets/loading/scene/loading-quick.scene`，不带 `.scene` 后缀）；可覆盖。
@@ -87,7 +87,7 @@ Step 0 编译配置检查 → fix_missing_quote → doctor → open → compile 
 ### Step 0b — 修复 import 闭合引号（compile 前必跑）
 
 ```bash
-py -3 xc/tools/test-verify/fix_missing_quote.py --root <dir>/assets/<client_res_id> --apply
+py -3 <技能包根>/xc/tools/test-verify/fix_missing_quote.py --root <dir>/assets/<client_res_id> --apply
 ```
 
 - 修复 `from "...common_game/...;` 缺闭引号 → `from "...common_game/...";`
@@ -109,7 +109,7 @@ cocoscli doctor
 ### Step 2 — attach（优先复用已打开的编辑器）
 
 ```bash
-py -3 xc/tools/test-verify/ensure_editor.py --dir <dir> [--no-open]
+py -3 <技能包根>/xc/tools/test-verify/ensure_editor.py --dir <dir> [--no-open]
 ```
 
 - **attach 优先**：先探 `~/.cocoscli/projects.json` 里该工程注册的 MCP 端口，
@@ -123,7 +123,7 @@ py -3 xc/tools/test-verify/ensure_editor.py --dir <dir> [--no-open]
 ### Step 2b — wait_mcp_ready（等待 CocosMCP 工具就绪，**open 之后必跑**）
 
 ```bash
-py -3 xc/tools/test-verify/wait_mcp_ready.py --dir <dir>
+py -3 <技能包根>/xc/tools/test-verify/wait_mcp_ready.py --dir <dir>
 ```
 
 - 轮询 `http://127.0.0.1:<port>/health` 直到可访问（最多 90s，每 3s 一次）。
@@ -152,7 +152,7 @@ cocoscli compile <dir>
 round = 0
 while (第 4 条失败 且 round < 2):
     round++
-    py -3 xc/tools/test-verify/ensure_editor.py --dir <dir> --no-open
+    py -3 <技能包根>/xc/tools/test-verify/ensure_editor.py --dir <dir> --no-open
     # 未就绪时提示用户保持/打开编辑器；禁止 close 后重启
     重试 cocoscli compile <dir>
 ```
@@ -191,12 +191,12 @@ while (有 error 且 round < 3):
 封装脚本完成"配置 preview.config.json + 预览 + 自动打一局"全流程：
 
 ```bash
-py -3 xc/tools/test-verify/run_preview_and_auto.py --scene <scene> --dir <dir> [--timeout <秒>] [--auto-script xtemp]
+py -3 <技能包根>/xc/tools/test-verify/run_preview_and_auto.py --scene <scene> --dir <dir> [--timeout <秒>] [--auto-script xtemp]
 ```
 
 > `--auto-script default`(缺省)=auto_play_once.py(写死按钮名);
 > `--auto-script xtemp`=auto_play_generated.py(配置驱动,需先跑
-> `py -3 xc/tools/poco/gen_poco_script.py --game-id <id>` 生成)。
+> `py -3 <技能包根>/xc/tools/poco/gen_poco_script.py --game-id <id>` 生成)。
 > 换三张/定缺 UI 改为动态生成后用 `xtemp` 适配新按钮名。
 
 封装脚本内部：
@@ -236,7 +236,7 @@ py -3 xc/tools/test-verify/run_preview_and_auto.py --scene <scene> --dir <dir> [
 **用 `run_browserlogs.py` 包装脚本，不要直接调 `cocoscli browserlogs`。**
 
 ```bash
-py -3 xc/tools/test-verify/run_browserlogs.py --dir <dir> [--type error] [--all] [--timeout 120]
+py -3 <技能包根>/xc/tools/test-verify/run_browserlogs.py --dir <dir> [--type error] [--all] [--timeout 120]
 ```
 
 > **为什么不直接调 `cocoscli browserlogs`**：previewscene 打开浏览器预览并记录
@@ -267,9 +267,9 @@ while (有 error 且 round < 2):
     读 mtime >= before_ts 的 .cocoscli/logs/browserlogs/browserlogs-*.json
     （分析每条 error 的堆栈/来源脚本）
     agent 按最小修改原则改对应脚本
-    重跑 py -3 xc/tools/test-verify/run_preview_and_auto.py --scene <scene> --dir <dir>
+    重跑 py -3 <技能包根>/xc/tools/test-verify/run_preview_and_auto.py --scene <scene> --dir <dir>
     （完整重新打一局，让改动生效并产生新的 game_over 证据）
-    重跑 py -3 xc/tools/test-verify/run_browserlogs.py --dir <dir>
+    重跑 py -3 <技能包根>/xc/tools/test-verify/run_browserlogs.py --dir <dir>
 ```
 
 > 修复后必须重新跑 `run_preview_and_auto.py`（完整打一局），
@@ -348,9 +348,9 @@ Performance Results / Recommendations / Sign-off）。client lane 验证管线�
 
 | 现象 | 处理 |
 |------|------|
-| cocoscli 未安装 / `cocoscli` 命令找不到 | 跑 `py -3 xc/tools/test-verify/install_cocoscli.py`（幂等 `npm link` 让全局命令可用） |
+| cocoscli 未安装 / `cocoscli` 命令找不到 | 跑 `py -3 <技能包根>/xc/tools/test-verify/install_cocoscli.py`（幂等 `npm link` 让全局命令可用） |
 | cocoscli 副本缺 `dist` / `deps` 产物 | 副本未正确初始化。6-test-verify 不负责副本获取，需先确保 `client/cocos_tools/cocoscli` 产物完整（dist + deps + node_modules）再重跑 |
-| cocoscli 装坏了想重 link | `py -3 xc/tools/test-verify/install_cocoscli.py --force` |
+| cocoscli 装坏了想重 link | `py -3 <技能包根>/xc/tools/test-verify/install_cocoscli.py --force` |
 | compile 提示"CocosMCP 未安装" | 先跑 `cocoscli init` 装扩展 |
 | compile 提示"CocosMCP 未 build" | 进 `extensions/CocosMCP` 跑 `npm install + npm run build` |
 | compile 提示"MCP HTTP server 不可访问" | 编辑器没开或扩展没加载，先 `cocoscli open`，等扩展加载（首次开要等几十秒） |

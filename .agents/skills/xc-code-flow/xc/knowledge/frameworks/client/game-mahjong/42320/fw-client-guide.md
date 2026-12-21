@@ -530,7 +530,7 @@
 写码前先跑：
 
 ```bash
-py -3 xc/tools/client/tool-client-compile-ready.py     --module-dir xtemp/<module> --strict
+py -3 <技能包根>/xc/tools/client/tool-client-compile-ready.py     --module-dir xtemp/<module> --strict
 ```
 
 阻断项：

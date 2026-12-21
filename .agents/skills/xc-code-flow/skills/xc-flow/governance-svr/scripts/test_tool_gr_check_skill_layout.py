@@ -46,7 +46,7 @@ _MOD = _load()
 
 
 def _write_profile(root: Path, profile: str = "game-mahjong") -> None:
-    info = root / workspace_root() / "doc" / "xc_spce_info.json"
+    info = root / "doc" / "xc_spce_info.json"
     info.parent.mkdir(parents=True, exist_ok=True)
     info.write_text(
         json.dumps(

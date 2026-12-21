@@ -67,7 +67,7 @@ SUB_GATES = [
 ANALYSIS_CONFIG = ROOT / "xc" / "tools" / "common" / "analysis" / "stages.yaml"
 FLOW_FILES = sorted((ROOT / "skills").rglob("references/yaml/flow*.yaml"))
 PROFILE_FILES = sorted((ROOT / "xc/profiles").glob("*/profile.yaml"))
-COMMAND_FILES = sorted((ROOT / ".opencode/commands").glob("*.md"))
+COMMAND_FILES = sorted((ROOT / "commands").glob("*.md"))
 SKILL_FILES = sorted((ROOT / "skills").rglob("SKILL.md"))
 
 SCAN_GLOBS = [

@@ -19,7 +19,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
 
 import argparse
 import hashlib
@@ -34,7 +34,7 @@ except ImportError:  # pragma: no cover
     yaml = None
 
 REPO = Path(__file__).resolve().parents[3]
-CHANGE = REPO / workspace_root() / "xtemp" / "change.yaml"
+CHANGE = workspace_root() / "xtemp" / "change.yaml"
 SUFFIX = {".h", ".hpp", ".cpp", ".cc", ".proto"}
 TOKENS = ("game_simple", "simple_server", "simple_protocol", "common_protocol")
 
@@ -91,7 +91,7 @@ def _profile_paths(series: str, game: str) -> tuple[Path | None, Path | None, di
             return None, None, {}
         code_root = Path(raw)
         if not code_root.is_absolute():
-            code_root = REPO / code_root
+            code_root = resolve_workspace_path(str(code_root))
         series_dir = layout_path(code_root, "series_dir", series=series) or (
             code_root / "src" / ("game_%s" % series)
         )
@@ -194,7 +194,7 @@ def main(argv: list[str] | None = None) -> int:
         },
     }
     out = Path(args.out) if args.out else (
-        REPO / workspace_root() / "xtemp" / module / "runtime" / "upstream_mode.json"
+        workspace_root() / "xtemp" / module / "runtime" / "upstream_mode.json"
     )
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

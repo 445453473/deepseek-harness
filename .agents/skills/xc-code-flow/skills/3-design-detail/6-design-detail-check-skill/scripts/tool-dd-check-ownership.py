@@ -25,6 +25,12 @@ from pathlib import Path
 
 import yaml
 
+_COMMON = next((p / "xc" / "tools" / "common" for p in Path(__file__).resolve().parents
+                if (p / "xc" / "tools" / "common").is_dir()), None)
+if _COMMON and str(_COMMON) not in sys.path:
+    sys.path.insert(0, str(_COMMON))
+from bootstrap import resolve_workspace_path  # noqa: E402
+
 ROOT = Path(__file__).resolve()
 for _p in ROOT.parents:
     if (_p / "xc").is_dir():
@@ -130,7 +136,7 @@ def main() -> int:
 
     module = Path(args.module_dir)
     if not module.is_absolute():
-        module = (ROOT / module).resolve()
+        module = resolve_workspace_path(str(module)).resolve()
     design = module / "3-design" / "server"
     errors: list[str] = []
     if not design.is_dir():

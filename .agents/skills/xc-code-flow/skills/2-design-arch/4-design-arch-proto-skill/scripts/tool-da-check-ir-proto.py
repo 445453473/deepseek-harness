@@ -13,6 +13,7 @@ _DA_COMMON_DIR = next((p / "xc" / "tools" / "common" for p in Path(__file__).res
 if _DA_COMMON_DIR and str(_DA_COMMON_DIR) not in sys.path:
     sys.path.insert(0, str(_DA_COMMON_DIR))
 from tool_da_common import read_text, baseline_messages, series_proto_messages  # noqa: E402
+from bootstrap import workspace_root  # noqa: E402
 from server import hld_proto_contract  # noqa: E402
 
 
@@ -21,7 +22,7 @@ def repo_root() -> Path:
     for parent in here.parents:
         if (parent / "xc" / "knowledge").is_dir() or (parent / "opencode.json").is_file():
             return parent
-    return here.parents[3]
+    return here.parents[4]
 def camel(key: str) -> str:
     return "".join(p[:1].upper() + p[1:].lower() for p in key.split("_") if p)
 
@@ -67,11 +68,11 @@ def main() -> int:
     ap.add_argument("--module-dir", default=None)
     args = ap.parse_args()
 
-    repo = repo_root()
-    arch = Path(args.module_dir) if args.module_dir else repo / "xtemp"
+    data_root = workspace_root()
+    arch = Path(args.module_dir) if args.module_dir else data_root / "xtemp"
     arch = arch if arch.name == "2-arch" else arch / "2-arch"
     if not arch.is_absolute():
-        arch = (repo / arch).resolve()
+        arch = (data_root / arch).resolve()
     runtime = arch / "runtime"
     proto_dir = arch / "protocol"
     errs: list[str] = []

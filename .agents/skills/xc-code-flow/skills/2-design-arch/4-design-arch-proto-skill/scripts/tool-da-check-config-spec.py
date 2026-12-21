@@ -25,6 +25,7 @@ _DA_COMMON_DIR = next((p / "xc" / "tools" / "common" for p in Path(__file__).res
 if _DA_COMMON_DIR and str(_DA_COMMON_DIR) not in sys.path:
     sys.path.insert(0, str(_DA_COMMON_DIR))
 from tool_da_common import read_text, write_report  # noqa: E402
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
 import requirement_cards as cards  # noqa: E402
 from server import hld_config_contract  # noqa: E402
 
@@ -44,12 +45,12 @@ def repo_root() -> Path:
     for parent in here.parents:
         if (parent / "xc" / "knowledge").is_dir() or (parent / "opencode.json").is_file():
             return parent
-    return here.parents[3]
+    return here.parents[4]
 def _spce(repo: Path) -> dict:
     import json
 
     try:
-        data = json.loads(read_text(repo / "doc/xc_spce_info.json")) or {}
+        data = json.loads(read_text(workspace_root() / "doc/xc_spce_info.json")) or {}
     except (OSError, ValueError):
         return {}
     from game_identity import apply_game_config
@@ -66,7 +67,7 @@ def _logic_series(repo: Path) -> str:
 def _code_root(repo: Path):
     raw = str((_spce(repo).get("project_info") or {}).get("server_code_root") or "").strip()
     if not raw:
-        change = repo / "xtemp/change.yaml"
+        change = workspace_root() / "xtemp/change.yaml"
         if change.is_file():
             try:
                 raw = str(((yaml.safe_load(read_text(change)) or {}).get("project_info") or {}).get("server_code_root") or "").strip()
@@ -75,7 +76,7 @@ def _code_root(repo: Path):
     if not raw:
         return None
     p = Path(raw)
-    return p if p.is_absolute() else (repo / p)
+    return p if p.is_absolute() else (workspace_root() / p)
 
 
 def _frame_dir(code_root: Path) -> Path:
@@ -220,7 +221,7 @@ def external_key_exists(repo: Path, ref: str, key: str) -> bool:
     path_part, _, _ = raw.partition("#")
     path = Path(path_part)
     if not path.is_absolute():
-        path = repo / path
+        path = resolve_workspace_path(str(path))
     if not path.is_file():
         return False
     text = read_text(path)
@@ -320,11 +321,11 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--module-dir", default=None)
     args = parser.parse_args()
-    repo = repo_root()
-    arch = Path(args.module_dir) if args.module_dir else repo / "xtemp"
+    data_root = workspace_root()
+    arch = Path(args.module_dir) if args.module_dir else data_root / "xtemp"
     arch = arch if arch.name == "2-arch" else arch / "2-arch"
     if not arch.is_absolute():
-        arch = (repo / arch).resolve()
+        arch = (data_root / arch).resolve()
     runtime = arch / "runtime"
     spec = arch / "hld_config.md"
     errors: list[str] = []

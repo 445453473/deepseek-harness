@@ -90,7 +90,7 @@ def append_parent_relink(out, module_dir):
                     if (p / "xc" / "tools" / "common" / "tool_da_common.py").is_file())
         import tool_da_common as common
         root = common.code_root(repo)
-        change = repo / workspace_root() / "xtemp" / "change.yaml"
+        change = workspace_root() / "xtemp" / "change.yaml"
         series = ""
         if change.is_file():
             info = yaml.safe_load(read(str(change))) or {}

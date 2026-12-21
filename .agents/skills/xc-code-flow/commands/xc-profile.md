@@ -49,7 +49,7 @@ xc-profile optimize [<报告名|trace目录名>]  [--out <path>] [--no-open]
 2. 解析数据源（`--trace-dir` / `--all` / 默认最新）。
 3. 调脚本：
    ```bash
-   py -3 skills/xc-profile/xc-profile-skill/scripts/generate_report.py <1-7> [--trace-dir <dir>] [--all] [--out <path>] [--no-open]
+   py -3 <技能包根>/skills/xc-profile/xc-profile-skill/scripts/generate_report.py <1-7> [--trace-dir <dir>] [--all] [--out <path>] [--no-open]
    ```
 4. 脚本读 `templates/<phase>.html.template` + trace.json，渲染占位符，写出 HTML + 浏览器打开。
 5. 把报告路径 + 关键指标（duration / llm_steps / tool_count / tokens / cost）返回给用户。
@@ -60,7 +60,7 @@ xc-profile optimize [<报告名|trace目录名>]  [--out <path>] [--no-open]
    **input 不传时**自动扫 `reports/` 下 `*-report-*.html`（跳过已有的 `-optimize.html`），按 mtime 取最新；找不到则阻断，提示先跑 `xc-profile report <1-7>` 生成报告。
 2. 调脚本：
    ```bash
-   py -3 skills/xc-profile/xc-profile-skill/scripts/generate_optimize.py [<input>] [--out <path>] [--no-open]
+   py -3 <技能包根>/skills/xc-profile/xc-profile-skill/scripts/generate_optimize.py [<input>] [--out <path>] [--no-open]
    ```
 3. 脚本分析：瓶颈 Top3 / 耗时占比 / 历史回归（读 runs.jsonl 同 flow_type P50/P95）/ 规则式建议。
 4. 读 `templates/optimize.html.template`，渲染优化报告 HTML，输出到输入同目录 `<原名>-optimize.html`。

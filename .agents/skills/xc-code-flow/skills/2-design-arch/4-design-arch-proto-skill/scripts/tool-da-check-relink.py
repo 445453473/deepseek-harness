@@ -15,6 +15,7 @@ _DA_COMMON_DIR = next((p / "xc" / "tools" / "common" for p in Path(__file__).res
 if _DA_COMMON_DIR and str(_DA_COMMON_DIR) not in sys.path:
     sys.path.insert(0, str(_DA_COMMON_DIR))
 from tool_da_common import read_text, cells, baseline_message_names, proto_msg_ids  # noqa: E402
+from bootstrap import workspace_root  # noqa: E402
 from server import hld_proto_contract  # noqa: E402
 
 POLICY: dict = {}
@@ -29,7 +30,7 @@ def repo_root() -> Path:
     for parent in here.parents:
         if (parent / "xc" / "knowledge").is_dir() or (parent / "opencode.json").is_file():
             return parent
-    return here.parents[3]
+    return here.parents[4]
 def norm(value) -> str:
     return "" if value is None else str(value).strip().strip("`").strip()
 
@@ -313,11 +314,11 @@ def main() -> int:
     parser.add_argument("--code-root", default="", help="代码根；聚合闸门据此解析父协议")
     parser.add_argument("--series", default="", help="系列名；与 --code-root 一起解析父协议")
     args = parser.parse_args()
-    repo = repo_root()
-    arch = Path(args.module_dir) if args.module_dir else repo / "xtemp"
+    data_root = workspace_root()
+    arch = Path(args.module_dir) if args.module_dir else data_root / "xtemp"
     arch = arch if arch.name == "2-arch" else arch / "2-arch"
     if not arch.is_absolute():
-        arch = (repo / arch).resolve()
+        arch = (data_root / arch).resolve()
     runtime = arch / "runtime"
     errors: list[str] = []
     series_state = ""

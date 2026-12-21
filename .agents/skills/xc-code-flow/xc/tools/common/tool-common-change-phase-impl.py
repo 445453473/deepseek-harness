@@ -85,10 +85,12 @@ def _default_path():
         if parent == cwd:
             break
         cwd = parent
-    # 兜底:从脚本位置推导 REPO_ROOT
+    # 兜底:工作区 xtemp/change.yaml
     here = _here()  # xc/tools/common
-    repo_root = os.path.abspath(os.path.join(here, "..", "..", "..", ".."))
-    return os.path.join(repo_root, *NEW_PATH_PARTS)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    from bootstrap import workspace_root
+    return os.path.join(str(workspace_root()), *NEW_PATH_PARTS)
 
 
 def _maybe_warn_deprecated(path):
@@ -105,6 +107,16 @@ def _maybe_warn_deprecated(path):
     if "/.xflow/" in abs_path:
         # 新主落点在内的 .xflow 命名空间内,不算弃用
         return
+    try:
+        here = _here()
+        if here not in sys.path:
+            sys.path.insert(0, here)
+        from bootstrap import workspace_root
+        current = os.path.abspath(os.path.join(str(workspace_root()), *NEW_PATH_PARTS)).replace("\\", "/")
+        if abs_path == current:
+            return
+    except Exception:
+        pass
     if abs_path.endswith("/" + DEPRECATED_OLD_PATH):
         print(
             f"⚠️  旧路径已弃用:{path} → {abs_path} — 自 0-init-env 阶段起,change.yaml 主落点是 "

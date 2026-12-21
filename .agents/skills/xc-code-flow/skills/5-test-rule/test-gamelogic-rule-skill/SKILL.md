@@ -29,7 +29,7 @@ user-invocable: false
 `--module` 缺省读 `xtemp/change.yaml` 的 `game_info.game_id`。只读 `doc/xc_spce_info.json` 确认身份；缺失或不一致时停止。总编排也可：
 
 ```bash
-python3 skills/5-test-rule/test-rule-skill/scripts/run_test_rule.py
+python3 <技能包根>/skills/5-test-rule/test-rule-skill/scripts/run_test_rule.py
 ```
 
 ## 步骤与完成条件
@@ -86,10 +86,10 @@ python3 skills/5-test-rule/test-rule-skill/scripts/run_test_rule.py
 - **外环**：`program-defects*` 非空或 `check` 出 `[outer]` 时 **强制** 派 `fixcode`→`rebuild`→复验，不依赖 `wave_pool` 里再出现该线头。禁止把「内环停 / handed_off」写成整轮完成。每步结束跟 `check` 的 `next`。
 
 ```bash
-python3 xc/tools/xc-test/cli.py check --module <module>
-python3 xc/tools/xc-test/cli.py env --module <module>
-python3 xc/tools/xc-test/cli.py so-prep --module <module>
-python3 xc/tools/xc-test/cli.py run --module <module> --stage <stage_id>
+python3 <技能包根>/xc/tools/xc-test/cli.py check --module <module>
+python3 <技能包根>/xc/tools/xc-test/cli.py env --module <module>
+python3 <技能包根>/xc/tools/xc-test/cli.py so-prep --module <module>
+python3 <技能包根>/xc/tools/xc-test/cli.py run --module <module> --stage <stage_id>
 ```
 
 ## 与设计面衔接

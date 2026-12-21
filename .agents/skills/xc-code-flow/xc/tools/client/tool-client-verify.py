@@ -95,7 +95,7 @@ class Runner:
         self.ident = L.identity(module_dir)
         self.root = Path(self.ident.get("client_code_root") or "")
         if not self.root.is_absolute():
-            self.root = REPO_ROOT / self.root
+            self.root = Path(self.ident.get("client_code_root") or self.root)
         self.res = str(self.ident.get("client_res_id") or "")
         self.script = self.root / "assets" / self.res / "script"
         self.rt4 = module_dir / "4-code/runtime"

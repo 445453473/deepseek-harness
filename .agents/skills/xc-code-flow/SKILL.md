@@ -27,6 +27,7 @@ user-invocable: true
 | `xc/tools/` | 技能包 | 脚本 |
 | `xc/knowledge/` | 技能包 | 知识库与模板 |
 | `xc/profiles/` | 技能包 | profile |
+| `xc/doc/` | 技能包 | 默认配置和需求，工作区缺失时由第一步补进去 |
 | `plugins/index/workflow/` | 技能包 | 验收等步骤点名的工作流脚本 |
 | `host-tools/` | 技能包 | FairyGUI 检查、发布脚本 |
 | `<工作区>/doc/` | 工作区 | 需求与 `xc_spce_info.json` |
@@ -35,3 +36,5 @@ user-invocable: true
 | `<工作区>/xref/` | 工作区 | 对照源码 |
 
 脚本用 `py -3 <技能包根>/xc/tools/...`。cwd 保持会话工作区。禁止把产物、日志、代码写进技能包或 harness。
+
+执行时只读技能包，以及当前工作区的 `doc/`、`xtemp/`、`xcodeDev/`、`xref/`。不读取其它工程，不调用 OpenCode，不读取 `D:\documents\opencode` 或用户目录下的 OpenCode 日志。

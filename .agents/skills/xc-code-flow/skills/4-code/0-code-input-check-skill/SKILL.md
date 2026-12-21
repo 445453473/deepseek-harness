@@ -19,7 +19,7 @@ user-invocable: false
 > 统一入口：本段闸门用一条命令按清单顺序跑（单查仍可用 `--check <name>`）：
 >
 > ```bash
-> py -3 xc/tools/common/tool-common-stage-gate.py \
+> py -3 <技能包根>/xc/tools/common/tool-common-stage-gate.py \
 >   --manifest skills/4-code/0-code-input-check-skill/references/yaml/gate.yaml --group input --module-dir xtemp/<module> --code-root <code_root> --series <logic_series>
 > ```
 >
@@ -37,7 +37,7 @@ user-invocable: false
 写码前核对详设里对 proto 消息的取值口是否在本轮 `.proto` 真实存在。对不上写入报告，不阻断写码，不改详设、不改 proto。写码按需求改代码：
 
 ```bash
-py -3 skills/4-code/0-code-input-check-skill/scripts/tool-ci-check-dd-proto-fields.py \
+py -3 <技能包根>/skills/4-code/0-code-input-check-skill/scripts/tool-ci-check-dd-proto-fields.py \
   --module-dir xtemp/<module> \
   --code-root <code_root> --series <logic_series>
 ```
@@ -62,7 +62,7 @@ py -3 skills/4-code/0-code-input-check-skill/scripts/tool-ci-check-dd-proto-fiel
 写码前记录现有源码哈希，收口时用同一脚本校验未被改动：
 
 ```bash
-py -3 skills/4-code/6-code-analyze-compile-skill/scripts/tool-ci-check-existing-code.py \
+py -3 <技能包根>/skills/4-code/6-code-analyze-compile-skill/scripts/tool-ci-check-existing-code.py \
   --module-dir xtemp/<module> --code-root <code_root> --series <series> --game <game> --snapshot
 ```
 

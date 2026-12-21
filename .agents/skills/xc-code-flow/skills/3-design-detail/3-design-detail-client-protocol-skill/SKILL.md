@@ -16,11 +16,11 @@ user-invocable: false
 # design-detail-client-protocol-skill
 ## 0-stage 前置与写后校验（强制）
 
-1. 跑 `py -3 xc/tools/client/tool-client-stage.py verify-done --module-dir xtemp/<module> --strict`；非 0 即停，回 `0-design-detail-client-stage-skill`。
-2. 跑 `py -3 xc/tools/client/tool-client-stage.py verify-filter --module-dir xtemp/<module> --module protocol --strict`；非 0 先回 0-stage `accept` 重新生成。`3-design/runtime/stages/by_module/protocol.md` 为“本次无新增内容”只表示 stage 没有 protocol 新增行，不能据此写 `> 本次无变更` 或结束本模块。继续执行阶段一，再按 `bundle.yaml` 的 `input_files`（`proto_parse_result.json`）生成完整模块文档。需要回查时用 `py -3 xc/tools/client/tool-client-stage.py show-atom --module-dir xtemp/<module> --atom <原卡 ID>` 只读对应原子，不读整份 stage。
+1. 跑 `py -3 <技能包根>/xc/tools/client/tool-client-stage.py verify-done --module-dir xtemp/<module> --strict`；非 0 即停，回 `0-design-detail-client-stage-skill`。
+2. 跑 `py -3 <技能包根>/xc/tools/client/tool-client-stage.py verify-filter --module-dir xtemp/<module> --module protocol --strict`；非 0 先回 0-stage `accept` 重新生成。`3-design/runtime/stages/by_module/protocol.md` 为“本次无新增内容”只表示 stage 没有 protocol 新增行，不能据此写 `> 本次无变更` 或结束本模块。继续执行阶段一，再按 `bundle.yaml` 的 `input_files`（`proto_parse_result.json`）生成完整模块文档。需要回查时用 `py -3 <技能包根>/xc/tools/client/tool-client-stage.py show-atom --module-dir xtemp/<module> --atom <原卡 ID>` 只读对应原子，不读整份 stage。
 3. 按 publish 生成完整协议表（§2/§3.1/§3.2/§4.1/§4.2/§5/§6/§7 覆盖 `proto_parse_result.json` 的全部消息、`event_messages` 与 `client_consumption`）。stage 的 `归属=新增` 行只用于区分新增/修改与沿用，不把基座行写成变更；过滤为空时仍按 JSON 填表，基线已有 Cmd 写「沿用基座」。
 4. 为每个业务行分配语义行 ID（`P-{符号}`）；业务表只加 `ID` 列，不写需求覆盖索引/变更索引。
-5. 写完跑 `py -3 xc/tools/client/tool-client-stage.py module-check --module-dir xtemp/<module> --module protocol --strict`；非 0 只补缺口行。
+5. 写完跑 `py -3 <技能包根>/xc/tools/client/tool-client-stage.py module-check --module-dir xtemp/<module> --module protocol --strict`；非 0 只补缺口行。
 
 ## 重写展开（强制）
 
@@ -39,7 +39,7 @@ user-invocable: false
 1. 确认参数；硬阻断：`2-arch/hld_*.md` 或 `2-arch/protocol/` 不存在则停
 2. 运行脚本：
    ```
-   py -3 skills/3-design-detail/3-design-detail-client-protocol-skill/scripts/tool-proto-parse.py --module <module>
+   py -3 <技能包根>/skills/3-design-detail/3-design-detail-client-protocol-skill/scripts/tool-proto-parse.py --module <module>
    ```
    脚本输出 JSON 到 stdout，同时将其保存到 `xtemp/<module>/3-design/client/proto_parse_result.json`；字段含义取自 proto 行尾注释（`fields[].comment`）
 3. 校验 JSON 输出非空、`messages.sc` / `messages.relink` 非空、`PlayKey` 不为空
@@ -47,7 +47,7 @@ user-invocable: false
 ### 阶段二：Agent 填模板（机械填表，禁止推理）
 
 4. 解析配置（唯一机器可读源，不要手抄输入清单）：
-   `py -3 xc/tools/client/tool-client-skill-config.py resolve --skill <本 skill 目录> --module-dir xtemp/<module>`，按输出的 `input_files` / `lookup_paths` / `publish` / `outputs` 派 Agent；`PROBLEM` 非空即停。`lookup_paths` 按题检索，路径必须存在，不整份读，不贴正文。
+   `py -3 <技能包根>/xc/tools/client/tool-client-skill-config.py resolve --skill <本 skill 目录> --module-dir xtemp/<module>`，按输出的 `input_files` / `lookup_paths` / `publish` / `outputs` 派 Agent；`PROBLEM` 非空即停。`lookup_paths` 按题检索，路径必须存在，不整份读，不贴正文。
 5. 读 `<module>/change.yaml`（缺失则 `xtemp/change.yaml`）：`play_mode_id` 存在且不同于 `game_id` 为 overlay。overlay=yes 时 `baseline_code` 取 `project_info.template_client_code`（空或目录不存在则停）。把 `overlay` / `baseline_label` / `game_name` / `baseline_code` / `ResBundle` 注入子 Agent（`ResBundle` 取 `game_info.client_res_id`，客户端资产路径一律 `assets/<ResBundle>`，禁止用 `game_id` 代替），禁止手写玩法名。
 6. 跑 `tool-client-scope.py evidence --module-dir xtemp/<module> --doc protocol --strict`；`missing/ambiguous` 非空即停。
 7. 派 1 个 Agent：填 `references/agents/protocol-designer.md` 标准模板（注入 JSON 路径 + overlay 四字段 + evidence / baseline_index 路径），贴收尾硬卡，派发 `Task`（protocol-designer）

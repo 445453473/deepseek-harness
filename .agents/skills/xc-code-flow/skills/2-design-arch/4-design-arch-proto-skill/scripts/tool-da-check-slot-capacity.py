@@ -14,6 +14,7 @@ _DA_COMMON_DIR = next((p / "xc" / "tools" / "common" for p in Path(__file__).res
 if _DA_COMMON_DIR and str(_DA_COMMON_DIR) not in sys.path:
     sys.path.insert(0, str(_DA_COMMON_DIR))
 from tool_da_common import read_text, write_report  # noqa: E402
+from bootstrap import workspace_root  # noqa: E402
 from server import hld_proto_contract  # noqa: E402
 import requirement_cards as cards  # noqa: E402
 
@@ -72,16 +73,16 @@ def repo_root() -> Path:
     for parent in here.parents:
         if (parent / "xc" / "knowledge").is_dir() or (parent / "opencode.json").is_file():
             return parent
-    return here.parents[3]
+    return here.parents[4]
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--module-dir", default=None)
     args = parser.parse_args()
-    repo = repo_root()
-    arch = Path(args.module_dir) if args.module_dir else repo / "xtemp"
+    data_root = workspace_root()
+    arch = Path(args.module_dir) if args.module_dir else data_root / "xtemp"
     arch = arch if arch.name == "2-arch" else arch / "2-arch"
     if not arch.is_absolute():
-        arch = (repo / arch).resolve()
+        arch = (data_root / arch).resolve()
     runtime = arch / "runtime"
     slots_dir, reg_path = runtime / "slots.yaml", runtime / "registry.yaml"
     errors: list[str] = []

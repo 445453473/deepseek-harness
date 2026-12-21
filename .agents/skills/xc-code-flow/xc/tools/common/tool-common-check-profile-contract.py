@@ -16,7 +16,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
 
 import argparse
 import sys
@@ -140,7 +140,7 @@ def contract_errors(root: Path, profile: str, raw_profile: dict) -> tuple[list[s
             warns.append("contract %s=%s 未在 sources 卡中找到" % (label, value))
 
     # bundle 可选引用校验。
-    skills = root / ".opencode" / "skills" / "sdd"
+    skills = root / "skills"
     if skills.is_dir():
         for bundle in sorted(skills.rglob("references/yaml/bundle.yaml")):
             try:
@@ -176,14 +176,14 @@ def main(argv: list[str] | None = None) -> int:
     profile = args.profile
     if not profile:
         try:
-            info = yaml.safe_load((root / workspace_root() / "doc" / "xc_spce_info.json").read_text(encoding="utf-8")) or {}
+            info = yaml.safe_load((workspace_root() / "doc" / "xc_spce_info.json").read_text(encoding="utf-8")) or {}
             profile = str(info.get("project_profile") or "")
         except Exception:  # noqa: BLE001
             profile = ""
     series = args.series
     game = args.game
     try:
-        change = yaml.safe_load((root / workspace_root() / "xtemp" / "change.yaml").read_text(encoding="utf-8")) or {}
+        change = yaml.safe_load((workspace_root() / "xtemp" / "change.yaml").read_text(encoding="utf-8")) or {}
         gi = change.get("game_info") or {}
         series = series or str(gi.get("logic_series") or "")
         game = game or str(gi.get("logic_game") or "")
@@ -216,7 +216,7 @@ def main(argv: list[str] | None = None) -> int:
     code_root_raw = str(data.get("code_root") or "")
     code_root = Path(code_root_raw)
     if code_root_raw and not code_root.is_absolute():
-        code_root = root / code_root
+        code_root = resolve_workspace_path(code_root_raw)
     if not code_root_raw:
         errors.append("profile 缺 code_root")
     elif not code_root.is_dir():
@@ -279,7 +279,7 @@ def main(argv: list[str] | None = None) -> int:
         template_id = ""
         try:
             change_data = yaml.safe_load(
-                (root / workspace_root() / "xtemp" / "change.yaml").read_text(encoding="utf-8")
+                (workspace_root() / "xtemp" / "change.yaml").read_text(encoding="utf-8")
             ) or {}
             if not isinstance(change_data, dict):
                 change_data = {}
@@ -314,7 +314,7 @@ def main(argv: list[str] | None = None) -> int:
                 if str(kb_cfg.get("template_id") or "").strip() != template_id:
                     errors.append("kb.yaml.template_id 与目录名不一致：%s" % template_dir)
 
-    skills = root / ".opencode" / "skills" / "sdd"
+    skills = root / "skills"
     family = profile if profile and Path(profile).name == profile else ""
     if not family:
         errors.append("project_profile 不能解析家族目录：%s" % profile)
@@ -339,7 +339,8 @@ def main(argv: list[str] | None = None) -> int:
         if item.get("entry") and not (entry if entry.is_absolute() else root / entry).is_file():
             errors.append("plugins.checks 插件不存在：%s" % item.get("entry"))
 
-    report = root / args.out
+    out = Path(args.out)
+    report = out if out.is_absolute() else workspace_root() / out
     report.parent.mkdir(parents=True, exist_ok=True)
     lines = ["# Profile 契约预检", "", "| 指标 | 数量 |", "| --- | --- |",
              "| profile | %s |" % (profile or "(none)"),

@@ -45,7 +45,7 @@ class TestRunManifest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
-        self.module_dir = self.root / workspace_root() / "xtemp" / "m"
+        self.module_dir = self.root / "xtemp" / "m"
         (self.module_dir / "1-spec").mkdir(parents=True)
         (self.module_dir / "1-spec" / "source_manifest.json").write_text("{\"files\":[]}\n", encoding="utf-8")
         skill = self.root / ".opencode" / "skills" / "sdd" / "1-spec"
@@ -60,7 +60,7 @@ class TestRunManifest(unittest.TestCase):
         self.patch.start()
         self.patch2 = patch.object(rm.profile_yaml, "project_profile", return_value="p")
         self.patch3 = patch.object(rm.profile_yaml, "profile_data", return_value={"knowledge_version": "k"})
-        self.patch4 = patch.object(path_guard, "XTEMP_DIR", self.root / workspace_root() / "xtemp")
+        self.patch4 = patch.object(path_guard, "XTEMP_DIR", self.root / "xtemp")
         self.patch2.start()
         self.patch3.start()
         self.patch4.start()

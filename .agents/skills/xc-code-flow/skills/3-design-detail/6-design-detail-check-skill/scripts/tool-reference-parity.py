@@ -82,12 +82,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.dd_init and not Path(args.dd_init).is_absolute():
         args.dd_init = str(module_dir / args.dd_init)
     raw_out = Path(args.out)
-    repo_root = module_dir.parents[3]
     try:
         if raw_out.is_absolute():
             out = raw_out.resolve()
-        elif str(args.out).replace("\\", "/").startswith(".xflow/"):
-            out = (repo_root / args.out).resolve()
+        elif str(args.out).replace("\\", "/").startswith("xtemp/"):
+            from bootstrap import workspace_root
+            out = (workspace_root() / args.out).resolve()
         else:
             out = resolve_module_artifact(module_dir, args.out)
     except ValueError as exc:

@@ -25,7 +25,7 @@ user-invocable: false
 1. **基线扫描（强制）**：
 
 ```bash
-py -3 skills/2-design-arch/1-design-arch-registry-skill/scripts/tool-da-baseline-scan.py \
+py -3 <技能包根>/skills/2-design-arch/1-design-arch-registry-skill/scripts/tool-da-baseline-scan.py \
   --code-root <code_root> --series <series> --game <game> \
   --out xtemp/<module>/2-arch/runtime/baseline_scan.md
 ```
@@ -33,7 +33,7 @@ py -3 skills/2-design-arch/1-design-arch-registry-skill/scripts/tool-da-baseline
 1.1 **基线能力清单（强制）**：
 
 ```bash
-py -3 xc/tools/common/tool-common-baseline-scan.py \
+py -3 <技能包根>/xc/tools/common/tool-common-baseline-scan.py \
   --module <module> --out xtemp/<module>/2-arch/runtime/baseline_manifest.yaml
 ```
 
@@ -42,7 +42,7 @@ py -3 xc/tools/common/tool-common-baseline-scan.py \
 本步在第 2 步拷贝代码之前写定 `series_state`。只看系列目录里有没有别的 `*_server`：没有就是系列首个玩法（`new`，系列公共层可写）；有就是子游戏（`existing`，系列只读）。脚手架模板 proto 里有 `message` 不算已有系列。3-design / 4-code 沿用这份，禁止按拷贝后的文件重判。
 
 ```bash
-py -3 xc/tools/common/tool-common-code-ownership.py \
+py -3 <技能包根>/xc/tools/common/tool-common-code-ownership.py \
   --module-dir xtemp/<module> --stage 2-arch
 ```
 
@@ -51,7 +51,7 @@ py -3 xc/tools/common/tool-common-code-ownership.py \
 4. **分流检查（非 0 即本步未完成）**：
 
 ```bash
-py -3 skills/2-design-arch/1-design-arch-registry-skill/scripts/tool-da-check-routes.py \
+py -3 <技能包根>/skills/2-design-arch/1-design-arch-registry-skill/scripts/tool-da-check-routes.py \
   --module-dir xtemp/<module> \
   --routes xtemp/<module>/2-arch/runtime/routes.yaml \
   --modules config,flow,fan,define,proto

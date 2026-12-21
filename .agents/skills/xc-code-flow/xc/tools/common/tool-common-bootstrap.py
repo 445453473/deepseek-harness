@@ -62,6 +62,65 @@ def workspace_dir(name: str) -> Path:
     return workspace_root() / name
 
 
+def default_doc_root() -> Path:
+    """Skill-package defaults copied into a workspace that does not have them yet."""
+    return xc_root() / "doc"
+
+
+def resolve_workspace_path(raw: str) -> Path:
+    """Resolve a config path against the workspace, then the skill package.
+
+    Accepts workspace-relative paths such as ``doc/...`` and ``xcodeDev/...``,
+    old ``xc/doc/...`` values, and leftover ``.xflow/`` prefixes.
+    """
+    text = str(raw or "").strip().strip("'\"")
+    path = Path(text)
+    if path.is_absolute():
+        return path
+    normalized = text.replace("\\", "/").lstrip("./")
+    if normalized.startswith(".xflow/"):
+        normalized = normalized[len(".xflow/"):]
+    workspace = workspace_root()
+    candidates = [workspace / normalized]
+    if normalized.startswith("xc/doc/"):
+        candidates.append(workspace / "doc" / normalized[len("xc/doc/"):])
+        candidates.append(xc_root() / normalized[len("xc/"):])
+    elif normalized.startswith("doc/"):
+        candidates.append(default_doc_root() / normalized[len("doc/"):])
+    first = Path(normalized).parts[0] if Path(normalized).parts else ""
+    if first not in DATA_TREES:
+        candidates.append(skill_root() / normalized)
+        candidates.append(xc_root() / normalized)
+    for candidate in candidates:
+        if candidate.exists():
+            return candidate.resolve()
+    return candidates[0].resolve()
+
+
+def resolve_module_dir(raw: str) -> Path:
+    """Resolve a module dir. Bare ids such as ``42355`` map to ``xtemp/42355``."""
+    text = str(raw or "").strip().strip("'\"")
+    path = Path(text)
+    if path.is_absolute():
+        return path.resolve()
+    normalized = text.replace("\\", "/").lstrip("./")
+    first = Path(normalized).parts[0] if Path(normalized).parts else ""
+    if first and first not in DATA_TREES and "/" not in normalized:
+        normalized = "xtemp/" + normalized
+    return resolve_workspace_path(normalized)
+
+
+def workspace_relative(path: Path) -> str:
+    resolved = path.resolve()
+    try:
+        return resolved.relative_to(workspace_root()).as_posix()
+    except ValueError:
+        try:
+            return resolved.relative_to(skill_root()).as_posix()
+        except ValueError:
+            return resolved.as_posix()
+
+
 def ensure_common_on_path() -> Path:
     common = Path(__file__).resolve().parent
     if str(common) not in sys.path:

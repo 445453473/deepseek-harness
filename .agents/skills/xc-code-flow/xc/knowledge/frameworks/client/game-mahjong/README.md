@@ -51,7 +51,7 @@ game-mahjong/
 2. 跑：
 
    ```bash
-   py -3 xc/tools/common/tool-common-kb-sync.py sync-check \
+   py -3 <技能包根>/xc/tools/common/tool-common-kb-sync.py sync-check \
        --module-dir xtemp/<module> --strict
    ```
 
@@ -115,15 +115,15 @@ game-mahjong/
 
 ```bash
 # 1. 结构解析（固定域集 / 能力目录 / 需求编号泄漏）
-py -3 xc/tools/common/tool-common-knowledge-resolve.py resolve \
+py -3 <技能包根>/xc/tools/common/tool-common-knowledge-resolve.py resolve \
     --module-dir xtemp/<module> --strict
 
 # 2. 层间同步（父子能力链 / inherit_review / base_drift）
-py -3 xc/tools/common/tool-common-kb-sync.py sync-check \
+py -3 <技能包根>/xc/tools/common/tool-common-kb-sync.py sync-check \
     --module-dir xtemp/<module> --strict
 
 # 3. 复核后登记父哈希
-py -3 xc/tools/common/tool-common-kb-sync.py accept \
+py -3 <技能包根>/xc/tools/common/tool-common-kb-sync.py accept \
     --module-dir xtemp/<module> --all
 ```
 
@@ -148,7 +148,7 @@ py -3 xc/tools/common/tool-common-kb-sync.py accept \
 > 这是查代码事实，不是知识库内容；结果不要回写进知识库。
 
 ```bash
-py -3 xc/tools/common/tool-common-knowledge-resolve.py lookup \
+py -3 <技能包根>/xc/tools/common/tool-common-knowledge-resolve.py lookup \
     --module-dir xtemp/<module> \
     --file assets/<client_res_id>/script/...ts \
     --symbol <Class.method>
@@ -170,7 +170,7 @@ py -3 xc/tools/common/tool-common-knowledge-resolve.py lookup \
 
 - 禁止在知识库写需求编号；只写功能能力与落点。
 - 禁止把源码、代码抄本、符号清单、文件哈希写进知识库；示例只允许最小正例/反例。
-- 禁止把游戏专属 ID / 符号写进 `skills/sdd/**/client`。
+- 禁止把游戏专属 ID / 符号写进 `skills/3-design-detail` 与 `skills/4-code` 的客户端技能。
 - 禁止用 `accept --all` 盖 `base_drift`。
 - 禁止在扩展层复制未改写的通用卡。
 - 禁止把 `client-delta.md` 写成详细设计正文；它只写“本层能力与落点”。

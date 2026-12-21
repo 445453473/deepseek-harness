@@ -31,8 +31,8 @@ from flow_console import Console
 
 def main() -> int:
     repo = Path(common.REPO_ROOT)
-    jobs = repo / workspace_root() / "xtemp" / "flow-console" / "jobs"
-    driver = repo / ".opencode" / "xc-flow-driver"
+    jobs = workspace_root() / "xtemp" / "flow-console" / "jobs"
+    driver = repo / "xc-flow-driver"
     jobs.mkdir(parents=True, exist_ok=True)
     console = Console(repo, jobs, driver, role="local")
     print("[完成] 本机执行器已启动。OpenCode 和代码目录在本机，不在容器里。", flush=True)

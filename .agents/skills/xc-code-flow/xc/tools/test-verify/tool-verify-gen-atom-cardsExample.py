@@ -155,7 +155,7 @@ def test_main_error_paths():
 def test_real_module():
     """真实模块 42332：178 条需求应能推导。"""
     root = os.path.abspath(os.path.join(
-        HERE, "..", "..", "xtemp", "42332"))
+        str(workspace_root()), "xtemp", "42332"))
     if not os.path.isdir(root):
         print("[跳过] 42332 模块不存在")
         return

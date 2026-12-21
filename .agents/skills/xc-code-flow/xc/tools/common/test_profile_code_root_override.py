@@ -89,7 +89,7 @@ class CodeRootOverrideTest(unittest.TestCase):
         prof = self.root / "xc" / "profiles" / "demo"
         prof.mkdir(parents=True)
         (prof / "profile.yaml").write_text(PROFILE, encoding="utf-8")
-        self.change = self.root / workspace_root() / "xtemp" / "change.yaml"
+        self.change = self.root / "xtemp" / "change.yaml"
         self.change.parent.mkdir(parents=True)
 
     def tearDown(self) -> None:

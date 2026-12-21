@@ -95,7 +95,7 @@ python3 scripts/compile_game.py --list
 **问题**：`CMakeLists.txt` 第 10 行 `UNIFIED_GAMES_DIR` 硬编码系列目录（如 `game_scmj`）。切换系列时若不修改，CMake 扫描不到游戏目录，报 `No games registered` 致命错误。
 
 ```bash
-py -3 xc/tools/test-verify/ensure_cmake_games_dir.py
+py -3 <技能包根>/xc/tools/test-verify/ensure_cmake_games_dir.py
 ```
 
 脚本从 `xc_spce_info.json` 读 `logic_series`，推断 `game_<series>`，检查并修复 `CMakeLists.txt`。只检查不修复加 `--check`；写预检日志加 `--module-dir <dir>`。
@@ -109,7 +109,7 @@ py -3 xc/tools/test-verify/ensure_cmake_games_dir.py
 **问题**：game_scmj 的 `scmj_protocol.proto` 更新协议命名和消息拆分后，logic-host 的 `host_table.cpp` / `series_scmj.cpp` / `CMakeLists.txt` 可能仍引用旧命名，导致编译失败。
 
 ```bash
-py -3 xc/tools/test-verify/sync_logic_host_protocol.py
+py -3 <技能包根>/xc/tools/test-verify/sync_logic_host_protocol.py
 ```
 
 脚本扫描 logic-host 目录下 `CMakeLists.txt` + `src/*.cpp` + `src/*.h`，按已知映射表自动替换。只检查不修改加 `--check`；写预检日志加 `--module-dir <dir>`。

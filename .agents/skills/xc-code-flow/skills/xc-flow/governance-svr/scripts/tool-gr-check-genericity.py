@@ -47,9 +47,9 @@ for parent in ROOT.parents:
         ROOT = parent
         break
 
-SKILLS = ROOT / ".opencode" / "skills"
+SKILLS = ROOT / "skills"
 KB_ROOT = ROOT / "xc" / "knowledge" / "frameworks" / "server"
-CHANGE = ROOT / workspace_root() / "xtemp" / "change.yaml"
+CHANGE = workspace_root() / "xtemp" / "change.yaml"
 
 STATIC_DOC = [
     (re.compile(r"\bAT-ST-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*\b"), "本局原子项号"),

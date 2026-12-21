@@ -33,7 +33,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]
 DEFAULT_RUNS = REPO / ".opencode-workflows" / "runs"
 DEFAULT_JOURNAL = REPO / ".opencode-workflows" / "journal"
-DEFAULT_SPCE = REPO / workspace_root() / "doc" / "xc_spce_info.json"
+DEFAULT_SPCE = workspace_root() / "doc" / "xc_spce_info.json"
 
 TYPE_RE = re.compile(r"\b(?:code|dd)-step-([a-z0-9_]+)")
 
@@ -182,7 +182,7 @@ def main(argv: list[str] | None = None) -> int:
 
     module = (args.module or _module_from_spce() or "_metrics").strip()
     out = Path(args.out) if args.out else (
-        REPO / workspace_root() / "xtemp" / module / "runtime" / "agent_metrics.json"
+        workspace_root() / "xtemp" / module / "runtime" / "agent_metrics.json"
     )
     if out.exists() and not out.is_file():
         print("[ERR] --out 不是文件: %s" % out, file=sys.stderr)

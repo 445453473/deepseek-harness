@@ -22,7 +22,7 @@ runner: `main`（编排主 Agent 直接跑 CLI；无子 Agent 角色卡）
 ## 功能
 
 ```bash
-python3 xc/tools/xc-test/cli.py check --module <module>
+python3 <技能包根>/xc/tools/xc-test/cli.py check --module <module>
 ```
 
 - 批次在前：`KB-*` 按类型注册序，批次内分组序由 CLI 定；批次无依赖。

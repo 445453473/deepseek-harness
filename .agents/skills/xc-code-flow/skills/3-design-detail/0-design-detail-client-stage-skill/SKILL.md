@@ -60,7 +60,7 @@ user-invocable: false
 
 1. **解析配置**（唯一机器可读源，不要手抄输入清单）：
    ```text
-   py -3 xc/tools/client/tool-client-skill-config.py resolve \
+   py -3 <技能包根>/xc/tools/client/tool-client-skill-config.py resolve \
        --skill skills/3-design-detail/0-design-detail-client-stage-skill \
        --module-dir xtemp/<module>
    ```
@@ -68,14 +68,14 @@ user-invocable: false
 
    计时起点：
    ```text
-   py -3 xc/tools/common/tool-common-pipeline-timer.py start \
+   py -3 <技能包根>/xc/tools/common/tool-common-pipeline-timer.py start \
        --module <module> --stage 3 --step client-0-design-detail-client-stage-skill
    ```
 
 2. **建两份定向产物**：
    ```text
-   py -3 xc/tools/client/tool-client-scope.py orientation --module-dir xtemp/<module>
-   py -3 xc/tools/client/tool-client-stage.py packet --module-dir xtemp/<module> --all-stages
+   py -3 <技能包根>/xc/tools/client/tool-client-scope.py orientation --module-dir xtemp/<module>
+   py -3 <技能包根>/xc/tools/client/tool-client-stage.py packet --module-dir xtemp/<module> --all-stages
    ```
    - 若 `3-design/runtime/client_baseline_index.json` 不存在，先跑 `tool-client-scope.py scan --module-dir xtemp/<module>`；`scan` 只读工作区文件，禁止调用 git。
    - `3-design/runtime/code_orientation.json`：class/enum 的字段与方法名 + 消息号 + Cmd 注册 + 监听表（约 100KB，**全部 Agent 共用一份**）
@@ -86,7 +86,7 @@ user-invocable: false
 3. **每个 Agent 只读 packet + 本 stage 原文**：
    - Read `packets/<ST>.json`、它 `paths.spec` 指向的 1-spec 原文、`paths.orientation`（仅 `orientation_required=true`）、`paths.publish` / `paths.rule` / `paths.agent`；`paths.hld` 里的 `hld_proto.md` 必须读「协议冻结」和「协议字段字典」（按本 stage 消息名定位，不整份通读），其余 hld 按需查；
    - 需要真实代码符号时跑
-     `py -3 xc/tools/client/tool-client-scope.py find --module-dir xtemp/<module> --pattern <关键字>`
+     `py -3 <技能包根>/xc/tools/client/tool-client-scope.py find --module-dir xtemp/<module> --pattern <关键字>`
      （一次返回 class/method/file，可直接定位 `Class.method`）。符号已在基线时，目标必须是查到的已有 `file#symbol`；符号不在基线，才允许新文件。链路禁止手写 `create` / `edit`；
    - **禁止**读 `client_baseline_index.json`、`spec_items.json`、`feature_index.json`、`client_scope.yaml`（packet 的 `do_not_read` 已列出）；
    - 消息号只查 `code_orientation.json` 的 `messages`，不要去翻 proto。协议字段名只抄 `hld_proto.md`「协议冻结」和「协议字段字典」，禁止把需求用语改写成协议里没有的字段。
@@ -103,32 +103,32 @@ user-invocable: false
 5. **生成**：每份 stage 文件严格按 `references/publish/design-detail-pub-client-stage.md` 的原子型结构。需求点仍认 1-spec 的 `#### 卡号 卡名`；设计产物里这张卡写成 `### \`原卡 ID\` 卡名〔无改动〕` 或 `〔有改动：N〕`，下面再写 `#### 原子需求` / `#### 实现方式` / `#### 断言与依赖` / `#### 链路`。**只写职责域 client/both 的原卡**，编号原样抄需求标题，不另发 `AT-ST` / `FP-ST`；没有功能点时不写 `##` 分组。每张卡只出现一次。有改动原卡的 `#### 机器契约` **不必手写**，由下一步脚本生成。
 6. **补齐机器契约 + 规范化**（脚本，禁止手写覆盖）：
    ```text
-   py -3 xc/tools/client/tool-client-stage.py normalize --module-dir xtemp/<module> --write
-   py -3 xc/tools/client/tool-client-contract-migrate.py --module-dir xtemp/<module> --only-missing --write
-   py -3 xc/tools/client/tool-client-stage.py coverage --module-dir xtemp/<module>
+   py -3 <技能包根>/xc/tools/client/tool-client-stage.py normalize --module-dir xtemp/<module> --write
+   py -3 <技能包根>/xc/tools/client/tool-client-contract-migrate.py --module-dir xtemp/<module> --only-missing --write
+   py -3 <技能包根>/xc/tools/client/tool-client-stage.py coverage --module-dir xtemp/<module>
    ```
    - `contract-migrate --only-missing`：从链路表生成 `#### 机器契约`；**已有手写契约不会被覆盖**。契约步骤不写 assertions。
-   - 存量迁移（一次性）：`py -3 xc/tools/client/tool-client-stage.py prune-server --module-dir xtemp/<module> --write`；按 1-spec `duty` 确定性剔除 server 原子块与全服务端 FP，再跑 `normalize` / `coverage` / `check`。
+   - 存量迁移（一次性）：`py -3 <技能包根>/xc/tools/client/tool-client-stage.py prune-server --module-dir xtemp/<module> --write`；按 1-spec `duty` 确定性剔除 server 原子块与全服务端 FP，再跑 `normalize` / `coverage` / `check`。
    - `normalize`：重算 `> 断言版本：2`、`> 有改动原子：…`、`> 排除服务端原子：N`、每个原子的 `〔有改动：N〕` 与 `变更` 行，并把原子需求六格从 1-spec 原槽转写进表（`位置` / `文案格式` 等原文保留）。先于 `contract-migrate`，避免契约哈希对上转写前的正文。
    - `coverage`：出 `runtime/client_stage_coverage.md`，给「client/both 原子无新增链路」「client 原子只有纯服务端占位行」「一致性（缺客户端原子 / 多出原子 / server 原子误入 stage）」「duty 复核（server 但描述客户端动作）」四类提示；JSON 里带 `excluded_atoms` 全量排除清单。**默认只报告**；要把 `client_atom_only_server_row` 当阻断加 `--strict`。
    - 三者都幂等；跑完再进校验。
 7. **校验**：
    ```text
-   py -3 xc/tools/client/tool-client-stage.py check --module-dir xtemp/<module> --strict
+   py -3 <技能包根>/xc/tools/client/tool-client-stage.py check --module-dir xtemp/<module> --strict
    ```
    非 0：Read `3-design/runtime/client_stage_check.md`，只修报告点名项，复跑最多 5 波。未满 5 波时继续修，不因单波失败停掉。改完先重跑第 6 步再校验（契约/标记由脚本重算）。
 8. **收口：先收尾脚本，再 accept**。check 仍有阻断缺口时禁止 accept。
    ```text
-   py -3 xc/tools/common/tool-common-utf8-bom.py --root xtemp/<module>
-   py -3 xc/tools/client/tool-client-stage.py accept --module-dir xtemp/<module>
+   py -3 <技能包根>/xc/tools/common/tool-common-utf8-bom.py --root xtemp/<module>
+   py -3 <技能包根>/xc/tools/client/tool-client-stage.py accept --module-dir xtemp/<module>
    ```
    BOM 只给 `.md` 加文件头，必须写在 accept 之前；`.stage-done` 按原始字节哈希。accept 写 `.stage-done`、增量缓存 `runtime/stages/.stage-cache.json`，并生成 6 份 `runtime/stages/by_module/<module>.md/.json` 与 `.filter-done`。7-check 写出变更集后会再跑一次同样的 BOM + accept，因为变更集不在本步生成。
    有比最终 stage 文件更新的需求点片段时 `accept` 直接 BLOCK，先跑 `pool.merge_after` 的 merge-fragments。
-   手工只重记缓存：`py -3 xc/tools/client/tool-client-stage.py mark-done --module-dir <module> --all-stages`。
+   手工只重记缓存：`py -3 <技能包根>/xc/tools/client/tool-client-stage.py mark-done --module-dir <module> --all-stages`。
 9. **校验过滤产物**：跑 `verify-filter --strict`；非 0 说明产物与 stage 不一致，重新 `accept`。
 10. **收计时 + 摘要**：
    ```text
-   py -3 xc/tools/common/tool-common-pipeline-timer.py end \
+   py -3 <技能包根>/xc/tools/common/tool-common-pipeline-timer.py end \
        --module <module> --stage 3 --step client-0-design-detail-client-stage-skill
    ```
    打印：阶段数、FP 数、原子数（client/both）、排除服务端原子数、有改动原子数、新增链路行数、6 份过滤产物、0 缺口、总耗时。

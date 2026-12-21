@@ -43,7 +43,7 @@ def _touch(path: Path, text: str = "x\n") -> None:
 
 
 def _fixture(impl, name: str) -> Path:
-    root = impl.REPO_ROOT / workspace_root() / "xtemp" / name
+    root = impl.REPO_ROOT / "xtemp" / name
     if root.exists():
         shutil.rmtree(root)
     root.mkdir(parents=True)

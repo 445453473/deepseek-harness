@@ -36,7 +36,7 @@ user-invocable: false
 1. 确认参数；硬阻断：`2-arch/protocol/` 目录无 `.proto` 文件则停。读 `references/yaml/bundle.yaml` 的 `input_files` 确认输入。
 2. 执行脚本：
    ```bash
-   py -3 skills/4-code/1-code-client-protocol-skill/scripts/tool-proto-ts.py \
+   py -3 <技能包根>/skills/4-code/1-code-client-protocol-skill/scripts/tool-proto-ts.py \
      --module-dir xtemp/<module> \
      --scope xtemp/<module>/3-design/runtime/client_scope.yaml
    ```

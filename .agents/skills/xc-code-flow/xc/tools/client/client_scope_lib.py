@@ -36,20 +36,26 @@ def repo_root(start: Optional[Path] = None) -> Path:
     for parent in [here, *here.parents]:
         if (parent / "xc").is_dir():
             return parent
-    raise RuntimeError("找不到仓库根（缺 .xflow/xc）: %s" % here)
+    raise RuntimeError("找不到技能包根（缺 xc/）: %s" % here)
 
 
 def module_dir(value: str) -> Path:
+    import sys
+    common = Path(__file__).resolve().parent.parent / "common"
+    if str(common) not in sys.path:
+        sys.path.insert(0, str(common))
+    from bootstrap import resolve_module_dir, workspace_root
     p = Path(value)
     if not p.is_absolute():
-        p = repo_root() / p
+        p = resolve_module_dir(value)
     resolved = p.resolve()
-    root = repo_root().resolve()
+    xtemp = (workspace_root() / "xtemp").resolve()
     try:
-        rel = resolved.relative_to(root)
+        rel = resolved.relative_to(xtemp)
     except ValueError:
-        return resolved
-    if rel.parts[:3] != ("xtemp"):
+        raise SystemExit(
+            "FAIL module-dir 必须位于 xtemp/<module> 下：%s" % resolved.as_posix())
+    if not rel.parts:
         raise SystemExit(
             "FAIL module-dir 必须位于 xtemp/<module> 下：%s" % resolved.as_posix())
     return resolved
@@ -144,9 +150,18 @@ def identity(mod: Path) -> dict:
     client_root = out["client_code_root"]
     if not client_root:
         client_root = "xcodeDev/game/client"
-    out["client_code_root"] = client_root
+    import sys
+    common = Path(__file__).resolve().parent.parent / "common"
+    if str(common) not in sys.path:
+        sys.path.insert(0, str(common))
+    from bootstrap import resolve_workspace_path
+    out["client_code_root"] = str(resolve_workspace_path(client_root))
     if not out["template_client_code"]:
-        out["template_client_code"] = "%s/%s" % (client_root, out["baseline_bundle"])
+        out["template_client_code"] = str(
+            resolve_workspace_path("%s/%s" % (client_root, out["baseline_bundle"]))
+        )
+    elif not Path(out["template_client_code"]).is_absolute():
+        out["template_client_code"] = str(resolve_workspace_path(out["template_client_code"]))
     out["base_key"] = {"play_key": out["play_key"], "client_res_id": client_res_id}
     out["new_key"] = {"game_key": out["game_key"], "game_id": out["game_id"]}
     return out

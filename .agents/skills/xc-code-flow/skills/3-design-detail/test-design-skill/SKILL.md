@@ -52,11 +52,11 @@ user-invocable: false
 ## 命令
 
 ```bash
-python3 xc/tools/xc-test/cli.py sources --module <module>
-python3 xc/tools/xc-test/cli.py cases scaffold --module <module> [--force]
-python3 xc/tools/xc-test/cli.py check   --module <module>
-python3 xc/tools/xc-test/cli.py draft   --module <module> [--stage <stage_id>]
-python3 xc/tools/xc-test/cli.py draft   --module <module> --fill-defaults
+python3 <技能包根>/xc/tools/xc-test/cli.py sources --module <module>
+python3 <技能包根>/xc/tools/xc-test/cli.py cases scaffold --module <module> [--force]
+python3 <技能包根>/xc/tools/xc-test/cli.py check   --module <module>
+python3 <技能包根>/xc/tools/xc-test/cli.py draft   --module <module> [--stage <stage_id>]
+python3 <技能包根>/xc/tools/xc-test/cli.py draft   --module <module> --fill-defaults
 ```
 
 节点图：`references/yaml/design.yaml`。

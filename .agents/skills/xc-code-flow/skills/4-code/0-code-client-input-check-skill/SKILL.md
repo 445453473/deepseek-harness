@@ -21,7 +21,7 @@ user-invocable: false
 ## 调用
 
 ```text
-py -3 skills/4-code/0-code-client-input-check-skill/scripts/tool-ci-client-input-check.py \
+py -3 <技能包根>/skills/4-code/0-code-client-input-check-skill/scripts/tool-ci-client-input-check.py \
     --module-dir xtemp/<module>
 ```
 
@@ -34,7 +34,7 @@ py -3 skills/4-code/0-code-client-input-check-skill/scripts/tool-ci-client-input
 1. `3-design/client/M-client-define.md`、`M-client-game-data.md`、`M-client-protocol.md`、`M-client-cmd.md`、`M-client-interaction.md` 存在、非空、无真实占位。交互 §1 按可赋值的 `FGUI交付` 写步骤卡。
 2. `3-design/client/cmd/*.md` 至少一份；若 `M-client-protocol.md` §4.1 局内 Cmd 清单为空，则不要求 `cmd/`。
 3. `2-arch/protocol/*.proto` 至少一份。
-4. 编译就绪：`py -3 xc/tools/client/tool-client-compile-ready.py --module-dir xtemp/<module> --strict` 必须 0 阻断；检查 `compile.config.json` 的 `includePath` 含 `assets/<client_res_id>`、`assets/<client_res_id>.meta` 为 `isBundle`、生成协议有 `dts/protobuf-global.d.ts` type shim、生成协议无运行时 `protobuf` import、`tsconfig` 含 `dts/*.d.ts`；splash 配置为空/`db://` 提前阻断。
+4. 编译就绪：`py -3 <技能包根>/xc/tools/client/tool-client-compile-ready.py --module-dir xtemp/<module> --strict` 必须 0 阻断；检查 `compile.config.json` 的 `includePath` 含 `assets/<client_res_id>`、`assets/<client_res_id>.meta` 为 `isBundle`、生成协议有 `dts/protobuf-global.d.ts` type shim、生成协议无运行时 `protobuf` import、`tsconfig` 含 `dts/*.d.ts`；splash 配置为空/`db://` 提前阻断。
 5. 本步不维护、不校验知识库。写码步骤各自按所属 skill 的 `input_files` 读取编码规则卡。代码事实（符号归属、基线清单）以 `client_baseline_index.json` 为准。
 6. 0-stage：`3-design/client/stages/spec_stage_*.md`、`.stage-done` 必须存在且未过期；stage check / module-check 必须 0 缺口。
 7. 变更集：`3-design/runtime/client_change_set.yaml` 必须存在且 `changes` 非空；客户端行必须有 `atom/stage/fp`；`action != no-change` 必须有 `target`；`no-change` 禁止写。

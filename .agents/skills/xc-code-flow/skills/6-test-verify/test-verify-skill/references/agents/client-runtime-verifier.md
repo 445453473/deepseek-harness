@@ -51,12 +51,12 @@
 
 【执行】
 1. Read input_files + publish 模板 + 策略文档
-2. py -3 xc/tools/test-verify/run_browserlogs.py --dir <dir> --type error --all --module-dir {module_dir}
+2. py -3 <技能包根>/xc/tools/test-verify/run_browserlogs.py --dir <dir> --type error --all --module-dir {module_dir}
 3. 只读 mtime >= before_ts 的 browserlogs-*.json
 4. 有 error → 记录 before_ts → 最小改 client 脚本 → 重跑 run_preview_and_auto.py（完整打一局）→ 重跑 run_browserlogs.py → 回 3
 5. 无 error / 修不动 / 达 {max_rounds} 轮上限 → 记录剩余 error
 5.5 **UI 探针采集**（browserlogs 之后，供原子审计用）：
-    py -3 xc/tools/test-verify/tool-verify-ui-probe.py --module-dir {module_dir} --client-dir <client_code_root>
+    py -3 <技能包根>/xc/tools/test-verify/tool-verify-ui-probe.py --module-dir {module_dir} --client-dir <client_code_root>
    - 场景卡无 ui_probe 项时退出码 2 = 正常跳过，不算失败
    - 预览页丢失 / 探针入口缺失（exit 1）只在 problems 里记录，不阻断本 Agent 主流程
 6. 验收牌局结束：
@@ -71,15 +71,15 @@
      - 观察到不符合 expected → `RUNTIME_FAIL`
      - 没有执行该观测 → `NOT_RUN`
    - 每条用：
-     `py -3 xc/tools/client/tool-client-runtime-acceptance.py record --module-dir {module_dir} --item <RA-...> --status <status> --evidence <path> --note "<实际观测>"`
+     `py -3 <技能包根>/xc/tools/client/tool-client-runtime-acceptance.py record --module-dir {module_dir} --item <RA-...> --status <status> --evidence <path> --note "<实际观测>"`
    - 最后跑：
-     `py -3 xc/tools/client/tool-client-runtime-acceptance.py check --module-dir {module_dir} --phase verify --mode record`
+     `py -3 <技能包根>/xc/tools/client/tool-client-runtime-acceptance.py check --module-dir {module_dir} --phase verify --mode record`
    - record 模式 exit 0 允许 `NOT_RUN`；但不得把 `NOT_RUN` 写成 `RUNTIME_PASS`。
 8. 完成后只返回纯 JSON（第一个字符必须是{）：{"ok":true,"status":"pass","result_path":"...","problems":[]}。禁止在 JSON 前加[完成]等文字。
 
 【修复工具箱】
 - browserlogs 报 import 引号丢失（from "...common_game/...; 缺闭引号）时，运行修复脚本：
-  py -3 xc/tools/test-verify/fix_missing_quote.py --root {client_code_root}/assets/{client_res_id} --apply
+  py -3 <技能包根>/xc/tools/test-verify/fix_missing_quote.py --root {client_code_root}/assets/{client_res_id} --apply
   修复后重跑 run_preview_and_auto.py 验证
 - 其他类型报错自行分析修复
 

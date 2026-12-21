@@ -64,7 +64,7 @@ def _split(value) -> list[str]:
 
 def _client_root(mod: Path) -> Path:
     root = Path(L.identity(mod)["client_code_root"])
-    return root if root.is_absolute() else REPO_ROOT / root
+    return root if root.is_absolute() else Path(L.identity(mod)["client_code_root"])
 
 
 def _strip_comments(text: str) -> str:

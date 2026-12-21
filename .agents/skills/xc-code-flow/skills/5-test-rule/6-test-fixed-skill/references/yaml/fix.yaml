@@ -5,7 +5,7 @@
 flow: fix
 skill: 6-test-fixed-skill
 command: >-
-  python3 xc/tools/xc-test/cli.py run --rerun
+  python3 <技能包根>/xc/tools/xc-test/cli.py run --rerun
   --module <module> --stage <stage_id> --case <case_id>
 entry: classify
 terminal: record

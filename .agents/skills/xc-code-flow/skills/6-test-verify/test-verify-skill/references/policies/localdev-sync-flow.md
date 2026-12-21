@@ -10,7 +10,7 @@ local-dev 三端（mock-server / logic-host / protocol-bot）持有可能过期�
 | `lane` | server 或 both |
 | `--sync-mock` | 默认 true；false 时整段跳过（status=skip） |
 | 前置 | Phase 1 编译前；proto_verify 之后 |
-| 前置检查（P0，强烈建议） | 服务端协议引用一致性：`py -3 xc/tools/common/tool-common-check-proto-refs.py --series-dir <server>/src/game_scmj --extra-proto-dir <server>/src/mah_frame/protocol --scan-subdir common_game --scan-subdir <logic_game>_server --module-dir <module>`；退出码 1 表示交付物内部协议引用已失效（共享层未随 proto 换代迁移），应在 4-code 阶段修完再进验证 |
+| 前置检查（P0，强烈建议） | 服务端协议引用一致性：`py -3 <技能包根>/xc/tools/common/tool-common-check-proto-refs.py --series-dir <server>/src/game_scmj --extra-proto-dir <server>/src/mah_frame/protocol --scan-subdir common_game --scan-subdir <logic_game>_server --module-dir <module>`；退出码 1 表示交付物内部协议引用已失效（共享层未随 proto 换代迁移），应在 4-code 阶段修完再进验证 |
 
 > 本阶段的适配范围只覆盖 local-dev 三端；服务端业务层（`common_game` 等）的引用失效属交付物问题，由上面的检查拦在 4-code / 编译阶段。
 

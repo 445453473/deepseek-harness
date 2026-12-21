@@ -51,7 +51,7 @@ def cmd_scan(args) -> int:
 
     client_root = Path(ident["client_code_root"])
     if not client_root.is_absolute():
-        client_root = L.repo_root() / client_root
+        client_root = Path(ident["client_code_root"])
     prefix = ident["baseline_bundle"]
     source = {"mode": "worktree", "ref": "", "root": str(client_root),
               "prefix": prefix, "dirty": False,

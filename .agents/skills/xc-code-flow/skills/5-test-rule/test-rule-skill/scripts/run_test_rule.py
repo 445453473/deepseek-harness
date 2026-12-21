@@ -17,7 +17,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import workspace_relative, workspace_root  # noqa: E402
 
 import argparse
 import json
@@ -56,7 +56,7 @@ LANE_FLOW = {
 
 
 def module_dir(module: str) -> Path:
-    return ROOT / workspace_root() / "xtemp" / module / "5-test-rule"
+    return workspace_root() / "xtemp" / module / "5-test-rule"
 
 
 def format_template(template: str, values: dict[str, str]) -> str:
@@ -205,7 +205,7 @@ def main() -> int:
         + "\n",
         encoding="utf-8",
     )
-    print(f"[RUN] module={module} lane={args.lane} orchestration={run_dir.resolve().relative_to(ROOT)}", flush=True)
+    print(f"[RUN] module={module} lane={args.lane} orchestration={workspace_relative(run_dir)}", flush=True)
     _pipeline_timer("start", module, "5")
     try:
         execute_flow(module, opencode_bin, run_dir, args.dry_run, flow, args.lane, args.phase)

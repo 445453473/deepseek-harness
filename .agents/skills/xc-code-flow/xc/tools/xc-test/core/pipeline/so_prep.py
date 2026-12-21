@@ -23,11 +23,8 @@ from core import artifacts, paths
 CONTEXT_STAGE = "4-code"
 DOCKER_BUILD = (
     paths.ROOT
-    / ".opencode"
     / "skills"
-    / "sdd"
     / "4-code"
-    / "server"
     / "6-code-analyze-compile-skill"
     / "scripts"
     / "tool-ci-run-docker-build.py"
@@ -101,7 +98,7 @@ def resolve_identity(module: str, game_id: str | None = None) -> dict[str, str]:
         )
     cr = Path(code_root)
     if not cr.is_absolute():
-        cr = paths.ROOT / cr
+        cr = paths.resolve_data(cr)
     return {
         "game_id": gid,
         "module": str(module),

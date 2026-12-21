@@ -39,7 +39,7 @@ SHIM_REL = "dts/protobuf-global.d.ts"
 def _client_root(ident: dict) -> Path:
     root = Path(ident.get("client_code_root") or "xcodeDev/game/client")
     if not root.is_absolute():
-        root = L.repo_root() / root
+        root = Path(ident.get("client_code_root") or root)
     return root
 
 

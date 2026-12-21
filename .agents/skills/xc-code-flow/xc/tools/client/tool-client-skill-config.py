@@ -35,6 +35,8 @@ except Exception:  # pragma: no cover
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT / "xc/tools/client"))
+sys.path.insert(0, str(REPO_ROOT / "xc/tools/common"))
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
 
 SKILL_TREES = (
     REPO_ROOT / "skills/3-design-detail",
@@ -67,7 +69,11 @@ def env_tokens(module_dir: Path | None = None) -> dict[str, str]:
     candidates = []
     if module_dir is not None:
         candidates.append(module_dir / "change.yaml")
-    candidates.append(REPO_ROOT / "xtemp/change.yaml")
+    common = REPO_ROOT / "xc/tools/common"
+    if str(common) not in sys.path:
+        sys.path.insert(0, str(common))
+    from bootstrap import workspace_root
+    candidates.append(workspace_root() / "xtemp/change.yaml")
     change = {}
     for path in candidates:
         data = read_yaml(path)
@@ -403,7 +409,7 @@ def check_all() -> tuple[list[str], list[str]]:
         if "bundle.yaml" not in text:
             problems.append("%s 有 bundle.yaml，但 SKILL.md 没引用它（孤儿配置）"
                             % skill_dir.relative_to(REPO_ROOT))
-        result = resolve_skill(skill_dir, REPO_ROOT / "xtemp" / "<module>",
+        result = resolve_skill(skill_dir, workspace_root() / "xtemp" / "<module>",
                                check_inputs=False)
         problems.extend("%s: %s" % (skill_name(skill_dir), p) for p in result["problems"])
         warnings.extend("%s: %s" % (skill_name(skill_dir), w) for w in result["warnings"])
@@ -467,7 +473,7 @@ def main(argv=None) -> int:
             skill_dir = REPO_ROOT / skill_dir
         module_dir = Path(args.module_dir)
         if not module_dir.is_absolute():
-            module_dir = REPO_ROOT / module_dir
+            module_dir = resolve_workspace_path(str(module_dir))
         result = resolve_skill(skill_dir, module_dir)
         if args.json:
             print(json.dumps(result, ensure_ascii=False, indent=2))
@@ -536,7 +542,7 @@ def main(argv=None) -> int:
     if args.out:
         out = Path(args.out)
         if not out.is_absolute():
-            out = REPO_ROOT / out
+            out = resolve_workspace_path(str(out))
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps({
             "version": 1,

@@ -154,7 +154,7 @@ def group(funcs: list[dict], field: str) -> list[list[dict]]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default=".opencode/skills")
+    ap.add_argument("--root", default="skills")
     ap.add_argument("--baseline", default="skills/xc-flow/governance-svr/references/yaml/duplicate_logic_baseline.yaml")
     ap.add_argument("--min-stmts", type=int, default=6)
     ap.add_argument("--report", default="xtemp/governance/duplicate_logic.md")
@@ -228,6 +228,13 @@ def main(argv: list[str] | None = None) -> int:
     lines += ["", "> 收敛口径：同职责只留一处实现，其余改为引用/调用；确属不同职责写进 baseline `allow`。", ""]
 
     report = Path(args.report)
+    if not report.is_absolute():
+        common = next(p / "xc" / "tools" / "common" for p in Path(__file__).resolve().parents if (p / "xc" / "tools" / "common").is_dir())
+        import sys
+        if str(common) not in sys.path:
+            sys.path.insert(0, str(common))
+        from bootstrap import workspace_root
+        report = workspace_root() / report
     report.parent.mkdir(parents=True, exist_ok=True)
     report.write_text("\n".join(lines), encoding="utf-8")
     print("duplicate-logic: P0=%d P1=%d funcs=%d report=%s" % (len(p0), len(p1), len(funcs), report))

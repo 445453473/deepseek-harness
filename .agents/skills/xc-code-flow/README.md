@@ -12,6 +12,7 @@ xc-code-flow/
   skills/<大步骤>/<子技能>/  该步骤内部子技能，必须有 SKILL.md
   commands/         阶段命令正文
   xc/tools/         脚本
+  xc/doc/           默认配置和需求，首次执行时补进工作区
   xc/knowledge/     知识库
   xc/profiles/      profile
   xc/AGENTS.md

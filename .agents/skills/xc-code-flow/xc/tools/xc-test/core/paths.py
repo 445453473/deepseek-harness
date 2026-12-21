@@ -18,7 +18,7 @@ def _find_repo_root(start: Path) -> Path:
     anchors = [parent for parent in [start, *start.parents]
                if (parent / "xc" / "knowledge").is_dir()]
     if not anchors:
-        raise RuntimeError("无法定位仓库根（未找到 .xflow 目录）: %s" % start)
+        raise RuntimeError("无法定位技能包根（未找到 xc/knowledge）: %s" % start)
     for parent in anchors:
         if (parent / "xc" / "tools" / "xc-test").is_dir():
             return parent
@@ -40,12 +40,22 @@ def _workspace_xtemp():
     return workspace_root() / "xtemp"
 
 
+def resolve_data(raw: str | Path) -> Path:
+    import sys
+    common = Path(__file__).resolve().parents[2] / "common"
+    if str(common) not in sys.path:
+        sys.path.insert(0, str(common))
+    from bootstrap import resolve_workspace_path
+    path = Path(raw)
+    return path if path.is_absolute() else resolve_workspace_path(str(raw))
+
+
 XTEMP = _workspace_xtemp()
 KB_ROOT = XFLOW / "knowledge" / "frameworks" / "test" / "game-mahjong"
 LADDER_COMMON = KB_ROOT / "_common" / "ladder"
 PROFILES = XFLOW / "profiles"
 CHANGE = XTEMP / "change.yaml"
-FORMAT_CACHE = XFLOW / "cache" / "game_format"
+FORMAT_CACHE = XTEMP / "cache" / "game_format"
 LOCAL_DIR = TOOL_ROOT / "local"
 ASSETS = TOOL_ROOT / "assets"
 VENDORED_FORMAT = TOOL_ROOT / "vendor" / "game_format"
@@ -60,7 +70,13 @@ VERIFY_SO_LEGACY = "5-test-rule/1-so"
 VERIFY_ENV = "1-env"
 VERIFY_ENV_LEGACY = "2-env"
 LAYERS = ("2-common", "3-req", "4-case", "5-plan", "6-stages")
-OUTPUT_ROOT = Path(os.environ.get("OUTPUT_ROOT", str(ROOT / "xspec" / "mahjong"))).expanduser()
+
+
+def output_root() -> Path:
+    env = os.environ.get("OUTPUT_ROOT", "").strip()
+    if env:
+        return Path(env).expanduser()
+    return _workspace_xtemp() / "xspec" / "mahjong"
 
 
 # ── 模块 / 知识库 / 外部源 ───────────────────────────────────────────────
@@ -357,7 +373,7 @@ def migrate_legacy_so(module: str) -> Path | None:
 
 def so_publish_dir(game_id: str) -> Path:
     """OUTPUT_ROOT 持久化镜像：<game>/requirements/5-test-rule/2-so/。"""
-    return OUTPUT_ROOT / str(game_id) / "requirements" / "5-test-rule" / "2-so"
+    return output_root() / str(game_id) / "requirements" / "5-test-rule" / "2-so"
 
 
 def env_dir(module: str) -> Path:

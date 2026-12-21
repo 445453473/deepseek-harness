@@ -24,7 +24,7 @@ def find_change(module: str, explicit: str | None) -> Path:
     if explicit:
         path = Path(explicit)
         if not path.is_absolute():
-            path = paths.ROOT / path
+            path = paths.resolve_data(path)
         if not path.is_file():
             raise InputError("change.yaml 不存在: %s" % path)
         return path

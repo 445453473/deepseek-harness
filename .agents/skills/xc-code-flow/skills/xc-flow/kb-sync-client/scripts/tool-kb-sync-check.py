@@ -32,7 +32,7 @@ def repo_root(start: Path) -> Path:
     for parent in [start, *start.parents]:
         if (parent / "xc").is_dir():
             return parent
-    raise RuntimeError("找不到仓库根（缺 .xflow/xc）: %s" % start)
+    raise RuntimeError("找不到技能包根（缺 xc/）: %s" % start)
 
 
 def run(cmd: list[str]) -> int:

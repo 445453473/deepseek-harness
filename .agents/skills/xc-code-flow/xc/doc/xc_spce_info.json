@@ -1,0 +1,11 @@
+{
+  "_comment": "声明本次目标与需求。玩法配置在 profiles/<project_profile>/games/<game_id>.yaml。",
+  "config_index": "xc/profiles/index.yaml",
+  "project_profile": "game-mahjong",
+  "game_id": "42355",
+  "spec_info": {
+    "spec_id": "100",
+    "spec_version": "1.0.0",
+    "spec_path": "doc/云南麻将/飞小鸡麻将"
+  }
+}

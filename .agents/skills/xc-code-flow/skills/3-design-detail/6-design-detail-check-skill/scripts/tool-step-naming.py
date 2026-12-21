@@ -32,7 +32,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
 
 import argparse
 import sys
@@ -75,11 +75,11 @@ def find_root() -> Path:
     for p in [Path.cwd(), *Path.cwd().parents]:
         if (p / "xc").is_dir():
             return p
-    raise SystemExit("[ERR] cannot find repo root containing .xflow/xc")
+    raise SystemExit("[ERR] cannot find skill package root containing xc/")
 
 
 def module_id(root: Path) -> str:
-    change = root / workspace_root() / "xtemp" / "change.yaml"
+    change = workspace_root() / "xtemp" / "change.yaml"
     if change.is_file():
         m = ID_RE.search(change.read_text(encoding="utf-8", errors="replace"))
         if m:
@@ -88,7 +88,7 @@ def module_id(root: Path) -> str:
 
 
 def read_series(root: Path) -> str:
-    change = root / workspace_root() / "xtemp" / "change.yaml"
+    change = workspace_root() / "xtemp" / "change.yaml"
     if change.is_file():
         m = SERIES_RE.search(change.read_text(encoding="utf-8", errors="replace"))
         if m:
@@ -97,7 +97,7 @@ def read_series(root: Path) -> str:
 
 
 def read_game(root: Path) -> str:
-    change = root / workspace_root() / "xtemp" / "change.yaml"
+    change = workspace_root() / "xtemp" / "change.yaml"
     if change.is_file():
         import re as _re
         m = _re.search(r"(?m)^\s*logic_game\s*:\s*['\"]?([A-Za-z0-9_][\w-]*)",
@@ -114,16 +114,16 @@ def _series_dir(src: Path, series: str) -> Path:
 def find_code_root(root: Path, explicit: str) -> Path | None:
     if explicit:
         p = Path(explicit)
-        return (root / p).resolve() if not p.is_absolute() else p.resolve()
-    change = root / workspace_root() / "xtemp" / "change.yaml"
+        return resolve_workspace_path(explicit) if not p.is_absolute() else p.resolve()
+    change = workspace_root() / "xtemp" / "change.yaml"
     if change.is_file():
         text = change.read_text(encoding="utf-8", errors="replace")
         m = re.search(r"(?m)^\s*server_code_root:\s*[\"']?([^\"'\n]+)", text)
         if m:
-            cand = root / m.group(1).strip()
+            cand = resolve_workspace_path(m.group(1).strip())
             if cand.is_dir():
                 return cand.resolve()
-    base = root / workspace_root() / "xcodeDev"
+    base = workspace_root() / "xcodeDev"
     if not base.is_dir():
         return None
     for p in sorted(base.rglob("*_frame")):
@@ -429,13 +429,13 @@ def main(argv: list[str] | None = None) -> int:
     if args.module_dir:
         module_dir = Path(args.module_dir)
         if not module_dir.is_absolute():
-            module_dir = (root / module_dir).resolve()
+            module_dir = resolve_workspace_path(str(args.module_dir))
     else:
         mid = args.module.strip() or module_id(root)
         if not mid:
             print("[ERR] need --module / --module-dir", file=sys.stderr)
             return 2
-        module_dir = root / workspace_root() / "xtemp" / mid
+        module_dir = workspace_root() / "xtemp" / mid
 
     series = args.series or read_series(root)
     code_root = find_code_root(root, args.code_root)

@@ -46,7 +46,7 @@ from lane_lib import LANE_TASK_FILES  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 CHANGE_PHASE = REPO_ROOT / "xc" / "tools" / "change_phase.py"
-CHANGE_YAML = REPO_ROOT / workspace_root() / "xtemp" / "change.yaml"
+CHANGE_YAML = workspace_root() / "xtemp" / "change.yaml"
 
 
 def _rm(path: Path, *, dry_run: bool) -> None:

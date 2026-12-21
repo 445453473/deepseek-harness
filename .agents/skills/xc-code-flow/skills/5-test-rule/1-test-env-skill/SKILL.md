@@ -43,7 +43,7 @@ user-invocable: false
 ## 脚本 / 动作
 
 ```text
-python3 xc/tools/xc-test/cli.py env --module <module>
+python3 <技能包根>/xc/tools/xc-test/cli.py env --module <module>
 ```
 
 写入下面产物。失败时 status=fail，仍落盘。`so_action` 为 `skip`|`copy`|`compile`|`blocked`，供 `2-test-so-prep-skill` 消费（`replay_ready` 未过时为 `blocked`）。

@@ -25,11 +25,11 @@ user-invocable: false
 ## 脚本 / 动作
 
 ```text
-python3 xc/tools/xc-test/cli.py so-prep --module <module> [--game-id <id>] [--up]
+python3 <技能包根>/xc/tools/xc-test/cli.py so-prep --module <module> [--game-id <id>] [--up]
 # 仅拷、禁止编译：
-python3 xc/tools/xc-test/cli.py so-prep --module <module> --reuse-cache
+python3 <技能包根>/xc/tools/xc-test/cli.py so-prep --module <module> --reuse-cache
 # fixcode 改完 Logic 后必用（覆盖 2-so）：
-python3 xc/tools/xc-test/cli.py so-prep --module <module> --rebuild
+python3 <技能包根>/xc/tools/xc-test/cli.py so-prep --module <module> --rebuild
 ```
 
 默认尊重 env 的 `so_action`（`skip` 时直接成功返回已有 SO）。`--rebuild` 无视 skip/copy 强制编译。

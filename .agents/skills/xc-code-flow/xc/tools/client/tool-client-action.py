@@ -53,7 +53,7 @@ _EXCLUDE_PARTS = {"node_modules", "library", "temp", ".git"}
 def client_root(ident: dict) -> Path:
     root = Path(ident["client_code_root"])
     if not root.is_absolute():
-        root = L.repo_root() / root
+        root = Path(ident["client_code_root"])
     return root
 
 

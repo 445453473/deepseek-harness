@@ -45,9 +45,9 @@ runner: `agent` · agent: [`agents/stage-specifier.md`](agents/stage-specifier.m
 ## 功能
 
 ```bash
-python3 xc/tools/xc-test/cli.py draft --module <module> [--stage <stage_id>]
-python3 xc/tools/xc-test/cli.py draft --module <module> --fill-defaults
-python3 xc/tools/xc-test/cli.py check --module <module>
+python3 <技能包根>/xc/tools/xc-test/cli.py draft --module <module> [--stage <stage_id>]
+python3 <技能包根>/xc/tools/xc-test/cli.py draft --module <module> --fill-defaults
+python3 <技能包根>/xc/tools/xc-test/cli.py check --module <module>
 ```
 
 - `draft`：阶更改点按 `assets`（无差异写「无」）。FAN+`kb_ref` 用例草稿 **省略**验什么/限制。

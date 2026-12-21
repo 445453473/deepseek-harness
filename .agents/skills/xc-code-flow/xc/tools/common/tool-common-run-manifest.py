@@ -31,6 +31,7 @@ ROOT = COMMON.parents[2]
 if str(COMMON) not in sys.path:
     sys.path.insert(0, str(COMMON))
 from path_guard import assert_under_xtemp  # noqa: E402
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
 import profile_yaml  # noqa: E402
 from stage_snapshot import content_hash  # noqa: E402
 
@@ -54,10 +55,8 @@ def sha_file(path: Path) -> str:
 
 
 def rel(path: Path) -> str:
-    try:
-        return path.resolve().relative_to(ROOT.resolve()).as_posix()
-    except ValueError:
-        return path.as_posix()
+    from bootstrap import workspace_relative
+    return workspace_relative(path)
 
 
 def manifest_lane(lane: str) -> str:
@@ -198,7 +197,7 @@ def link(args) -> int:
     artifact = Path(args.artifact)
     if not artifact.is_absolute():
         in_module = module_dir / artifact
-        artifact = in_module if in_module.is_file() else ROOT / artifact
+        artifact = in_module if in_module.is_file() else resolve_workspace_path(str(artifact))
     if not artifact.is_file():
         print("[FAIL] artifact missing: %s" % artifact, file=sys.stderr)
         return 2
@@ -236,7 +235,15 @@ def verify(args) -> int:
     data = read_yaml(path)
     bad = []
     for name, expected in (data.get("artifacts") or {}).items():
-        target = ROOT / name
+        named = Path(name)
+        if named.is_absolute():
+            target = named
+        else:
+            workspace_target = workspace_root() / named
+            skill_target = ROOT / named
+            target = workspace_target if workspace_target.is_file() else (
+                skill_target if skill_target.is_file() else resolve_workspace_path(name)
+            )
         if not target.is_file():
             bad.append("%s missing" % name)
         elif content_hash(target) != expected and sha_file(target) != expected:

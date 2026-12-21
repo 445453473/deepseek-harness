@@ -27,7 +27,7 @@ test-rule-skill [--lane auto|gamelogic] [--phase test-gamelogic-rule-skill] [--o
 `opencode` / `cmd`：不带 `--phase` 按 yaml 启动所选端；`--phase` 只接受本端 `phases[]` 里的编排卡名。单叶子重跑走编排卡/CLI/`05-test-rule.js`，不经本 flow 的 `--phase`。端内校验通过后写 `lane-gamelogic.done`（内容 `0`）。可视化终端启动失败即失败停止，**禁止**降级为后台 `opencode run`。
 
 ```bash
-python3 skills/5-test-rule/test-rule-skill/scripts/run_test_rule.py \
+python3 <技能包根>/skills/5-test-rule/test-rule-skill/scripts/run_test_rule.py \
   [--lane gamelogic] \
   [--phase test-gamelogic-rule-skill] \
   [--opencode-bin "$OPENCODE_BIN"] \

@@ -33,7 +33,7 @@ MODULE = "__timer_scope_test__"
 
 
 def _cleanup() -> None:
-    shutil.rmtree(_MOD.repo_root() / workspace_root() / "xtemp" / MODULE, ignore_errors=True)
+    shutil.rmtree(workspace_root() / "xtemp" / MODULE, ignore_errors=True)
 
 
 def test_stage1_reset_starts_new_run() -> None:
@@ -120,7 +120,7 @@ def test_arch_gate_step_stays_open_until_phase_gate_passes() -> None:
         assert _MOD.main(["end", "--module", MODULE, "--stage", "2", "--step", "5-design-arch-gate-skill"]) == 1
         data = _MOD.load(_MOD.timer_path(MODULE))
         assert not (data["steps"]["2/5-design-arch-gate-skill"].get("end"))
-        gate = _MOD.repo_root() / workspace_root() / "xtemp" / MODULE / "runtime" / "phase_gate"
+        gate = workspace_root() / "xtemp" / MODULE / "runtime" / "phase_gate"
         gate.mkdir(parents=True)
         (gate / "2-arch.json").write_text(
             '{"status":"fail","checks":[{"id":"proto-stage-gate","status":"fail"},{"id":"define-gate","status":"fail"}]}',

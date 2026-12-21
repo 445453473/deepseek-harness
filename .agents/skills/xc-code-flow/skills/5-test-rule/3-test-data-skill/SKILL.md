@@ -37,8 +37,8 @@ user-invocable: false
 | **new** | CLI 可从 based_on 占位；无卡时 Agent 自写 | xtemp 自写 scenario[/settlement]；**全绿后** promote `add`（`原名：功能项`）。禁止指定前先落未验证 KB |
 
 ```bash
-python3 xc/tools/xc-test/cli.py data --module <module> --case <case_id> --draft|--render
-python3 xc/tools/xc-test/cli.py limits --module <module> --case <case_id> --results <json>
+python3 <技能包根>/xc/tools/xc-test/cli.py data --module <module> --case <case_id> --draft|--render
+python3 <技能包根>/xc/tools/xc-test/cli.py limits --module <module> --case <case_id> --results <json>
 ```
 
 FAN 写卡 → `_common/fan/rules/case-authoring.md`；清库重生 → `fan-regen-skill`。

@@ -86,7 +86,7 @@ xc-profile serve  [--port 8765] [--no-open]
 3. 验证：trace.json 存在 + 模板存在，缺失则阻断。
 4. 运行：
    ```bash
-   py -3 skills/xc-profile/xc-profile-skill/scripts/generate_report.py <1-7> [--trace-dir <dir>] [--all] [--out <path>] [--no-open]
+   py -3 <技能包根>/skills/xc-profile/xc-profile-skill/scripts/generate_report.py <1-7> [--trace-dir <dir>] [--all] [--out <path>] [--no-open]
    ```
 5. 脚本流程：
    - `common.py build_context(trace, phase)` 构建占位符字典（含 hero 指标、span timeline、LLM 步骤表、工具表、慢点 Top3、耗时拆解、上下文足迹、阶段诊断）
@@ -104,7 +104,7 @@ xc-profile serve  [--port 8765] [--no-open]
 2. 验证：能取到指标 JSON，缺失则阻断。
 3. 运行：
    ```bash
-   py -3 skills/xc-profile/xc-profile-skill/scripts/generate_optimize.py <input> [--out <path>] [--no-open]
+   py -3 <技能包根>/skills/xc-profile/xc-profile-skill/scripts/generate_optimize.py <input> [--out <path>] [--no-open]
    ```
 4. 脚本流程：
    - 读 `runs.jsonl` 取同 flow_type 的 P50/P95/Avg 做历史回归对比
@@ -120,7 +120,7 @@ xc-profile serve  [--port 8765] [--no-open]
 本机网页默认只监听 `127.0.0.1`。一键启动按编号顺序执行 `commands/0-init-env.md` 到 `6-test-verify.md`，一条命令一个 OpenCode。直接在本机跑时，网页和 OpenCode 在同一台机器上：
 
 ```bash
-py -3 skills/xc-profile/xc-profile-skill/scripts/serve_flow.py [--port 8765] [--no-open]
+py -3 <技能包根>/skills/xc-profile/xc-profile-skill/scripts/serve_flow.py [--port 8765] [--no-open]
 ```
 
 容器里只放网页。OpenCode、worktree、写码和推送留在本机。先停掉本机上占用 8765 的控制台，再：

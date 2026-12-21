@@ -1251,13 +1251,13 @@ class PhaseGateTest(unittest.TestCase):
     def test_baseline_identity(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
-            module = root / workspace_root() / "xtemp" / "42324"
+            module = root / "xtemp" / "42324"
             module.mkdir(parents=True)
             (module.parent / "change.yaml").write_text(
                 "game_info:\n  logic_series: hzmj\n", encoding="utf-8")
             status, _ = MODULE.baseline_identity(root, module)
             self.assertEqual(status, "unverified")
-            stable = root / workspace_root() / "xtemp" / "stable" / "hzmj" / "42324"
+            stable = root / "xtemp" / "stable" / "hzmj" / "42324"
             stable.mkdir(parents=True)
             (stable / "baseline_ref.yaml").write_text(
                 "identity_status: verified\naccepted_version:\n  reviewer: qa\n  accepted_at: 2026-11-18T10:00:00\n",
@@ -1269,14 +1269,14 @@ class PhaseGateTest(unittest.TestCase):
     def test_baseline_identity_skips_new_series(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
-            module = root / workspace_root() / "xtemp" / "42324"
+            module = root / "xtemp" / "42324"
             owned = module / "2-arch" / "runtime"
             owned.mkdir(parents=True)
             (module.parent / "change.yaml").write_text(
                 "game_info:\n  logic_series: hzmj\n", encoding="utf-8")
             (owned / "code_ownership.yaml").write_text(
                 "series_state: new\n", encoding="utf-8")
-            stable = root / workspace_root() / "xtemp" / "stable" / "hzmj" / "42324"
+            stable = root / "xtemp" / "stable" / "hzmj" / "42324"
             stable.mkdir(parents=True)
             (stable / "baseline_ref.yaml").write_text(
                 "identity_status: verified\n", encoding="utf-8")

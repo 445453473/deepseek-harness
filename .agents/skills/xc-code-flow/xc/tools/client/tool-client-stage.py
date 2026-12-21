@@ -27,6 +27,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "common"))
 import client_scope_lib as L
 import client_stage_lib as S
 
@@ -469,7 +470,8 @@ def cmd_packet(mod: Path, stage_id: str, out_dir: str, all_stages: bool, fp_id: 
     templates = _template_digests()
     base = Path(out_dir) if out_dir else mod / "3-design/runtime/stages/packets"
     if not base.is_absolute():
-        base = _repo_root() / base
+        from bootstrap import resolve_workspace_path
+        base = resolve_workspace_path(str(base))
 
     built = []
     dispatch = []
@@ -697,7 +699,8 @@ def cmd_atoms(mod: Path, skill: str, out: str) -> int:
         lines.append("")
     out_path = Path(out) if out else mod / "4-code/runtime" / ("client_atoms.%s.md" % skill)
     if not out_path.is_absolute():
-        out_path = _repo_root() / out_path
+        from bootstrap import resolve_workspace_path
+        out_path = resolve_workspace_path(str(out_path))
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     spec_missing: list[str] = []
@@ -849,7 +852,8 @@ def cmd_coverage(mod: Path, out: str, strict: bool) -> int:
     }
     out_path = Path(out) if out else mod / "3-design/runtime/client_stage_coverage.json"
     if not out_path.is_absolute():
-        out_path = _repo_root() / out_path
+        from bootstrap import resolve_workspace_path
+        out_path = resolve_workspace_path(str(out_path))
     _write_json(out_path, payload)
     summary = payload["summary"]
     md = [
@@ -944,7 +948,8 @@ def cmd_merge_fragments(mod: Path, stage_id: str, write: bool, fragments_dir: st
         return 2
     frag_dir = Path(fragments_dir) if fragments_dir else _fragment_dir(mod, stage_id)
     if not frag_dir.is_absolute():
-        frag_dir = _repo_root() / frag_dir
+        from bootstrap import resolve_workspace_path
+        frag_dir = resolve_workspace_path(str(frag_dir))
     frags = _fragment_outputs(frag_dir)
     if not frags:
         print("FAIL 没有片段：%s" % frag_dir)

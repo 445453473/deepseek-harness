@@ -27,7 +27,7 @@ for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
         if str(_xc_boot.parent) not in _xc_sys.path:
             _xc_sys.path.insert(0, str(_xc_boot.parent))
         break
-from bootstrap import workspace_root  # noqa: E402
+from bootstrap import resolve_workspace_path, workspace_root  # noqa: E402
 
 import json
 import sys
@@ -60,7 +60,7 @@ def spce_info(root: Path | str | None = None) -> dict:
         import game_identity
         return game_identity.load_spce(_root(root))
     except Exception:
-        path = _root(root) / workspace_root() / "doc" / "xc_spce_info.json"
+        path = workspace_root() / "doc" / "xc_spce_info.json"
         try:
             return json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
@@ -77,7 +77,7 @@ def game_info(root: Path | str | None = None) -> dict:
 
 def _resolve(root: Path, raw: str) -> Path:
     path = Path(raw)
-    return path if path.is_absolute() else (root / path)
+    return path if path.is_absolute() else resolve_workspace_path(raw)
 
 
 def server_code_root(root: Path | str | None = None) -> Path | None:
@@ -91,7 +91,7 @@ def server_code_root(root: Path | str | None = None) -> Path | None:
             return path
     game_id = str(game_info(r).get("game_id") or "").strip()
     if game_id:
-        local_dev = r / workspace_root() / "xcodeDev" / "game" / "local-dev"
+        local_dev = workspace_root() / "xcodeDev" / "game" / "local-dev"
         for manifest in sorted(local_dev.glob("game_*/games/%s.json" % game_id)):
             try:
                 data = json.loads(manifest.read_text(encoding="utf-8-sig"))
@@ -99,10 +99,10 @@ def server_code_root(root: Path | str | None = None) -> Path | None:
                 continue
             parts = str(data.get("server_src") or "").replace("\\", "/").split("/")
             if len(parts) >= 3 and parts[0] == "server" and parts[1] == "Logic":
-                path = r / workspace_root() / "xcodeDev" / "game" / "server" / "Logic" / parts[2]
+                path = workspace_root() / "xcodeDev" / "game" / "server" / "Logic" / parts[2]
                 if path.is_dir():
                     return path
-    base = r / workspace_root() / "xcodeDev" / "game" / "server" / "Logic"
+    base = workspace_root() / "xcodeDev" / "game" / "server" / "Logic"
     cands = sorted(p for p in base.glob("*_server") if p.is_dir()) if base.is_dir() else []
     return cands[0] if len(cands) == 1 else None
 
@@ -177,7 +177,7 @@ def known_series(root: Path | str | None = None) -> set[str]:
     code_root = server_code_root(r)
     if code_root:
         bases.append(code_root / "src")
-    bases.append(r / workspace_root() / "xcodeDev" / "game" / "local-dev")
+    bases.append(workspace_root() / "xcodeDev" / "game" / "local-dev")
     for base in bases:
         if not base.is_dir():
             continue
@@ -188,4 +188,4 @@ def known_series(root: Path | str | None = None) -> set[str]:
 
 
 def local_dev_dir(root: Path | str | None = None) -> Path:
-    return _root(root) / workspace_root() / "xcodeDev" / "game" / "local-dev"
+    return workspace_root() / "xcodeDev" / "game" / "local-dev"

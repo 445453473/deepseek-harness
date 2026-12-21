@@ -36,7 +36,7 @@ code-coverage-skill --module <module> [--reference-root <path>]
 2. 跑记账脚本（禁止读脚本源码）。它会把 `## 产物质量` 写成占位。stdout 带 `NEED_LLM` = 还没完成：
 
 ```bash
-py -3 skills/4-code/7-code-coverage-skill/scripts/tool-ci-coverage-report.py \
+py -3 <技能包根>/skills/4-code/7-code-coverage-skill/scripts/tool-ci-coverage-report.py \
     --module-dir <module_dir> \
     --code-root <code_root> \
     --series <series> \
@@ -55,7 +55,7 @@ py -3 skills/4-code/7-code-coverage-skill/scripts/tool-ci-coverage-report.py \
 6. 跑闸门。非 0 → 补写产物质量再跑，禁止打印 ✅：
 
 ```bash
-py -3 skills/4-code/7-code-coverage-skill/scripts/tool-ci-coverage-gate.py \
+py -3 <技能包根>/skills/4-code/7-code-coverage-skill/scripts/tool-ci-coverage-gate.py \
     --report <report>
 ```
 
@@ -63,7 +63,7 @@ py -3 skills/4-code/7-code-coverage-skill/scripts/tool-ci-coverage-gate.py \
 8. 报告一致性（阻断）：
 
 ```bash
-py -3 skills/4-code/7-code-coverage-skill/scripts/tool-ci-check-reports.py \
+py -3 <技能包根>/skills/4-code/7-code-coverage-skill/scripts/tool-ci-check-reports.py \
   --module-dir <module_dir>
 ```
 
@@ -74,8 +74,8 @@ py -3 skills/4-code/7-code-coverage-skill/scripts/tool-ci-check-reports.py \
 10. 以上（含最终合同门禁与冻结）全部 exit 0 后做本端收口，收口 exit 0 才打印 `✅ code-coverage 已完成`。不派补跑。禁止 `mark_phase.py`。
 
 ```bash
-py -3 xc/tools/common/tool-common-stage-run.py mark --stage 4-code --lane server --module-dir xtemp/<module> --skip-analysis
-py -3 xc/tools/common/tool-common-phase-gate.py --module <module> --stage 4-code --lane server --set-phase --clear-stale --skip-check-ids compile-evidence
+py -3 <技能包根>/xc/tools/common/tool-common-stage-run.py mark --stage 4-code --lane server --module-dir xtemp/<module> --skip-analysis
+py -3 <技能包根>/xc/tools/common/tool-common-phase-gate.py --module <module> --stage 4-code --lane server --set-phase --clear-stale --skip-check-ids compile-evidence
 ```
 
 服务端这条运行记录不写 `analysis_passed` / `analysis_skipped`。分片栏只留在需求和概要；客户端记录仍用 `analysis_skipped`。本次开始记录只有服务端时，这条闸门写全局 `implemented`。客户端也已开始时，只写 `runtime/lane_done/4-code.server.json`，不写全局 phase。缺这份记录不得打印完成。`compile-evidence` 本技能已经跑过，闸门复用报告。
@@ -96,13 +96,13 @@ py -3 xc/tools/common/tool-common-phase-gate.py --module <module> --stage 4-code
 
 ```bash
 # 协议只增不削。reference-root 传 code_root，脚本只认其中的 game_<series>。
-py -3 skills/4-code/7-code-coverage-skill/scripts/tool-proto-only-add.py \
+py -3 <技能包根>/skills/4-code/7-code-coverage-skill/scripts/tool-proto-only-add.py \
   --reference-root <code_root> --code-root <code_root> --series <series> \
   --out 4-code/runtime/proto_diff.md --gate \
   --waiver 4-code/runtime/waivers.yaml
 
 # 编译证据（或统一 waiver）
-py -3 skills/4-code/7-code-coverage-skill/scripts/tool-compile-evidence.py \
+py -3 <技能包根>/skills/4-code/7-code-coverage-skill/scripts/tool-compile-evidence.py \
   --code-root <code_root> --series <series> --game <game> --module-dir <module_dir> \
   --out 4-code/runtime/compile_evidence.md --gate
 ```
@@ -114,7 +114,7 @@ waiver 格式、`scope` 与过期口径只认 `references/rules/tpl-ci-rule-cove
 以上门禁全部 exit 0 后，最后冻结能力快照（失败轮禁止冻结）：
 
 ```bash
-py -3 skills/4-code/6-code-analyze-compile-skill/scripts/tool-ci-check-baseline-parity.py \
+py -3 <技能包根>/skills/4-code/6-code-analyze-compile-skill/scripts/tool-ci-check-baseline-parity.py \
   --freeze --code-root <code_root> --series <series> --module-dir <module_dir>
 ```
 

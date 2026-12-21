@@ -33,6 +33,11 @@ import shutil
 import sys
 from pathlib import Path
 
+_COMMON = Path(__file__).resolve().parents[1] / "common"
+if str(_COMMON) not in sys.path:
+    sys.path.insert(0, str(_COMMON))
+from bootstrap import resolve_workspace_path  # noqa: E402
+
 
 def _repo_root() -> Path:
     return Path(__file__).resolve().parents[3]
@@ -109,10 +114,10 @@ def main(argv=None) -> int:
 
     module_dir = Path(args.module_dir)
     if not module_dir.is_absolute():
-        module_dir = (_repo_root() / module_dir).resolve()
+        module_dir = resolve_workspace_path(str(module_dir)).resolve()
     series_dir = Path(args.series_dir)
     if not series_dir.is_absolute():
-        series_dir = (_repo_root() / series_dir).resolve()
+        series_dir = resolve_workspace_path(str(series_dir)).resolve()
 
     if not series_dir.is_dir():
         print("[ERR] series-dir missing: %s" % series_dir, flush=True)
@@ -137,7 +142,7 @@ def main(argv=None) -> int:
     if args.append_errors:
         ep = Path(args.append_errors)
         if not ep.is_absolute():
-            ep = (_repo_root() / ep).resolve()
+            ep = resolve_workspace_path(str(ep)).resolve()
         if ep.is_file():
             errors_body_parts.append(ep.read_text(encoding="utf-8").rstrip() + "\n")
         else:

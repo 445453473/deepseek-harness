@@ -20,7 +20,7 @@ lane 按 flow 顺序执行时，本步在 `6-code-client-req-regression-skill` �
 ## 调用
 
 ```text
-py -3 xc/tools/client/tool-client-verify.py \
+py -3 <技能包根>/xc/tools/client/tool-client-verify.py \
     --module-dir xtemp/<module> --stage code
 ```
 
@@ -35,7 +35,7 @@ py -3 xc/tools/client/tool-client-verify.py \
 ## 修复清单（verify 失败后）
 
 ```text
-py -3 xc/tools/client/tool-client-remediation.py \
+py -3 <技能包根>/xc/tools/client/tool-client-remediation.py \
     --module-dir xtemp/<module>
 ```
 
@@ -80,7 +80,7 @@ py -3 xc/tools/client/tool-client-remediation.py \
 首次或基线变更时，把当前存量 error 记入 baseline：
 
 ```text
-py -3 skills/4-code/7-code-client-check-fix-skill/scripts/tool-eslint-check.py \
+py -3 <技能包根>/skills/4-code/7-code-client-check-fix-skill/scripts/tool-eslint-check.py \
   --game-id <module> --client-res-id <client_res_id> --code-root <client_code_root> \
   --from-plan <module>/4-code/runtime/client_action_plan.json \
   --baseline <module>/4-code/runtime/client_eslint_baseline.json --write-baseline --no-fix
