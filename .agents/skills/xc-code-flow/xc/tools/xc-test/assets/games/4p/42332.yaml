@@ -1,0 +1,44 @@
+schema_version: game-def
+identity:
+  game_id: "42332"
+  name: "萧山麻将42332-4人"
+  players: 4
+  variant: hzmj
+format:
+  root: "../../format"
+  schema: "mahjong/scenario.proto"
+  enums:
+    - "mahjong/scenario_enums.proto"
+  tiles: "mahjong/tiles.yaml"
+  commit: "4c5da31b7332ac3bf02577566255b60440537f51"
+tiles:
+  pool:
+    suits: [wan, tiao, tong, feng, jian]
+    copies_per_tile: 4
+    total: 136
+  white: normal
+deal:
+  hand: 13
+  banker_seat: 0
+  wall: 84
+rule:
+  file: "../../rules/4p/42332.json"
+source:
+  generator: "cases/excel"
+capabilities:
+  # rule cai_shen_type=0：白板固定财神
+  wildcard:
+    type: fixed
+    tile: 白板
+    # 基座 42320 fan 规则包 dsl：翻财神开局声明码
+    declaration_kind: 1001
+  # 基座 42320 fan 规则包 settlement：牢庄 = 2^(first_banker_level_type+2)；含报听条件的番型注入报听
+  settlement:
+    banker_multiplier: "2 ** (first_banker_level_type + 2)"
+    qiao_xiang: true
+  kong:
+    # 杠后从墙尾补牌
+    draw:
+      from: tail
+  hu:
+    continuation: single_winner

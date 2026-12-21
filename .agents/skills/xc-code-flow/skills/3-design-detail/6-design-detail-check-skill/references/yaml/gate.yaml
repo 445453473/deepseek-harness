@@ -1,0 +1,136 @@
+version: 1
+# 3-design 详设闸门清单：结构组 / 语义组；单跑用 --check <name>
+groups:
+  design_structure:
+    - name: units
+      script: skills/3-design-detail/0-design-detail-unit-skill/scripts/tool-dd-check-units.py
+      requires: [module_dir]
+      inputs:
+        - "{module_dir}/2-arch/hld_proto.md"
+        - "{module_dir}/2-arch/hld_flow.md"
+        - "{module_dir}/1-spec/source_manifest.json"
+        - "{module_dir}/1-spec/stages/**/*.md"
+        - "{module_dir}/3-design/runtime/bindings.yaml"
+        - "{module_dir}/3-design/runtime/unit_overrides.yaml"
+        - "{module_dir}/3-design/runtime/no_code_review.done"
+        - "{module_dir}/3-design/server/units.yaml"
+        - "{repo}/skills/3-design-detail/0-design-detail-unit-skill/references/yaml/{profile}/unit.yaml"
+        - "{repo}/xc/profiles/{profile}/profile.yaml"
+        - "{module_dir}/../change.yaml"
+    - name: wiring
+      script: skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-wiring.py
+      requires: [module_dir]
+      inputs:
+        - "{module_dir}/3-design/server/dd_init.md"
+    - name: blueprint
+      script: skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-blueprint.py
+      requires: [module_dir]
+      inputs:
+        - "{module_dir}/1-spec/source_manifest.json"
+        - "{module_dir}/1-spec/stages/**/*.md"
+        - "{module_dir}/1-spec/spec_*.md"
+        - "{module_dir}/2-arch/hld_proto.md"
+        - "{module_dir}/2-arch/hld_flow.md"
+        - "{module_dir}/2-arch/hld_config.md"
+        - "{module_dir}/2-arch/hld_fan.md"
+        - "{module_dir}/2-arch/runtime/*.yaml"
+        - "{module_dir}/3-design/server/dd_*.md"
+        - "{module_dir}/3-design/runtime/*.yaml"
+        - "{module_dir}/3-design/runtime/*.md"
+        - "{repo}/skills/3-design-detail/0-design-detail-unit-skill/references/yaml/{profile}/unit.yaml"
+        - "{repo}/skills/3-design-detail/1-design-detail-data-skill/references/yaml/{profile}/data.yaml"
+        - "{repo}/skills/3-design-detail/2-design-detail-core-skill/references/yaml/{profile}/core.yaml"
+        - "{repo}/skills/3-design-detail/3-design-detail-step-skill/references/yaml/{profile}/step.yaml"
+        - "{repo}/skills/3-design-detail/4-design-detail-logic-skill/references/yaml/{profile}/logic.yaml"
+        - "{repo}/xc/profiles/{profile}/profile.yaml"
+        - "{module_dir}/../change.yaml"
+    - name: symbols
+      script: skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-symbols.py
+      requires: [module_dir]
+      args: ["--declared-only", "--calls", "--gate"]
+      inputs:
+        - "{module_dir}/3-design/server/dd_*.md"
+        - "{module_dir}/2-arch/hld_proto.md"
+        - "{module_dir}/2-arch/runtime/baseline_manifest.yaml"
+        - "{code_root}/src/**/*.h"
+        - "{code_root}/src/**/*.cpp"
+        - "{code_root}/src/**/*.proto"
+    - name: runtime-rules
+      script: skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-runtime-rules.py
+      requires: [module_dir]
+      args: ["--gate"]
+      inputs:
+        - "{module_dir}/3-design/server/dd_*.md"
+        - "{module_dir}/3-design/runtime/*.yaml"
+        - "{module_dir}/2-arch/hld_flow.md"
+        - "{module_dir}/2-arch/hld_proto.md"
+        - "{module_dir}/../change.yaml"
+    - name: field-contract
+      script: skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-field-contract.py
+      requires: [module_dir]
+      inputs:
+        - "{module_dir}/3-design/server/dd_*.md"
+        - "{module_dir}/2-arch/hld_proto.md"
+        - "{code_root}/src/**/*.proto"
+        - "{repo}/xc/profiles/{profile}/profile.yaml"
+        - "{module_dir}/../change.yaml"
+    - name: decisions
+      script: skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-decisions.py
+      requires: [module_dir]
+      args: ["--stage", "3-design", "--gate"]
+      inputs:
+        - "{module_dir}/3-design/server/dd_*.md"
+        - "{module_dir}/3-design/runtime/design_decisions.yaml"
+        - "{module_dir}/3-design/runtime/code_ownership.yaml"
+        - "{module_dir}/2-arch/runtime/code_ownership.yaml"
+    - name: value-source
+      script: skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-value-source.py
+      requires: [module_dir]
+      args: ["--gate"]
+      inputs:
+        - "{module_dir}/3-design/server/dd_*.md"
+        - "{module_dir}/2-arch/hld_config.md"
+        - "<repo>/xc/knowledge/frameworks/server/<profile>/base/algo/ref-fan-mult.yaml"
+        - "{repo}/xc/profiles/{profile}/profile.yaml"
+        - "{module_dir}/../change.yaml"
+    - name: owner-conflict
+      script: skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-owner-conflict.py
+      requires: [module_dir]
+      args: ["--gate"]
+      inputs:
+        - "{module_dir}/3-design/server/dd_*.md"
+        - "{module_dir}/3-design/runtime/owner_scope.yaml"
+        - "{module_dir}/3-design/runtime/design_decisions.yaml"
+        - "{code_root}/src/**/*.h"
+        - "{repo}/xc/profiles/{profile}/profile.yaml"
+        - "{module_dir}/../change.yaml"
+    - name: landing
+      script: skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-landing.py
+      requires: [module_dir]
+      inputs:
+        - "{module_dir}/3-design/server/dd_*.md"
+    - name: ownership
+      script: skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-ownership.py
+      requires: [module_dir]
+      args: ["--gate"]
+      inputs:
+        - "{module_dir}/3-design/server/dd_*.md"
+        - "{module_dir}/3-design/runtime/code_ownership.yaml"
+        - "{module_dir}/2-arch/runtime/code_ownership.yaml"
+    - name: step-naming
+      script: skills/3-design-detail/6-design-detail-check-skill/scripts/tool-step-naming.py
+      requires: [module_dir]
+      args: ["--stage", "design"]
+      inputs:
+        - "{module_dir}/3-design/server/dd_step_*.md"
+        - "{module_dir}/3-design/server/dd_init.md"
+        - "{module_dir}/3-design/server/units.yaml"
+        - "{code_root}/src/**/*.h"
+        - "{code_root}/src/**/*.cpp"
+        - "{repo}/skills/3-design-detail/3-design-detail-step-skill/references/yaml/{profile}/step.yaml"
+        - "{repo}/xc/profiles/{profile}/profile.yaml"
+        - "{module_dir}/../change.yaml"
+  semantic:
+    - name: truth-index
+      script: skills/3-design-detail/6-design-detail-check-skill/scripts/tool-dd-check-truth-index.py
+      requires: [module_dir]

@@ -1,0 +1,14 @@
+schema_version: xflow-test-base
+base: 10001
+extends: null
+players: [4]
+# 用户裁定（2026-12-10）以需求为准：默认白板固定财神（fixed），配置可关闭（none）。
+# 服务端无财神实现，记服务端缺陷。
+cai_shen_modes: [fixed, none]
+# KB 卡生成牌桌（xc-test kb_ctx 读取）：标签变体 / 牌桌能力（键见 features/*/feature.yaml capabilities）
+variant: hzmj
+capabilities:
+  wildcard:
+    type: fixed
+    tile: 白板
+    declaration_kind: 1001

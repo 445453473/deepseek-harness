@@ -11,11 +11,27 @@
 """清理 5-task 产物，便于重跑生成。
 
 Usage:
-  py -3 clean_task_artifacts.py --module-dir .xflow/xc/xtemp/hangzhouMahjong --lane server
+  py -3 clean_task_artifacts.py --module-dir xtemp/hangzhouMahjong --lane server
   py -3 clean_task_artifacts.py --module-dir … --lane both --reset-phase detailed
   py -3 clean_task_artifacts.py --module-dir … --lane server --purge-export
 """
 from __future__ import annotations
+
+import sys as _xc_sys
+from pathlib import Path as _xc_Path
+_xc_common = _xc_Path(__file__).resolve()
+for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
+    _xc_boot = _xc_parent / "common" / "bootstrap.py"
+    if _xc_boot.is_file():
+        if str(_xc_boot.parent) not in _xc_sys.path:
+            _xc_sys.path.insert(0, str(_xc_boot.parent))
+        break
+    _xc_boot = _xc_parent / "bootstrap.py"
+    if _xc_boot.is_file():
+        if str(_xc_boot.parent) not in _xc_sys.path:
+            _xc_sys.path.insert(0, str(_xc_boot.parent))
+        break
+from bootstrap import workspace_root  # noqa: E402
 
 import argparse
 import shutil
@@ -26,12 +42,11 @@ from pathlib import Path
 _COMMON = Path(__file__).resolve().parents[1] / "common"
 if str(_COMMON) not in sys.path:
     sys.path.insert(0, str(_COMMON))
-from bootstrap import repo_root as _repo_root, workspace_dir, xflow_xc  # noqa: E402
 from lane_lib import LANE_TASK_FILES  # noqa: E402
 
-REPO_ROOT = _repo_root()
-CHANGE_PHASE = xflow_xc() / "tools" / "change_phase.py"
-CHANGE_YAML = workspace_dir("xtemp") / "change.yaml"
+REPO_ROOT = Path(__file__).resolve().parents[3]
+CHANGE_PHASE = REPO_ROOT / "xc" / "tools" / "change_phase.py"
+CHANGE_YAML = REPO_ROOT / workspace_root() / "xtemp" / "change.yaml"
 
 
 def _rm(path: Path, *, dry_run: bool) -> None:

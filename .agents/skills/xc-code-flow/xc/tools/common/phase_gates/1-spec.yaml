@@ -1,0 +1,37 @@
+version: 2
+stage: 1-spec
+phase: checked
+preflight: true
+checks:
+- id: env-lock
+  hint: 环境漂移时重新冻结环境并重跑本阶段
+  cmd: [py, '-3', xc/tools/common/tool-common-env-lock.py, --module-dir, '{module_dir}', --action, check]
+  report: '{module_dir}/runtime/env_lock_check.md'
+  inputs: ['{module_dir}/1-spec/source_manifest.json']
+- id: analysis
+  hint: 按语义报告修复本轮缺口并重审
+  cmd: [py, '-3', xc/tools/common/tool-common-analysis.py, check, --stage, 1-spec, --module-dir, '{module_dir}', --gate]
+  report: '{module_dir}/1-spec/runtime/analysis/check.md'
+  inputs: ['{module_dir}/1-spec/stages/**/*.md', '{module_dir}/1-spec/source_manifest.json']
+- id: requirement-cards
+  hint: 核对原文保真、卡序和分析槽
+  cmd: [py, '-3', skills/1-spec-clarify/1-spec-source-skill/scripts/tool-sc-cards.py, check, --output, '{module_dir}/1-spec', --scope, duty]
+  inputs: ['{module_dir}/1-spec/source_manifest.json', '{module_dir}/1-spec/stages/**/*.md']
+- id: md-encoding
+  hint: 检查 Markdown 编码
+  cmd: [py, '-3', xc/tools/common/tool-common-check-md-encoding.py, --root, '{module_dir}']
+  inputs: ['{module_dir}/**/*.md']
+- id: stage-direction
+  reuse: false
+  hint: 上游阶段禁止引用下游阶段
+  cmd: [py, '-3', xc/tools/common/tool-common-check-stage-direction.py, --report, '{module_dir}/runtime/stage_direction_check.md', --gate]
+  report: '{module_dir}/runtime/stage_direction_check.md'
+- id: gate-catalog
+  reuse: false
+  hint: 检查闸门引用
+  cmd: [py, '-3', xc/tools/common/tool-common-check-gate-catalog.py, --report, '{module_dir}/runtime/gate_catalog_check.md', --stage, '1-spec', --gate]
+  report: '{module_dir}/runtime/gate_catalog_check.md'
+require_files:
+- '{module_dir}/1-spec/source_manifest.json'
+- '{module_dir}/1-spec/spec_check_report.md'
+- '{module_dir}/1-spec/runtime/analysis/findings.json'

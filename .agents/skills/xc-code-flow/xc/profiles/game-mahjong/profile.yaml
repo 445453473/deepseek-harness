@@ -1,0 +1,103 @@
+# ============================================================================
+# profile.yaml —— 环境契约（按 通用 / 服务端 / 客户端 分组）
+#
+# 谁读：
+#   - 各 skill 的 references/yaml/*.yaml：把 <frame_define> / <common_proto> /
+#     <game_ai_logic> 等占位符在这里展开成完整路径，再注入子 Agent。
+#   - 引擎（profile_yaml.py 会展开分组）：phase-gate / preflight / stage-run 等。
+#
+# 不放什么：
+#   - 单个 game_id 的配置             → games/<game_id>.yaml
+#   - 玩法规则、番型、字段枚举       → knowledge/frameworks/server/<profile>/
+#   - 阶段顺序、mode、runner、model   → 各 skill 的 references/yaml/flow*.yaml
+#   - 业务代码文件（server_data.cpp 这类）→ 由 3-design 的 dd 落点决定
+#   - 框架规则（协议必须 import 框架协议等）→ 知识库 how-proto 已写死
+# ============================================================================
+
+# ---- 通用（与端无关） ------------------------------------------------------
+common:
+  version: 1
+  profile: game-mahjong
+  knowledge_root: xc/knowledge
+  archive_root: ../work_server_xflow/mahjong_game/xc-flow-bak-temp   # 相对仓库根；解析后仍须在仓库外
+  plugins:
+    checks: []
+  lanes:
+    server: true
+    client: true
+    test: true
+# ---- 服务端 ----------------------------------------------------------------
+server:
+  code_root: xcodeDev/game/server/Logic/mahjong_server
+  reference_root: '{code_root}/src/game_simple'
+  test_client_root: xcodeDev/game/local-dev
+  test_client_core_dir: test-client-core
+  clean:
+    code_targets:
+      - 'proj_win32/simulator/main/generated/{series}/{game}_server'
+      - 'proj_win32/simulator/config/{series}/{game}_server'
+      - 'proj_win32/simulator/x64/Debug_{game}_server'
+      - 'proj_win32/simulator/automation/reports/random_loop_{game}_server.json'
+      - 'proj_win32/simulator/props/{game}_server.props'
+      - 'proj_win32/simulator/ai_replays/{series}/{game}_server'
+      - 'proj_win32/simulator/ai_scenario/{series}/{game}_server'
+      - 'proj_win32/simulator/hu_replay/{series}/{game}_server'
+    code_globs:
+      - 'proj_win32/simulator/log/{game}_server_Simulator_*.log'
+
+  # 目录布局（{series} / {game} 由 change.yaml 注入）
+  layout:
+    frame_dir: src/mah_frame
+    series_dir: src/game_{series}
+    common_dir: src/game_{series}/common_game
+    game_dir: src/game_{series}/{game}_server
+
+  # 框架固定文件（占位符展开目标）
+  #   proto.yaml（2-arch）        → <frame_proto> <common_proto>
+  #   other.yaml（2-arch）        → <frame_define> <common_define> <game_define> <common_fan_type> <game_fan_type>
+  #   core/data.yaml（3/4）       → <common_define> <common_context> <common_data> <common_config> <common_algorithm> <common_fan_type>
+  files:
+    frame_define: '{frame_dir}/base/base_define.h'
+    common_define: '{common_dir}/common_game_define.h'
+    common_config: '{common_dir}/common_game_server_config.h'
+    common_data: '{common_dir}/common_game_server_data.h'
+    common_context: '{common_dir}/common_game_context.h'
+    common_algorithm: '{common_dir}/common_game_algorithm.h'
+    common_fan_type: '{common_dir}/common_game_fan_type.h'
+    game_define: '{game_dir}/game_define.h'
+    game_fan_type: '{game_dir}/game_fan_type.h'
+    frame_proto: '{frame_dir}/protocol/lml_protocol.proto'
+    common_proto: '{common_dir}/protocol/{series}_protocol.proto'
+
+  # AI 三层文件（只有 3-design / 4-code 的 ai.yaml 用）
+  ai:
+    model_dir: src/ai_model
+    common_ai_dir: src/game_{series}/common_game/common_ai_model
+    game_ai_dir: src/game_{series}/{game}_server/ai_model_game
+    ai_logic: '{model_dir}/replay/ai_model_logic.h'
+    ai_verify: '{model_dir}/replay/ai_model_verify.h'
+    ai_scenario: '{model_dir}/scenario/scenario_logic.h'
+    common_ai_logic: '{common_ai_dir}/replay/common_game_ai_model_logic.h'
+    common_ai_scenario: '{common_ai_dir}/scenario/common_game_scenario_logic.h'
+    game_ai_logic: '{game_ai_dir}/replay/game_ai_model_logic.h'
+    game_ai_scenario: '{game_ai_dir}/scenario/game_scenario_logic.h'
+
+# ---- 客户端 ----------------------------------------------------------------
+client:
+  code_root: xcodeDev/game/client
+
+# ---- 6-test-verify 路径契约 --------------------------------------------------
+# runner 只读这里；技能与 workflow 里不再写死 xcodeDev/game/* 目录。
+# 能力开关为 false 的节点在 plan 里标 not_applicable，不会伪装 PASS。
+verify:
+  local_dev_root: xcodeDev/game/local-dev
+  delivery_config: xc/tools/workflows/TestConfig.json
+  server_code_root: '{server.code_root}'
+  server_series_root: '{server.code_root}/{server.layout.series_dir}'
+  server_frame_root: '{server.code_root}/{server.layout.frame_dir}'
+  client_project_root: '{client.code_root}'
+  client_script_root: '{client.code_root}/assets/{client_res_id}/script'
+  capabilities:
+    localdev: true
+    server_selftest: true
+    cocos_preview: true

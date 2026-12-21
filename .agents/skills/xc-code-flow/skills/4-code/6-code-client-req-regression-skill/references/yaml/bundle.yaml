@@ -1,0 +1,26 @@
+# 客户端需求回归：对照原始需求卡修已生成代码
+# 落点是回归报告；代码落点由原卡和 prewrite 决定
+
+version: 1
+
+agent: references/agents/req-regression.md
+
+modules:
+  - type: client-req-regression
+    publish: references/publish/req-regression-report.md
+    outputs:
+      - 4-code/runtime/client_req_regression.json
+    input_files:
+      - rules/fw-rules-coding.md
+      - rules/fw-rules-eslint.md
+      - rules/fw-rules-naming.md
+      - rules/fw-rules-view-bind.md
+      - xtemp/change.yaml
+execution_plan:
+  phases:
+    - phase_id: client-req-regression
+      description: 按原卡客户端字段和验收检测并修复已生成代码
+      mode: parallel
+      concurrency: 8
+      output_kind: split
+      docs: [client-req-regression]

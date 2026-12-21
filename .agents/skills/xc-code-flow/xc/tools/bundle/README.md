@@ -1,6 +1,6 @@
 # bundle_loader
 
-**唯一实现**（编排约定见 `skills/bundle-orchestrator-skill/SKILL.md`）。
+**唯一实现**（`bundle-orchestrator-skill/scripts/bundle_loader.py` 仅 re-export）。
 
 Shared `bundle.yaml` loading and orchestration helpers for bundle-driven skills.
 

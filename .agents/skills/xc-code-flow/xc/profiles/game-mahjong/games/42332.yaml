@@ -1,0 +1,23 @@
+# 42332 萧山麻将。目标 game_id 与 spec_info 在 xc_spce_info.json，玩法配置以本文件为准。
+game_name: "萧山麻将"
+
+client:
+  client_res_id: "42320"
+  play_mode_id: "42332"
+  play_key: HangzhouMahjong
+
+server:
+  logic_series: hzmj
+  logic_game: xiaoshanmj
+
+project_info:
+  baseline_game_id: "42320"
+  baseline_label: "杭州麻将"
+  template_client_code: xcodeDev/game/client/assets/42320
+  template_server_code: xcodeDev/game/server/Logic/mahjong_server/src/game_hzmj/hzmj_server
+  # 需求基线目录，从近到远。差异原卡没写时按这个顺序查编号原卡。
+  baseline_specs:
+    - name: "杭州麻将"
+      path: doc/杭州麻将/杭州麻将
+    - name: "通用基座"
+      path: doc/通用基座

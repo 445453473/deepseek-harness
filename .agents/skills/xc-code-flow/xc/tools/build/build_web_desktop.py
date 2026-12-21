@@ -16,7 +16,7 @@ web desktop 打包脚本（Python，纯标准库）。
 
 执行流程：
   main()
-    ├─ 定位 client 项目根（脚本位置向上查找 .xflow/xc/xcodeDev/game-mahjong/client）
+    ├─ 定位 client 项目根（脚本位置向上查找 xcodeDev/game/client）
     ├─ 读 build_settings.json + buildConfig（复用现有配置，不重复造）
     ├─ --self-test → 跑纯函数与历史日志回归
     ├─ --skip-build → 跳过构建，直接校验现有产物
@@ -52,6 +52,22 @@ web desktop 打包脚本（Python，纯标准库）。
   6 HTTP 服务器启动失败（端口被占用）
 """
 from __future__ import annotations
+
+import sys as _xc_sys
+from pathlib import Path as _xc_Path
+_xc_common = _xc_Path(__file__).resolve()
+for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
+    _xc_boot = _xc_parent / "common" / "bootstrap.py"
+    if _xc_boot.is_file():
+        if str(_xc_boot.parent) not in _xc_sys.path:
+            _xc_sys.path.insert(0, str(_xc_boot.parent))
+        break
+    _xc_boot = _xc_parent / "bootstrap.py"
+    if _xc_boot.is_file():
+        if str(_xc_boot.parent) not in _xc_sys.path:
+            _xc_sys.path.insert(0, str(_xc_boot.parent))
+        break
+from bootstrap import workspace_root  # noqa: E402
 
 import argparse
 import datetime
@@ -255,16 +271,25 @@ def parse_settings_dict(d: Dict[str, Any], channel: str = DEFAULT_CHANNEL) -> Di
 def resolve_project_root(script_dir: Path, profile: str = DEFAULT_PROFILE) -> Path:
     """从脚本位置向上查找 client 项目根。
 
-    命中条件：某层父目录 P 下存在 .xflow/xc/xcodeDev/<profile>/client/assets。
+    命中条件：某层父目录 P 下存在 xcodeDev/client/assets
+    或 xcodeDev/game/client/assets（兼容多一层代码组目录）。
     找不到抛 FileNotFoundError（错误完整暴露）。
     """
-    marker = Path(".xflow") / "xc" / "xcodeDev" / profile / "client" / "assets"
+    xcode_dev = workspace_root() / "xcodeDev"
     candidates = [script_dir, *script_dir.parents]
     for p in candidates:
-        if (p / marker).is_dir():
-            return (p / ".xflow" / "xc" / "xcodeDev" / profile / "client").resolve()
+        base = p / xcode_dev
+        if not base.is_dir():
+            continue
+        roots = [base / profile / "client", base / "client"]
+        roots.extend(sorted(base.glob("*/client")))
+        for client_root in roots:
+            if (client_root / "assets").is_dir():
+                return client_root.resolve()
     raise FileNotFoundError(
-        "无法定位 client 项目根：从 {} 向上未找到 {}".format(script_dir, marker)
+        "无法定位 client 项目根：从 {} 向上未找到 {}/game/client/assets".format(
+            script_dir, xcode_dev
+        )
     )
 
 
@@ -455,7 +480,7 @@ def run_build(cocos_exe, project_root: Path, config_rel: str,
 def copy_to_tomcat(src: Path, dst: str) -> None:
     """拷贝构建产物到 Tomcat（copyToPath），目标已存在则先清空。
 
-    dst 路径含空格（如 D:/Program Files/Apache Software Foundation/...），
+    dst 路径含空格（如 `<Program Files 路径>`），
     用 pathlib.Path 处理，不手搓命令行。
     """
     dst_path = Path(dst)

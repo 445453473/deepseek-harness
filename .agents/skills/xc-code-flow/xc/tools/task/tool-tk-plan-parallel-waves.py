@@ -10,16 +10,16 @@
 """Generic launcher: run profile task parallel-wave planner from knowledge template.
 
 Resolves (lane-aware; `<lane>` folder optional, falls back to flat layout):
-  .xflow/xc/knowledge/template/<profile>/task/scripts/<lane>/tpl-tk-script-plan-parallel-waves.py
-  .xflow/xc/knowledge/template/<profile>/task/scripts/tpl-tk-script-plan-parallel-waves.py
+  xc/knowledge/template/<profile>/task/scripts/<lane>/tpl-tk-script-plan-parallel-waves.py
+  xc/knowledge/template/<profile>/task/scripts/tpl-tk-script-plan-parallel-waves.py
 
 模块分片元数据（依赖拓扑/退化分片表）100% 在 profile 脚本里；本文件只做参数解析 +
 路径解析 + 转发（治理约束见 AGENTS.md §3.8）。`--lane` 只是通用分类占位（server/client/…），
 不含任何业务字面量；未声明 lane 子目录的 profile 自动落回旧的扁平布局，不受影响。
 
 Usage:
-  py -3 .xflow/xc/tools/task/tool-tk-plan-parallel-waves.py --module-dir … --lane server
-  py -3 .xflow/xc/tools/task/tool-tk-plan-parallel-waves.py --profile game-mahjong --module-dir … --max-parallel 8
+  py -3 xc/tools/task/tool-tk-plan-parallel-waves.py --module-dir … --lane server
+  py -3 xc/tools/task/tool-tk-plan-parallel-waves.py --profile game-mahjong --module-dir … --max-parallel 8
 """
 from __future__ import annotations
 

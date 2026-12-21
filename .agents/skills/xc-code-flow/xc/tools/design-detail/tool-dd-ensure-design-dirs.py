@@ -10,13 +10,13 @@
 """Generic launcher: create profile design/{server,client} reserved layout.
 
 Resolves:
-  .xflow/xc/knowledge/template/<profile>/design-detail/scripts/tpl-dd-script-ensure-design-dirs.py
+  xc/knowledge/template/<profile>/design-detail/scripts/tpl-dd-script-ensure-design-dirs.py
 
 README/`code_tree.md` 骨架文案（模块名清单/目录布局）100% 在 profile 脚本里；本文件只做
 参数解析 + 路径解析 + 转发（治理约束见 AGENTS.md §3.8）。
 
 Usage:
-  py -3 .xflow/xc/tools/design-detail/tool-dd-ensure-design-dirs.py --module-dir .xflow/xc/xtemp/<module>
+  py -3 xc/tools/design-detail/tool-dd-ensure-design-dirs.py --module-dir xtemp/<module>
 """
 from __future__ import annotations
 

@@ -11,7 +11,7 @@
 
 背景：`bundle.yaml` 的 `docs[].depends_on` 目前只被 `bundle_loader.py` 用来计算并行/串行
 执行顺序，从不校验依赖产物是否真的存在——执行 Agent 若跳过某个 parallel phase 直接产出
-下游文档（如 3-design-arch 的 `delta-analyze` → `hld-assemble`），现有闸门（如 profile 的
+下游文档（如 2-arch 的 `delta-analyze` → `hld-assemble`），现有闸门（如 profile 的
 `check_hld_md`）只检查下游文档自身的结构，查不出上游 phase 被跳过。本工具补上这道机械检查：
 读 bundle.yaml，取目标 doc 的 `depends_on`，逐一核实每个依赖 doc 的 `output` 文件在
 `--module-dir` 下存在且非空。
@@ -21,9 +21,9 @@
 （治理约束见 AGENTS.md §3.8：tools/ 禁止出现游戏/活动专属字面量）。
 
 Usage:
-  py -3 .xflow/xc/tools/common/tool-common-check-doc-depends-on.py \
+  py -3 xc/tools/common/tool-common-check-doc-depends-on.py \
       --profile game-mahjong --stage design-arch \
-      --module-dir .xflow/xc/xtemp/<module>
+      --module-dir xtemp/<module>
       [--doc-id framework-arch]   # 缺省：bundle main_artifact 对应的 doc（role: main 或 output == main_artifact）
 """
 from __future__ import annotations

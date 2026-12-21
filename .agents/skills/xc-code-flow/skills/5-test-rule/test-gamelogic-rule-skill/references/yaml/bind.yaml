@@ -1,0 +1,16 @@
+# 计划绑定：progress.plan_sha256 / lanes_sha256 与执行范围
+version: 2
+bind:
+  plan_source: 3-design/test/5-plan/order.md
+  plan_machine: 3-design/runtime/test/5-plan/order.yaml
+  lanes_machine: 3-design/runtime/test/5-plan/lanes.yaml
+  sha_field: plan_sha256
+  lanes_sha_field: lanes_sha256
+  on_mismatch: stop
+  doc: |
+    advance/check 开始时计算 order.yaml + lanes.yaml sha 写入 progress。
+    运行中计划或线划分变化且 sha 不符 → 停，要求显式 rerun_all 或重绑。
+    派工不读 order.md 序号；只认 check.schedule.wave_pool。
+scope:
+  from: lanes.yaml 线头 + wave_pool（Agent 按 kind=repair|execute 派工）
+  excluded: 4-case 内 excluded 行不进绑定集合；failed_exhausted 本波不派

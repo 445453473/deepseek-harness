@@ -1,0 +1,31 @@
+# design-detail-client-interaction-skill 配置
+# 从 1-spec 的 FGUI交付和客户端交互写交互详设
+
+version: 1
+
+publish: references/publish/design-detail-pub-client-interaction.md
+rules: references/rules/tpl-dd-rule-interaction.md
+agent: references/agents/interaction-designer.md
+
+modules:
+  - type: client-interaction
+    stage_module: interaction
+    input_files:
+      - xtemp/<module>/3-design/runtime/stages/by_module/interaction-requirements.md
+      - xtemp/<module>/3-design/runtime/stages/by_module/interaction.md
+      - xtemp/<module>/3-design/client/M-client-protocol.md
+      - xtemp/<module>/3-design/client/M-client-define.md
+    lookup_paths:
+      - rules/fw-rules-view-bind.md
+      - rules/fw-rules-coding.md
+      - step/fw-step-event.md
+      - fgui/fw-fgui-mah-control.md
+    output: 3-design/client/M-client-interaction.md
+
+execution_plan:
+  phases:
+    - phase_id: client-interaction
+      description: 按可赋值的 FGUI交付给每个原子写有序步骤卡；§2 写无 FGUI 交付交互
+      mode: sequential
+      output_kind: full
+      docs: [client-interaction]

@@ -1,0 +1,56 @@
+version: 1
+
+code_root: <code_root>
+
+modules:
+  - type: ai
+    publish: references/publish/tpl-ci-pub-ai.md
+    rules: references/rules/tpl-ci-rule-ai.md
+    lookup_paths:
+      - knowledge/frameworks/server/<profile>/base/protocol/how-play-affix.md
+      - xtemp/<module>/3-design/server/dd_define.md
+      - xtemp/<module>/3-design/server/dd_config.md
+      - xtemp/<module>/3-design/server/dd_data.md
+      - xtemp/<module>/3-design/server/dd_context.md
+      - xtemp/<module>/2-arch/hld_proto.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/ai/how-replay.md
+      - knowledge/frameworks/server/<profile>/base/ai/how-scenario.md
+      - xtemp/<module>/3-design/server/dd_ai.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - <ai_logic>
+      - <ai_scenario>
+      - <common_ai_logic>
+      - <common_ai_scenario>
+      - <game_ai_logic>
+      - <game_ai_scenario>
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md
+
+  - type: test_client
+    publish: references/publish/tpl-ci-pub-test-client.md
+    rules: references/rules/tpl-ci-rule-test-client.md
+    lookup_paths:
+      - xtemp/<module>/2-arch/hld_proto.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/frame/how-test-client.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+
+  - type: test_client_ts
+    publish: references/publish/tpl-ci-pub-test-client-ts.md
+    rules: references/rules/tpl-ci-rule-test-client.md
+    lookup_paths:
+      - xtemp/<module>/2-arch/hld_proto.md
+      - xtemp/<module>/3-design/server/dd_context.md
+      - xtemp/<module>/3-design/server/dd_define.md
+      - xtemp/<module>/3-design/server/dd_data.md
+      - <test_client_root>/<test_client_core_dir>/src/robot-manager.ts
+      - <test_client_root>/<test_client_core_dir>/Dockerfile
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/frame/how-test-client.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - <test_client_root>/<test_client_core_dir>/src/protocol-session.ts
+      - <test_client_root>/<test_client_core_dir>/src/robot.ts
+      - <test_client_root>/<test_client_core_dir>/src/types.ts
+      - <test_client_root>/game_mahjong/test-client/protocol.ts
+      - <test_client_root>/game_mahjong/test-client/mahjong-robot.ts

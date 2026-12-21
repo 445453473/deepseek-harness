@@ -1,0 +1,415 @@
+version: 1
+template_id: '42320'
+capabilities:
+- id: CAP-CONFIG-DEFINE
+  relation: override
+  parent: CAP-CONFIG-DEFINE
+  name: 客户端玩法常量（HangzhouMahjongGameDefine）
+  description: 杭州麻将客户端常量：GameID/ResBundle、状态枚举、番型、事件、界面/包名与映射
+  baseline_card: config/fw-config-define.md
+  local_card: config/fw-config-define.md
+  code_action: no-change
+- id: CAP-CONFIG-SOUND
+  relation: override
+  parent: CAP-CONFIG-SOUND
+  name: 客户端音效（杭州麻将 42320）
+  description: 杭州麻将音效配置、四档方言、动作/牌值音效与播放规则
+  baseline_card: config/fw-config-sound.md
+  local_card: config/fw-config-sound.md
+  code_action: no-change
+- id: CAP-DATA-MODEL
+  relation: override
+  parent: CAP-DATA-MODEL
+  name: 客户端数据模型（杭州麻将 42320）
+  description: 杭州麻将局内数据模型：基座字段、玩法扩展字段与更新语义
+  baseline_card: data/fw-data-model.md
+  local_card: data/fw-data-model.md
+  code_action: no-change
+- id: CAP-FGUI-GUIDE
+  relation: override
+  parent: CAP-FGUI-GUIDE
+  name: 客户端 FGUI 包与 View（杭州麻将 42320）
+  description: 杭州麻将 FGUI 总指南：包→View 映射、层序、装饰器、包清单与元件命名
+  baseline_card: fgui/fw-fgui-guide.md
+  local_card: fgui/fw-fgui-guide.md
+  code_action: no-change
+- id: CAP-FGUI-VIEW-2D
+  relation: override
+  parent: CAP-FGUI-VIEW-2D
+  name: FGUI · 2DView（Card 层 · 牌控件）
+  description: 杭州麻将 2D 牌桌 View、牌控件创建、手牌控件与事件
+  baseline_card: fgui/fw-fgui-view-2d.md
+  local_card: fgui/fw-fgui-view-2d.md
+  code_action: no-change
+- id: CAP-FGUI-VIEW-ANI
+  relation: override
+  parent: CAP-FGUI-VIEW-ANI
+  name: hangzhoumahjong_mah_tipAni（杭州麻将）
+  description: 杭州麻将 TipAni 动画/特效的结构、事件与资源
+  baseline_card: fgui/fw-fgui-view-ani.md
+  local_card: fgui/fw-fgui-view-ani.md
+  code_action: no-change
+- id: CAP-FGUI-VIEW-BACK
+  relation: override
+  parent: CAP-FGUI-VIEW-BACK
+  name: FGUI · BackView（背景层）
+  description: 杭州麻将背景层 View、房间类型与底分展示
+  baseline_card: fgui/fw-fgui-view-back.md
+  local_card: fgui/fw-fgui-view-back.md
+  code_action: no-change
+- id: CAP-FGUI-VIEW-CARDDOWN
+  relation: add
+  parent: null
+  name: FGUI · CardDownView（出牌落桌 / 胡牌底布）
+  description: 杭州麻将出牌落桌与胡牌底布动画层（基座同步引入，42332 需求未单列）
+  local_card: client-delta.md
+  delta_section: §5 View
+  baseline_code: assets/42320/script/layer/HangzhouMahjongMahCardDownView.ts#HangzhouMahjongMahCardDownView
+  code_action: no-change
+- id: CAP-FGUI-VIEW-MAIN
+  relation: override
+  parent: CAP-FGUI-VIEW-MAIN
+  name: FGUI · MainView（Main 层 · 操作条）
+  description: 杭州麻将 MainView 操作条、多选、听牌入口、放大牌与请神特效
+  baseline_card: fgui/fw-fgui-view-main.md
+  local_card: fgui/fw-fgui-view-main.md
+  code_action: no-change
+- id: CAP-FGUI-VIEW-PLAYER
+  relation: override
+  parent: CAP-FGUI-VIEW-PLAYER
+  name: hangzhoumahjong_mah_player（杭州麻将玩家区）
+  description: 杭州麻将玩家头像区、庄标三档、四座向复用与程序接口
+  baseline_card: fgui/fw-fgui-view-player.md
+  local_card: fgui/fw-fgui-view-player.md
+  code_action: no-change
+- id: CAP-FGUI-VIEW-RESULT
+  relation: override
+  parent: CAP-FGUI-VIEW-RESULT
+  name: hangzhoumahjong_mah_result（杭州麻将小结算）
+  description: 杭州麻将小结算壳、Mid/Left 子组件、控制器页值
+  baseline_card: fgui/fw-fgui-view-result.md
+  local_card: fgui/fw-fgui-view-result.md
+  code_action: no-change
+- id: CAP-FGUI-VIEW-SPECF
+  relation: override
+  parent: CAP-FGUI-VIEW-SPECF
+  name: FGUI · SpecfView（做牌面板）
+  description: 杭州麻将做牌面板、触摸拖选、按钮与座位口径
+  baseline_card: fgui/fw-fgui-view-specf.md
+  local_card: fgui/fw-fgui-view-specf.md
+  code_action: no-change
+- id: CAP-CLIENT-GUIDE
+  relation: override
+  parent: CAP-CLIENT-GUIDE
+  name: 客户端能力指南（杭州麻将 42320）
+  description: 杭州麻将客户端能力指南：能力域、代码落点、改动 playbook、约束与验证
+  baseline_card: fw-client-guide.md
+  local_card: fw-client-guide.md
+  code_action: no-change
+- id: CAP-RULES-CMD
+  relation: override
+  parent: CAP-RULES-CMD
+  name: 客户端 Cmd 规则（杭州麻将 42320）
+  description: 杭州麻将客户端 Cmd 的注册、下行路由、编写步骤与禁止项
+  baseline_card: rules/fw-rules-cmd.md
+  local_card: rules/fw-rules-cmd.md
+  code_action: no-change
+- id: CAP-RULES-ESLINT
+  relation: override
+  parent: CAP-RULES-ESLINT
+  name: 代码风格与校验边界（42320）
+  description: 杭州麻将客户端代码风格与校验边界（当前仓库真实 ESLint / TS 配置）
+  baseline_card: rules/fw-rules-eslint.md
+  local_card: rules/fw-rules-eslint.md
+  code_action: no-change
+- id: CAP-RULES-NAMING
+  relation: override
+  parent: CAP-RULES-NAMING
+  name: 客户端命名（杭州麻将 42320）
+  description: 杭州麻将客户端命名体系：入口、类、文件、包、事件、协议、元件
+  baseline_card: rules/fw-rules-naming.md
+  local_card: rules/fw-rules-naming.md
+  code_action: no-change
+- id: CAP-RULES-NEW-ENUM
+  relation: override
+  parent: CAP-RULES-NEW-ENUM
+  name: 新增枚举 / 常量（杭州麻将 42320）
+  description: 杭州麻将客户端枚举/常量的分层落点与同步约束
+  baseline_card: rules/fw-rules-new-enum.md
+  local_card: rules/fw-rules-new-enum.md
+  code_action: no-change
+- id: CAP-RULES-NEW-GAME
+  relation: override
+  parent: CAP-RULES-NEW-GAME
+  name: 新增变体 / 新玩法（杭州麻将 42320）
+  description: 杭州麻将新增变体/新玩法/新客户端模板的接入清单与落点
+  baseline_card: rules/fw-rules-new-game.md
+  local_card: rules/fw-rules-new-game.md
+  code_action: no-change
+- id: CAP-RULES-NEW-STRUCT
+  relation: override
+  parent: CAP-RULES-NEW-STRUCT
+  name: 新增结构体 / 接口（杭州麻将 42320）
+  description: 杭州麻将客户端协议结构、业务接口、结算类型、数据对象的落点与约束
+  baseline_card: rules/fw-rules-new-struct.md
+  local_card: rules/fw-rules-new-struct.md
+  code_action: no-change
+- id: CAP-RULES-SPCE-INFO-MAPPING
+  relation: override
+  parent: CAP-RULES-SPCE-INFO-MAPPING
+  name: 身份与模板映射（杭州麻将 42320）
+  description: 身份字段与 42320 客户端模板的映射；区分模板变量与固定类名
+  baseline_card: rules/fw-rules-spce-info-mapping.md
+  local_card: rules/fw-rules-spce-info-mapping.md
+  code_action: no-change
+- id: CAP-RULES-VIEW-BIND
+  relation: override
+  parent: CAP-RULES-VIEW-BIND
+  name: View 绑定规则（按钮 / 事件 / 列表）
+  description: 杭州麻将客户端按钮绑定、事件监听、列表交互的边界与禁止项
+  baseline_card: rules/fw-rules-view-bind.md
+  local_card: rules/fw-rules-view-bind.md
+  code_action: no-change
+- id: CAP-SETTLEMENT-GUIDE
+  relation: override
+  parent: CAP-SETTLEMENT-GUIDE
+  name: 结算总览（杭州麻将 42320）
+  description: 杭州麻将小结算/总结算的入口、链路、数据、时序与约束
+  baseline_card: settlement/fw-settlement-guide.md
+  local_card: settlement/fw-settlement-guide.md
+  code_action: no-change
+- id: CAP-STEP-CLASS-MAP
+  relation: override
+  parent: CAP-STEP-CLASS-MAP
+  name: 客户端类地图（杭州麻将 42320）
+  description: 杭州麻将客户端类地图、继承关系、职责边界与「新代码放哪一层」判定
+  baseline_card: step/fw-step-class-map.md
+  local_card: step/fw-step-class-map.md
+  code_action: no-change
+- id: CAP-STEP-EVENT
+  relation: override
+  parent: CAP-STEP-EVENT
+  name: 客户端事件系统（杭州麻将 42320）
+  description: 杭州麻将客户端事件总线、事件分组、核心事件矩阵与监听约束
+  baseline_card: step/fw-step-event.md
+  local_card: step/fw-step-event.md
+  code_action: no-change
+- id: CAP-STEP-PROTOCOL
+  relation: override
+  parent: CAP-STEP-PROTOCOL
+  name: 客户端协议（杭州麻将 42320）
+  description: 杭州麻将协议分层、XYID 表、Cmd 注册、重连与发包封装
+  baseline_card: step/fw-step-protocol.md
+  local_card: step/fw-step-protocol.md
+  code_action: no-change
+- id: CAP-STEP-VIEW
+  relation: override
+  parent: CAP-STEP-VIEW
+  name: View 层契约（杭州麻将 42320）
+  description: 杭州麻将 View 层序、加载时机、装饰器、生命周期、元件与跨 View 协作
+  baseline_card: step/fw-step-view.md
+  local_card: step/fw-step-view.md
+  code_action: no-change
+- id: CAP-IDENTITY-SHARED-BUNDLE
+  relation: override
+  parent: CAP-CONFIG-DEFINE
+  name: 共享包身份与 GameID 覆盖
+  description: 42332 与 42320 共用 assets/42320，ResBundle/PlayKey 不变；GameID 单例覆盖为 42332，杭州入口需按 play_mode 分支。
+  baseline_card: config/fw-config-define.md
+  baseline_section: GameID / ResBundle / PlayKey
+  baseline_code: assets/42320/script/config/HangzhouMahjongGameDefine.ts#GameID
+  local_card: client-delta.md
+  delta_section: §1 身份与共享包
+  delta_code: assets/42320/script/config/HangzhouMahjongGameDefine.ts#GameID
+  guard: GameID === 42332
+  code_action: edit
+- id: CAP-PROTO-RELINK-XS
+  relation: override
+  parent: CAP-STEP-PROTOCOL
+  name: 玩法重连消息与 Cmd
+  description: 13 条 MsgXsRelinkOn* 重连消息按基座命名族 {PlayKey}MsgRelinkOn{阶段}Cmd 落地；共享包内本玩法重连集合整体替代基线 6 条，基线 Specf/Double 两条重连 Cmd 已被替代、不再存在。
+  baseline_card: step/fw-step-protocol.md
+  baseline_section: 重连 Cmd 与 state
+  baseline_code:
+  - assets/42320/script/protocol/recoverCmd/HangzhouMahjongMsgRelinkOnStartCmd.ts#HangzhouMahjongMsgRelinkOnStartCmd
+  - assets/42320/script/protocol/recoverCmd/HangzhouMahjongMsgRelinkOnActionCmd.ts#HangzhouMahjongMsgRelinkOnActionCmd
+  - assets/42320/script/protocol/recoverCmd/HangzhouMahjongMsgRelinkOnResultCmd.ts#HangzhouMahjongMsgRelinkOnResultCmd
+  - assets/42320/script/protocol/recoverCmd/HangzhouMahjongMsgRelinkOnMixCardCmd.ts#HangzhouMahjongMsgRelinkOnMixCardCmd
+  local_card: client-delta.md
+  delta_section: §2.1 重连 Cmd 命名
+  delta_code:
+  - assets/42320/script/protocol/recoverCmd/HangzhouMahjongMsgRelinkOnGameIdleCmd.ts#HangzhouMahjongMsgRelinkOnGameIdleCmd
+  - assets/42320/script/protocol/recoverCmd/HangzhouMahjongMsgRelinkOnZhuangCmd.ts#HangzhouMahjongMsgRelinkOnZhuangCmd
+  - assets/42320/script/protocol/recoverCmd/HangzhouMahjongMsgRelinkOnChipCmd.ts#HangzhouMahjongMsgRelinkOnChipCmd
+  - assets/42320/script/protocol/recoverCmd/HangzhouMahjongMsgRelinkOnBankerLevelCmd.ts#HangzhouMahjongMsgRelinkOnBankerLevelCmd
+  - assets/42320/script/protocol/recoverCmd/HangzhouMahjongMsgRelinkOnTakeFirstCmd.ts#HangzhouMahjongMsgRelinkOnTakeFirstCmd
+  - assets/42320/script/protocol/recoverCmd/HangzhouMahjongMsgRelinkOnTakeCmd.ts#HangzhouMahjongMsgRelinkOnTakeCmd
+  - assets/42320/script/protocol/recoverCmd/HangzhouMahjongMsgRelinkOnPlayCmd.ts#HangzhouMahjongMsgRelinkOnPlayCmd
+  - assets/42320/script/protocol/recoverCmd/HangzhouMahjongMsgRelinkOnFollowBankerChipCmd.ts#HangzhouMahjongMsgRelinkOnFollowBankerChipCmd
+  - assets/42320/script/protocol/recoverCmd/HangzhouMahjongMsgRelinkOnHuChooseCmd.ts#HangzhouMahjongMsgRelinkOnHuChooseCmd
+  guard: GameID === 42332
+  code_action: edit
+- id: CAP-PROTO-XS-CONFIG
+  relation: extend
+  parent: CAP-STEP-PROTOCOL
+  name: 萧山配置消息与 Cmd
+  description: 新增 MsgXsConfig(1937) 与 HangzhouMahjongXsConfigCmd；只允许写 13 个 MsgXsConfig 字段，MsgGameConfig 字段不得混入。
+  baseline_card: step/fw-step-protocol.md
+  baseline_section: 玩法配置消息
+  baseline_code: assets/42320/script/protocol/hzmj_protocol.ts#MsgGameConfig
+  local_card: client-delta.md
+  delta_section: §2.2 MsgXsConfig 字段
+  delta_code:
+  - assets/42320/script/protocol/xiaoshanmj_protocol.ts#MsgXsConfig
+  - assets/42320/script/protocol/gameCmd/HangzhouMahjongXsConfigCmd.ts#HangzhouMahjongXsConfigCmd
+  guard: GameID === 42332
+  code_action: create
+- id: CAP-PROTO-XS-MESSAGES
+  relation: extend
+  parent: CAP-STEP-PROTOCOL
+  name: 萧山局内消息与 Cmd
+  description: 新增 MsgXsFlow(1938)、MsgXsScoreNotify(1939)、MsgXsPlayInfo(1940) 及对应 Cmd；全部走 Xs 命名，不覆盖基线 Cmd。
+  baseline_card: step/fw-step-protocol.md
+  baseline_section: 局内 S→C 消息
+  local_card: client-delta.md
+  delta_section: §2.3 新玩法消息
+  delta_code:
+  - assets/42320/script/protocol/xiaoshanmj_protocol.ts#MsgXsFlow
+  - assets/42320/script/protocol/xiaoshanmj_protocol.ts#MsgXsScoreNotify
+  - assets/42320/script/protocol/xiaoshanmj_protocol.ts#MsgXsPlayInfo
+  - assets/42320/script/protocol/gameCmd/HangzhouMahjongXsFlowCmd.ts#HangzhouMahjongXsFlowCmd
+  - assets/42320/script/protocol/gameCmd/HangzhouMahjongXsScoreNotifyCmd.ts#HangzhouMahjongXsScoreNotifyCmd
+  - assets/42320/script/protocol/gameCmd/HangzhouMahjongXsPlayInfoCmd.ts#HangzhouMahjongXsPlayInfoCmd
+  guard: GameID === 42332
+  code_action: create
+- id: CAP-CONTROL-XS-REGISTRATION
+  relation: extend
+  parent: CAP-RULES-CMD
+  name: Controller 注册扩展
+  description: 保留 42320 局内 11 条注册；新增局内 4 条 Xs* 与重连 13 条 MsgRelinkOn* 注册（消息 MsgXsRelinkOn*）。重连注册整体为 13 条，基线重连的 Specf/Double 已被替代。
+  baseline_card: rules/fw-rules-cmd.md
+  baseline_section: Cmd 注册
+  baseline_code: assets/42320/script/control/HangzhouMahjongController.ts#HangzhouMahjongController
+  local_card: client-delta.md
+  delta_section: §2.4 Controller 注册
+  delta_code: assets/42320/script/control/HangzhouMahjongController.ts#HangzhouMahjongController
+  delta_members:
+  - HangzhouMahjongXsConfigCmd
+  - HangzhouMahjongXsFlowCmd
+  - HangzhouMahjongXsScoreNotifyCmd
+  - HangzhouMahjongXsPlayInfoCmd
+  - HangzhouMahjongMsgRelinkOnGameIdleCmd
+  - HangzhouMahjongMsgRelinkOnStartCmd
+  - HangzhouMahjongMsgRelinkOnZhuangCmd
+  - HangzhouMahjongMsgRelinkOnChipCmd
+  - HangzhouMahjongMsgRelinkOnMixCardCmd
+  - HangzhouMahjongMsgRelinkOnBankerLevelCmd
+  - HangzhouMahjongMsgRelinkOnTakeFirstCmd
+  - HangzhouMahjongMsgRelinkOnTakeCmd
+  - HangzhouMahjongMsgRelinkOnActionCmd
+  - HangzhouMahjongMsgRelinkOnPlayCmd
+  - HangzhouMahjongMsgRelinkOnFollowBankerChipCmd
+  - HangzhouMahjongMsgRelinkOnHuChooseCmd
+  - HangzhouMahjongMsgRelinkOnResultCmd
+  guard: GameID === 42332
+  code_action: edit
+- id: CAP-FAN-XS
+  relation: extend
+  parent: CAP-CONFIG-DEFINE
+  name: 萧山番型映射
+  description: 保留基线 2401–2420；新增 2421–2438，只追加，不改基线番型。
+  baseline_card: config/fw-config-define.md
+  baseline_section: HuFanId2String
+  baseline_code: assets/42320/script/config/HangzhouMahjongGameDefine.ts#HuFanId2String
+  baseline_range: 2401-2420
+  local_card: client-delta.md
+  delta_section: §3 番型
+  delta_code: assets/42320/script/config/HangzhouMahjongGameDefine.ts#HuFanId2String
+  delta_range: 2421-2438
+  guard: GameID === 42332
+  code_action: edit
+- id: CAP-DATA-XS
+  relation: extend
+  parent: CAP-DATA-MODEL
+  name: 萧山数据模型字段
+  description: 在 HangzhouMahjongGameData 增加 xsConfig/xsFlow/xsScoreNotifies/roomLv/tax/xsIdleFlag/settleItems/followBankerCountItems
+    与对应类型；基线字段只引用。
+  baseline_card: data/fw-data-model.md
+  baseline_section: HangzhouMahjongGameData
+  baseline_code: assets/42320/script/data/HangzhouMahjongGameData.ts#HangzhouMahjongGameData
+  local_card: client-delta.md
+  delta_section: §4 GameData
+  delta_code:
+  - assets/42320/script/data/HangzhouMahjongGameData.ts#HangzhouMahjongGameData.xsConfig
+  - assets/42320/script/data/HangzhouMahjongGameData.ts#HangzhouMahjongGameData.xsFlow
+  - assets/42320/script/data/HangzhouMahjongGameData.ts#HangzhouMahjongGameData.xsScoreNotifies
+  - assets/42320/script/data/HangzhouMahjongGameData.ts#HangzhouMahjongGameData.roomLv
+  - assets/42320/script/data/HangzhouMahjongGameData.ts#HangzhouMahjongGameData.tax
+  - assets/42320/script/data/HangzhouMahjongGameData.ts#HangzhouMahjongGameData.xsIdleFlag
+  - assets/42320/script/data/HangzhouMahjongGameData.ts#HangzhouMahjongGameData.settleItems
+  - assets/42320/script/data/HangzhouMahjongGameData.ts#HangzhouMahjongGameData.followBankerCountItems
+  - assets/42320/script/data/HangzhouMahjongGameData.ts#IXsFlow
+  - assets/42320/script/data/HangzhouMahjongGameData.ts#IXsScoreNotify
+  - assets/42320/script/data/HangzhouMahjongGameData.ts#ISettleItem
+  - assets/42320/script/data/HangzhouMahjongGameData.ts#IFollowBankerCountItem
+  guard: GameID === 42332
+  code_action: edit
+- id: CAP-VIEW-XS
+  relation: extend
+  parent: CAP-FGUI-VIEW-ANI
+  name: 萧山 View 动效与标签
+  description: 新增番型大字 skin、加庄/跟庄动效、小结算标签；基线 2DView 的 onBasePlayLmts 与 onFollowBankerChip 保留。
+  baseline_card: fgui/fw-fgui-view-ani.md
+  baseline_section: AniView 方法
+  baseline_code:
+  - assets/42320/script/layer/HangzhouMahjongMah2DView.ts#HangzhouMahjongMah2DView.onBasePlayLmts
+  - assets/42320/script/layer/HangzhouMahjongMah2DView.ts#HangzhouMahjongMah2DView.onFollowBankerChip
+  local_card: client-delta.md
+  delta_section: §5 View
+  delta_code:
+  - assets/42320/script/layer/HangzhouMahjongMahAniView.ts#HangzhouMahjongMahTipAniView.onResultHuHuSkin
+  - assets/42320/script/layer/HangzhouMahjongMahAniView.ts#HangzhouMahjongMahTipAniView.onBankerLevelUpAni
+  - assets/42320/script/layer/HangzhouMahjongMahAniView.ts#HangzhouMahjongMahTipAniView.onFollowBankerChip
+  - assets/42320/script/layer/comp/HangzhouMahjongMahResultMidInfoComp.ts#HangzhouMahjongMahResultMidInfoComp.onResultHuResultTag
+  - assets/42320/script/layer/HangzhouMahjongMahResultView.ts#HangzhouMahjongMahResultView.onResultHuResultTag
+  - assets/42320/script/layer/HangzhouMahjongMahCardDownView.ts#HangzhouMahjongMahCardDownView
+  - assets/42320/script/control/HangzhouMahjongController.ts#IHangzhouTotalSpec
+  - assets/42320/base_mahjong/config/BaseMahDefine.ts#HuType
+  guard: GameID === 42332
+  code_action: edit
+- id: CAP-VIEW-JUDATA-OVERRIDE
+  relation: override
+  parent: CAP-FGUI-VIEW-PLAYER
+  name: 玩家视图 JuData 分支
+  description: 在基线 HangzhouMahjongMahPlayerView.onJuData 内追加庄标/牢数分支；基线逻辑保留，按 GameID 守卫。
+  baseline_card: fgui/fw-fgui-view-player.md
+  baseline_section: onJuData
+  baseline_code: assets/42320/script/layer/HangzhouMahjongMahPlayerView.ts#HangzhouMahjongMahPlayerView.onJuData
+  local_card: client-delta.md
+  delta_section: §5 View
+  delta_code: assets/42320/script/layer/HangzhouMahjongMahPlayerView.ts#HangzhouMahjongMahPlayerView.onJuData
+  guard: GameID === 42332
+  code_action: edit
+- id: CAP-PROTO-HZMJ-SETTLE
+  relation: extend
+  parent: CAP-STEP-PROTOCOL
+  name: 结算分项与跟庄次数类型
+  description: 结算分项复用 common_protocol.SettleItem；跟庄首出次数由 HangzhouMahjongGameData.IFollowBankerCountItem 承接（MsgResultHu 下发后映射）。
+  baseline_card: step/fw-step-protocol.md
+  baseline_section: 局内 S→C 消息
+  local_card: client-delta.md
+  delta_section: §2 协议
+  delta_code:
+  - assets/42320/script/protocol/common_protocol.ts#SettleItem
+  - assets/42320/script/data/HangzhouMahjongGameData.ts#IFollowBankerCountItem
+  guard: GameID === 42332
+  code_action: edit
+
+- id: CAP-GAP-XS
+  relation: unused
+  parent: null
+  name: 萧山未覆盖缺口
+  description: 创房面板、背景游戏类型切换、拖底 200 文本、跟庄重掷骰子、小结算番型文字、大结算拖底实赔暂无 FGUI 交付或局内原子。
+  local_card: client-delta.md
+  delta_section: §6 缺口
+  code_action: none

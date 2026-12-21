@@ -1,0 +1,91 @@
+version: 1
+# 2-arch proto 阶段闸门清单：顺序与 SKILL 6.x 一致；单跑用 --check <name>
+groups:
+  proto:
+    - name: slot-capacity
+      script: skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-slot-capacity.py
+      requires: [module_dir]
+      inputs:
+        - "{module_dir}/2-arch/hld_proto.md"
+        - "{module_dir}/2-arch/runtime/slots.yaml"
+        - "{module_dir}/2-arch/runtime/registry.yaml"
+        - "{module_dir}/1-spec/source_manifest.json"
+        - "{module_dir}/1-spec/stages/**/*.md"
+    - name: ir-proto
+      script: skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-ir-proto.py
+      requires: [module_dir]
+      inputs:
+        - "{module_dir}/2-arch/hld_proto.md"
+        - "{module_dir}/2-arch/protocol/*.proto"
+        - "{code_root}/src/game_{series}/common_game/protocol/*.proto"
+        - "{repo}/xtemp/stable/{series}/{module}/proto_baseline.json"
+        - "{repo}/xtemp/stable/{series}/{module}/proto_baseline_waiver.yaml"
+        - "{repo}/stable/series/{series}/proto_baseline_waiver.yaml"
+        - "{module_dir}/2-arch/runtime/proto_baseline.json"
+        - "{module_dir}/2-arch/runtime/proto_baseline_waiver.yaml"
+    - name: message-source
+      script: skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-message-source.py
+      requires: [module_dir]
+      inputs:
+        - "{module_dir}/2-arch/hld_proto.md"
+        - "{module_dir}/2-arch/hld_define.md"
+        - "{module_dir}/1-spec/source_manifest.json"
+        - "{module_dir}/1-spec/stages/**/*.md"
+    - name: proto-enums
+      script: skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-proto-enums.py
+      requires: [module_dir]
+      inputs:
+        - "{module_dir}/2-arch/hld_proto.md"
+        - "{module_dir}/2-arch/runtime/slot_vocab.yaml"
+        - "{module_dir}/2-arch/runtime/slots.yaml"
+    - name: settle-shape
+      script: skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-settle-shape.py
+      requires: [module_dir]
+      args: ["--gate"]
+      inputs:
+        - "{module_dir}/2-arch/runtime/settle_shape.yaml"
+        - "{module_dir}/2-arch/protocol/*.proto"
+        - "{module_dir}/runtime/settle_shape.yaml"
+        - "{module_dir}/protocol/*.proto"
+        - "<repo>/xc/knowledge/frameworks/server/<profile>/base/protocol/ref-protocol-render.yaml"
+    - name: step-chain
+      script: skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-step-chain.py
+      requires: [module_dir]
+      inputs:
+        - "{module_dir}/2-arch/hld_flow.md"
+        - "<repo>/xc/knowledge/frameworks/server/<profile>/base/protocol/ref-protocol-render.yaml"
+    - name: relink
+      script: skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-relink.py
+      requires: [module_dir, code_root, series]
+      inputs:
+        - "{module_dir}/2-arch/runtime/code_ownership.yaml"
+        - "{module_dir}/2-arch/hld_flow.md"
+        - "{module_dir}/2-arch/hld_proto.md"
+        - "{module_dir}/2-arch/protocol/*.proto"
+        - "{module_dir}/2-arch/runtime/slot_vocab.yaml"
+        - "{module_dir}/2-arch/runtime/registry.yaml"
+        - "{module_dir}/2-arch/runtime/xyid_window.md"
+        - "{module_dir}/2-arch/runtime/relink_fields.yaml"
+        - "{code_root}/src/game_{series}/common_game/protocol/*.proto"
+        - "{code_root}/src/game_simple/common_game/protocol/*.proto"
+        - "{code_root}/src/game_simple/simple_server/protocol/*.proto"
+        - "{repo}/xtemp/stable/{series}/{module}/proto_baseline.json"
+        - "{repo}/xtemp/stable/{series}/{module}/proto_baseline_waiver.yaml"
+        - "{repo}/stable/series/{series}/proto_baseline_waiver.yaml"
+        - "{module_dir}/2-arch/runtime/proto_baseline.json"
+        - "{module_dir}/2-arch/runtime/proto_baseline_waiver.yaml"
+    - name: relink-common-guard
+      script: skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-check-relink-common-guard.py
+      requires: [module_dir, code_root, series, game]
+      args: ["--gate"]
+      inputs:
+        - "{module_dir}/2-arch/protocol/*.proto"
+        - "{module_dir}/2-arch/runtime/registry.yaml"
+        - "{module_dir}/2-arch/runtime/proto_roster.md"
+        - "{module_dir}/2-arch/runtime/access_audit.jsonl"
+        - "{code_root}/src/game_{series}/**/*.proto"
+        - "{repo}/xtemp/stable/{series}/{module}/proto_baseline.json"
+        - "{repo}/xtemp/stable/{series}/{module}/proto_baseline_waiver.yaml"
+        - "{repo}/stable/series/{series}/proto_baseline_waiver.yaml"
+        - "{module_dir}/2-arch/runtime/proto_baseline.json"
+        - "{module_dir}/2-arch/runtime/proto_baseline_waiver.yaml"

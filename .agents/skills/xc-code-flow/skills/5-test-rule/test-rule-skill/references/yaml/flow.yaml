@@ -1,0 +1,8 @@
+version: 1
+
+phases:
+  - skills:
+      - gamelogic
+    mode: parallel
+    runner: cmd
+    model: biangfeng-gateway/deepseek-v4.1-flash-official

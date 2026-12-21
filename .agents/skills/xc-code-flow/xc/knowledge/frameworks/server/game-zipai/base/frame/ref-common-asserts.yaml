@@ -1,0 +1,8 @@
+version: 1
+# 字牌家族通用断言（代码级）。
+# 当前字牌 common_game 无等价代码级通用断言：显式声明无断言，禁止以「缺配置 / 文件不存在」隐式跳过。
+# 若后续补家族断言，去掉 declared_empty 并按同结构写 asserts。
+declared_empty: true
+empty_reason: 字牌 common_game 与麻将文件名 / 类名不同，暂无等价通用断言；由家族语义确认。
+asserts: []
+waivers: []

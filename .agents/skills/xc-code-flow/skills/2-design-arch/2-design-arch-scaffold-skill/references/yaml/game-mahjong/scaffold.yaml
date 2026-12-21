@@ -1,0 +1,24 @@
+scaffold:
+  enabled: true
+  code_root: xcodeDev/game/server/Logic/mahjong_server
+  active_games_path: xcodeDev/game/server/Logic/mahjong_server/tool/active_games.json
+  rename:
+    series_proto: common_protocol
+    game_proto: simple_protocol
+    text:
+      - ["SIMPLE_XYID", "{GAME}_XYID"]
+      - ["SIMPLE_FIRST", "{GAME}_FIRST"]
+      - ["SIMPLE_LAST", "{GAME}_LAST"]
+      - ["SIMPLE_NONE", "{GAME}_NONE"]
+      - ["COMMON_XYID", "{SERIES}_XYID"]
+      - ["COMMON_RELINK", "{SERIES}_RELINK"]
+      - ["COMMON_FIRST", "{SERIES}_FIRST"]
+      - ["COMMON_LAST", "{SERIES}_LAST"]
+      - ["COMMON_NONE", "{SERIES}_NONE"]
+      - ["simple 玩法", "{game} 玩法"]
+      - ["simple 协议", "{game} 协议"]
+
+scaffold_client:
+  enabled: true
+  # 优先 change.yaml project_info.client_code_root；此处仅兜底
+  code_root: xcodeDev/game/client

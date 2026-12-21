@@ -14,9 +14,16 @@ Frameworks layout may differ per profile — prefer bundle fields when available
 """
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
-from bootstrap import read_project_profile, repo_root as _repo_root, xflow_xc
+from bootstrap import workspace_root,  read_project_profile, repo_root as _repo_root
+from profile_yaml import normalize_profile
+
+_CLIENT_DEFAULT_TEMPLATE_ID = "10001"
+_TEMPLATE_REF_RE = re.compile(
+    r"^\s*<!--\s*@template-ref:\s*([A-Za-z0-9._-]+)\s*-->\s*$"
+)
 
 
 def repo_root(start: Path | None = None) -> Path:
@@ -32,8 +39,263 @@ def require_profile(profile: str | None = None) -> str:
     return p
 
 
+def _load_yaml(path: Path) -> dict:
+    if not path.is_file():
+        return {}
+    try:
+        import yaml
+    except ImportError:  # pragma: no cover - PyYAML is a project dependency
+        return {}
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8-sig")) or {}
+    except (OSError, yaml.YAMLError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _mapping(value) -> dict:
+    return value if isinstance(value, dict) else {}
+
+
+def _change_data(root: Path, change_yaml: Path | None = None) -> tuple[Path, dict]:
+    path = change_yaml or (root / workspace_root() / "xtemp" / "change.yaml")
+    return path, _load_yaml(path)
+
+
+def _change_profile(change_path: Path, change: dict) -> str:
+    value = str(change.get("project_profile") or "").strip()
+    return value or (read_project_profile(change_path) or "")
+
+
+def _profile_data(root: Path, profile: str) -> dict:
+    if not profile:
+        return {}
+    return normalize_profile(
+        _load_yaml(root / "xc" / "profiles" / profile / "profile.yaml")
+    )
+
+
+def knowledge_root(
+    root: Path | None = None,
+    change_yaml: Path | None = None,
+) -> Path:
+    """`change.yaml project_info.knowledge_root_path` → profile.knowledge_root → default."""
+    r = root or repo_root()
+    change_path, change = _change_data(r, change_yaml)
+    raw = str(_mapping(change.get("project_info")).get("knowledge_root_path") or "").strip()
+    if not raw:
+        profile = _change_profile(change_path, change)
+        raw = str(_profile_data(r, profile).get("knowledge_root") or "").strip()
+    if not raw:
+        spce = _load_yaml(r / workspace_root() / "doc" / "xc_spce_info.json")
+        raw = str(_mapping(spce.get("project_info")).get("knowledge_root_path") or "").strip()
+    raw = raw or "xc/knowledge"
+    path = Path(raw)
+    return path if path.is_absolute() else (r / path)
+
+
+def client_code_root(
+    root: Path | None = None,
+    change_yaml: Path | None = None,
+) -> Path:
+    """`change.yaml project_info.client_code_root` → profile.client_code_root → default."""
+    r = root or repo_root()
+    change_path, change = _change_data(r, change_yaml)
+    raw = str(_mapping(change.get("project_info")).get("client_code_root") or "").strip()
+    if not raw:
+        profile = _change_profile(change_path, change)
+        raw = str(_profile_data(r, profile).get("client_code_root") or "").strip()
+    if not raw:
+        spce = _load_yaml(r / workspace_root() / "doc" / "xc_spce_info.json")
+        raw = str(_mapping(spce.get("project_info")).get("client_code_root") or "").strip()
+    raw = raw or "xcodeDev/game/client"
+    path = Path(raw)
+    return path if path.is_absolute() else (r / path)
+
+
+def client_kb_root(
+    profile: str | None = None,
+    root: Path | None = None,
+    change_yaml: Path | None = None,
+) -> Path:
+    """Client KB family root: `<knowledge>/frameworks/client/<profile>`."""
+    r = root or repo_root()
+    change_path, change = _change_data(r, change_yaml)
+    profile_id = (profile or _change_profile(change_path, change)).strip()
+    if not profile_id:
+        raise ValueError("profile required: pass profile=… or set change.yaml project_profile")
+    return knowledge_root(r, change_path) / "frameworks" / "client" / profile_id
+
+
+def client_template_id(
+    profile: str | None = None,
+    root: Path | None = None,
+    change_yaml: Path | None = None,
+) -> str:
+    """`change.yaml project_info.baseline_game_id` → legacy `template_id` → frameworks.yaml default → 10001."""
+    r = root or repo_root()
+    change_path, change = _change_data(r, change_yaml)
+    project = _mapping(change.get("project_info"))
+    value = str(project.get("baseline_game_id") or project.get("template_id") or "").strip()
+    if value:
+        return value
+    profile_id = (profile or _change_profile(change_path, change)).strip()
+    if profile_id:
+        frameworks = _load_yaml(client_kb_root(profile_id, r, change_path) / "frameworks.yaml")
+        for key in ("default_template_id", "template_id"):
+            value = str(frameworks.get(key) or "").strip()
+            if value:
+                return value
+    return _CLIENT_DEFAULT_TEMPLATE_ID
+
+
+def client_template_dir(
+    profile: str | None = None,
+    template_id: str | None = None,
+    root: Path | None = None,
+    change_yaml: Path | None = None,
+) -> Path:
+    """Client KB template dir: `<knowledge>/frameworks/client/<profile>/<template_id>`."""
+    r = root or repo_root()
+    change_path = change_yaml or (r / workspace_root() / "xtemp" / "change.yaml")
+    tid = (template_id or client_template_id(profile, r, change_path)).strip()
+    return client_kb_root(profile, r, change_path) / tid
+
+
+def resolve_template_ref(path: Path, kb_root: Path, max_depth: int = 5) -> Path:
+    """Follow `<!-- @template-ref: <parent> -->` pointers inside `kb_root`."""
+    current = path
+    seen: set[Path] = set()
+    for _ in range(max_depth):
+        if not current.is_file():
+            raise FileNotFoundError(str(current))
+        if current in seen:
+            raise ValueError("template-ref cycle: %s" % current)
+        seen.add(current)
+        first = ""
+        for line in current.read_text(encoding="utf-8-sig", errors="replace").splitlines():
+            if line.strip():
+                first = line
+                break
+        match = _TEMPLATE_REF_RE.match(first)
+        if not match:
+            return current
+        parent = match.group(1)
+        try:
+            rel = current.relative_to(kb_root).parts
+        except ValueError as exc:
+            raise ValueError("card outside client kb root: %s" % current) from exc
+        if len(rel) < 2:
+            raise ValueError("template-ref card has no template dir: %s" % current)
+        current = kb_root / parent / Path(*rel[1:])
+    raise ValueError("template-ref exceeds %d levels: %s" % (max_depth, path))
+
+
+def client_card_path(
+    rel_path: str,
+    profile: str | None = None,
+    template_id: str | None = None,
+    root: Path | None = None,
+    change_yaml: Path | None = None,
+) -> Path:
+    """Resolve a client card path and follow `@template-ref` to real content."""
+    r = root or repo_root()
+    change_path = change_yaml or (r / workspace_root() / "xtemp" / "change.yaml")
+    card = client_template_dir(profile, template_id, r, change_path) / rel_path
+    return resolve_template_ref(card, client_kb_root(profile, r, change_path))
+
+
+_CLIENT_RESOURCE_KINDS = {"assets", "assets_meta", "fgui"}
+
+
+def _client_resource_path(client_root: Path, kind: str, template_id: str) -> Path:
+    if kind == "assets":
+        return client_root / "assets" / template_id
+    if kind == "assets_meta":
+        return client_root / "assets" / (template_id + ".meta")
+    if kind == "fgui":
+        return client_root / "fgui_game" / ("fgui_game_" + template_id)
+    raise ValueError("unknown client resource kind: %s" % kind)
+
+
+def _client_resource_exists(path: Path, kind: str) -> bool:
+    return path.is_file() if kind == "assets_meta" else path.is_dir()
+
+
+def client_resource_template_id(
+    kind: str,
+    template_id: str | None = None,
+    root: Path | None = None,
+    change_yaml: Path | None = None,
+) -> str:
+    """Pick `<template_id>` for a client resource; missing resource falls back to 10001."""
+    if kind not in _CLIENT_RESOURCE_KINDS:
+        raise ValueError("unknown client resource kind: %s" % kind)
+    r = root or repo_root()
+    change_path = change_yaml or (r / workspace_root() / "xtemp" / "change.yaml")
+    preferred = (template_id or client_template_id(root=r, change_yaml=change_path)).strip()
+    client_root = client_code_root(r, change_path)
+    for candidate in (preferred, _CLIENT_DEFAULT_TEMPLATE_ID):
+        if candidate and _client_resource_exists(
+            _client_resource_path(client_root, kind, candidate), kind
+        ):
+            return candidate
+    return _CLIENT_DEFAULT_TEMPLATE_ID
+
+
+def client_asset_source(
+    template_id: str | None = None,
+    root: Path | None = None,
+    change_yaml: Path | None = None,
+) -> dict:
+    """Resolve source `assets/<template_id>` + `<template_id>.meta`, each with 10001 fallback."""
+    r = root or repo_root()
+    change_path = change_yaml or (r / workspace_root() / "xtemp" / "change.yaml")
+    client_root = client_code_root(r, change_path)
+    asset_tid = client_resource_template_id("assets", template_id, r, change_path)
+    meta_tid = client_resource_template_id("assets_meta", asset_tid, r, change_path)
+    return {
+        "template_id": asset_tid,
+        "dir": _client_resource_path(client_root, "assets", asset_tid),
+        "meta_template_id": meta_tid,
+        "meta": _client_resource_path(client_root, "assets_meta", meta_tid),
+    }
+
+
+def client_fgui_source(
+    template_id: str | None = None,
+    root: Path | None = None,
+    change_yaml: Path | None = None,
+) -> dict:
+    """Resolve source `fgui_game_<template_id>` with 10001 fallback."""
+    r = root or repo_root()
+    change_path = change_yaml or (r / workspace_root() / "xtemp" / "change.yaml")
+    client_root = client_code_root(r, change_path)
+    fgui_tid = client_resource_template_id("fgui", template_id, r, change_path)
+    return {
+        "template_id": fgui_tid,
+        "dir": _client_resource_path(client_root, "fgui", fgui_tid),
+    }
+
+
+def client_template_sources(
+    root: Path | None = None,
+    change_yaml: Path | None = None,
+) -> dict:
+    """One-stop client template resource resolution for a run."""
+    r = root or repo_root()
+    change_path = change_yaml or (r / workspace_root() / "xtemp" / "change.yaml")
+    tid = client_template_id(root=r, change_yaml=change_path)
+    return {
+        "template_id": tid,
+        "assets": client_asset_source(tid, r, change_path),
+        "fgui": client_fgui_source(tid, r, change_path),
+    }
+
+
 def template_dir(profile: str | None = None, root: Path | None = None) -> Path:
-    return xflow_xc(root) / "knowledge" / "template" / require_profile(profile)
+    r = root or repo_root()
+    return knowledge_root(r) / "template" / require_profile(profile)
 
 
 def code_implement_dir(profile: str | None = None, root: Path | None = None) -> Path:
@@ -94,8 +356,9 @@ def frameworks_base(profile: str | None = None, root: Path | None = None) -> Pat
 
     Convention: frameworks/server/<profile>/base  (e.g. game-mahjong).
     """
+    r = root or repo_root()
     p = require_profile(profile)
-    return xflow_xc(root) / "knowledge" / "frameworks" / "server" / p / "base"
+    return r / "xc/knowledge/frameworks/server" / p / "base"
 
 
 def domain_cards_dir(profile: str | None = None, root: Path | None = None) -> Path:

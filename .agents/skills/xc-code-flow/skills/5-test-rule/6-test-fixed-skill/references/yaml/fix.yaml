@@ -1,0 +1,71 @@
+# 修复节点图（仅服务 wave_pool 中 kind=repair 的失败线头）
+# 人读：5-test-rule/6-fixed/record.md；机读：5-test-rule/runtime/6-fixed/
+# runner = 谁拥有本步（叶子子 Agent）；CLI 由该 Agent 调用，不是第二执行方
+
+flow: fix
+skill: 6-test-fixed-skill
+command: >-
+  python3 xc/tools/xc-test/cli.py run --rerun
+  --module <module> --stage <stage_id> --case <case_id>
+entry: classify
+terminal: record
+exit_codes:
+  "0": fixed_or_no_failure
+  "1": unresolved_failure
+  "2": input_or_config_error
+
+nodes:
+  - id: classify
+    skill: 6-test-fixed-skill
+    runner: agent
+    depends_on: []
+    condition: record --stage <stage_id> --diagnosis <json>
+    result:
+      - 5-test-rule/runtime/6-fixed/diagnosis.json
+      - 5-test-rule/6-fixed/record.md
+    blocked_if_missing:
+      - 5-test-rule/runtime/5-run/run-result.json
+      - 5-test-rule/runtime/state.json
+
+  - id: backflow
+    skill: 6-test-fixed-skill
+    runner: agent
+    depends_on: [classify]
+    condition: case_defect → 改 scenario[+settlement]/阶 index → limits → fixtures；inherit_conflict → 改 base-cases.md（excluded/exact|new）或 derived-cases.md（派生行）
+    result:
+      - 5-test-rule/3-data/<stage_id>/<case_id>/scenario.md
+      - 5-test-rule/3-data/<stage_id>/<case_id>/settlement.md
+      - 3-design/test/4-case/base-cases.md
+      - 3-design/test/4-case/derived-cases.md
+    blocked_if_missing:
+      - 5-test-rule/runtime/6-fixed/diagnosis.json
+
+  - id: rerun
+    skill: 6-test-fixed-skill
+    runner: agent
+    depends_on: [classify]
+    condition: case_defect / inherit_conflict 自修后本节点 rerun；程序类本节点不改 SO、写 program-defects 后编排进外环 fixcode（同轮必修），修完再 rerun
+    result:
+      - 5-test-rule/runtime/6-fixed/replay-rerun/<case_id>/
+      - 5-test-rule/runtime/state.json
+    blocked_if_missing:
+      - 5-test-rule/runtime/6-fixed/diagnosis.json
+
+  - id: regression
+    skill: 6-test-fixed-skill
+    runner: agent
+    depends_on: [rerun]
+    condition: run --regression
+    result:
+      - 5-test-rule/runtime/5-run/regression-result.json
+    blocked_if_missing:
+      - 5-test-rule/regression.yaml
+
+  - id: record
+    skill: 6-test-fixed-skill
+    runner: agent
+    depends_on: [rerun]
+    result:
+      - 5-test-rule/6-fixed/record.md
+    blocked_if_missing:
+      - 5-test-rule/runtime/6-fixed/replay-rerun/<case_id>/

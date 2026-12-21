@@ -1,0 +1,29 @@
+# 识别回归集：需求片段 → 期望判断。用于索引/别名/提示词变更后的稳定性检查。
+# 期望值是人工约定，不是自动判定结果；准确率仍需人工标注与行为测试。
+version: 1
+cases:
+  - id: R-001
+    requirement: "过手最多 3 次"
+    expect:
+      capability: "prop:is_xun_limit_hu"
+      status: override
+  - id: R-002
+    requirement: "新增一个番型"
+    expect:
+      kind: new
+      status: add
+  - id: R-003
+    requirement: "沿用框架起手"
+    expect:
+      capability: "step:StartStep"
+      status: reuse
+  - id: R-004
+    requirement: "本玩法不要某框架阶段"
+    expect:
+      status: remove
+      scope_required: true
+  - id: R-005
+    requirement: "重连时补发场景"
+    expect:
+      capability: "context:SendSceneOnRelink*"
+      status: unknown

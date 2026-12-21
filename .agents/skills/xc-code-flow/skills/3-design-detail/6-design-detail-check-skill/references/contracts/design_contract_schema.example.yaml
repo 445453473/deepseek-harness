@@ -1,0 +1,27 @@
+# 契约 IR 的列名映射示例。
+# 换模板时复制本文件、改列名，再传 --schema <file>；
+# 未写的角色沿用脚本内 DEFAULT_SCHEMA。
+
+tables:
+  hld_config:
+    key: ["JSON 字段名"]
+  hld_flow:
+    atom: ["原子项 ID"]
+    step: ["Step"]
+  hld_fan:
+    ident: ["枚举字段"]
+    name: ["番型名称"]
+  dd_config:
+    key: ["JSON key"]
+    setter: ["SetXxx"]
+    default: ["缺省"]
+    options: ["档位含义"]
+    atom: ["原子项 ID"]
+    strategy: ["策略"]
+    symbol: ["符号"]
+  dd_logic:
+    atom: ["原子项 ID"]
+    symbol: ["符号"]
+    strategy: ["策略"]
+  dd_define:
+    symbol: ["符号"]

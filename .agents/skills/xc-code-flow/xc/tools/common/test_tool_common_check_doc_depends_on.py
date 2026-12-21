@@ -46,7 +46,6 @@ def _make_repo(tmp: Path) -> Path:
         _BUNDLE_YAML,
     )
     (tmp / "xc" / "tools").mkdir(parents=True, exist_ok=True)
-    _write(tmp / "xc" / "flow.yaml", "name: fake\n")
     return tmp
 
 

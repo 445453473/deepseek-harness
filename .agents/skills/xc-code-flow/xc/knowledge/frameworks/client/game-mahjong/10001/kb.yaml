@@ -1,0 +1,10 @@
+version: 1
+template_id: "10001"
+name: 基础框架
+extends: null
+overrides: []
+cards: []
+# 基础层固定卡集大小；加/删基础卡时改这里（resolver 用它拦住意外漂移）。
+expected_domains: 27
+
+# 知识库只承载规范 / 方法 / 流程 / 功能说明 / 编码规范，不存代码与代码快照。

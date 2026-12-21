@@ -1,0 +1,111 @@
+# 麻将 fan 公共配置：胡法/模式/列/分节；游戏层通过 extends 继承并只写差异。
+# 家族由 _common/fan/composition-vocab.md 判别、成员由各基座 composition.md 汇总（families.md 生成）。
+schema_version: xflow-feature-rules
+feature: fan
+base: "_common"
+display_name: 番型胡法
+extends: null
+
+docs:
+  scope: scope.md
+  data_schema: data-schema.md
+  schema: schema.md
+  fixture: fixture.md
+  families: families.md
+  case_authoring: case-authoring.md
+  regen_playbook: regen-playbook.md
+
+methods:
+  self: 自摸
+  discard: 点炮
+  rob: 抢杠        # planner 切片：庄0 碰后自摸补杠，闲1 抢杠胡
+
+modes:
+  none: 无财神
+  fixed: 固定财神
+  flip: 翻财神
+
+case_id:
+  # 语义主键：MODE-FAN-{语义键大写}；多段用下划线（GANG_WUMEIHUA），禁止连字符；同语义多卡用 -SELF|-DISCARD|-ROB 或 -nn
+  pattern: '^(?P<mode>[A-Z]{2})-FAN-(?P<semantic>[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*)(?:-(?P<method>SELF|DISCARD|ROB))?(?:-(?P<dup>\d{2}))?$'
+  mode_tokens:
+    NJ: none
+    GD: fixed
+    FJ: flip
+    YN: fixed
+
+assertion:
+  exit_action_type: 100
+
+dsl:
+  seats: [A, B, C, D]
+  joker_field: 财神
+
+schema:
+  index_columns:
+    - 用例ID
+    - 模式
+    - 语义键
+    - 番型名
+    - 胡法
+    - 边界
+  # H2 分节（与 feature.yaml data_sections 同口径；人数用占位 <N> 人）
+  data_sections:
+    - 语义定义
+    - 验什么
+    - 限制
+    - 改什么（相对基于阶）
+    - 配置变更
+    - <N> 人
+    - 断言
+  data_subsections:
+    - 初始手牌
+    - Action步骤
+    - 终局
+
+# knowledge.md 节 → 规则键；列 → [字段, 类型]（类型 str / int / bool / list；`—` 为缺省）。
+# kind：index 按键列分发到多个规则键（map / invert / flag / by）；records 键列 → 记录；rows 原样行；kv 两列表。
+knowledge:
+  番型:
+    kind: index
+    key: [番型ID, int]
+    columns:
+      番型名: {path: fan_names, mode: map}
+      hld编号: {path: fan_id_aliases, mode: invert}
+      倍数: {path: fan_mult, mode: map, type: int}
+      仅自摸: {path: planner.self_only, mode: flag, item: 番型名}
+      需报听: {path: planner.wait_required, mode: flag, item: 番型名}
+      胡法限制: {path: planner.methods, mode: by, item: 番型名, type: list}
+  番型条件:
+    kind: records
+    path: fan_conditions
+    key: 番型名
+    columns:
+      胡法前提: [setup, str]
+      敲响: [qiao_xiang, bool]
+      副露形状: [melds, str]
+      单吊: [single_wait, bool]
+      无财: [no_cai, bool]
+      同一门: [same_suit, bool]
+      豪华组数: [quad, int]
+      杠型: [gang, str]
+      杠后胡: [after_kong, bool]
+      手中财神: [hand_cai, int]
+      飘数: [piao, int]
+      杠飘顺序: [order, str]
+      十风: [ten_wind, bool]
+      天胡: [tian_hu, bool]
+      地胡: [di_hu, bool]
+      全字: [all_honor, bool]
+      全刻: [all_triplet, bool]
+  通用配置变更:
+    kind: rows
+    path: case_config
+  承包规则:
+    kind: kv
+    path: settlement.pay_rules.contract
+    columns:
+      配置键: [config_key, str]
+      最少摊数: [min_tan, int]
+      计摊类型: [tan_types, list]
+      付款方: [payer, str]

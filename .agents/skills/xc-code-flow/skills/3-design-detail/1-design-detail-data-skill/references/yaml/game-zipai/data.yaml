@@ -1,0 +1,84 @@
+# design-detail-data-skill 总配置
+# 每条 = 1 个 Agent：只读本条 input_files + 共用 publish / rules → output
+# wave：同波并发；上一波齐了再派下一波。缺省 1。
+# 代码路径变量从 xc/profiles/<profile>/profile.yaml 的 code_root / layout / files 取。
+
+version: 1
+
+code_root: <code_root>
+
+lookup_paths:
+  - xtemp/<module>/1-spec/stages
+  - xtemp/<module>/2-arch/hld_proto.md
+  - xtemp/<module>/2-arch/runtime/baseline_manifest.yaml
+
+modules:
+  - type: define
+    wave: 1
+    publish: references/publish/tpl-dd-pub-define.md
+    rules: references/rules/tpl-dd-rule-define.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/frame/fact-frame.md
+      - knowledge/frameworks/server/<profile>/base/config/fact-cfg.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-define.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-inherit-priority.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-readonly.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - xtemp/<module>/3-design/server/units.yaml
+      - knowledge/frameworks/server/<profile>/base/steps/how-id-claim.md
+      - xtemp/<module>/2-arch/hld_flow.md
+      - xtemp/<module>/2-arch/hld_config.md
+      - xtemp/<module>/2-arch/hld_define.md
+      - <common_define>
+      - <common_config>
+
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md
+    output: dd_define.md
+
+  - type: config
+    wave: 1
+    publish: references/publish/tpl-dd-pub-config.md
+    rules: references/rules/tpl-dd-rule-config.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/config/fact-cfg.md
+      - knowledge/frameworks/server/<profile>/base/config/how-data.md
+      - knowledge/frameworks/server/<profile>/base/config/how-config.md
+      - knowledge/frameworks/server/<profile>/base/special/how-min-fan.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-define.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-inherit-priority.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-readonly.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - xtemp/<module>/3-design/server/units.yaml
+      - knowledge/frameworks/server/<profile>/base/steps/how-id-claim.md
+      - xtemp/<module>/2-arch/hld_config.md
+      - xtemp/<module>/2-arch/hld_fan.md
+      - xtemp/<module>/2-arch/hld_define.md
+      - <common_config>
+      - <common_define>
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md
+    output: dd_config.md
+
+  - type: data
+    wave: 2
+    publish: references/publish/tpl-dd-pub-data.md
+    rules: references/rules/tpl-dd-rule-data.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/config/fact-cfg.md
+      - knowledge/frameworks/server/<profile>/base/config/how-data.md
+      - knowledge/frameworks/server/<profile>/base/config/how-config.md
+      - knowledge/frameworks/server/<profile>/base/settle/fact-settle.md
+      - knowledge/frameworks/server/<profile>/base/settle/how-assemble.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-inherit-priority.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-readonly.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - xtemp/<module>/3-design/server/units.yaml
+      - knowledge/frameworks/server/<profile>/base/steps/how-id-claim.md
+      - xtemp/<module>/2-arch/hld_flow.md
+      - xtemp/<module>/3-design/server/dd_define.md
+      - <common_data>
+      - <common_config>
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md
+    output: dd_data.md

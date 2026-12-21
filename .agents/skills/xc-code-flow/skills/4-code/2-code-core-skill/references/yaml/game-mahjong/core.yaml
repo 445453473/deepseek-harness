@@ -1,0 +1,80 @@
+# code-core-skill 总配置
+# 每条 = 1 个 Agent：整份读本条 input_files；lookup_paths 只按符号检索。共用 publish / rules → output
+
+version: 1
+
+code_root: <code_root>
+
+modules:
+  - type: context
+    wave: 1
+    publish: references/publish/tpl-ci-pub-context.md
+    rules: references/rules/tpl-ci-rule-context.md
+    lookup_paths:
+      - knowledge/frameworks/server/_common/how-fan-flag.md
+      - knowledge/frameworks/server/<profile>/base/config/how-data.md
+      - knowledge/frameworks/server/<profile>/base/config/how-config.md
+      - knowledge/frameworks/server/_common/how-step-wiring.md
+      - xtemp/<module>/3-design/server/dd_define.md
+      - xtemp/<module>/3-design/server/dd_data.md
+      - xtemp/<module>/3-design/server/dd_config.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/protocol/how-context.md
+      - knowledge/frameworks/server/<profile>/base/settle/how-score-module.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-int-width.md
+      - knowledge/frameworks/server/_common/how-log.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-readonly.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-inherit-priority.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-stub.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - xtemp/<module>/3-design/server/units.yaml
+      - xtemp/<module>/3-design/server/dd_context.md
+
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md
+  - type: algorithm
+    wave: 2
+    depends_on: [context, fantype]
+    publish: references/publish/tpl-ci-pub-algorithm.md
+    rules: references/rules/tpl-ci-rule-algorithm.md
+    lookup_paths:
+      - xtemp/<module>/3-design/server/dd_fantype.md
+      - xtemp/<module>/3-design/server/dd_config.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-gold-mode.md
+      - knowledge/frameworks/server/<profile>/base/settle/how-gold-settle.md
+      - knowledge/frameworks/server/_common/how-step-wiring.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/algo/how-fan-add.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-int-width.md
+      - knowledge/frameworks/server/_common/how-log.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-readonly.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-inherit-priority.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-stub.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - xtemp/<module>/3-design/server/units.yaml
+      - xtemp/<module>/3-design/server/dd_algorithm.md
+
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md
+  - type: fantype
+    wave: 1
+    publish: references/publish/tpl-ci-pub-fantype.md
+    rules: references/rules/tpl-ci-rule-fantype.md
+    lookup_paths:
+      - xtemp/<module>/3-design/server/dd_define.md
+      - xtemp/<module>/3-design/server/dd_config.md
+      - knowledge/frameworks/server/_common/how-step-wiring.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/algo/how-fantype.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-tile-encode.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-int-width.md
+      - knowledge/frameworks/server/_common/how-log.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-readonly.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-inherit-priority.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-stub.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - xtemp/<module>/3-design/server/units.yaml
+      - xtemp/<module>/3-design/server/dd_fantype.md
+
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md

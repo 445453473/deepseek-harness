@@ -8,9 +8,9 @@
 # @owners: tools
 
 """
-4-design-detail 阶段收尾：phase=detailed → .xflow/xc/xtemp/change.yaml
+3-design-detail 阶段收尾：phase=detailed → xtemp/change.yaml
 
-委托 .xflow/xc/tools/tool-common-change-phase.py。
+委托 xc/tools/common/tool-common-change-phase.py。
 
 写盘前**兜底二次校验**（防止跳过 command.md 里显式的 `check_design_md` 步骤直接调
 mark_phase）：由 profile 的 `design-detail/bundle.yaml.validation.tools`
@@ -19,9 +19,9 @@ module/lane 能自动解析时才跑（解析不出时降级为跳过 + 警告�
 可用 `--skip-gates` 显式跳过（不推荐）。
 
 用法:
-  py -3 .xflow/xc/tools/design-detail/tool-dd-mark-phase.py --path .xflow/xc/xtemp/change.yaml
-  py -3 .xflow/xc/tools/design-detail/tool-dd-mark-phase.py --module-dir .xflow/xc/xtemp/<module> --lane server
-  py -3 .xflow/xc/tools/design-detail/tool-dd-mark-phase.py .xflow/xc/xtemp/<module>  # 兼容旧调用
+  py -3 xc/tools/design-detail/tool-dd-mark-phase.py --path xtemp/change.yaml
+  py -3 xc/tools/design-detail/tool-dd-mark-phase.py --module-dir xtemp/<module> --lane server
+  py -3 xc/tools/design-detail/tool-dd-mark-phase.py xtemp/<module>  # 兼容旧调用
 """
 from __future__ import annotations
 
@@ -32,14 +32,15 @@ import sys
 from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# design-detail/ → tools/ → xc/ → .xflow/ → repo
+REPO_ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+CHANGE_PHASE = os.path.join(REPO_ROOT, "xc", "tools", "change_phase.py")
+CHANGE_YAML = os.path.join(str(workspace_root() / "xtemp"), "change.yaml")
+
 _COMMON = Path(HERE).resolve().parent / "common"
 if str(_COMMON) not in sys.path:
     sys.path.insert(0, str(_COMMON))
-from bootstrap import read_project_profile, repo_root as _repo_root, workspace_dir, xflow_xc  # noqa: E402
-
-REPO_ROOT = str(_repo_root())
-CHANGE_PHASE = str(xflow_xc() / "tools" / "change_phase.py")
-CHANGE_YAML = str(workspace_dir("xtemp") / "change.yaml")
+from bootstrap import workspace_root,  read_project_profile  # noqa: E402
 from bundle_gate_runner import run_bundle_gates  # noqa: E402
 
 
@@ -63,10 +64,7 @@ def _module_from_change_yaml(change_yaml: str):
         text = open(change_yaml, encoding="utf-8").read()
     except OSError:
         return None
-    m = re.search(r"(?m)^id:\s*(\S+)", text)
-    if m:
-        return m.group(1).strip().strip("'\"")
-    m = re.search(r"(?m)^\s*-\s*name:\s*(\S+)", text)
+    m = re.search(r"(?m)^\s*game_id:\s*(\S+)", text)
     if m:
         return m.group(1).strip().strip("'\"")
     return None
@@ -74,9 +72,9 @@ def _module_from_change_yaml(change_yaml: str):
 
 def _usage() -> None:
     print(
-        "用法: py -3 mark_phase.py [--path .xflow/xc/xtemp/change.yaml] "
+        "用法: py -3 mark_phase.py [--path xtemp/change.yaml] "
         "[--module-dir … --lane server]\n"
-        "  或: py -3 mark_phase.py .xflow/xc/xtemp/<module>",
+        "  或: py -3 mark_phase.py xtemp/<module>",
         file=sys.stderr,
     )
 
@@ -142,7 +140,7 @@ def main() -> int:
         if module is None:
             module = _module_from_change_yaml(change_yaml)
         if module:
-            module_dir = str(workspace_dir("xtemp") / module)
+            module_dir = os.path.join(str(workspace_root() / "xtemp"), module)
 
     if not skip_gates:
         if module_dir and os.path.isdir(module_dir):
@@ -170,7 +168,7 @@ def main() -> int:
                     return rc
         else:
             print(
-                "⚠️  mark_phase: 无法解析 module-dir（--module-dir 或 change.yaml.id），"
+                "⚠️  mark_phase: 无法解析 module-dir（--module-dir 或 change.yaml.game_info.game_id），"
                 "跳过兜底二次校验；建议显式传 --module-dir",
                 file=sys.stderr,
             )
@@ -183,7 +181,7 @@ def main() -> int:
         ["py", "-3", CHANGE_PHASE, "--set", "detailed", "--path", change_yaml]
     )
     if rc == 0:
-        print("   阶段 4-design-detail 已完成，phase=detailed 写入 %s" % change_yaml)
+        print("   阶段 3-design-detail 已完成，phase=detailed 写入 %s" % change_yaml)
     return rc
 
 

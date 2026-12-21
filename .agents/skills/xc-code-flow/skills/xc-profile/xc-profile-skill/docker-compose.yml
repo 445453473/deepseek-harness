@@ -1,0 +1,16 @@
+services:
+  xc-flow:
+    build: .
+    user: "${XC_UID:-0}:${XC_GID:-0}"
+    working_dir: /workspace
+    ports:
+      - "8765:8765"
+    volumes:
+      - ../../..:/workspace:ro
+      - ../../../xtemp/flow-console:/workspace/xtemp/flow-console
+      - ${HOME}/.local/share/opencode:/host-opencode:ro
+    environment:
+      XC_FLOW_HOST: "0.0.0.0"
+      XC_FLOW_ROLE: web
+      OPENCODE_DB: /host-opencode/opencode.db
+      PYTHONDONTWRITEBYTECODE: "1"

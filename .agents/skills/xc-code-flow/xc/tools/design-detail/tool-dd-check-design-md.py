@@ -10,11 +10,11 @@
 """Generic launcher: run profile design-detail check from knowledge template.
 
 Resolves:
-  .xflow/xc/knowledge/template/<profile>/design-detail/scripts/tpl-dd-script-check-design-md.py
+  xc/knowledge/template/<profile>/design-detail/scripts/tpl-dd-script-check-design-md.py
 
 Usage:
-  py -3 .xflow/xc/tools/design-detail/tool-dd-check-design-md.py --module-dir …
-  py -3 .xflow/xc/tools/design-detail/tool-dd-check-design-md.py --profile game-mahjong --module-dir …
+  py -3 xc/tools/design-detail/tool-dd-check-design-md.py --module-dir …
+  py -3 xc/tools/design-detail/tool-dd-check-design-md.py --profile game-mahjong --module-dir …
 """
 from __future__ import annotations
 

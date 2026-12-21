@@ -1,0 +1,332 @@
+# code-step-skill 总配置
+# 每条 = 1 个 Agent：整份读本条 input_files；lookup_paths 只按符号检索。共用 publish / rules → output
+
+version: 1
+
+code_root: <code_root>
+
+modules:
+  - type: <type>
+    publish: references/publish/tpl-ci-pub-step.md
+    rules: references/rules/tpl-ci-rule-step.md
+    lookup_paths:
+      - knowledge/frameworks/server/<profile>/base/config/how-data.md
+      - knowledge/frameworks/server/<profile>/base/config/how-config.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-tile-encode.md
+      - knowledge/frameworks/server/<profile>/base/steps/fact-zhuang.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-specf-mixcard.md
+      - xtemp/<module>/3-design/server/dd_init.md
+      - xtemp/<module>/3-design/server/dd_context.md
+      - xtemp/<module>/3-design/runtime/rule_ledger.yaml
+      - xtemp/<module>/3-design/server/dd_data.md
+      - xtemp/<module>/3-design/server/dd_config.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-gold-mode.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-api.md
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-hook.md
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-pick.md
+      - knowledge/frameworks/server/<profile>/base/steps/ref-step-map.yaml
+      - knowledge/frameworks/server/<profile>/base/frame/how-stub.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - xtemp/<module>/3-design/server/units.yaml
+      - knowledge/frameworks/server/<profile>/base/frame/how-int-width.md
+      - knowledge/frameworks/server/_common/how-log.md
+      - knowledge/frameworks/server/_common/how-step-wiring.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-readonly.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-inherit-priority.md
+      - xtemp/<module>/3-design/server/dd_step_<type>.md
+
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md
+  - type: action
+    publish: references/publish/tpl-ci-pub-step.md
+    rules: references/rules/tpl-ci-rule-step.md
+    lookup_paths:
+      - knowledge/frameworks/server/<profile>/base/config/how-data.md
+      - knowledge/frameworks/server/<profile>/base/config/how-config.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-tile-encode.md
+      - knowledge/frameworks/server/<profile>/base/protocol/how-play-affix.md
+      - knowledge/frameworks/server/<profile>/base/special/how-guoshou.md
+      - xtemp/<module>/3-design/server/dd_init.md
+      - xtemp/<module>/3-design/server/dd_context.md
+      - xtemp/<module>/3-design/runtime/rule_ledger.yaml
+      - xtemp/<module>/3-design/server/dd_data.md
+      - xtemp/<module>/3-design/server/dd_config.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-api.md
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-hook.md
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-pick.md
+      - knowledge/frameworks/server/<profile>/base/steps/how-action.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-stub.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - xtemp/<module>/3-design/server/units.yaml
+      - knowledge/frameworks/server/<profile>/base/frame/how-int-width.md
+      - knowledge/frameworks/server/_common/how-log.md
+      - knowledge/frameworks/server/_common/how-step-wiring.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-readonly.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-inherit-priority.md
+      - xtemp/<module>/3-design/server/dd_step_<type>.md
+
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md
+  - type: play
+    publish: references/publish/tpl-ci-pub-step.md
+    rules: references/rules/tpl-ci-rule-step.md
+    lookup_paths:
+      - knowledge/frameworks/server/<profile>/base/config/how-data.md
+      - knowledge/frameworks/server/<profile>/base/config/how-config.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-tile-encode.md
+      - knowledge/frameworks/server/<profile>/base/protocol/how-play-affix.md
+      - knowledge/frameworks/server/<profile>/base/special/how-guoshou.md
+      - xtemp/<module>/3-design/server/dd_init.md
+      - xtemp/<module>/3-design/server/dd_context.md
+      - xtemp/<module>/3-design/runtime/rule_ledger.yaml
+      - xtemp/<module>/3-design/server/dd_data.md
+      - xtemp/<module>/3-design/server/dd_config.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-api.md
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-hook.md
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-pick.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-stub.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - xtemp/<module>/3-design/server/units.yaml
+      - knowledge/frameworks/server/<profile>/base/frame/how-int-width.md
+      - knowledge/frameworks/server/_common/how-log.md
+      - knowledge/frameworks/server/_common/how-step-wiring.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-readonly.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-inherit-priority.md
+      - xtemp/<module>/3-design/server/dd_step_<type>.md
+
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md
+  - type: pung
+    publish: references/publish/tpl-ci-pub-step.md
+    rules: references/rules/tpl-ci-rule-step.md
+    lookup_paths:
+      - knowledge/frameworks/server/<profile>/base/config/how-data.md
+      - knowledge/frameworks/server/<profile>/base/config/how-config.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-tile-encode.md
+      - knowledge/frameworks/server/<profile>/base/special/how-guoshou.md
+      - xtemp/<module>/3-design/server/dd_init.md
+      - xtemp/<module>/3-design/server/dd_context.md
+      - xtemp/<module>/3-design/runtime/rule_ledger.yaml
+      - xtemp/<module>/3-design/server/dd_data.md
+      - xtemp/<module>/3-design/server/dd_config.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-api.md
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-hook.md
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-pick.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-stub.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - xtemp/<module>/3-design/server/units.yaml
+      - knowledge/frameworks/server/<profile>/base/frame/how-int-width.md
+      - knowledge/frameworks/server/_common/how-log.md
+      - knowledge/frameworks/server/_common/how-step-wiring.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-readonly.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-inherit-priority.md
+      - xtemp/<module>/3-design/server/dd_step_<type>.md
+
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md
+  - type: chow
+    publish: references/publish/tpl-ci-pub-step.md
+    rules: references/rules/tpl-ci-rule-step.md
+    lookup_paths:
+      - knowledge/frameworks/server/<profile>/base/config/how-data.md
+      - knowledge/frameworks/server/<profile>/base/config/how-config.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-tile-encode.md
+      - knowledge/frameworks/server/<profile>/base/special/how-guoshou.md
+      - xtemp/<module>/3-design/server/dd_init.md
+      - xtemp/<module>/3-design/server/dd_context.md
+      - xtemp/<module>/3-design/runtime/rule_ledger.yaml
+      - xtemp/<module>/3-design/server/dd_data.md
+      - xtemp/<module>/3-design/server/dd_config.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-api.md
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-hook.md
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-pick.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-stub.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - xtemp/<module>/3-design/server/units.yaml
+      - knowledge/frameworks/server/<profile>/base/frame/how-int-width.md
+      - knowledge/frameworks/server/_common/how-log.md
+      - knowledge/frameworks/server/_common/how-step-wiring.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-readonly.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-inherit-priority.md
+      - xtemp/<module>/3-design/server/dd_step_<type>.md
+
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md
+  - type: kong
+    publish: references/publish/tpl-ci-pub-step.md
+    rules: references/rules/tpl-ci-rule-step.md
+    lookup_paths:
+      - knowledge/frameworks/server/<profile>/base/config/how-data.md
+      - knowledge/frameworks/server/<profile>/base/config/how-config.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-tile-encode.md
+      - knowledge/frameworks/server/<profile>/base/special/how-guoshou.md
+      - xtemp/<module>/3-design/server/dd_init.md
+      - xtemp/<module>/3-design/server/dd_context.md
+      - xtemp/<module>/3-design/runtime/rule_ledger.yaml
+      - xtemp/<module>/3-design/server/dd_data.md
+      - xtemp/<module>/3-design/server/dd_config.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-gold-mode.md
+      - knowledge/frameworks/server/<profile>/base/settle/how-gold-settle.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-api.md
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-hook.md
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-pick.md
+      - knowledge/frameworks/server/<profile>/base/settle/how-assemble.md
+      - knowledge/frameworks/server/<profile>/base/settle/how-score-module.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-stub.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - xtemp/<module>/3-design/server/units.yaml
+      - knowledge/frameworks/server/<profile>/base/frame/how-int-width.md
+      - knowledge/frameworks/server/_common/how-log.md
+      - knowledge/frameworks/server/_common/how-step-wiring.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-readonly.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-inherit-priority.md
+      - xtemp/<module>/3-design/server/dd_step_<type>.md
+
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md
+  - type: take
+    publish: references/publish/tpl-ci-pub-step.md
+    rules: references/rules/tpl-ci-rule-step.md
+    lookup_paths:
+      - knowledge/frameworks/server/<profile>/base/config/how-data.md
+      - knowledge/frameworks/server/<profile>/base/config/how-config.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-tile-encode.md
+      - knowledge/frameworks/server/<profile>/base/special/how-guoshou.md
+      - xtemp/<module>/3-design/server/dd_init.md
+      - xtemp/<module>/3-design/server/dd_context.md
+      - xtemp/<module>/3-design/runtime/rule_ledger.yaml
+      - xtemp/<module>/3-design/server/dd_data.md
+      - xtemp/<module>/3-design/server/dd_config.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-api.md
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-hook.md
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-pick.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-stub.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - xtemp/<module>/3-design/server/units.yaml
+      - knowledge/frameworks/server/<profile>/base/frame/how-int-width.md
+      - knowledge/frameworks/server/_common/how-log.md
+      - knowledge/frameworks/server/_common/how-step-wiring.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-readonly.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-inherit-priority.md
+      - xtemp/<module>/3-design/server/dd_step_<type>.md
+
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md
+  - type: hu
+    publish: references/publish/tpl-ci-pub-step.md
+    rules: references/rules/tpl-ci-rule-step.md
+    lookup_paths:
+      - knowledge/frameworks/server/<profile>/base/config/how-data.md
+      - knowledge/frameworks/server/<profile>/base/config/how-config.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-tile-encode.md
+      - knowledge/frameworks/server/<profile>/base/special/how-guoshou.md
+      - knowledge/frameworks/server/<profile>/base/special/how-min-fan.md
+      - xtemp/<module>/3-design/server/dd_init.md
+      - xtemp/<module>/3-design/server/dd_context.md
+      - xtemp/<module>/3-design/runtime/rule_ledger.yaml
+      - xtemp/<module>/3-design/server/dd_data.md
+      - xtemp/<module>/3-design/server/dd_config.md
+      - xtemp/<module>/3-design/server/dd_algorithm.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-api.md
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-hook.md
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-pick.md
+      - knowledge/frameworks/server/<profile>/base/steps/how-hu.md
+      - knowledge/frameworks/server/<profile>/base/settle/how-assemble.md
+      - knowledge/frameworks/server/<profile>/base/settle/how-score-module.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-stub.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - xtemp/<module>/3-design/server/units.yaml
+      - knowledge/frameworks/server/<profile>/base/frame/how-int-width.md
+      - knowledge/frameworks/server/_common/how-log.md
+      - knowledge/frameworks/server/_common/how-step-wiring.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-readonly.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-inherit-priority.md
+      - xtemp/<module>/3-design/server/dd_step_<type>.md
+
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md
+  - type: huchoose
+    publish: references/publish/tpl-ci-pub-step.md
+    rules: references/rules/tpl-ci-rule-step.md
+    lookup_paths:
+      - knowledge/frameworks/server/<profile>/base/config/how-data.md
+      - knowledge/frameworks/server/<profile>/base/config/how-config.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-tile-encode.md
+      - xtemp/<module>/3-design/server/dd_init.md
+      - xtemp/<module>/3-design/server/dd_context.md
+      - xtemp/<module>/3-design/runtime/rule_ledger.yaml
+      - xtemp/<module>/3-design/server/dd_data.md
+      - xtemp/<module>/3-design/server/dd_config.md
+      - xtemp/<module>/3-design/server/dd_algorithm.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-api.md
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-hook.md
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-pick.md
+      - knowledge/frameworks/server/<profile>/base/steps/how-hu.md
+      - knowledge/frameworks/server/<profile>/base/settle/how-assemble.md
+      - knowledge/frameworks/server/<profile>/base/settle/how-score-module.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-stub.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - xtemp/<module>/3-design/server/units.yaml
+      - knowledge/frameworks/server/<profile>/base/frame/how-int-width.md
+      - knowledge/frameworks/server/_common/how-log.md
+      - knowledge/frameworks/server/_common/how-step-wiring.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-readonly.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-inherit-priority.md
+      - xtemp/<module>/3-design/server/dd_step_<type>.md
+
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md
+  - type: result
+    publish: references/publish/tpl-ci-pub-step.md
+    rules: references/rules/tpl-ci-rule-step.md
+    lookup_paths:
+      - knowledge/frameworks/server/<profile>/base/config/how-data.md
+      - knowledge/frameworks/server/<profile>/base/config/how-config.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-tile-encode.md
+      - xtemp/<module>/3-design/server/dd_init.md
+      - xtemp/<module>/3-design/server/dd_context.md
+      - xtemp/<module>/3-design/runtime/rule_ledger.yaml
+      - xtemp/<module>/3-design/server/dd_data.md
+      - xtemp/<module>/3-design/server/dd_config.md
+      - xtemp/<module>/3-design/server/dd_algorithm.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-gold-mode.md
+      - knowledge/frameworks/server/<profile>/base/settle/how-gold-settle.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-api.md
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-hook.md
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-pick.md
+      - knowledge/frameworks/server/<profile>/base/steps/how-result.md
+      - knowledge/frameworks/server/<profile>/base/settle/how-assemble.md
+      - knowledge/frameworks/server/<profile>/base/settle/how-score-module.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-stub.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - xtemp/<module>/3-design/server/units.yaml
+      - knowledge/frameworks/server/<profile>/base/frame/how-int-width.md
+      - knowledge/frameworks/server/_common/how-log.md
+      - knowledge/frameworks/server/_common/how-step-wiring.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-readonly.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-inherit-priority.md
+      - xtemp/<module>/3-design/server/dd_step_<type>.md
+
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md
+  - type: include-com
+    publish: null
+    rules: null
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-pick.md
+      - knowledge/frameworks/server/<profile>/base/settle/how-score-module.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-readonly.md
+      - xtemp/<module>/3-design/server/dd_init.md
+
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md

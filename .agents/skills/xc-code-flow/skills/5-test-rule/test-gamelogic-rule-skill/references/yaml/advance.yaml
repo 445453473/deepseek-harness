@@ -1,0 +1,77 @@
+# 5-test-rule 编排节点（游戏逻辑测试叶子 1→7）
+# depends_on = advance CLI / check 硬闸；stage_order = advance CLI 偏好序（非硬挡）
+# 派发真源：check.schedule.wave_pool（repair∥execute 线头波次）；env→so 一次；全过才 kb_evolve
+flow: 5-test-rule
+skill: test-gamelogic-rule-skill
+command: >-
+  python3 xc/tools/xc-test/cli.py
+  advance --module <module> [--mode advance|rerun_all]
+entry: env
+terminal: kb_evolve
+stage_order: [env, so_prep, data, fixtures, run, fixed, kb_evolve]
+exit_codes:
+  "0": pass
+  "1": blocked_or_failed
+  "2": input_or_config_error
+
+nodes:
+  - id: env
+    skill: 1-test-env-skill
+    step: 1
+    depends_on: []
+    result:
+      - 5-test-rule/1-env/report.md
+      - 5-test-rule/runtime/1-env/status.json
+      - 5-test-rule/runtime/1-env/replay-defects.json
+
+  - id: so_prep
+    skill: 2-test-so-prep-skill
+    step: 2
+    depends_on: [env]
+    result:
+      - 5-test-rule/2-so/<lib…-debug-Logic…>.so
+
+  - id: data
+    skill: 3-test-data-skill
+    step: 3
+    depends_on: []
+    result:
+      - 5-test-rule/3-data/<stage_id>/<case_id>/scenario.md
+      - 5-test-rule/3-data/<stage_id>/<case_id>/settlement.md
+      - 5-test-rule/runtime/3-data/<stage_id>/<case_id>/scenario.yaml
+      - 5-test-rule/runtime/3-data/<stage_id>/<case_id>/settlement.yaml
+
+  - id: fixtures
+    skill: 4-test-fixture-skill
+    step: 4
+    depends_on: [data]
+    gate: data_ready
+    result:
+      - 5-test-rule/4-fixtures/index.yaml
+      - 5-test-rule/4-fixtures/<case_id>/<N>p/scenario.json
+
+  - id: run
+    skill: 5-test-run-skill
+    step: 5
+    depends_on: [fixtures, env, so_prep]
+    gate: fixture_ready
+    result:
+      - 5-test-rule/5-run/report.md
+      - 5-test-rule/runtime/5-run/run-result.json
+      - 5-test-rule/runtime/state.json
+
+  - id: fixed
+    skill: 6-test-fixed-skill
+    step: 6
+    depends_on: [run]
+    result:
+      - 5-test-rule/6-fixed/record.md
+      - 5-test-rule/runtime/6-fixed/diagnosis.json
+
+  - id: kb_evolve
+    skill: 7-test-kb-evolve-skill
+    step: 7
+    depends_on: [fixed]
+    result:
+      - 5-test-rule/7-kb-evolve/record.md
+      - 5-test-rule/runtime/7-kb-evolve/promote.json

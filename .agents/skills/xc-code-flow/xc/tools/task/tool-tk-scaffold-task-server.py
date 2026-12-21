@@ -10,16 +10,16 @@
 """Generic launcher: run profile task_server.md skeleton scaffold from knowledge template.
 
 Resolves (lane-aware; `<lane>` folder optional, falls back to flat layout):
-  .xflow/xc/knowledge/template/<profile>/task/scripts/<lane>/tpl-tk-script-scaffold-task-server.py
-  .xflow/xc/knowledge/template/<profile>/task/scripts/tpl-tk-script-scaffold-task-server.py
+  xc/knowledge/template/<profile>/task/scripts/<lane>/tpl-tk-script-scaffold-task-server.py
+  xc/knowledge/template/<profile>/task/scripts/tpl-tk-script-scaffold-task-server.py
 
 任务骨架文案 / 系列默认值 100% 在 profile 脚本里（无内嵌兜底）；本文件只做参数解析 +
 路径解析 + 转发（治理约束见 AGENTS.md §3.8）。`--lane` 只是通用分类占位（server/client/…），
 不含任何业务字面量；未声明 lane 子目录的 profile 自动落回旧的扁平布局，不受影响。
 
 Usage:
-  py -3 .xflow/xc/tools/task/tool-tk-scaffold-task-server.py --module-dir .xflow/xc/xtemp/<module>
-  py -3 .xflow/xc/tools/task/tool-tk-scaffold-task-server.py --profile game-mahjong --module-dir … --series hzmj --game hangzhoumj --apply
+  py -3 xc/tools/task/tool-tk-scaffold-task-server.py --module-dir xtemp/<module>
+  py -3 xc/tools/task/tool-tk-scaffold-task-server.py --profile game-mahjong --module-dir … --series hzmj --game hangzhoumj --apply
 """
 from __future__ import annotations
 

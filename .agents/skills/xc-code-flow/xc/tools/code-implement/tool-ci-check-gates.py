@@ -20,8 +20,8 @@ Resolves an external entry script, then forwards argv unchanged:
       scripts/<lane>/ 再退回扁平 scripts/；默认 lane=server）
 
 Usage:
-  py -3 .xflow/xc/tools/code-implement/tool-ci-check-gates.py \\
-    --entry .xflow/xc/knowledge/template/game-mahjong/code-implement/scripts/tpl-ci-script-run-gates.py \\
+  py -3 xc/tools/code-implement/tool-ci-check-gates.py \\
+    --entry xc/knowledge/template/game-mahjong/code-implement/scripts/tpl-ci-script-run-gates.py \\
     --task-card … --touched …
 
   py -3 …/check_gates.py --profile game-mahjong --task-card … --touched …
@@ -41,7 +41,6 @@ from bootstrap import (  # noqa: E402
     profile_scripts_dir,
     read_project_profile,
     repo_root,
-    xflow_xc,
 )
 
 
@@ -157,7 +156,9 @@ def _resolve_entry(opts: dict[str, str | None]) -> Path:
     # convention: template/<profile>/code-implement/scripts/tpl-ci-script-run-gates.py
     # also try bundle next to scripts
     bundle = (
-        xflow_xc()
+        repo_root()
+        / ".xflow"
+        / "xc"
         / "knowledge"
         / "template"
         / profile

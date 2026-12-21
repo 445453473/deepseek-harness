@@ -1,0 +1,8 @@
+# 路径。报告形态认 references/rules，禁止当正文口径。换布局只改这份。
+
+version: 1
+
+code_root: <code_root>
+
+module_dir: xtemp/<module>
+report: "{module_dir}/4-code/reports/coverage_report.md"

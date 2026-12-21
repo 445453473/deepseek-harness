@@ -1,0 +1,249 @@
+{
+  "files": {
+    "xc/knowledge/frameworks/server/game-mahjong/base/ai/fact-ai.md": {
+      "steps": 4,
+      "hard": 0,
+      "dens": 0.0,
+      "max_step": 0,
+      "rc_max": 0
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/ai/how-replay.md": {
+      "steps": 7,
+      "hard": 3,
+      "dens": 0.4286,
+      "max_step": 1,
+      "rc_max": 0
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/ai/how-scenario.md": {
+      "steps": 8,
+      "hard": 1,
+      "dens": 0.125,
+      "max_step": 1,
+      "rc_max": 0
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/algo/fact-fan.md": {
+      "steps": 5,
+      "hard": 2,
+      "dens": 0.4,
+      "max_step": 1,
+      "rc_max": 0
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/algo/how-fan-add.md": {
+      "steps": 10,
+      "hard": 8,
+      "dens": 0.8,
+      "max_step": 2,
+      "rc_max": 1
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/algo/how-fantype.md": {
+      "steps": 11,
+      "hard": 9,
+      "dens": 0.8182,
+      "max_step": 2,
+      "rc_max": 0
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/arch/fact-arch.md": {
+      "steps": 2,
+      "hard": 0,
+      "dens": 0.0,
+      "max_step": 0,
+      "rc_max": 0
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/arch/how-init.md": {
+      "steps": 17,
+      "hard": 17,
+      "dens": 1.0,
+      "max_step": 2,
+      "rc_max": 2
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/arch/how-logic.md": {
+      "steps": 9,
+      "hard": 9,
+      "dens": 1.0,
+      "max_step": 3,
+      "rc_max": 2
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/config/fact-cfg.md": {
+      "steps": 6,
+      "hard": 3,
+      "dens": 0.5,
+      "max_step": 1,
+      "rc_max": 0
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/config/how-data-config.md": {
+      "steps": 23,
+      "hard": 29,
+      "dens": 1.2609,
+      "max_step": 3,
+      "rc_max": 2
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/frame/fact-frame.md": {
+      "steps": 3,
+      "hard": 2,
+      "dens": 0.6667,
+      "max_step": 1,
+      "rc_max": 0
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/frame/how-cmake.md": {
+      "steps": 6,
+      "hard": 2,
+      "dens": 0.3333,
+      "max_step": 1,
+      "rc_max": 0
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/frame/how-define.md": {
+      "steps": 10,
+      "hard": 9,
+      "dens": 0.9,
+      "max_step": 2,
+      "rc_max": 2
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/frame/how-inherit-priority.md": {
+      "steps": 9,
+      "hard": 6,
+      "dens": 0.6667,
+      "max_step": 3,
+      "rc_max": 2
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/frame/how-int-width.md": {
+      "steps": 2,
+      "hard": 0,
+      "dens": 0.0,
+      "max_step": 0,
+      "rc_max": 0
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/frame/how-log.md": {
+      "steps": 9,
+      "hard": 8,
+      "dens": 0.8889,
+      "max_step": 3,
+      "rc_max": 1
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/frame/how-readonly.md": {
+      "steps": 8,
+      "hard": 7,
+      "dens": 0.875,
+      "max_step": 1,
+      "rc_max": 0
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/frame/how-stub.md": {
+      "steps": 8,
+      "hard": 2,
+      "dens": 0.25,
+      "max_step": 1,
+      "rc_max": 0
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/frame/how-tile-encode.md": {
+      "steps": 4,
+      "hard": 0,
+      "dens": 0.0,
+      "max_step": 0,
+      "rc_max": 0
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/protocol/fact-protocol.md": {
+      "steps": 0,
+      "hard": 4,
+      "dens": 0.0,
+      "max_step": 0,
+      "rc_max": 1
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/protocol/how-context.md": {
+      "steps": 16,
+      "hard": 9,
+      "dens": 0.5625,
+      "max_step": 2,
+      "rc_max": 1
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/protocol/how-proto.md": {
+      "steps": 19,
+      "hard": 18,
+      "dens": 0.9474,
+      "max_step": 2,
+      "rc_max": 2
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/settle/fact-settle.md": {
+      "steps": 7,
+      "hard": 2,
+      "dens": 0.2857,
+      "max_step": 1,
+      "rc_max": 1
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/settle/how-assemble.md": {
+      "steps": 13,
+      "hard": 8,
+      "dens": 0.6154,
+      "max_step": 1,
+      "rc_max": 1
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/special/fact-special.md": {
+      "steps": 3,
+      "hard": 0,
+      "dens": 0.0,
+      "max_step": 0,
+      "rc_max": 0
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/special/how-guoshou.md": {
+      "steps": 6,
+      "hard": 3,
+      "dens": 0.5,
+      "max_step": 2,
+      "rc_max": 2
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/special/how-min-fan.md": {
+      "steps": 5,
+      "hard": 4,
+      "dens": 0.8,
+      "max_step": 3,
+      "rc_max": 0
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/steps/fact-steps.md": {
+      "steps": 0,
+      "hard": 1,
+      "dens": 0.0,
+      "max_step": 0,
+      "rc_max": 0
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/steps/how-action.md": {
+      "steps": 9,
+      "hard": 7,
+      "dens": 0.7778,
+      "max_step": 3,
+      "rc_max": 1
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/steps/how-hu.md": {
+      "steps": 10,
+      "hard": 10,
+      "dens": 1.0,
+      "max_step": 2,
+      "rc_max": 1
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/steps/how-result.md": {
+      "steps": 11,
+      "hard": 5,
+      "dens": 0.4545,
+      "max_step": 3,
+      "rc_max": 2
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/steps/how-step-api.md": {
+      "steps": 14,
+      "hard": 11,
+      "dens": 0.7857,
+      "max_step": 1,
+      "rc_max": 1
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/steps/how-step-hook.md": {
+      "steps": 14,
+      "hard": 12,
+      "dens": 0.8571,
+      "max_step": 2,
+      "rc_max": 1
+    },
+    "xc/knowledge/frameworks/server/game-mahjong/base/steps/how-step-pick.md": {
+      "steps": 8,
+      "hard": 11,
+      "dens": 1.375,
+      "max_step": 3,
+      "rc_max": 1
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+	"InputDir": "../xc-flow-temp/2026-09-18-v7/42272",
+	"Models": {
+		"spec": "biangfeng-gateway/deepseek-v4.1-flash-official",
+		"arch": "biangfeng-gateway/deepseek-v4.1-flash-official",
+		"design": "biangfeng-gateway/deepseek-v4.1-flash-official",
+		"code": "biangfeng-gateway/deepseek-v4.1-flash-official",
+		"test-rule": "biangfeng-gateway/deepseek-v4.1-flash-official",
+		"verify": "biangfeng-gateway/deepseek-v4.1-flash-official",
+		"localdev": "biangfeng-gateway/deepseek-v4.1-flash-official"
+	},
+	"CodeDeliver": {
+		"server": {
+			"dirs": [
+				{ "src": "xcodeDev/game/server/Logic/mahjong_server/src/game_scmj", "dest": "4-code/server/src/game_scmj" }
+			],
+			"files": [
+				{ "src": "xcodeDev/game/server/Logic/mahjong_server/CMakeLists.txt", "dest": "4-code/server/CMakeLists.txt" }
+			]
+		},
+		"client": {
+			"dirs": [
+				{ "src": "xcodeDev/game/client/assets/42272", "dest": "4-code/client/assets/42272" }
+			],
+			"files": []
+		}
+	}
+}

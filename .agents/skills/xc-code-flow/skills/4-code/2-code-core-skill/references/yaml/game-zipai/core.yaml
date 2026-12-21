@@ -1,0 +1,58 @@
+# code-core-skill 总配置
+# 每条 = 1 个 Agent：整份读本条 input_files；lookup_paths 只按符号检索。共用 publish / rules → output
+
+version: 1
+
+code_root: <code_root>
+
+# zipai：番型 ID 在 zi_frame（kHyFan*），番型实现并入 algorithm，不设独立 fantype 代码模块。
+# 3-design 仍产出 dd_fantype.md 作为设计输入，由 algorithm 消费；mahjong 因有独立 game_fan_type 代码，保留 fantype 模块。
+modules:
+  - type: context
+    wave: 1
+    publish: references/publish/tpl-ci-pub-context.md
+    rules: references/rules/tpl-ci-rule-context.md
+    lookup_paths:
+      - knowledge/frameworks/server/_common/how-fan-flag.md
+      - knowledge/frameworks/server/<profile>/base/config/how-data.md
+      - knowledge/frameworks/server/<profile>/base/config/how-config.md
+      - knowledge/frameworks/server/_common/how-step-wiring.md
+      - xtemp/<module>/3-design/server/dd_define.md
+      - xtemp/<module>/3-design/server/dd_data.md
+      - xtemp/<module>/3-design/server/dd_config.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/protocol/how-context.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-int-width.md
+      - knowledge/frameworks/server/_common/how-log.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-readonly.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-inherit-priority.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-stub.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - xtemp/<module>/3-design/server/units.yaml
+      - xtemp/<module>/3-design/server/dd_context.md
+
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md
+  - type: algorithm
+    wave: 2
+    depends_on: [context]
+    publish: references/publish/tpl-ci-pub-algorithm.md
+    rules: references/rules/tpl-ci-rule-algorithm.md
+    lookup_paths:
+      - xtemp/<module>/3-design/server/dd_fantype.md
+      - xtemp/<module>/3-design/server/dd_config.md
+      - knowledge/frameworks/server/_common/how-step-wiring.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/algo/how-fan-add.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-int-width.md
+      - knowledge/frameworks/server/_common/how-log.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-readonly.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-inherit-priority.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-stub.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - xtemp/<module>/3-design/server/units.yaml
+      - xtemp/<module>/3-design/server/dd_algorithm.md
+      - knowledge/frameworks/server/<profile>/base/settle/how-assemble.md
+
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md

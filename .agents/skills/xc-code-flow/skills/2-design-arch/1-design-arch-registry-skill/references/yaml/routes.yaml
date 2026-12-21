@@ -1,0 +1,9 @@
+version: 1
+input_files:
+  - knowledge/frameworks/server/_common/base-rules.md
+  - knowledge/frameworks/server/<profile>/base/arch/ref-design-route.md
+  - xtemp/<module>/1-spec/stages/**/*.md
+  - xtemp/<module>/1-spec/source_manifest.json
+  - xtemp/<module>/2-arch/runtime/baseline_scan.md
+  - xtemp/<module>/2-arch/runtime/code_ownership.yaml
+output: 2-arch/runtime/routes.yaml

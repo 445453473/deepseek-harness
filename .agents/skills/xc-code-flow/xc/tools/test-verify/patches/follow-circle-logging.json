@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "name": "follow-circle-logging",
+ "description": "ST-008 跟庄圈日志补点：起圈/重开/收牌/四张判定（服务端原实现仅在成立时打日志）",
+ "created_at": "2026-11-24",
+ "edits": [
+  {
+   "id": "followcircle-start-log",
+   "file": "src/game_hzmj/xiaoshanmj_server/com_game/game_com_play.cpp",
+   "anchor": "    if (state == 0) {\n        // 首圈必须从庄家首张开始；之后的圈从任意实际弃牌开始\n        if (!data->GetFollowCircleEverStarted() && !(seat == zhuang && data->CountOuts(seat) == 1)) { return; }\n        data->SetFollowCircleEverStarted(true);\n        data->SetFollowCircleState(1);\n        data->SetFollowCircleFirstSeat(seat);\n        data->SetFollowCircleSeats(std::vector<int16_t>{seat});\n        data->SetFollowCircleMahs(TMahs{played});\n        return;\n    }",
+   "replacement": "    if (state == 0) {\n        // 首圈必须从庄家首张开始；之后的圈从任意实际弃牌开始\n        if (!data->GetFollowCircleEverStarted() && !(seat == zhuang && data->CountOuts(seat) == 1)) { return; }\n        data->SetFollowCircleEverStarted(true);\n        data->SetFollowCircleState(1);\n        data->SetFollowCircleFirstSeat(seat);\n        data->SetFollowCircleSeats(std::vector<int16_t>{seat});\n        data->SetFollowCircleMahs(TMahs{played});\n        LOGI(Algorithm::FormatR(data->GetRoundID(),\n                                \"FollowCircle start, first_seat=%d, tile=%d, outs=%d\",\n                                static_cast<int32_t>(seat), static_cast<int32_t>(played),\n                                static_cast<int32_t>(data->CountOuts(seat))));\n        return;\n    }"
+  },
+  {
+   "id": "followcircle-restart-log",
+   "file": "src/game_hzmj/xiaoshanmj_server/com_game/game_com_play.cpp",
+   "anchor": "    if (seats.empty() || seats.size() >= 4 || seat != data->GetNextSeat(seats.back()) ||\n        std::find(seats.begin(), seats.end(), seat) != seats.end()) {\n        data->SetFollowCircleState(1);\n        data->SetFollowCircleFirstSeat(seat);\n        data->SetFollowCircleSeats(std::vector<int16_t>{seat});\n        data->SetFollowCircleMahs(TMahs{played});\n        return;\n    }",
+   "replacement": "    if (seats.empty() || seats.size() >= 4 || seat != data->GetNextSeat(seats.back()) ||\n        std::find(seats.begin(), seats.end(), seat) != seats.end()) {\n        LOGI(Algorithm::FormatR(data->GetRoundID(),\n                                \"FollowCircle restart, seat=%d, prev_size=%d, tile=%d\",\n                                static_cast<int32_t>(seat), static_cast<int32_t>(seats.size()),\n                                static_cast<int32_t>(played)));\n        data->SetFollowCircleState(1);\n        data->SetFollowCircleFirstSeat(seat);\n        data->SetFollowCircleSeats(std::vector<int16_t>{seat});\n        data->SetFollowCircleMahs(TMahs{played});\n        return;\n    }"
+  },
+  {
+   "id": "followcircle-collect-log",
+   "file": "src/game_hzmj/xiaoshanmj_server/com_game/game_com_play.cpp",
+   "anchor": "    seats.push_back(seat);\n    mahs.push_back(played);\n    data->SetFollowCircleSeats(seats);\n    data->SetFollowCircleMahs(mahs);\n",
+   "replacement": "    seats.push_back(seat);\n    mahs.push_back(played);\n    data->SetFollowCircleSeats(seats);\n    data->SetFollowCircleMahs(mahs);\n    LOGI(Algorithm::FormatR(data->GetRoundID(),\n                            \"FollowCircle collect, index=%d, seat=%d, tile=%d, tiles=%s\",\n                            static_cast<int32_t>(seats.size()), static_cast<int32_t>(seat),\n                            static_cast<int32_t>(played), Algorithm::MahsToLog(mahs).c_str()));\n"
+  },
+  {
+   "id": "followcircle-judge-log",
+   "file": "src/game_hzmj/xiaoshanmj_server/com_game/game_com_play.cpp",
+   "anchor": "    const bool ok = mahs.size() == 4 && mahs[1] == mahs[0] && mahs[2] == mahs[0] &&\n                    (mahs[3] == mahs[0] || (cai != MV_NONE && mahs[3] == cai));\n",
+   "replacement": "    const bool ok = mahs.size() == 4 && mahs[1] == mahs[0] && mahs[2] == mahs[0] &&\n                    (mahs[3] == mahs[0] || (cai != MV_NONE && mahs[3] == cai));\n    LOGI(Algorithm::FormatR(data->GetRoundID(),\n                            \"FollowCircle judge, result=%d, cai=%d, tiles=%s\",\n                            ok ? 1 : 0, static_cast<int32_t>(cai),\n                            Algorithm::MahsToLog(mahs).c_str()));\n"
+  }
+ ]
+}

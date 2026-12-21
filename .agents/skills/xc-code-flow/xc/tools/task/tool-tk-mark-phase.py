@@ -8,7 +8,7 @@
 # @owners: tools
 
 """
-5-task 阶段收尾写盘：把 phase 字段写为 tasked 到 .xflow/xc/xtemp/change.yaml。
+已退出正式链。现行阶段没有 5-task，也不再写 phase=tasked。
 
 写盘前默认跑交付闸门：由 profile 的 `task/bundle.yaml.validation.tools`
 （`when: before_mark_tasked`）经 tools/common/tool-common-bundle-gate-runner.py 统一执行
@@ -16,9 +16,9 @@
 （治理约束见 AGENTS.md §3.8）。可用 --skip-delivery-check 跳过（不推荐）。
 
 用法:
-  py -3 mark_phase.py --path .xflow/xc/xtemp/change.yaml --module hangzhouMahjong
-  py -3 mark_phase.py --path .xflow/xc/xtemp/change.yaml --module-dir .xflow/xc/xtemp/hangzhouMahjong
-  py -3 mark_phase.py .xflow/xc/xtemp/<module>   # 旧调用：module 目录兼作 --module-dir
+  py -3 mark_phase.py --path xtemp/change.yaml --module hangzhouMahjong
+  py -3 mark_phase.py --path xtemp/change.yaml --module-dir xtemp/hangzhouMahjong
+  py -3 mark_phase.py xtemp/<module>   # 旧调用：module 目录兼作 --module-dir
 """
 from __future__ import annotations
 
@@ -29,14 +29,15 @@ import sys
 from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# task/ -> tools/ -> xc/ -> .xflow/ -> repo
+REPO_ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+CHANGE_PHASE = os.path.join(REPO_ROOT, "xc", "tools", "change_phase.py")
+CHANGE_YAML = os.path.join(str(workspace_root() / "xtemp"), "change.yaml")
+
 _COMMON = Path(HERE).resolve().parent / "common"
 if str(_COMMON) not in sys.path:
     sys.path.insert(0, str(_COMMON))
-from bootstrap import read_project_profile, repo_root as _repo_root, workspace_dir, xflow_xc  # noqa: E402
-
-REPO_ROOT = str(_repo_root())
-CHANGE_PHASE = str(xflow_xc() / "tools" / "change_phase.py")
-CHANGE_YAML = str(workspace_dir("xtemp") / "change.yaml")
+from bootstrap import workspace_root,  read_project_profile  # noqa: E402
 from bundle_gate_runner import run_bundle_gates  # noqa: E402
 
 
@@ -61,11 +62,8 @@ def _module_from_change_yaml(change_yaml: str) -> str | None:
         text = open(change_yaml, encoding="utf-8").read()
     except OSError:
         return None
-    # id: hangzhouMahjong  or affected_modules.name
-    m = re.search(r"(?m)^id:\s*(\S+)", text)
-    if m:
-        return m.group(1).strip().strip("'\"")
-    m = re.search(r"(?m)^\s*-\s*name:\s*(\S+)", text)
+    # game_info.game_id is the single module directory identifier.
+    m = re.search(r"(?m)^\s*game_id:\s*(\S+)", text)
     if m:
         return m.group(1).strip().strip("'\"")
     return None
@@ -86,9 +84,15 @@ def _run_delivery_check(module_dir: str, module_name: str, lane: str) -> int:
 
 
 def main() -> int:
+    print(
+        "⛔ 5-task 已退出正式链，不再写 phase=tasked。"
+        "3-design 之后跑 4-code，由 phase-gate 写 implemented；规则测试走 5-test-rule。",
+        file=sys.stderr,
+    )
+    return 2
     if len(sys.argv) < 2:
         print(
-            "用法: py -3 mark_phase.py --path .xflow/xc/xtemp/change.yaml "
+            "用法: py -3 mark_phase.py --path xtemp/change.yaml "
             "--module <module> [--lane server]",
             file=sys.stderr,
         )
@@ -144,7 +148,7 @@ def main() -> int:
         if module is None:
             module = _module_from_change_yaml(change_yaml)
         if module:
-            module_dir = str(workspace_dir("xtemp") / module)
+            module_dir = os.path.join(str(workspace_root() / "xtemp"), module)
 
     if not skip_delivery:
         if not module_dir or not os.path.isdir(module_dir):

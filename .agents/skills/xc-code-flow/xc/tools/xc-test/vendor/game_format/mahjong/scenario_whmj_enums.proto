@@ -1,0 +1,71 @@
+syntax = "proto3";
+package scenario;
+
+// ============================================================
+// whmj 系列 —— 场景配置枚举扩展（本系列专属，独立编译）
+// ------------------------------------------------------------
+// 公共冻结枚举见 ai_model/scenario/protocol/scenario_enums.proto（基类不含任何游戏值）。
+// 各系列相互独立，枚举值允许与其它系列重复。
+// ============================================================
+
+// ActionFlag 扩展（卡五星亮倒）。公共 scenario_enums.proto 已占用 ActionFlag，这里用 GameActionFlag。
+enum GameActionFlag {
+  kFlagUnknown = 0;
+  kFlagLiang = 2; // 亮倒（并入出牌；fixture 标记，非框架 flag 值）
+}
+
+// 声明机制码扩展（StartDeclaration.kind）。
+enum DeclarationKind {
+  kDeclUnknown = 0;
+  kDeclPiao = 1; // 飘分
+  kDeclChuZi = 2; // 出字/选字
+  kDeclLiangPai = 3; // 亮牌
+}
+
+// 结算扁平明细项（ScoreDetail.detail）：对齐 common_game_define.h `SettleItemType`（值 1:1）。
+// 200+ 为 hubei 回放引擎扩展（非游戏枚举），保留原引擎分段制的细粒度机制。
+enum ScoreDetailKind {
+  kDetailNone = 0; // 未定
+  // —— 收付分项（1~99）——
+  kDetailHu = 1; // 胡分（番型 × 加倍项）
+  kDetailKongMing = 2; // 明杠
+  kDetailKongAn = 3; // 暗杠
+  kDetailKongJia = 4; // 补杠
+  kDetailPiao = 5; // 漂分
+  kDetailMa = 6; // 马分
+  kDetailKan = 7; // 坎分
+  kDetailChaJiao = 8; // 荒庄查叫
+  kDetailShouLiang = 9; // 首亮赔付
+  kDetailZi = 10; // 字分（孝感出字）
+  kDetailChe = 11; // 数车（孝感）
+  kDetailDuYing = 12; // 独赢（孝感番型加分）
+  kDetailBaoPai = 13; // 包牌（卡五星：胡/漂/马/坎已并入）
+  kDetailMenQing = 14; // 门清站立（孝感番型加分）
+  kDetailSanDaHu = 15; // 三大胡（孝感番型加分）
+  // —— 加倍项子项（100~199；挂 hu 的 mult_items，不单独成行）——
+  kDetailMultLiang = 100; // 亮倒 ×2
+  kDetailMultDuiLiang = 101; // 对亮 ×2
+  kDetailMultShangLou = 102; // 上楼 ×2 / ×4
+
+  // —— 回放引擎扩展（200+；非游戏 SettleItemType，保留 hubei 回放工具链细粒度）——
+  kDetailHorseHH = 200; // 开马（晃晃）
+  kDetailBird = 201; // 抓鸟
+  kDetailHuangZhuang = 202; // 黄庄
+  kDetailShangLou = 203; // 上楼（明细行）
+  kDetailDealerPoint = 204; // 庄闲加分
+  kDetailFlower = 205; // 花牌加分
+  kDetailFollowDealer = 206; // 跟庄
+  kDetailWhFan = 207; // 武汉番分
+  kDetailFengDing = 208; // 封顶
+  kDetailFaFan = 209; // 罚番
+  kDetailLianLai = 210; // 连癞
+  kDetailFengLai = 211; // 风癞
+  kDetailHuangHuang = 212; // 晃晃分
+  kDetailContractBaoHu = 213; // 包胡
+  kDetailContractPeiBao = 214; // 陪包
+  kDetailContractGangBao = 215; // 杠爆承包
+  kDetailContractRobKong = 216; // 抢杠承包
+  kDetailContractTwelveGround = 217; // 十二张落地承包
+  kDetailPayFreeTenTing = 218; // 十倍听牌免付
+  kDetailPayFreeShiSanYao = 219; // 十三幺听牌免付
+}

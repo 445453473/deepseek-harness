@@ -1,0 +1,65 @@
+# code-data-skill 总配置
+# 每条 = 1 个 Agent：整份读本条 input_files；lookup_paths 只按符号检索。共用 publish / rules → output
+
+version: 1
+
+code_root: <code_root>
+
+modules:
+  - type: define
+    wave: 1
+    publish: references/publish/tpl-ci-pub-define.md
+    rules: references/rules/tpl-ci-rule-define.md
+    lookup_paths:
+      - knowledge/frameworks/server/_common/how-settle-wiring.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/frame/how-define.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-int-width.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-readonly.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-inherit-priority.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-stub.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - xtemp/<module>/3-design/server/units.yaml
+      - xtemp/<module>/3-design/server/dd_define.md
+
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md
+  - type: data
+    wave: 2
+    depends_on: [define, config]
+    publish: references/publish/tpl-ci-pub-data.md
+    rules: references/rules/tpl-ci-rule-data.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/config/how-data.md
+      - knowledge/frameworks/server/<profile>/base/config/how-config.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-int-width.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-readonly.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-inherit-priority.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-stub.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - xtemp/<module>/3-design/server/units.yaml
+      - xtemp/<module>/3-design/server/dd_data.md
+
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md
+  - type: config
+    wave: 1
+    publish: references/publish/tpl-ci-pub-config.md
+    rules: references/rules/tpl-ci-rule-config.md
+    lookup_paths:
+      - xtemp/<module>/3-design/server/dd_fantype.md
+      - xtemp/<module>/2-arch/protocol/<series>_protocol.proto
+      - xtemp/<module>/2-arch/protocol/<game>_protocol.proto
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/config/how-data.md
+      - knowledge/frameworks/server/<profile>/base/config/how-config.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-int-width.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-readonly.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-inherit-priority.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-stub.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - xtemp/<module>/3-design/server/units.yaml
+      - xtemp/<module>/3-design/server/dd_config.md
+
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md

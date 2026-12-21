@@ -10,10 +10,10 @@
 """Generic launcher for profile principle-check (common layer, not a 0–6 stage).
 
 Resolves:
-  .xflow/xc/knowledge/template/<profile>/common/principle-check/scripts/tpl-pc-script-run.py
+  xc/knowledge/template/<profile>/common/principle-check/scripts/tpl-pc-script-run.py
 
 Usage:
-  py -3 .xflow/xc/tools/common/tool-common-principle-run.py --module xuezhanMahjong
+  py -3 xc/tools/common/tool-common-principle-run.py --module xuezhanMahjong
 """
 from __future__ import annotations
 

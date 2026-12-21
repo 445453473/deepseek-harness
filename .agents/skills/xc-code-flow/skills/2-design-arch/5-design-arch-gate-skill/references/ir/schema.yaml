@@ -1,0 +1,34 @@
+# IR schema（通用）
+# 只定义字段与枚举，不绑定任何玩法；各阶段按此产出/消费。
+version: 1
+purpose: "同一套 node id，三种投影：expected / current / actual"
+files:
+  model:
+    path: 2-arch/ir/model.yaml
+    required: [version, game, series, game_key, steps, protocol, config, settlement]
+    steps: {required: [id, state], optional: [prev, next, next_set, child, hub, terminal]}
+    protocol:
+      messages: {required: [id, layer, stage], optional: [producer, consumers, relink]}
+    config:
+      keys: {required: [key, mode_scope], optional: [authority, default, override, status]}
+    settlement:
+      items: {required: [id], optional: [payers, cap]}
+  reuse_map:
+    path: 2-arch/ir/reuse_map.yaml
+    steps: {required: [op, status], optional: [expected, actual, note]}
+  frozen:
+    path: 3-design/ir/frozen.yaml
+    decisions: {required: [id, status], optional: [decision, anchors, code_status, risk]}
+  patch_plan:
+    path: 4-code/ir/patch_plan.yaml
+    steps: {required: [op, status], optional: [target, current, y, note]}
+  checks:
+    path: 6-test-verify/ir/checks.yaml
+    invariants: {required: [id, type], optional: [input, pass, status]}
+    scenarios: {required: [id, covers], optional: [steps, pass, status]}
+enums:
+  op: [reuse, extend, new, replace, delete]
+  step_status: [ok, review, mismatch, missing, new, blocked]
+  plan_status: [done, pending, blocked, mismatch]
+  y_status: [frozen, open, rejected]
+  check_status: [pending, pass, fail, skip]

@@ -10,8 +10,8 @@
 """Generic launcher: run profile G9 final-feature-coverage gate standalone.
 
 Resolves (lane-aware; `<lane>` folder optional, falls back to flat layout):
-  .xflow/xc/knowledge/template/<profile>/code-implement/scripts/<lane>/gate-g9-final-feature-coverage.py
-  .xflow/xc/knowledge/template/<profile>/code-implement/scripts/gate-g9-final-feature-coverage.py
+  xc/knowledge/template/<profile>/code-implement/scripts/<lane>/gate-g9-final-feature-coverage.py
+  xc/knowledge/template/<profile>/code-implement/scripts/gate-g9-final-feature-coverage.py
 
 G9 是**终检**（非每卡），有独立 CLI（`--module-dir`/`--code-root`/`--strict`），不走
 `tpl-ci-script-run-gates.py`（那个入口按每张任务卡跑 G1-G8/G10，强制要求 `--task-card`/
@@ -21,8 +21,8 @@ G9 是**终检**（非每卡），有独立 CLI（`--module-dir`/`--code-root`/`
 profile 自动落回旧的扁平布局，不受影响。
 
 Usage:
-  py -3 .xflow/xc/tools/code-implement/tool-ci-check-final-coverage.py \\
-    --module-dir .xflow/xc/xtemp/<module> --code-root <series_code_root> --strict
+  py -3 xc/tools/code-implement/tool-ci-check-final-coverage.py \\
+    --module-dir xtemp/<module> --code-root <series_code_root> --strict
 """
 from __future__ import annotations
 

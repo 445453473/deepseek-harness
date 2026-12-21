@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "baseline_manifest",
+  "type": "object",
+  "required": ["version", "generated_by", "profile", "code_root", "capabilities", "coverage"],
+  "additionalProperties": true,
+  "properties": {
+    "version": { "const": 1 },
+    "generated_by": {
+      "type": "object",
+      "required": ["tool", "version"],
+      "properties": {
+        "tool": { "type": "string" },
+        "version": { "type": "string" }
+      }
+    },
+    "profile": { "type": "string" },
+    "code_root": { "type": "string" },
+    "series": { "type": "string" },
+    "game": { "type": "string" },
+    "source": {
+      "type": "object",
+      "properties": {
+        "commit": { "type": ["string", "null"] },
+        "tree_clean": { "type": ["boolean", "null"] }
+      }
+    },
+    "scopes": { "type": "object" },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "role", "file", "symbol"],
+        "additionalProperties": true,
+        "properties": {
+          "id": { "type": "string" },
+          "kind": {
+                "enum": ["class", "hook", "step", "context", "protocol", "field", "config", "data", "enum", "fan"]
+          },
+          "role": {
+            "enum": ["framework", "series", "game", "scaffold", "reference"]
+          },
+          "file": { "type": "string" },
+          "symbol": { "type": "string" },
+          "meta": { "type": "object" }
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "required": ["scanned_files", "scanned_symbols", "unscanned", "confidence"],
+      "properties": {
+        "scanned_files": { "type": "integer", "minimum": 0 },
+        "scanned_symbols": { "type": "integer", "minimum": 0 },
+        "unscanned": { "type": "array", "items": { "type": "string" } },
+        "confidence": { "enum": ["high", "medium", "low"] }
+      }
+    }
+  }
+}

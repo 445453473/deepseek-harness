@@ -1,0 +1,26 @@
+version: 1
+family: mahjong
+profile: game-mahjong
+
+# StepKey -> module type（派发用）
+type_aliases:
+  mkong: kong
+  ckong: kong
+  tkong: kong
+  nexttake: take
+  selftake: take
+  zhuangselftake: take
+
+# module type -> 源码 kind（文件名用）
+kind_map:
+  huchoose: hu_choose
+  tkongtally: tkong_tally
+  nexttake: take
+  selftake: take
+  zhuangselftake: take
+
+conventions:
+  step_class_prefix: CommonGame
+  state_enum_prefix: kGameState
+  series_com_prefix: common_game
+  play_com_prefix: game

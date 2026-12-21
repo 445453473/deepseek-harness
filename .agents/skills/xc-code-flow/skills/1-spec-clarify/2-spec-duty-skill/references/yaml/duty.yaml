@@ -1,0 +1,10 @@
+version: 1
+input_files:
+  - xtemp/change.yaml
+  - xtemp/<module>/1-spec/source_manifest.json
+  - xc/knowledge/frameworks/shared/<profile>/responsibility/responsibility-matrix.md
+  - xc/knowledge/frameworks/shared/<profile>/responsibility/responsibility-examples.md
+input_dir: stages
+output_dir: stages
+output: "{source_relative_path}"
+max_agents_per_stage: 16

@@ -1,0 +1,5 @@
+# 10001 operation 配置：通用标准继承自 _common；本层只声明差异，业务知识在 knowledge.md。
+schema_version: xflow-feature-rules
+feature: operation
+extends: _common
+base: "10001"

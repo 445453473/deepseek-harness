@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""CLI shim → tool-common-check-phase.py"""
+"""CLI shim → common/tool-common-check-phase.py"""
 from __future__ import annotations
 
 import runpy
 import sys
 from pathlib import Path
 
-_TARGET = Path(__file__).with_name("tool-common-check-phase.py")
+_TARGET = Path(__file__).resolve().parent / "common" / "tool-common-check-phase.py"
 sys.argv[0] = str(_TARGET)
 runpy.run_path(str(_TARGET), run_name="__main__")

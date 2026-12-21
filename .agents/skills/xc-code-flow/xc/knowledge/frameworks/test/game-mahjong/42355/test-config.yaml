@@ -1,0 +1,11 @@
+schema_version: xflow-test-base
+base: 42355
+extends: "10001"
+players: [4]
+cai_shen_modes: [fixed, none]
+variant: ynmj
+capabilities:
+  wildcard:
+    type: fixed
+    tile: 白板
+    declaration_kind: 1001

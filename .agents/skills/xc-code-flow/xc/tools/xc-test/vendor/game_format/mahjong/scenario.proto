@@ -1,0 +1,173 @@
+syntax = "proto3";
+package scenario;
+
+// 场景驱动模块 —— 抽象操作/数据协议
+// 操作/标记/结束类型的取值见 scenario_enums.proto（及各系列 *_enums.proto）。
+// 本文件字段用 int32 承载这些值，不 import 枚举文件，避免数据结构依赖枚举 pb。
+// ============================================================
+// 顶层
+// ============================================================
+
+message Fixture {
+  string id = 1;               // 用例ID
+  string desc = 2;             // 测试场景说明
+  repeated string label = 3; // 标签分类
+  repeated Player players = 4; // 玩家
+  string rule = 5;             // 游戏规则（game_rule JSON 字符串，OnStartGame 注入）
+  InitialData initial_data = 6;
+  repeated Action actions = 7; // 操作步骤
+  Settlement settlement = 8; // 结算结果（expect）
+  reserved 9;                // 原 hu_shapes（牌型标签已删除）
+}
+
+message Player {
+  int32 seat = 1;
+  string role = 2;                  // 角色 (通用字符串) zhuang/xian
+  int32 numid = 3; // 玩家编号
+  int64 score = 4; // 玩家分数
+}
+
+// 开局前一次性设置的初始数据：庄家 + 各座位手牌 + 牌墙。
+message InitialData {
+  int32 banker_seat = 1; // 庄家座位
+  repeated uint32 wall = 2; // 牌墙 = 牌池 − 各座位初始手牌13×N（初始手牌由 player_hands 直接注入，不由墙发牌）；
+                            // 首张 = 庄家开局首摸（hif 第 14 张，引擎 PickupByUid 发出、不写 Lt=9），
+                            // 顺序即引擎后续摸牌顺序（回放重建：庄家首摸段(1张) ++ 摸牌顺序段(Lt=9 精确顺序) ++ 亮马段 ++ 剩余段 sid 升序集合）
+  repeated PlayerHand player_hands = 3; // 各座位手牌列表
+  int32 banker_streak = 4; // 庄家连庄局数（通用跨局状态，banker_seat 对齐命名；玩法专属计分消费按游戏档案识别——比如：gdmj 节节高加分=节节高×连庄数，仅声明该能力的游戏回放注入；记录侧生效值=结算时 GetBenNum() 输出，0 省略）
+  repeated StartDeclaration declarations = 5; // 统一声明通道（换牌/定缺/飘分/出字/亮牌…统一走这里，kind 见各系列 *_enums.proto）
+}
+
+// 开局一次性声明（换牌/定缺/飘分/出字/亮牌等开局机制的通用抽象）：
+// 引擎计分/落地依赖声明值（超时随机的值也需固化注入，避免重跑漂移）。
+// 机制码 kind 由各系列自行定义枚举（本文件不设公共枚举）；值一律用数组承载多值。
+message StartDeclaration {
+  int32 kind = 1;                // 机制码（各系列 *_enums.proto 的 DeclarationKind 值）
+  int32 seat = 2;                // 主体座位
+  repeated int32 int_values = 3; // 标量值集（飘值/定缺花色等）
+  repeated uint32 cards = 4;     // 牌集（换牌/亮牌/选字等）
+  repeated int32 ref_seats = 5;  // 关联座位集（换牌目标等）
+}
+
+// 换牌/定缺不再单列 message：统一用 StartDeclaration（huan: cards+ref_seats；ding_que: int_values=suit）。
+
+message PlayerHand {
+  int32 seat = 1; // 座位号
+  repeated uint32 cards = 2; // 该座位手牌
+}
+
+message ActionItem {
+  int32 action_type = 1; // 操作类型，取值见 scenario_enums.proto ActionType（系列扩展见各 *_enums.proto）
+  int32 seat = 2;        // 座位号
+  repeated int32 card_values = 3; // 牌值,可为空
+  int32 flag = 4;        // 取值见 scenario_enums.proto ActionFlag（系列扩展如亮倒=2）
+}
+// 出向 GetAction 返回的抽象操作（序列化字节）。
+message Action {
+  int32 step = 1;
+  repeated ActionItem action_items = 2;
+}
+
+// ============================================================
+// 结算（Settlement）：权威账本 + 扁平明细
+// ------------------------------------------------------------
+// 设计原则（收敛后）：
+//  - 权威层只两样：hu_results（胡牌明细，参与对拍）/ win_results（各座净分，参与对拍）；
+//  - 其余分项（杠/加成/附加/承包/免输）统一走 details（ScoreDetail，category 区分；
+//    informational，不参与对拍）；机制词汇一律走 string code，不进协议枚举；
+//  - 座位域 0 基（座位 0 为有效座位）：可选座位字段以 -1 = 无/全体/未知，不用 0 作哨兵；
+//  - 通用对向座位命名 from_seat（seat 视角正分=来源，负分=收款方）。
+// ============================================================
+
+message UserScore {
+  int32 seat = 1; // 玩家座位
+  int32 score = 2; // 输赢结果
+}
+
+// ------------------------------------------------------------
+// ② 胡分（Hu）：逐胡事件（一炮多响 = 同一 from_seat 多条记录）
+// ------------------------------------------------------------
+message HuResult {
+  int32 seat = 1;             // 胡牌玩家座位
+  string code = 2;            // 胡法码（zi_mo/dian_pao/qiang_gang/gang_shang_kai_hua/gang_shang_pao/hai_di/tian/di 等，码表由游戏档案定义）
+  repeated int32 from_seats = 3;        // 对向座位（通用定义见分类头）：点炮/被抢杠者=分值来源（自摸为 -1）
+  int32 base_multi = 4;       // 基础倍数（番型合计，未含特殊翻倍）
+  int32 point = 5;            // 最终倍数（base_multi × buff 后，胡分计费依据）
+  repeated int32 fan_ids = 6; // 番型ID（编号按游戏独立管理，见游戏档案）
+  repeated string fan_codes = 7; // 番型名（可选，便于阅读，与 fan_ids 对应）
+  repeated int32 fan_points = 8; // 各番型分值（可选，与 fan_ids/fan_codes 平行对应，如「碰碰胡×2」）
+  repeated MultiBuff buffs = 9;  // 特殊翻倍明细
+  repeated UserScore result = 10; // 逐座位收付（承包/免输下各家金额可不同；赢家为正）
+  uint32 win_card = 11;       // 和牌牌值（tiles.yaml 牌值域，胡的那张牌）
+}
+
+// 特殊翻倍明细（逐项）：code/value/desc 全部由游戏档案定义。
+message MultiBuff {
+  string code = 1; // 翻倍码（如 "banker_streak"=连庄节节高，档案码表）
+  int32 value = 2; // 倍数值/次数（如节节高=连庄数；固定翻倍为 0 省略）
+  string desc = 3; // 可读名（如「连庄×2」）
+}
+
+// ------------------------------------------------------------
+// ⑦ 扁平明细（Detail）：权威账本之外的分类明细统一压平
+// ------------------------------------------------------------
+// 所有"非权威"分项用同一条结构承载；明细项 detail 走各系列 *_enums.proto 的
+// ScoreDetailKind 枚举（分类由枚举表达，不再单列 category/code/desc）。
+// 权威层只剩 hu_results / win_results（参与对拍校验），其余走 details（informational）。
+message ScoreDetail {
+  int32 detail = 1;                // 明细项（各系列 *_enums.proto 的 ScoreDetailKind 值）
+  int32 seat = 2;                  // 视角/归属座位（-1=全体/系统）
+  repeated int32 from_seats = 3;   // 对向座位集（空=未逐对/全体；多家分摊/承包可多个）
+  repeated uint32 card_values = 4; // 牌值集（无则空）
+  int32 multi = 5;                 // 倍数（无则 0）
+  int32 score = 6;                 // 分值（seat 视角，正为得）
+  repeated int32 values = 7;       // 数值集（次数/档位等；无则空）
+  repeated int32 reserved = 8;     // 保留数组（游戏自定义扩展）
+}
+
+// ------------------------------------------------------------
+// 汇总
+// ------------------------------------------------------------
+message WinResult {
+  int32 seat = 1; // 玩家座位
+  int32 score = 2; // 最终净分（已含全部明细，输赢汇总口径）
+}
+
+// 权限对应的一组可选牌；一个权限可以有多组。
+message TraceCardGroup {
+  repeated int32 card_values = 1;
+}
+
+message TracePower {
+  int32 action_type = 1; // scenario_enums.proto ActionType，系列可扩展
+  repeated TraceCardGroup card_groups = 2;
+}
+
+message TraceOperation {
+  int32 action_type = 1; // scenario_enums.proto ActionType，系列可扩展
+  repeated int32 card_values = 2; // 实际选择的牌
+  int32 flag = 3; // scenario_enums.proto ActionFlag，系列可扩展
+  string result = 4; // pending / success / failed
+  int32 action_flag = 5; // 失败时服务端 MsgActionNotify.act_flag，0 表示无通知
+}
+
+message TracePlayer {
+  int32 seat = 1;
+  repeated TracePower powers = 2;
+  repeated TraceOperation operations = 3;
+}
+
+message TraceRound {
+  int32 step = 1; // 输入 Action.step；首个输入前为 -1
+  repeated TracePlayer players = 2; // 按座位号升序
+}
+
+message Settlement {
+  bool success = 1; // 结算是否成功
+  string content = 2; // 结算内容描述
+  int32 end_type = 3; // 结束类型，取值见 scenario_enums.proto EndType
+  repeated HuResult hu_results = 4; // 权威：胡牌明细（参与校验）
+  repeated WinResult win_results = 5; // 权威：净分汇总（每座位一行，总额）
+  repeated ScoreDetail details = 6; // 扁平明细：杠/加成/附加/承包/免输统一走这里（informational，不参与对拍）
+  repeated TraceRound trace_rounds = 7; // 按输入步骤升序；未启用统计时为空
+}

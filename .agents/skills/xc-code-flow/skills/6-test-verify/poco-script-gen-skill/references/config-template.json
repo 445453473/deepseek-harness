@@ -1,0 +1,22 @@
+{
+    "name": "默认配置(10000 血战麻将)",
+    "game_id": "10000",
+    "ui_names": {
+        "hand_parent": "KW_HandMah_0",
+        "btn_huan": "KW_BTN_HSZ",
+        "btn_dingque_indicator": "KW_BTN_Tiao",
+        "btn_dingque_wan": "KW_BTN_Wan",
+        "btn_dingque_tiao": "KW_BTN_Tiao",
+        "btn_dingque_tong": "KW_BTN_Tong",
+        "btn_hu": "KW_BTN_Hu",
+        "btn_guo": "KW_BTN_Guo",
+        "btn_guo2": "KW_BTN_Guo2",
+        "btn_peng": "KW_BTN_Peng",
+        "btn_gang": "KW_BTN_Gang",
+        "btn_chi": "KW_BTN_Chi",
+        "game_over_parent": "GameBaseBoxMenuView"
+    },
+    "action_priority": ["hu", "gang", "peng", "guo"],
+    "huan_touch_interval": 150,
+    "auto_timeout": 300
+}

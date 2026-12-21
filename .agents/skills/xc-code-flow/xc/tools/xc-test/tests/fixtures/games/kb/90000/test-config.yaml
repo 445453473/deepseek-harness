@@ -1,0 +1,12 @@
+schema_version: xflow-test-base
+# 合成基座（G4）：3 人、红中癞子
+base: 90000
+extends: null
+players: [3]
+cai_shen_modes: [fixed]
+variant: hzmj
+capabilities:
+  wildcard:
+    type: fixed
+    tile: 红中
+    declaration_kind: 1001

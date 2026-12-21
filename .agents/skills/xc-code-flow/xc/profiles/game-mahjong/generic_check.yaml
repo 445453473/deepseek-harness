@@ -1,0 +1,108 @@
+# game-mahjong 公共 skill 反定制策略。
+# 游戏级 token 从 change.yaml / games yaml / capability.yaml / client-delta.md 动态加载；
+# 这里只放 profile allow、示例区和扫描范围。
+version: 1
+profile: game-mahjong
+
+scope:
+  roots:
+    - skills/3-design-detail
+    - skills/4-code
+    - skills/4-code/code-skill
+    - skills/3-design-detail/design-detail-skill
+  include_ext: [.md, .py, .yaml, .yml, .json]
+  exclude_globs:
+    - "**/__pycache__/**"
+    - "**/test_*.py"
+    - "**/*_Example.py"
+
+deny:
+  from_sources:
+    - change_yaml
+    - games_yaml
+    - capability_yaml
+    - client_delta
+    - baseline_index
+  cjk_from_delta: false
+  cjk_from_capability_description: false
+  extra_terms:
+    - 牢数
+    - 跟庄
+    - 加庄
+    - 拖底
+    - 创房面板
+    - 飘财
+    - 财神
+    - 扎鸟
+    - 漏碰
+    - 大结算
+
+allow:
+  from_10001_identifiers: true
+  from_contract: true
+  path_prefixes:
+    - "assets/{client_res_id}/base_mahjong/"
+    - "assets/biz_modules/mahModule/"
+    - "base_mahjong/"
+    - "biz_modules/mahModule/"
+  tokens:
+    - GameID
+    - ResBundle
+    - PlayKey
+    - GameKey
+    - MsgGameConfig
+    - HuFanId2String
+    - SC_PLAYER_LOCAL_SEAT_MAP3
+    - LML_XYID
+    - SIMPLE_XYID
+    - COMMON_XYID
+    - SELF_LOCAL_SEAT
+    - MahDefine
+    - MahType
+    - MahValueSuit
+  terms:
+    - 麻将
+    # 框架通用 HLD 段落名，3-design client 通用 skill 模板本身引用，非玩法定制
+    - 创房面板
+    - 番型
+    - 定缺
+    - 换张
+    - 花色
+    - 牌值
+    - 庄标
+    - 庄家
+    - 座位
+    - 结算
+    - 胡牌
+    - 出牌
+    - 摸牌
+    - 碰
+    - 杠
+    - 听牌
+    - 手牌
+    - 牌局
+  ranges:
+    - [768, 901]
+    - [1280, 1536]
+    - [1936, 2136]
+
+examples:
+  block_start: [generic-example:start]
+  block_end: [generic-example:end]
+  fence_tag: generic-example
+  implicit_heads: [示例, 例如, 正确示例, 错误示例, 格式, 模板, 如]
+  placeholders:
+    - '\\{[^{}\\n]{1,80}\\}'
+    - '<[^<>\\n]{1,60}>'
+  synthetic:
+    - '^Xxx'
+    - '^Foo'
+    - '^Demo'
+    - '^xxx$'
+    - '^99999$'
+
+severity:
+  hard_deny: P0
+  soft_deny: P0
+  example_concrete: P1
+  bare_waiver: P1

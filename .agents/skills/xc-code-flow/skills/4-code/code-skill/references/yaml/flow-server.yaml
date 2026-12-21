@@ -1,0 +1,32 @@
+version: 1
+
+code_root: <code_root>
+
+phases:
+  - skill: 0-code-input-check-skill
+    mode: sequential
+    runner: main
+  - skill: 1-code-data-skill
+    mode: sequential
+    runner: main
+    model: biangfeng-gateway/deepseek-v4.1-flash-official
+  - skill: 2-code-core-skill
+    mode: sequential
+    runner: main
+  - skill: 3-code-step-skill
+    mode: sequential
+    runner: main
+  - skill: 4-code-logic-skill
+    mode: sequential
+    runner: main
+    model: biangfeng-gateway/deepseek-v4.1-flash-official
+  - skill: 5-code-ai-skill
+    mode: sequential
+    runner: main
+    model: biangfeng-gateway/deepseek-v4.1-flash-official
+  - skill: 6-code-analyze-compile-skill
+    mode: sequential
+    runner: main
+  - skill: 7-code-coverage-skill
+    mode: sequential
+    runner: main

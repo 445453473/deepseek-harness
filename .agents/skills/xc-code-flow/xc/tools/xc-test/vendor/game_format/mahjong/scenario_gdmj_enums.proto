@@ -1,0 +1,74 @@
+syntax = "proto3";
+package scenario;
+
+// ============================================================
+// gdmj 【广东麻将】系列 —— 场景配置枚举扩展（本系列专属，独立编译）
+// ------------------------------------------------------------
+// 公共冻结枚举见 ai_model/scenario/protocol/scenario_enums.proto（基类不含任何游戏值）。
+// 各系列相互独立编译，枚举值允许与其它系列重复。
+// 对应引擎：GDMahjongServer（rule.category 1..25，主桌引擎 wsserver/home/gdmj
+// 及变体 gzmj/hzmj/gbmj 共用协议；scmj 川麻见 scenario_scmj_enums.proto）。
+//
+// 通道语义、引擎映射、逐值注记、子语义位与胡法/翻倍码表见同目录 gdmj.md。
+// ============================================================
+
+// ① 牌局进行中的伴随操作标记（ActionItem.flag）。详见 gdmj.md §1。
+enum GameActionFlag {
+  kFlagUnknown = 0;
+  kFlagBaoTing = 1; // 报听（并入出牌；无回放记录源恒不产出）
+  kFlagMingPai = 2; // 明牌（独立请求整手亮牌；无回放记录源恒不产出）
+}
+
+// ② 开局声明机制码（StartDeclaration.kind）。详见 gdmj.md §2。
+enum DeclarationKind {
+  kDeclUnknown = 0;
+  kDeclPiao = 1;          // 飘分（金币场；逐局；Lt=33）
+  kDeclDingQue = 2;       // 定缺（gzmj/hzmj/gbmj；逐局；Lt=30）
+  kDeclHuanPai = 3;       // 换牌/换三张（hzmj/gbmj；逐局；Lt=35）
+  kDeclLianDaMulti = 4;   // 连打奖池倍率（整场一次；无记录源恒不产出）
+  kDeclGhostTip = 5;      // 翻鬼提示牌（单鬼3/双鬼4局；seat=-1）
+  kDeclDealFlower = 6;    // 发牌阶段亮花（cat10/19；逐座位）
+  kDeclDealRedDragon = 7; // 发牌阶段红中补牌（红中王 cat3；逐座位）
+}
+
+// ③ 结算扁平明细项分类码（ScoreDetail.detail），机制语义分段制。
+// 字段语义见 scenario.proto ScoreDetail；分段依据与逐值来源见 gdmj.md §3。
+enum ScoreDetailKind {
+  kDetailNone = 0;
+
+  // —— 杠分（1~9）——
+  kDetailKongMing = 1; // 明杠
+  kDetailKongAn = 2;   // 暗杠
+  kDetailKongJia = 3;  // 加杠/碰杠
+
+  // —— 加成牌（10~19：马/鸟类）——
+  kDetailHorse = 10;         // 买马
+  kDetailHorse159 = 11;      // 159马
+  kDetailHorseNumberic = 12; // 数字马
+  kDetailHorseNew = 13;      // 茂名开局买马
+  kDetailHorseOne = 14;      // 一马全中（零实证留位）
+  kDetailBird = 15;          // 抓鸟（零实证留位）
+
+  // —— 附加分（20~39：对局过程分项）——
+  kDetailFollowDealer = 20;            // 跟庄
+  kDetailHorseKong = 21;               // 马跟杠
+  kDetailDealerPoint = 22;             // 庄闲加分
+  kDetailFlower = 23;                  // 花牌加分
+  kDetailDrawRestoreKong = 24;         // 流局杠分返还
+  kDetailDrawRestoreFollowDealer = 25; // 流局跟庄返还
+  kDetailPiaofen = 26;                 // 打飘（零实证留位）
+  kDetailCaitou = 27;                  // 彩头（零实证留位）
+
+  // —— 承包（40~49）——
+  kDetailContractGangBao = 40;      // 杠爆承包
+  kDetailContractRobKong = 41;      // 抢杠承包
+  kDetailContractTwelveGround = 42; // 十二张落地承包
+  kDetailContractGreatDragons = 43; // 大三元落地承包（零实证留位）
+  kDetailContractHighMulti = 44;    // 高倍承包（零实证留位）
+
+  // —— 免输（50~59）——
+  kDetailPayFreeTenTing = 50;   // 十倍听牌免输（零实证留位）
+  kDetailPayFreeShiSanYao = 51; // 十三幺听牌免输（零实证留位）
+
+  // 60+ 预留新机制域；新增机制不改既有值。
+}

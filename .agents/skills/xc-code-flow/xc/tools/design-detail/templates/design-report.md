@@ -12,7 +12,7 @@
 | Profile | `{profile}` |
 | 设计阶段 | design-detail |
 | lane | `{lane}` |
-| 输出目录 | `.xflow/xc/xtemp/{module}/` |
+| 输出目录 | `xtemp/{module}/` |
 | 设计时间 | `{design_date}` |
 | 执行方式 | `{execution_mode}` |
 
@@ -48,9 +48,9 @@
 
 | 文档名 | 路径 | 作用 |
 |--------|------|------|
-| 公共契约 | `.xflow/xc/xtemp/{module}/hld.md` | 契约事实源（含冻结表） |
-| 需求 | `.xflow/xc/xtemp/{module}/spec_*.md` | 需求事实源 |
-| 协议 | `.xflow/xc/xtemp/{module}/protocol/*.proto` | 作者态 PB |
+| 公共契约 | `xtemp/{module}/hld.md` | 契约事实源（含冻结表） |
+| 需求 | `xtemp/{module}/spec_*.md` | 需求事实源 |
+| 协议 | `xtemp/{module}/protocol/*.proto` | 作者态 PB |
 
 ---
 

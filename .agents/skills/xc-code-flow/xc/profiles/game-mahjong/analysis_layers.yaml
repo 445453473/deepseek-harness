@@ -1,0 +1,3 @@
+version: 1
+invalidate:
+  mode: self_plus_core

@@ -10,8 +10,8 @@
 """按 阶段优先级 + depends + may_edit 路径冲突，把待写码任务切成可并行波次。
 
 输出：
-  .xflow/xc/xtemp/<module>/runtime/tasks/<lane>/parallel_waves.yaml
-  .xflow/xc/xtemp/<module>/runtime/tasks/<lane>/parallel_waves.md
+  xtemp/<module>/runtime/tasks/<lane>/parallel_waves.yaml
+  xtemp/<module>/runtime/tasks/<lane>/parallel_waves.md
 
 优先级（从高到低硬约束）：
   1. **接口/阶段层**：`## 阶段 N`（P0-a…）未完成的更低层任务会挡住高层
@@ -22,8 +22,8 @@
 默认允许「相邻阶段」同波打包（--strict-layers 可关）。
 
 Usage:
-  py -3 .xflow/xc/tools/code-implement/tool-ci-plan-parallel-waves.py \\
-    --module-dir .xflow/xc/xtemp/<module> --lane server
+  py -3 xc/tools/code-implement/tool-ci-plan-parallel-waves.py \\
+    --module-dir xtemp/<module> --lane server
   py -3 …/plan_parallel_waves.py --module-dir … --lane server --range T050-T056
   py -3 …/plan_parallel_waves.py --module-dir … --serial
   py -3 …/plan_parallel_waves.py --module-dir … --strict-layers

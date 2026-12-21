@@ -8,7 +8,7 @@
 # @owners: tools
 
 """
-6-code-implement 阶段收尾：把 phase 写为 implemented。
+已退出正式收口。4-code 写 phase=implemented 只走 tool-common-phase-gate.py --stage 4-code --set-phase。
 
 写盘前默认跑 `bundle.yaml.validation.tools`（`when: before_mark_implemented`）：
 G9 终检（spec_index ↔ 代码功能点覆盖）+ gen_proto（`{code_root}/tool/gen_proto.bat`，
@@ -19,10 +19,10 @@ G9 终检（spec_index ↔ 代码功能点覆盖）+ gen_proto（`{code_root}/to
 仅用于分批/部分 range 的中间态，全量收尾前必须补跑）。
 
 用法:
-  py -3 mark_phase.py --path .xflow/xc/xtemp/change.yaml --module hangzhouMahjong
-  py -3 mark_phase.py --path .xflow/xc/xtemp/change.yaml --module hangzhouMahjong \\
-      --lane server --code-root .../game_hzmj/server/Logic/mahjong_server
-  py -3 mark_phase.py .xflow/xc/xtemp/<module>   # 旧调用：module 目录兼作 --module-dir
+  py -3 mark_phase.py --path xtemp/change.yaml --module hangzhouMahjong
+  py -3 mark_phase.py --path xtemp/change.yaml --module hangzhouMahjong \\
+      --lane server --code-root <server_code_root>
+  py -3 mark_phase.py xtemp/<module>   # 旧调用：module 目录兼作 --module-dir
 """
 from __future__ import annotations
 
@@ -33,14 +33,15 @@ import sys
 from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# code-implement/ -> tools/ -> xc/ -> .xflow/ -> repo
+REPO_ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+CHANGE_PHASE = os.path.join(REPO_ROOT, "xc", "tools", "change_phase.py")
+CHANGE_YAML = os.path.join(str(workspace_root() / "xtemp"), "change.yaml")
+
 _COMMON = Path(HERE).resolve().parent / "common"
 if str(_COMMON) not in sys.path:
     sys.path.insert(0, str(_COMMON))
-from bootstrap import read_project_profile, repo_root as _repo_root, template_dir, workspace_dir, xflow_xc  # noqa: E402
-
-REPO_ROOT = str(_repo_root())
-CHANGE_PHASE = str(xflow_xc() / "tools" / "change_phase.py")
-CHANGE_YAML = str(workspace_dir("xtemp") / "change.yaml")
+from bootstrap import workspace_root,  read_project_profile, template_dir  # noqa: E402
 from bundle_gate_runner import run_bundle_gates  # noqa: E402
 
 try:
@@ -70,10 +71,7 @@ def _module_from_change_yaml(change_yaml: str) -> str | None:
         text = open(change_yaml, encoding="utf-8").read()
     except OSError:
         return None
-    m = re.search(r"(?m)^id:\s*(\S+)", text)
-    if m:
-        return m.group(1).strip().strip("'\"")
-    m = re.search(r"(?m)^\s*-\s*name:\s*(\S+)", text)
+    m = re.search(r"(?m)^\s*game_id:\s*(\S+)", text)
     if m:
         return m.group(1).strip().strip("'\"")
     return None
@@ -142,9 +140,15 @@ def _run_final_coverage_check(module_dir: str, module_name: str, lane: str, code
 
 
 def main() -> int:
+    print(
+        "⛔ mark_phase 已退出正式链：4-code 收口请跑 "
+        "py -3 xc/tools/common/tool-common-phase-gate.py --stage 4-code --set-phase",
+        file=sys.stderr,
+    )
+    return 2
     if len(sys.argv) < 2:
         print(
-            "用法: py -3 mark_phase.py --path .xflow/xc/xtemp/change.yaml "
+            "用法: py -3 mark_phase.py --path xtemp/change.yaml "
             "--module <module> [--lane server] [--code-root <path>]",
             file=sys.stderr,
         )
@@ -205,7 +209,7 @@ def main() -> int:
         if module is None:
             module = _module_from_change_yaml(change_yaml)
         if module:
-            module_dir = str(workspace_dir("xtemp") / module)
+            module_dir = os.path.join(str(workspace_root() / "xtemp"), module)
 
     if not skip_final_coverage:
         if not module_dir or not os.path.isdir(module_dir):

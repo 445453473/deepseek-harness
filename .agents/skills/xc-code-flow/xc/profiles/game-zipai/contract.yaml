@@ -1,0 +1,14 @@
+# game-zipai 的最小符号契约（server-only）。
+# 当前 zipai 没有 client lane；client 段禁止出现，checker 会校验。
+version: 1
+profile: game-zipai
+
+lanes:
+  server: true
+  client: false
+
+server:
+  paths_from: "profile.yaml#server"
+  framework:
+    namespace: zi_frame
+    proto_prefix: BASE

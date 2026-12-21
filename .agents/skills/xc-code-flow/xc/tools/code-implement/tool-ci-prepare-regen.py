@@ -180,7 +180,7 @@ def main(argv: list[str] | None = None) -> int:
         return 3 if r == 3 else r
 
     print(
-        "OK prepare_regen done. Next: 6-code-implement --lane %s --range … --rewrite"
+        "OK prepare_regen done. Next: 4-code --lane %s --range … --rewrite"
         % lane,
         flush=True,
     )

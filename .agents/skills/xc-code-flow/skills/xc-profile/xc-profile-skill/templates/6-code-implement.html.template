@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6-code-implement 阶段报告 | {{tid}}</title>
+<style>{{css}}</style>
+</head>
+<body>
+<nav class="top-nav">
+  <span class="logo">xc-profile 阶段报告</span>
+  <div class="nav-links">
+    <a href="#overview">概览</a>
+    <a href="#diagnosis">阶段诊断</a>
+    <a href="#breakdown">耗时拆解</a>
+    <a href="#context">上下文</a>
+    <a href="#pricing">计价</a>
+    <a href="#spans">语义时间线</a>
+    <a href="#slowest">慢点 Top3</a>
+    <a href="#steps">LLM 步骤</a>
+    <a href="#tools">工具调用</a>
+    <a href="#sessions">会话</a>
+  </div>
+</nav>
+<header class="hero" id="overview">
+  <h1>6-code-implement 阶段报告</h1>
+  <div class="subtitle">{{tid}}</div>
+  <span class="st-badge {{status_cls}}">{{status_zh}}</span>
+  <span class="st-badge st-warn">{{flow_type}}</span>
+  <strong style="color:var(--warning);font-size:0.78rem">{{agg_note}}</strong>
+  <span style="font-size:0.8rem;color:var(--muted);margin-left:0.5rem">{{command}}</span>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num num-total">{{duration}}</div><div class="label">总耗时</div></div>
+    <div class="hero-stat"><div class="num">{{llm_steps}}</div><div class="label">LLM 步骤</div></div>
+    <div class="hero-stat"><div class="num" style="color:var(--purple)">{{reasoning_ms}}</div><div class="label">推理时长</div></div>
+    <div class="hero-stat"><div class="num" style="color:var(--warning)">{{tool_count}}</div><div class="label">工具调用</div></div>
+    <div class="hero-stat"><div class="num" style="color:var(--accent)">{{tokens_total}}</div><div class="label">Token 总量</div></div>
+    <div class="hero-stat"><div class="num" style="color:var(--danger)">{{cost_total}}</div><div class="label">花费{{cost_configured_badge}}</div></div>
+    <div class="hero-stat"><div class="num" style="color:var(--cyan)">{{sessions}}</div><div class="label">会话数</div></div>
+  </div>
+  <div style="font-size:0.82rem;color:var(--muted)">
+    <strong>模型:</strong> <span class="mono">{{model}}</span>
+    &nbsp; <strong>会话:</strong> <span class="mono">{{session_id}}</span>
+    &nbsp; <strong>开始:</strong> <span class="mono">{{start_ts}}</span>
+    &nbsp; <strong>结束:</strong> <span class="mono">{{end_ts}}</span>
+  </div>
+</header>
+<hr class="divider">
+<section id="diagnosis" class="section">
+  <div class="section-header"><h2>阶段诊断</h2><span class="tag tag-diag">预期 span 对照</span></div>
+  <p class="desc">对照 RECOMMENDED_SPAN_TAXONOMY，检查 6-code-implement 的编码闭环（code.implement 写码子 Agent / code.gate G1-G10 闸门 / code.fix 修复循环）是否完整走完。</p>
+  {{phase_diagnosis}}
+</section>
+<hr class="divider">
+<section id="breakdown" class="section">
+  <div class="section-header"><h2>耗时拆解</h2><span class="tag tag-span">Time Breakdown</span></div>
+  <p class="desc">LLM 墙钟含 Reasoning + Tool + API/网络开销；Gap = 步骤间空隙。Tool 通常在 LLM step 内执行，是 llm_wall 的子集。</p>
+  {{time_breakdown}}
+</section>
+<hr class="divider">
+<section id="context" class="section">
+  <div class="section-header"><h2>上下文足迹</h2><span class="tag tag-tokens">膨胀趋势</span></div>
+  <p class="desc">模型 context 膨胀趋势（黄条 = 单步增量超 1K）。</p>
+  {{context_footprint}}
+</section>
+<hr class="divider">
+<section id="pricing" class="section">
+  <div class="section-header"><h2>计价明细</h2><span class="tag tag-tokens">费用拆解</span></div>
+  <p class="desc">按 trace.json 实际 token 与 pricing.yaml 单价计算。reasoning 按输出价计费。汇率 {{exchange_rate}}。</p>
+  {{pricing_detail}}
+</section>
+<hr class="divider">
+<section id="spans" class="section">
+  <div class="section-header"><h2>语义时间线</h2><span class="tag tag-span">甘特图</span></div>
+  <p class="desc">按 span 名排列；预期 span 缺失标 [缺失]。</p>
+  {{span_timeline}}
+</section>
+<hr class="divider">
+<section id="slowest" class="section">
+  <div class="section-header"><h2>慢点 Top3</h2><span class="tag tag-tools">性能瓶颈</span></div>
+  {{slowest}}
+</section>
+<hr class="divider">
+<section id="steps" class="section">
+  <div class="section-header"><h2>LLM 步骤</h2><span class="tag tag-steps">{{llm_steps}} 步</span></div>
+  {{llm_steps_table}}
+</section>
+<hr class="divider">
+<section id="tools" class="section">
+  <div class="section-header"><h2>工具调用</h2><span class="tag tag-tools">{{tool_count}} 个工具</span></div>
+  {{tools_table}}
+</section>
+<hr class="divider">
+<section id="sessions" class="section">
+  <div class="section-header"><h2>会话</h2><span class="tag tag-span">{{sessions}} 个会话</span></div>
+  {{sessions_table}}
+</section>
+<hr class="divider">
+<footer>
+  <p>6-code-implement 阶段报告 | 数据源 {{src_dirs}} | 生成于 {{gen_time}} | 单文件零依赖 HTML</p>
+  <p class="src">xc-profile-skill · flow-profiler.ts 采集</p>
+</footer>
+<script type="application/json" id="profile-meta">{{meta_json}}</script>
+</body>
+</html>

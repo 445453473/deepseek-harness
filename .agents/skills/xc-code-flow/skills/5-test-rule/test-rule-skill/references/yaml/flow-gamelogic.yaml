@@ -1,0 +1,7 @@
+version: 1
+
+# 端内唯一 phase：编排卡。1→7 叶子在 gamelogic/，由本卡 + 05-test-rule.js 按循环派；fan-regen 不进 flow。
+phases:
+  - skill: test-gamelogic-rule-skill
+    mode: sequential
+    runner: main

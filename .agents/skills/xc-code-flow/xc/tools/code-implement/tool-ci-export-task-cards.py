@@ -11,11 +11,11 @@
 
 参数解析 + 路径解析 + 转发（治理约束见 AGENTS.md §3.8）：真正的解析规则（蓝本策略、
 `forbidden` 默认清单、ctx.md 文案、`code_root` 兜底路径等）在
-`.xflow/xc/knowledge/template/<profile>/code-implement/scripts/tpl-ci-script-export-task-cards.py`。
+`xc/knowledge/template/<profile>/code-implement/scripts/tpl-ci-script-export-task-cards.py`。
 
 Usage:
-  py -3 .xflow/xc/tools/code-implement/tool-ci-export-task-cards.py \\
-    --module-dir .xflow/xc/xtemp/<module> [--profile game-mahjong] --lane server
+  py -3 xc/tools/code-implement/tool-ci-export-task-cards.py \\
+    --module-dir xtemp/<module> [--profile game-mahjong] --lane server
 """
 from __future__ import annotations
 

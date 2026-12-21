@@ -1,0 +1,110 @@
+# tiles.yaml — 牌张定义
+version: '1.0'
+encoding:
+  mah_divided: 16                      # MAH_DIVIDED
+  array_len: 128                        # LEN_MAH_ARRAY = MAH_DIVIDED * kMSCount(8)
+  suit_enum:
+    none: 0                             # kMSNone
+    wan: 1                              # kMSWan 万
+    tiao: 2                             # kMSTiao 条
+    tong: 3                             # kMSTong 筒（gdmj 饼 -> tiles.yaml 筒）
+    feng: 4                             # kMSFeng 风
+    jian: 5                             # kMSJian 箭
+    hua: 6                              # kMSHua 花（gdmj 编码保留，默认不用）
+    back: 7                             # kMSBack
+    count: 8                            # kMSCount
+  formula: value = suit_enum[suit] * mah_divided + pos
+  sentinels:
+    none: 0                             # MV_NONE
+    all: 255                            # MV_ALL = DM_BYTE_MAX
+suit_sid_blocks:                       # gdmj Sid 分块（card_storage.initSerialCard；空槽各跳 4）
+  wan: {start: 5, end: 40}             # 一万..九万 各 4 张
+  tong: {start: 45, end: 80}           # 一饼..九饼 各 4 张
+  tiao: {start: 85, end: 120}          # 一条..九条 各 4 张
+  feng: {start: 125, end: 140}         # 东南西北 各 4 张
+  jian: {start: 141, end: 152}         # 中发白 各 4 张
+  hua: {start: 165, end: 172}          # 春夏秋冬梅兰竹菊 各 1 张
+suits:
+  - {id: wan, cn: 万, block: 1}
+  - {id: tiao, cn: 条, block: 2}
+  - {id: tong, cn: 筒, block: 3}
+  - {id: feng, cn: 风, block: 4}
+  - {id: jian, cn: 箭, block: 5}
+  - {id: hua, cn: 花, block: 6}
+tiles:
+  # 万（suit=wan, value=16+pos）
+  - {id: 一万, cn: 一万, suit: wan, num: 1, value: 17, is_jiang: false, is_yao_jiu: true}
+  - {id: 二万, cn: 二万, suit: wan, num: 2, value: 18, is_jiang: true, is_yao_jiu: false}
+  - {id: 三万, cn: 三万, suit: wan, num: 3, value: 19, is_jiang: false, is_yao_jiu: false}
+  - {id: 四万, cn: 四万, suit: wan, num: 4, value: 20, is_jiang: false, is_yao_jiu: false}
+  - {id: 五万, cn: 五万, suit: wan, num: 5, value: 21, is_jiang: true, is_yao_jiu: false}
+  - {id: 六万, cn: 六万, suit: wan, num: 6, value: 22, is_jiang: false, is_yao_jiu: false}
+  - {id: 七万, cn: 七万, suit: wan, num: 7, value: 23, is_jiang: false, is_yao_jiu: false}
+  - {id: 八万, cn: 八万, suit: wan, num: 8, value: 24, is_jiang: true, is_yao_jiu: false}
+  - {id: 九万, cn: 九万, suit: wan, num: 9, value: 25, is_jiang: false, is_yao_jiu: true}
+  # 条（suit=tiao, value=32+pos）
+  - {id: 一条, cn: 一条, suit: tiao, num: 1, value: 33, is_jiang: false, is_yao_jiu: true}
+  - {id: 二条, cn: 二条, suit: tiao, num: 2, value: 34, is_jiang: true, is_yao_jiu: false}
+  - {id: 三条, cn: 三条, suit: tiao, num: 3, value: 35, is_jiang: false, is_yao_jiu: false}
+  - {id: 四条, cn: 四条, suit: tiao, num: 4, value: 36, is_jiang: false, is_yao_jiu: false}
+  - {id: 五条, cn: 五条, suit: tiao, num: 5, value: 37, is_jiang: true, is_yao_jiu: false}
+  - {id: 六条, cn: 六条, suit: tiao, num: 6, value: 38, is_jiang: false, is_yao_jiu: false}
+  - {id: 七条, cn: 七条, suit: tiao, num: 7, value: 39, is_jiang: false, is_yao_jiu: false}
+  - {id: 八条, cn: 八条, suit: tiao, num: 8, value: 40, is_jiang: true, is_yao_jiu: false}
+  - {id: 九条, cn: 九条, suit: tiao, num: 9, value: 41, is_jiang: false, is_yao_jiu: true}
+  # 筒（suit=tong, value=48+pos；gdmj Cid 11-19 饼）
+  - {id: 一筒, cn: 一筒, suit: tong, num: 1, value: 49, is_jiang: false, is_yao_jiu: true}
+  - {id: 二筒, cn: 二筒, suit: tong, num: 2, value: 50, is_jiang: true, is_yao_jiu: false}
+  - {id: 三筒, cn: 三筒, suit: tong, num: 3, value: 51, is_jiang: false, is_yao_jiu: false}
+  - {id: 四筒, cn: 四筒, suit: tong, num: 4, value: 52, is_jiang: false, is_yao_jiu: false}
+  - {id: 五筒, cn: 五筒, suit: tong, num: 5, value: 53, is_jiang: true, is_yao_jiu: false}
+  - {id: 六筒, cn: 六筒, suit: tong, num: 6, value: 54, is_jiang: false, is_yao_jiu: false}
+  - {id: 七筒, cn: 七筒, suit: tong, num: 7, value: 55, is_jiang: false, is_yao_jiu: false}
+  - {id: 八筒, cn: 八筒, suit: tong, num: 8, value: 56, is_jiang: true, is_yao_jiu: false}
+  - {id: 九筒, cn: 九筒, suit: tong, num: 9, value: 57, is_jiang: false, is_yao_jiu: true}
+  # 风（suit=feng, value=64+pos）东南西北
+  - {id: 东, cn: 东风, suit: feng, num: 1, value: 65, is_jiang: false, is_yao_jiu: true}
+  - {id: 南, cn: 南风, suit: feng, num: 2, value: 66, is_jiang: false, is_yao_jiu: true}
+  - {id: 西, cn: 西风, suit: feng, num: 3, value: 67, is_jiang: false, is_yao_jiu: true}
+  - {id: 北, cn: 北风, suit: feng, num: 4, value: 68, is_jiang: false, is_yao_jiu: true}
+  # 箭（suit=jian, value=80+pos）中发白
+  - {id: 中, cn: 红中, suit: jian, num: 1, value: 81, is_jiang: false, is_yao_jiu: true}
+  - {id: 发, cn: 发财, suit: jian, num: 2, value: 82, is_jiang: false, is_yao_jiu: true}
+  - {id: 白, cn: 白板, suit: jian, num: 3, value: 83, is_jiang: false, is_yao_jiu: true}
+  # 花（suit=hua, value=96+pos）春夏秋冬梅兰竹菊——引擎 Cid 41-48、Sid 165-172（各 1 张，
+  # card_storage.go:192-200/initSerialCard cid>=41 每张 1 sid）；不参与胡形/将牌（补花换出），
+  # 花做鬼玩法（openGhostType=5）中兼作鬼牌百搭
+  - {id: 春, cn: 春, suit: hua, num: 1, value: 97, is_jiang: false, is_yao_jiu: false}
+  - {id: 夏, cn: 夏, suit: hua, num: 2, value: 98, is_jiang: false, is_yao_jiu: false}
+  - {id: 秋, cn: 秋, suit: hua, num: 3, value: 99, is_jiang: false, is_yao_jiu: false}
+  - {id: 冬, cn: 冬, suit: hua, num: 4, value: 100, is_jiang: false, is_yao_jiu: false}
+  - {id: 梅, cn: 梅, suit: hua, num: 5, value: 101, is_jiang: false, is_yao_jiu: false}
+  - {id: 兰, cn: 兰, suit: hua, num: 6, value: 102, is_jiang: false, is_yao_jiu: false}
+  - {id: 竹, cn: 竹, suit: hua, num: 7, value: 103, is_jiang: false, is_yao_jiu: false}
+  - {id: 菊, cn: 菊, suit: hua, num: 8, value: 104, is_jiang: false, is_yao_jiu: false}
+back_tiles:
+  - {id: face, cn: 空白牌面, value: 113}
+  - {id: back, cn: 牌背, value: 114}
+copies_per_tile: 4
+copies_per_flower: 1                   # 花牌每种 1 张（Sid 165-172 各 1）；默认牌池不含花，
+                                       # 补花/百搭鸡胡/惠州庄鬼牌/惠州庄补花/鸡平胡按 FlowerCount 启用
+default_player_count: 4
+jiang_nums: [2, 5, 8]                  # 仅数牌 2/5/8 为将
+yao_jiu_nums: [1, 9]                   # 数牌 1/9；字牌(风/箭)恒为幺九
+cn_num:
+  一: 1
+  二: 2
+  三: 3
+  四: 4
+  五: 5
+  六: 6
+  七: 7
+  八: 8
+  九: 9
+cn_suit:
+  万: wan
+  条: tiao
+  筒: tong
+  风: feng
+  箭: jian
+  花: hua

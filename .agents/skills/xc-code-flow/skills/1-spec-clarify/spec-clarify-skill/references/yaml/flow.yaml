@@ -1,0 +1,18 @@
+version: 1
+phases:
+- skill: 1-spec-source-skill
+  mode: sequential
+  runner: main
+  model: biangfeng-gateway/deepseek-v4.1-flash-official
+- skill: 2-spec-duty-skill
+  mode: parallel
+  runner: main
+  model: biangfeng-gateway/deepseek-v4.1-flash-official
+- skill: 3-spec-check-skill
+  mode: sequential
+  runner: main
+  model: biangfeng-gateway/deepseek-v4.1-flash-official
+- skill: 4-spec-resolve-skill
+  mode: sequential
+  runner: main
+  model: biangfeng-gateway/deepseek-v4.1-flash-official

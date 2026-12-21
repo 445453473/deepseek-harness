@@ -1,0 +1,52 @@
+# 归档白名单：只收「读懂设计所必需」的产物，报告 / 中间件 / 代码一律不收。
+version: 1
+
+root: stable
+
+# 系列级：与所有游戏共享，放 stable/series/<series>/
+series_keep:
+  - proto_baseline_waiver.yaml
+
+# 模块根级文件。不归档契约分母。
+module_keep: []
+
+# 游戏级：放 stable/game/<series>/<game>/<stage>/
+stages:
+  - stage: 1-spec
+    keep:
+      - stages/spec_stage_*.md
+      - source_manifest.json
+      - source_units.json
+      - stage_manifest.json
+      - stage_manifest.md
+      - feature_index.json
+      - spec_check_report.md
+      - runtime/spec_items.json
+      - runtime/source_dispositions.json
+
+  - stage: 2-arch
+    keep:
+      - hld_*.md
+      - protocol/**/*.proto
+      - runtime/registry.yaml
+      - runtime/bindings.yaml
+      - runtime/slot_vocab.yaml
+      - runtime/disposition.yaml
+      - runtime/relink_fields.yaml
+      - ir/model.yaml
+      - ir/reuse_map.yaml
+
+  - stage: 3-design
+    keep:
+      - server/dd_*.md
+      - server/units.yaml
+      - client/M-client-*.md
+      - client/cmd/*.md
+      - ir/frozen.yaml
+      - runtime/design_decisions.yaml
+      - runtime/rule_ledger.yaml
+      - runtime/settle_matrix.yaml
+      - runtime/zhuang_fsm.yaml
+      - runtime/window_matrix.yaml
+      - runtime/step_strategy.md
+      - runtime/unit_routes.yaml

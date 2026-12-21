@@ -1,0 +1,22 @@
+version: 1
+# 4-code 输入段闸门清单（0-code 步）；单跑用 --check <name>
+groups:
+  input:
+    - name: inputs-and-proto-fields
+      script: skills/4-code/0-code-input-check-skill/scripts/tool-ci-check-dd-proto-fields.py
+      requires: [module_dir, code_root, series]
+      inputs:
+        - "{module_dir}/3-design/server/dd_*.md"
+        - "{module_dir}/2-arch/hld_proto.md"
+        - "{module_dir}/3-design/runtime/bindings.yaml"
+        - "{module_dir}/3-design/server/units.yaml"
+        - "{repo}/skills/4-code/0-code-input-check-skill/references/yaml/check.yaml"
+        - "{repo}/skills/4-code/1-code-data-skill/references/yaml/{profile}/data.yaml"
+        - "{repo}/skills/4-code/2-code-core-skill/references/yaml/{profile}/core.yaml"
+        - "{repo}/skills/4-code/3-code-step-skill/references/yaml/{profile}/step.yaml"
+        - "{repo}/skills/4-code/4-code-logic-skill/references/yaml/{profile}/logic.yaml"
+        - "{repo}/xc/profiles/{profile}/profile.yaml"
+        - "{module_dir}/../change.yaml"
+        - "{code_root}/src/game_{series}/**/*_protocol.proto"
+        - "{code_root}/src/*_frame/protocol/*.proto"
+        - "{code_root}/src/ai_model/**/*.proto"

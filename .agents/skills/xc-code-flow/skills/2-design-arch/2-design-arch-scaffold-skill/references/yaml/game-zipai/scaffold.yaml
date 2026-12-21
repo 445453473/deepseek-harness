@@ -1,0 +1,15 @@
+scaffold:
+  enabled: true
+  code_root: xcodeDev/game/server/Logic/paohuzi_server
+  active_games_path: xcodeDev/game/server/Logic/paohuzi_server/tool/active_games.json
+  rename:
+    # gm_protocol 名与 GMXY_ 前缀由 profile.files.common_proto 固定，不随系列改
+    game_proto: simple_protocol
+    text:
+      - ["SIMPLE_", "{GAME}_"]
+      - ["simple 玩法", "{game} 玩法"]
+      - ["simple 协议", "{game} 协议"]
+
+scaffold_client:
+  enabled: true
+  code_root: xcodeDev/game/client

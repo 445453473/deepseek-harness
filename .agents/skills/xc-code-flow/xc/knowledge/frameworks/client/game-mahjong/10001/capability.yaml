@@ -1,0 +1,192 @@
+version: 1
+template_id: '10001'
+capabilities:
+- id: CAP-CONFIG-DEFINE
+  relation: add
+  parent: null
+  name: 客户端玩法常量（{PlayKey}GameDefine）
+  description: 客户端玩法常量（{PlayKey}GameDefine）
+  local_card: config/fw-config-define.md
+  code_action: no-change
+- id: CAP-CONFIG-SOUND
+  relation: add
+  parent: null
+  name: 客户端音效配置（{PlayKey}GameSoundConfig + SoundController）
+  description: 客户端音效配置（{PlayKey}GameSoundConfig + SoundController）
+  local_card: config/fw-config-sound.md
+  code_action: no-change
+- id: CAP-DATA-MODEL
+  relation: add
+  parent: null
+  name: 客户端数据模型
+  description: 客户端数据模型
+  local_card: data/fw-data-model.md
+  code_action: no-change
+- id: CAP-FGUI-GUIDE
+  relation: add
+  parent: null
+  name: 客户端 FGUI 包与 View 层（总指南）
+  description: 客户端 FGUI 包与 View 层（总指南）
+  local_card: fgui/fw-fgui-guide.md
+  code_action: no-change
+- id: CAP-FGUI-MAH-CONTROL
+  relation: add
+  parent: null
+  name: 客户端交互可调用入口（牌控件 / 方法目录）
+  description: 牌控件导出类、公开方法与选用口径；详设与写码从这里选调用，禁止私造方法名
+  local_card: fgui/fw-fgui-mah-control.md
+  code_action: no-change
+- id: CAP-FGUI-VIEW-2D
+  relation: add
+  parent: null
+  name: FGUI · 2DView（Card 层 · 牌控件）
+  description: FGUI 2DView (card controls)
+  local_card: fgui/fw-fgui-view-2d.md
+  code_action: no-change
+- id: CAP-FGUI-VIEW-ANI
+  relation: add
+  parent: null
+  name: FGUI · AniView（Ani 层 · 动画特效）
+  description: FGUI · AniView（Ani 层 · 动画特效）
+  local_card: fgui/fw-fgui-view-ani.md
+  code_action: no-change
+- id: CAP-FGUI-VIEW-BACK
+  relation: add
+  parent: null
+  name: FGUI · BackView（背景层）
+  description: FGUI BackView
+  local_card: fgui/fw-fgui-view-back.md
+  code_action: no-change
+- id: CAP-FGUI-VIEW-MAIN
+  relation: add
+  parent: null
+  name: FGUI · MainView（Main 层 · 操作条）
+  description: FGUI MainView (operation bar)
+  local_card: fgui/fw-fgui-view-main.md
+  code_action: no-change
+- id: CAP-FGUI-VIEW-PLAYER
+  relation: add
+  parent: null
+  name: FGUI · PlayerView（Player 层 · 玩家头像区）
+  description: FGUI PlayerView (avatar area)
+  local_card: fgui/fw-fgui-view-player.md
+  code_action: no-change
+- id: CAP-FGUI-VIEW-RESULT
+  relation: add
+  parent: null
+  name: FGUI · ResultView（Result 层 · 结算）
+  description: FGUI ResultView (settlement)
+  local_card: fgui/fw-fgui-view-result.md
+  code_action: no-change
+- id: CAP-FGUI-VIEW-SPECF
+  relation: add
+  parent: null
+  name: FGUI · SpecfView（Top 层 · 特殊面板）
+  description: FGUI · SpecfView（Top 层 · 特殊面板）
+  local_card: fgui/fw-fgui-view-specf.md
+  code_action: no-change
+- id: CAP-CLIENT-GUIDE
+  relation: add
+  parent: null
+  name: fw-client-guide
+  description: fw-client-guide
+  local_card: fw-client-guide.md
+  code_action: no-change
+- id: CAP-RULES-CMD
+  relation: add
+  parent: null
+  name: 生成 Cmd 步骤与约束
+  description: 生成 Cmd 步骤与约束
+  local_card: rules/fw-rules-cmd.md
+  code_action: no-change
+- id: CAP-RULES-CODING
+  relation: add
+  parent: null
+  name: 客户端编码规范（总纲）
+  description: 类型与空安全、可空容器、语言特性、监听、导入、FGUI、变更所有权；每条标注执行闸门
+  local_card: rules/fw-rules-coding.md
+  code_action: no-change
+- id: CAP-RULES-ESLINT
+  relation: add
+  parent: null
+  name: 4-code ESLint 生成规范
+  description: 4-code 代码生成期必须满足的 ESLint 规则
+  local_card: rules/fw-rules-eslint.md
+  code_action: no-change
+- id: CAP-RULES-NAMING
+  relation: add
+  parent: null
+  name: 客户端命名口径（通用麻将）
+  description: client naming conventions
+  local_card: rules/fw-rules-naming.md
+  code_action: no-change
+- id: CAP-RULES-NEW-ENUM
+  relation: add
+  parent: null
+  name: fw-rules-new-enum
+  description: fw-rules-new-enum
+  local_card: rules/fw-rules-new-enum.md
+  code_action: no-change
+- id: CAP-RULES-NEW-GAME
+  relation: add
+  parent: null
+  name: 新增一款游戏 — 脚本调用
+  description: 新增一款游戏 — 脚本调用
+  local_card: rules/fw-rules-new-game.md
+  code_action: no-change
+- id: CAP-RULES-NEW-STRUCT
+  relation: add
+  parent: null
+  name: fw-rules-new-struct
+  description: fw-rules-new-struct
+  local_card: rules/fw-rules-new-struct.md
+  code_action: no-change
+- id: CAP-RULES-SPCE-INFO-MAPPING
+  relation: add
+  parent: null
+  name: 模板变量映射规则
+  description: 模板变量映射规则，所有客户端 3-design / 4-code 模板通过 shared_rules 引用
+  local_card: rules/fw-rules-spce-info-mapping.md
+  code_action: no-change
+- id: CAP-RULES-VIEW-BIND
+  relation: add
+  parent: null
+  name: 客户端 View 绑定规则（按钮点击 vs 游戏事件）
+  description: View 按钮点击与游戏事件的绑定边界
+  local_card: rules/fw-rules-view-bind.md
+  code_action: no-change
+- id: CAP-SETTLEMENT-GUIDE
+  relation: add
+  parent: null
+  name: fw-settlement-guide
+  description: fw-settlement-guide
+  local_card: settlement/fw-settlement-guide.md
+  code_action: no-change
+- id: CAP-STEP-CLASS-MAP
+  relation: add
+  parent: null
+  name: 客户端基类地图（弱模型 · ①用父类）
+  description: client class map
+  local_card: step/fw-step-class-map.md
+  code_action: no-change
+- id: CAP-STEP-EVENT
+  relation: add
+  parent: null
+  name: 客户端事件系统
+  description: 客户端事件系统
+  local_card: step/fw-step-event.md
+  code_action: no-change
+- id: CAP-STEP-PROTOCOL
+  relation: add
+  parent: null
+  name: 客户端协议注册
+  description: 客户端协议注册
+  local_card: step/fw-step-protocol.md
+  code_action: no-change
+- id: CAP-STEP-VIEW
+  relation: add
+  parent: null
+  name: 客户端 View 分层
+  description: 客户端 View 分层
+  local_card: step/fw-step-view.md
+  code_action: no-change

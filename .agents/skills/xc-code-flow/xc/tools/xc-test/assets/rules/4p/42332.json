@@ -1,0 +1,15 @@
+{
+  "banker_continue_type": 1,
+  "base_score": 1,
+  "cai_min_two_fan": 1,
+  "cai_shen_type": 0,
+  "enable_banker_discard_hu": 1,
+  "enable_three_tan_bao": 1,
+  "first_banker_level_type": 1,
+  "follow_banker_type": 1,
+  "follow_pay_type": 1,
+  "max_mult": 0,
+  "rob_kong": 0,
+  "rule_chi_peng": 0,
+  "tuo_di": 200
+}

@@ -1,0 +1,56 @@
+# design-detail-logic-skill 总配置
+# 每条 = 1 个 Agent：只读本条 input_files + 共用 publish / rules → output
+
+version: 1
+
+code_root: <code_root>
+
+lookup_paths:
+  - xtemp/<module>/1-spec/stages
+  - xtemp/<module>/2-arch/hld_proto.md
+  - xtemp/<module>/2-arch/runtime/baseline_manifest.yaml
+
+modules:
+  - type: init
+    publish: references/publish/tpl-dd-pub-init.md
+    rules: references/rules/tpl-dd-rule-init.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/arch/how-init.md
+      - knowledge/frameworks/server/_common/how-step-wiring.md
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-pick.md
+      - knowledge/frameworks/server/<profile>/base/algo/how-fan-add.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-inherit-priority.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-readonly.md
+      - xtemp/<module>/2-arch/hld_define.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - xtemp/<module>/3-design/server/units.yaml
+      - knowledge/frameworks/server/<profile>/base/steps/how-id-claim.md
+      - xtemp/<module>/3-design/runtime/step_strategy.md
+      - xtemp/<module>/3-design/server/dd_config.md
+      - xtemp/<module>/3-design/server/dd_data.md
+      - xtemp/<module>/3-design/server/dd_fantype.md
+      - xtemp/<module>/2-arch/hld_flow.md
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md
+    output: dd_init.md
+
+  - type: logic
+    required_upstream:
+      - xtemp/<module>/2-arch/hld_flow.md
+    publish: references/publish/tpl-dd-pub-logic.md
+    rules: references/rules/tpl-dd-rule-logic.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/arch/how-logic.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-inherit-priority.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-readonly.md
+      - xtemp/<module>/2-arch/hld_define.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - xtemp/<module>/3-design/server/units.yaml
+      - knowledge/frameworks/server/<profile>/base/steps/how-id-claim.md
+      - xtemp/<module>/3-design/server/dd_define.md
+      - xtemp/<module>/3-design/server/dd_data.md
+      - xtemp/<module>/3-design/server/dd_config.md
+      - xtemp/<module>/2-arch/hld_flow.md
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md
+    output: dd_logic.md

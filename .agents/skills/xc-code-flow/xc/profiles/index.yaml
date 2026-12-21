@@ -1,0 +1,32 @@
+version: 1
+
+# profile 配置统一入口索引。环境契约在各 profile.yaml；每个 game_id 的配置在 <profile>/games/。
+# 当前 active profile 由 doc/xc_spce_info.json 的 project_profile 决定。
+profiles:
+  game-zipai:
+    config: game-zipai/profile.yaml
+    contract: game-zipai/contract.yaml
+    code_root: game-zipai/profile.yaml#code_root
+    reference_root: game-zipai/profile.yaml#reference_root
+    client_code_root: game-zipai/profile.yaml#client_code_root
+    knowledge_root: game-zipai/profile.yaml#knowledge_root
+    layout: game-zipai/profile.yaml#layout
+    files: game-zipai/profile.yaml#files
+    ai: game-zipai/profile.yaml#ai
+    notes: "字牌 server lane（common.lanes.client=false）；阶段 YAML 与麻将共用。"
+
+  game-mahjong:
+    config: game-mahjong/profile.yaml
+    contract: game-mahjong/contract.yaml
+    generic_check: game-mahjong/generic_check.yaml
+    code_root: game-mahjong/profile.yaml#code_root
+    reference_root: game-mahjong/profile.yaml#reference_root
+    client_code_root: game-mahjong/profile.yaml#client_code_root
+    knowledge_root: game-mahjong/profile.yaml#knowledge_root
+    layout: game-mahjong/profile.yaml#layout
+    files: game-mahjong/profile.yaml#files
+    ai: game-mahjong/profile.yaml#ai
+    pipeline: "共享 references/yaml/flow*.yaml（无 profile 覆盖）"
+    flows: "共享 references/yaml/flow*.yaml（无 profile 覆盖）"
+    games: game-mahjong/games
+    notes: "麻将沿用原流程；只覆盖代码路径与 AI 路径。各 game_id 配置在 games/<game_id>.yaml。"

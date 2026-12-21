@@ -14,11 +14,27 @@ Does not change change.yaml.phase. Does not hard-fail (CLI always exit 0).
 Does not write runtime/gates/. Stamp file: <module>/runtime/artifact_stamps.json.
 
 Usage:
-  py -3 .xflow/xc/tools/common/tool-common-check-artifact-freshness.py --module <name>
-  py -3 …/tool-common-check-artifact-freshness.py --module-dir .xflow/xc/xtemp/<name>
+  py -3 xc/tools/common/tool-common-check-artifact-freshness.py --module <name>
+  py -3 …/tool-common-check-artifact-freshness.py --module-dir xtemp/<name>
   py -3 …/tool-common-artifact-freshness.py --stamp --phase tasked --module-dir …
 """
 from __future__ import annotations
+
+import sys as _xc_sys
+from pathlib import Path as _xc_Path
+_xc_common = _xc_Path(__file__).resolve()
+for _xc_parent in [_xc_common.parent, *_xc_common.parents]:
+    _xc_boot = _xc_parent / "common" / "bootstrap.py"
+    if _xc_boot.is_file():
+        if str(_xc_boot.parent) not in _xc_sys.path:
+            _xc_sys.path.insert(0, str(_xc_boot.parent))
+        break
+    _xc_boot = _xc_parent / "bootstrap.py"
+    if _xc_boot.is_file():
+        if str(_xc_boot.parent) not in _xc_sys.path:
+            _xc_sys.path.insert(0, str(_xc_boot.parent))
+        break
+from bootstrap import workspace_root  # noqa: E402
 
 import argparse
 import datetime as _dt
@@ -29,7 +45,7 @@ import sys
 from pathlib import Path
 
 STAMP_REL = Path("runtime") / "artifact_stamps.json"
-ID_RE = re.compile(r"^id:\s*['\"]?([A-Za-z_][\w]*)", re.M)
+GAME_ID_RE = re.compile(r"^\s*game_id:\s*['\"]?([A-Za-z0-9_][\w-]*)", re.M)
 WATCH_FILES = (
     "spec_index.md",
     "hld.md",
@@ -149,7 +165,7 @@ def module_dir_from_change(change_path: Path) -> Path | None:
     if not change_path.is_file():
         return None
     text = change_path.read_text(encoding="utf-8", errors="replace")
-    m = ID_RE.search(text)
+    m = GAME_ID_RE.search(text)
     if not m:
         return None
     d = change_path.resolve().parent / m.group(1)
@@ -160,12 +176,24 @@ def stamp_after_mark(change_path: Path, phase: str) -> Path | None:
     mod = module_dir_from_change(change_path)
     if mod is None:
         return None
+    # 阶段 1 与 3 的产物各自隔离，产物戳也必须随阶段写入对应目录。
+    stage_dir = {
+        "clarified": "1-spec",
+        "architected": "2-arch",
+    }.get(phase)
+    if stage_dir:
+        mod = mod / stage_dir
+        if not mod.is_dir():
+            return None
     return write_stamp(mod, phase)
 
 
 def _repo_from_here() -> Path:
-    from bootstrap import repo_root, xflow_xc
-    return repo_root()
+    p = Path(__file__).resolve()
+    for parent in p.parents:
+        if (parent / "xc" / "knowledge").is_dir():
+            return parent
+    return p.parents[3]
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -176,37 +204,32 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--module-dir", default="")
     ap.add_argument("--stamp", action="store_true", help="write stamp (used by mark_phase)")
     ap.add_argument("--phase", default="")
-    ap.add_argument("--path", default="", help="change.yaml for --stamp via id")
+    ap.add_argument("--path", default="", help="change.yaml for --stamp via game_info.game_id")
     args = ap.parse_args(argv)
 
     if args.stamp:
         if args.path:
-            from bootstrap import layout_path
-
-            dest = stamp_after_mark(layout_path(args.path), args.phase or "unknown")
+            dest = stamp_after_mark(Path(args.path), args.phase or "unknown")
             if dest:
                 print("[freshness] stamped %s" % dest.as_posix(), flush=True)
             else:
-                print("[freshness] skip stamp (no module dir from change.yaml id)", flush=True)
+                print("[freshness] skip stamp (no module dir from change.yaml game_info.game_id)", flush=True)
             return 0
         if args.module_dir:
-            from bootstrap import layout_path
-
-            mod = layout_path(args.module_dir)
+            mod = Path(args.module_dir)
             dest = write_stamp(mod, args.phase or "unknown")
             print("[freshness] stamped %s" % dest.as_posix(), flush=True)
             return 0
         print("[freshness] --stamp needs --path or --module-dir", flush=True)
         return 0
 
+    repo = _repo_from_here()
     if args.module_dir:
-        from bootstrap import layout_path
-
-        mod = layout_path(args.module_dir)
+        mod = Path(args.module_dir)
+        if not mod.is_absolute():
+            mod = repo / mod
     elif args.module:
-        from bootstrap import workspace_dir
-
-        mod = workspace_dir("xtemp") / args.module
+        mod = repo / workspace_root() / "xtemp" / args.module
     else:
         print("[freshness] need --module or --module-dir", flush=True)
         return 0

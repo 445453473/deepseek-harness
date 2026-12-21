@@ -1,0 +1,28 @@
+# design-detail-client-game-data-skill 配置
+# 从 hld + proto 提取 {PlayKey}GameData.ts 所需全部玩法数据模型（字段、方法、辅助类型）
+
+version: 1
+
+publish: references/publish/design-detail-pub-client-gameData.md
+agent: references/agents/gamedata-designer.md
+
+modules:
+  - type: client-gameData
+    stage_module: game-data
+    input_files:
+      - xtemp/<module>/3-design/runtime/stages/by_module/game-data.md
+      - xtemp/<module>/2-arch/hld_config.md
+      - xtemp/<module>/2-arch/hld_proto.md
+      - xtemp/<module>/2-arch/protocol/*.proto
+    lookup_paths:
+      - data/fw-data-model.md
+      - rules/fw-rules-coding.md
+    output: 3-design/client/M-client-game-data.md
+
+execution_plan:
+  phases:
+    - phase_id: client-gameData
+      description: 提取 {PlayKey}GameData.ts 所需全部玩法数据模型（字段、方法、辅助类型）
+      mode: sequential
+      output_kind: full
+      docs: [client-gameData]

@@ -1,0 +1,19 @@
+version: 1
+
+code_root: <code_root>
+
+lookup_paths:
+  - xtemp/<module>/1-spec/stages
+  - xtemp/<module>/2-arch/hld_proto.md
+  - xtemp/<module>/2-arch/runtime/baseline_manifest.yaml
+
+input_files:
+- xtemp/<module>/2-arch/hld_flow.md
+- xtemp/<module>/2-arch/hld_config.md
+- xtemp/<module>/2-arch/hld_fan.md
+- xtemp/<module>/2-arch/hld_define.md
+- knowledge/frameworks/server/<profile>/base/arch/ref-design-route.md
+- knowledge/frameworks/server/<profile>/base/steps/how-step-pick.md
+publish: references/publish/tpl-dd-pub-unit-route.md
+rules: references/rules/tpl-dd-rule-unit.md
+output: 3-design/server/units.yaml

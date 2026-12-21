@@ -1,0 +1,36 @@
+version: 1
+
+phases:
+  - skill: 0-code-client-input-check-skill
+    mode: sequential
+    runner: main
+    # 无 bundle.yaml，产物在这里声明
+    outputs:
+      - 4-code/runtime/client_input_check.md
+  # 协议 import 会改已有 script。必须在 define 等 prewrite 之前跑完，并在该步重拍写前快照。
+  - skill: 1-code-client-protocol-skill
+    mode: sequential
+    runner: main
+  - skill: 2-code-client-define-skill
+    mode: sequential
+    runner: main
+  - skill: 3-code-client-game-data-skill
+    mode: sequential
+    runner: main
+  - skill: 4-code-client-cmd-skill
+    mode: sequential
+    runner: main
+  - skill: 5-code-client-interaction-skill
+    mode: sequential
+    runner: main
+  - skill: 6-code-client-req-regression-skill
+    mode: sequential
+    runner: main
+    outputs:
+      - 4-code/runtime/client_req_regression.json
+  - skill: 7-code-client-check-fix-skill
+    mode: sequential
+    runner: main
+    # 无 bundle.yaml，产物在这里声明（其余步骤的产物从各自 bundle 推导）
+    outputs:
+      - 4-code/runtime/client_verify_code.json

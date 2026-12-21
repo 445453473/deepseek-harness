@@ -1,0 +1,13 @@
+# tool-proto-parse.py 配置：玩法相关词根与重连号段
+word_roots:
+  HUANZHANG: HuanZhang
+  DINGQUE: DingQue
+  SPECF: Specf
+  TAKEFIRST: TakeFirst
+  GAME_IDLE: GameIdle
+  PLAY_END: PlayEnd
+  SUB_HU: SubHu
+  START: Start
+  ACTION: Action
+
+# 重连不按号段判断。枚举名含 RELINK、消息名含 Relink，或协议冻结「角色」含「重连」。

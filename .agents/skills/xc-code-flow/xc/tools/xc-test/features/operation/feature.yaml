@@ -1,0 +1,57 @@
+name: operation
+type: OP
+scenario_kind: operation
+scenario_scope: partial
+default_assertion_profile: window
+allowed_assertion_profiles: [window, no_window, reject]
+order: 1
+display: 操作
+batch_id: KB-OP
+# KB 优先（默认 true）：有同名同功能 → exact；仅无卡/功能不同 → new
+kb_first: true
+# new 允许无 kb_ref 自写 scenario；全绿后再 promote add（与 FAN 同口径）
+new_requires_kb: false
+# 无窗写卡面/用例「## 断言=no_window」，不靠维度；NEG 仅存量 CASE_ID 默认仍映 no_window
+dimension_profiles: {NEG: no_window}
+data_sections: [语义定义, 验什么, 限制, 改什么（相对基于阶）, 配置变更, <N> 人, 期望, 断言]
+data_subsections: [初始手牌, Action步骤]
+semantic_keys: [用例ID, 动作, 模式, 边界]
+skill_lint: [吃, 碰, 杠, 胡, 听, 摸打, 补花, 庄家]
+upstream:
+  - {doc: 1-spec, anchor: ""}
+capabilities:
+  hu.groups:
+    type: bool
+    default: true
+    desc: 胡权限是否带 cardGroups；false 时期望不断言胡候选张
+    consumers: [features/operation/codec.py]
+  action.switches:
+    type: map
+    default: {}
+    desc: 动作 → 创房开关配置键（关闭即不开放该动作）
+    consumers: [adapters/assets.py]
+  self_turn.cancel:
+    type: bool
+    default: true
+    desc: 自回合权限窗口是否带「过」
+    consumers: [features/operation/cardgen.py]
+  kong.min_remain:
+    type: str
+    default: null
+    desc: 余牌须大于该规则键取值才可自回合杠（null = 不限）
+    consumers: [features/operation/cardgen.py]
+  kong.draw:
+    type: map
+    default: {}
+    desc: 杠后补牌口径（from / choose / pool / refill / declaration_kind / trace）
+    consumers: [features/operation/codec.py]
+  reject.log:
+    type: list
+    default: []
+    desc: 服务端拒绝动作的日志特征（正则，命名组 seat 为被拒座位）；reject 档判 pass 的证据，未声明判 blocked
+    consumers: [features/operation/codec.py]
+  power.log:
+    type: map
+    default: {}
+    desc: 引擎日志权限下发特征（pattern 正则含命名组 seat / power；bits 位值 → 动作名）；回放未收尾时解码末轮挂起权限写入失败摘要
+    consumers: [features/operation/hooks.py]

@@ -1,0 +1,32 @@
+version: 1
+
+lookup_paths:
+  - xtemp/<module>/1-spec/stages
+  - xtemp/<module>/2-arch/runtime/baseline_manifest.yaml
+
+modules:
+  - type: ai
+    publish: references/publish/tpl-dd-pub-ai.md
+    rules: references/rules/tpl-dd-rule-ai.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/ai/fact-ai.md
+      - knowledge/frameworks/server/<profile>/base/ai/how-replay.md
+      - knowledge/frameworks/server/<profile>/base/ai/how-scenario.md
+      - knowledge/frameworks/server/<profile>/base/protocol/how-play-affix.md
+      - <ai_logic>
+      - <ai_verify>
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - xtemp/<module>/2-arch/hld_proto.md
+      - xtemp/<module>/2-arch/hld_flow.md
+      - xtemp/<module>/3-design/server/dd_define.md
+      - xtemp/<module>/3-design/server/dd_config.md
+      - xtemp/<module>/3-design/server/dd_data.md
+      - xtemp/<module>/3-design/server/dd_context.md
+      - xtemp/<module>/3-design/server/units.yaml
+      - <common_ai_logic>
+      - <common_ai_scenario>
+      - <game_ai_logic>
+      - <game_ai_scenario>
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md
+    output: xtemp/<module>/3-design/server/dd_ai.md

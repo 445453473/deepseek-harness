@@ -1,0 +1,29 @@
+# code-analyze-compile 配置
+# 每条整份读本条 input_files；lookup_paths 只按符号检索。publish / rules 是输出。
+# CMake 工程接入读 how-cmake.md 的「做法 / 验收」；version / 发 pb 路径写死在 SKILL.md，不经本 yaml
+# cmake 无 Agent 派发，publish / rules 留空：不是照模板生成新代码，是主 Agent 直接按 how-cmake.md 改一份既有 CMakeLists.txt
+
+version: 1
+
+code_root: <code_root>
+
+compile:
+  mode: auto
+  max_rounds: 20
+  escalate_on_max: true
+  escalation_report: 4-code/runtime/compile_escalation.md
+
+modules:
+  - type: cmake
+    publish: null
+    rules: null
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/frame/how-cmake.md
+  - type: smoke
+    timeout_seconds: 180
+    publish: skills/4-code/5-code-ai-skill/references/publish/tpl-ci-pub-test-client.md
+    rules: skills/4-code/5-code-ai-skill/references/rules/tpl-ci-rule-test-client.md
+    lookup_paths:
+      - xtemp/<module>/2-arch/hld_proto.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/frame/how-test-client.md

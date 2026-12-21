@@ -1,0 +1,11 @@
+# 扫描未覆盖项的人工说明；不替代 aliases，不写玩法判断。
+version: 1
+notes:
+  - id: "macro"
+    reason: "正则不展开宏定义；宏内能力需人工补进 aliases 或能力清单"
+  - id: "template"
+    reason: "模板实例化后的符号名不固定；需要时按实际实例手补"
+  - id: "conditional"
+    reason: "条件编译分支可能漏扫；试点按 profile 实际编译配置核对"
+  - id: "runtime_call"
+    reason: "跨文件运行期调用不在静态符号内；生效判断需入口与调用证据"

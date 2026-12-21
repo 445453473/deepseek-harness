@@ -1,0 +1,44 @@
+syntax = "proto3";
+package scenario;
+
+// ============================================================
+// 场景驱动 —— 配置枚举（公共基础，独立成 pb）
+// ------------------------------------------------------------
+// 只放"枚举词汇"，不含数据结构。独立成文件的目的：我方 C++（scenario 模块）
+// 与外部生成工具（fixture / 回放转换器等）共同依赖，可单独消费，不必拉整份 scenario.proto。
+//
+// 约定（冻结 / 扩展）：
+//  - 0-999 归公共/框架（冻结，不应随意改/删）；1000+ 保留给系列/游戏扩展（继承添加）。
+//  - 游戏专属词汇优先走 string code（如 ScoreDetail.code）；声明机制码走各系列
+//    *_enums.proto 的 DeclarationKind（StartDeclaration.kind 为 int32）。
+// ============================================================
+
+// 抽象操作类型（操作权限词汇）。声明类机制（飘/字/亮牌…）不走本枚举，见 StartDeclaration。
+// 注：protoc 3.2 不支持 enum reserved，靠注释锁定停用值——
+//   ActionType 7 = scmj 换幺鸡（见 game_scmj/.../scenario_scmj_enums.proto）；9 = 旧 kActPiao 选漂（已废）；公共新增值勿用 7/9。
+enum ActionType {
+  kActNone = 0;
+  kActPlay = 1; // 出
+  kActChow = 2; // 吃
+  kActPung = 3; // 碰
+  kActGang = 4; // 杠
+  kActHu = 5; // 胡
+  kActCancel = 6; // 取消（过；含超时过牌合成）
+  kActWait = 8; // 听牌（起手报听；骨架通用应答）
+
+  kActExit = 100; // 退出/结束当前用例
+}
+
+enum ActionFlag {
+  kFlagNone = 0;
+  kFlagWait = 1; // 听牌/报听（并入出牌；值直通 MsgPlayC.flag）
+  // 2 = whmj 亮倒（见 game_whmj/.../scenario_whmj_enums.proto）；公共新增值勿用 2。
+}
+
+enum EndType {
+  kEndNone = 0;
+  kEndHu = 1; // 胡
+  kEndDraw = 2; // 流局
+  kEndException = 3; // 异常结束
+  kEndDisband = 4; // 解散/提前结束（一般不产出回放用例）
+}

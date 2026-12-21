@@ -1,0 +1,17 @@
+version: 1
+family: zipai
+profile: game-zipai
+
+# StepKey -> module type（派发用）
+type_aliases:
+  nexttake: take
+
+# module type -> 源码 kind（文件名用）
+kind_map:
+  nexttake: take
+
+conventions:
+  step_class_prefix: CommGame
+  state_enum_prefix: kGameState
+  series_com_prefix: comm_game
+  play_com_prefix: game

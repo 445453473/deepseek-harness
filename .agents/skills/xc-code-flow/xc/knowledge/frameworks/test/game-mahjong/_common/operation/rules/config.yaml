@@ -1,0 +1,113 @@
+schema_version: xflow-feature-rules
+feature: operation
+base: "_common"
+display_name: 操作窗口
+extends: null
+
+# 机读配置（键白名单见 adapters/feature_rules.CONFIG_KEYS）；业务知识在同目录 knowledge.md，叙述在 docs。
+docs:
+  scope: scope.md
+  scenario: scenario.md
+  quality: quality.md
+  schema: schema.md
+  data_schema: data-schema.md
+  fixture: fixture.md
+  catalog: catalog.md
+
+# 操作本体：label 用于展示与匹配，action_type 与 format proto 对齐。
+actions:
+  chi:
+    label: 吃
+    action_type: 2
+  peng:
+    label: 碰
+    action_type: 3
+  gang:
+    label: 杠
+    action_type: 4
+  hu:
+    label: 胡
+    action_type: 5
+  guo:
+    label: 过
+    action_type: 6
+  play:
+    label: 出牌
+    action_type: 1
+  wait:
+    label: 听
+    action_type: 8
+  end_draw:
+    label: 流局
+    action_type: 2
+
+constraints:
+  allowed_players: [[4], [4, 3, 2]]
+
+quality:
+  # 仅存量「负向」卡触发负例质量规则；「边界」=BND 维（权限边界支），不是负向
+  negative_boundaries: [negative, fail, 负向]
+  claim_min_hand:
+    peng: 2
+    gang: 3
+
+case_id:
+  # 经典：MODE-{CHI|PENG|GANG|…}-nnn；本游语义缺口：MODE-OP-{SEMANTIC}（如 YN-OP-AN-GANG）
+  pattern: '^(?P<mode>[A-Z]{2})-(?:(?P<op>GANG-LIAN|CHI|PENG|GANG|HU|DRAW|TING)-(?P<seq>\d{3})|OP-(?P<semantic>[A-Z0-9]+(?:-[A-Z0-9]+)*))$'
+  mode_tokens:
+    NJ: none
+    GD: fixed
+    FJ: flip
+    YN: fixed  # 前缀=游线；财神模式以 index「模式」列为准
+
+assertion:
+  exit_action_type: 100
+  permission_settlement:
+    success: false
+    content: permission-only
+    end_type: 0
+    hu_results: []
+    win_results: []
+    details: []
+
+modes:
+  none: 无财神
+  fixed: 固定财神
+  flip: 翻财神
+
+# cai_shen_type 是 2-arch/config_spec 的业务配置键；映射属于本基座知识。
+mode_map:
+  cai_shen_type:
+    "0": [none, fixed]
+    "1": [flip]
+
+# 模块特有的过滤/冲突不写基座 KB；由模块 triage 或 spec 表达。
+filters: []
+conflicts: []
+
+schema:
+  index_columns:
+  - 用例ID
+  - 模式
+  - 动作
+  - 边界
+  - 用例维度
+  - 按钮权限
+  - 场景范围
+  # H2 分节（与 feature.yaml data_sections 同口径）；初始手牌/Action步骤为 data_subsections
+  data_sections: [语义定义, 验什么, 限制, 改什么（相对基于阶）, 配置变更, <N> 人, 期望, 断言]
+  data_subsections: [初始手牌, Action步骤]
+
+dsl:
+  seats: [A, B, C, D]
+  joker_field: 财神
+
+# knowledge.md 节 → 规则键；列 → [字段, 类型]（类型 str / int / bool / list；`—` 为缺省）。
+knowledge:
+  胡牌可达:
+    kind: kv
+    path: hu
+    columns:
+      胡型: [forms, list]
+      点炮: [discard, bool]
+      财神可点炮: [joker_discard, bool]

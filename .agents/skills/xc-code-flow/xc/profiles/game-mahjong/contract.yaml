@@ -1,0 +1,104 @@
+# ============================================================================
+# contract.yaml —— 符号契约（profile 级，跨 game 复用）
+#
+# 与 profile.yaml 的分工：
+#   - profile.yaml：环境契约（code_root / layout / files / ai / verify）
+#   - contract.yaml：框架符号、命名模板、代码生成约定、事实源索引
+#
+# 不放什么：
+#   - game_id / client_res_id / play_key 的具体值（属于 games/<game_id>.yaml）
+#   - 番型、消息 ID、协议字段、业务枚举（属于 hld / proto / 知识库）
+#   - 阶段顺序、mode、runner、model（属于 references/yaml/flow*.yaml）
+# ============================================================================
+version: 1
+profile: game-mahjong
+
+lanes:
+  server: true
+  client: true
+
+# 事实源：contract 做索引/白名单，不复制正文。
+sources:
+  class_map: xc/knowledge/frameworks/client/game-mahjong/10001/step/fw-step-class-map.md
+  protocol: xc/knowledge/frameworks/client/game-mahjong/10001/step/fw-step-protocol.md
+  config: xc/knowledge/frameworks/client/game-mahjong/10001/config/fw-config-define.md
+  naming: xc/knowledge/frameworks/client/game-mahjong/10001/rules/fw-rules-spce-info-mapping.md
+
+client:
+  identity:
+    play_key_source: game_info.play_key
+    play_key_fallback: game_info.game_key
+    client_res_id_source: game_info.client_res_id
+    baseline_source: project_info.baseline_game_id
+
+  knowledge:
+    family: game-mahjong
+    default_template_id: "10001"
+
+  framework:
+    base_dir: "assets/{client_res_id}/base_mahjong"
+    protocol:
+      file: "base_mahjong/protocol/lml_protocol.ts"
+      enum: LML_XYID
+      first: MLXY_FIRST
+      last: MLXY_LAST
+    classes:
+      controller: BaseMahController
+      view_controller: BaseMah2DViewController
+      game_data: BaseMahGameData
+      define: BaseMahDefine
+      cmd_base: BaseMahCmdBase
+      desk_center: BaseMahDeskCenter
+    events:
+      base: BaseMahGameEvent
+      gameplay: BaseMahGameGPEvent
+    methods:
+      register_base: initBaseXYListen
+      register_extend: initOtherXYListen
+      register_recover: initRecoverListen
+      add_cmd: addXYCmd
+      add_recover_cmd: addRecoverCmd
+    symbols:
+      base_required:
+        - SC_PLAYER_LOCAL_SEAT_MAP2
+      game_required:
+        - SC_PLAYER_LOCAL_SEAT_MAP3
+    naming:
+      controller: "{PlayKey}Controller"
+      game_data: "{PlayKey}GameData"
+      game_define: "{PlayKey}GameDefine"
+      state_enum: "{PlayKey}MahGameState"
+      event_prefix: "{PlayKey}"
+      view: "{PlayKey}Mah{Role}View"
+    view_layers:
+      - Back
+      - 2D
+      - Player
+      - Main
+      - Ani
+      - Specf
+
+  codegen:
+    cmd_base_import: "../../../base_mahjong/protocol/BaseMahCmdBase"
+    define_import: "../../../base_mahjong/config/BaseMahDefine"
+    controller_import: "../../base_mahjong/control/BaseMahController"
+    proto_ts:
+      import_from: 'from "./mah_frame/protocol/lml_protocol";'
+      import_to: 'from "../../base_mahjong/protocol/lml_protocol";'
+
+server:
+  # 路径不复制，统一从 profile.yaml#server 读取，避免双源。
+  paths_from: "profile.yaml#server"
+  framework:
+    namespace: mah_frame
+    proto_prefix: MLXY
+
+checks:
+  require_strings:
+    - client.framework.classes.controller
+    - client.framework.classes.game_data
+    - client.framework.classes.cmd_base
+    - client.framework.methods.register_extend
+    - client.framework.protocol.file
+  require_nonempty_lists:
+    - client.framework.symbols.game_required

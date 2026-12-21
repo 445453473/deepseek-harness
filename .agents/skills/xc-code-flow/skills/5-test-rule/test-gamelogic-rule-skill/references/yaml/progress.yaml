@@ -1,0 +1,52 @@
+# 5-test-rule/progress.json 字段约定（机读）
+# 路径：5-test-rule/progress.json；镜像 5-test-rule/runtime/progress.json
+# 写者：cli.py advance（刷 last_wave_pool / fingerprint / lanes_sha256）；
+#       编排环（05-test-rule.js / 主 Agent）可另维 wave_index 停条件
+
+version: 2
+fields:
+  mode:
+    enum: [advance, rerun_all, done]
+    doc: advance 按波次推进；rerun_all 重置后全量；done 计划完成
+  plan_sha256:
+    type: string
+    doc: 绑定当前 5-plan/order.yaml 指纹
+  lanes_sha256:
+    type: string
+    doc: 绑定 5-plan/lanes.yaml 指纹（advance 从 check 后刷新）
+  wave_index:
+    type: integer
+    doc: 波次序号；advance 在 pool/repair 非空时 +1；编排环可覆盖
+  last_failure_fingerprint:
+    type: string
+    nullable: true
+    doc: ready_repair|failed_exhausted 排序指纹；连续相同则 unchanged_waves+1
+  unchanged_waves:
+    type: integer
+    doc: 失败指纹连续相同次数；≥3 且 wave_pool 无新 execute → 编排停
+  cursor:
+    type: object
+    doc: 可选游标（波次制下以 wave_pool 为准；cursor 仅辅助 resume）
+    keys: [stage_id, case_id, players]
+  step:
+    type: integer
+    enum: [1, 2, 3, 4, 5, 6, 7]
+    doc: 验证技能序号（so-prep..kb-evolve）；波次环内主要为 3–6
+  completed:
+    type: array
+    doc: 已完成项（stage/case/step 记录）
+  blocked:
+    type: object
+    nullable: true
+    doc: 非空则停；含 reason / skill / at
+  resume_at:
+    type: object
+    nullable: true
+    doc: 恢复点（与 cursor 对齐或显式覆盖）
+  env:
+    type: object
+    nullable: true
+    doc: 指向 1-env 验收摘要（status / report / replay-defects 路径）
+  last_wave_pool:
+    type: array
+    doc: 最近一次 check.schedule.wave_pool 快照（advance 写入）

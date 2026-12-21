@@ -1,0 +1,144 @@
+CAP-CLIENT-GUIDE:
+  parent: CAP-CLIENT-GUIDE
+  parent_hash: sha256:42215d79480df54bb7f90f4b5034f9df8b501f94aa88106dc9b1cabc66764805
+  accepted_at: '2026-11-20T17:28:35'
+CAP-CONFIG-DEFINE:
+  parent: CAP-CONFIG-DEFINE
+  parent_hash: sha256:e1d7ee1c1e6eaae38323314e5e724b9e9afb6688e1882b02189facac84b79168
+  accepted_at: '2026-11-20T17:28:35'
+CAP-CONFIG-SOUND:
+  parent: CAP-CONFIG-SOUND
+  parent_hash: sha256:95ba1b2e8c28fe9255020cda0dc3da8bd4fdef2efa9d384d65db42c27f7bd4d4
+  accepted_at: '2026-11-20T17:28:35'
+CAP-DATA-MODEL:
+  parent: CAP-DATA-MODEL
+  parent_hash: sha256:5d187c561d056a178fecdec2fae4c9c5123a0606f60f9944e609e35fe1626ae3
+  accepted_at: '2026-11-20T17:28:35'
+CAP-FGUI-GUIDE:
+  parent: CAP-FGUI-GUIDE
+  parent_hash: sha256:ed670c6933cbf14d53c79d21679bd89f10bd6040576f7e93c13b3cd4c0849ac6
+  accepted_at: '2026-11-20T17:28:35'
+CAP-FGUI-VIEW-2D:
+  parent: CAP-FGUI-VIEW-2D
+  parent_hash: sha256:26972915f751c8fd177c9edb0f0d043603e8a1ff6d389a9bc2f3360085af5869
+  accepted_at: '2026-11-20T17:28:35'
+CAP-FGUI-VIEW-ANI:
+  parent: CAP-FGUI-VIEW-ANI
+  parent_hash: sha256:12e2dc920d906f271c79ce2e906d4cb56876845fa89082566c126017bb87fa17
+  accepted_at: '2026-11-20T17:28:35'
+CAP-FGUI-VIEW-BACK:
+  parent: CAP-FGUI-VIEW-BACK
+  parent_hash: sha256:09d2d8bd96d6ced6bba2ef48688ba63d9b933a3e34f38a4600e39314cead3442
+  accepted_at: '2026-11-20T17:28:35'
+CAP-FGUI-VIEW-MAIN:
+  parent: CAP-FGUI-VIEW-MAIN
+  parent_hash: sha256:cfea7c4d9e86b6fd81e7e7b742714480e97ed2dd2625cd8b4ce30284c08cbe09
+  accepted_at: '2026-11-20T17:28:35'
+CAP-FGUI-VIEW-PLAYER:
+  parent: CAP-FGUI-VIEW-PLAYER
+  parent_hash: sha256:9b990a9291e89ae42d68bc4036f74ef10f6f72dcac520fd030bbbb992bd45f51
+  accepted_at: '2026-11-20T17:28:35'
+CAP-FGUI-VIEW-RESULT:
+  parent: CAP-FGUI-VIEW-RESULT
+  parent_hash: sha256:0dcf1918514a1189afc94c4cac3b04e88e3cfccf73b5c20024e1ddfa849b41d2
+  accepted_at: '2026-11-20T17:28:35'
+CAP-FGUI-VIEW-SPECF:
+  parent: CAP-FGUI-VIEW-SPECF
+  parent_hash: sha256:e85e8bcff0be960d5e454a6bc4fcce86a32e948ac54f9626ae7b35af5680fa7c
+  accepted_at: '2026-11-20T17:28:35'
+CAP-RULES-CMD:
+  parent: CAP-RULES-CMD
+  parent_hash: sha256:b32d507fd4152e995c03e0352820deba0ed63bbe920e3f069274969324c19a62
+  accepted_at: '2026-11-20T17:28:35'
+CAP-RULES-ESLINT:
+  parent: CAP-RULES-ESLINT
+  parent_hash: sha256:9ecd239ea341d85f1c6750481cf387359716d83076985e05bc8cd352b8e8f70d
+  accepted_at: '2026-11-20T17:28:35'
+CAP-RULES-NAMING:
+  parent: CAP-RULES-NAMING
+  parent_hash: sha256:078f06b615fe4a8d649d2f33600c6e9c5c9ca6679ca92fae42f686cfb8d0cc3e
+  accepted_at: '2026-11-20T17:28:35'
+CAP-RULES-NEW-ENUM:
+  parent: CAP-RULES-NEW-ENUM
+  parent_hash: sha256:729981837c84c87b0a3214ef5f64ade52dfaebc66da7f332f613856704ad6ec3
+  accepted_at: '2026-11-20T17:28:35'
+CAP-RULES-NEW-GAME:
+  parent: CAP-RULES-NEW-GAME
+  parent_hash: sha256:bd3f047a4feb4b37870fb91b5e3b924c7796323cc5165bce306cfcf197eede35
+  accepted_at: '2026-11-20T17:28:35'
+CAP-RULES-NEW-STRUCT:
+  parent: CAP-RULES-NEW-STRUCT
+  parent_hash: sha256:c07e63908411c67be83393acac75fb1a3bfe6801971cdb04e9376daf9119a357
+  accepted_at: '2026-11-20T17:28:35'
+CAP-RULES-SPCE-INFO-MAPPING:
+  parent: CAP-RULES-SPCE-INFO-MAPPING
+  parent_hash: sha256:a4b49f568ca525e375fd3f35b35cab1b665d480e7c103884e3ca2edb840d7425
+  accepted_at: '2026-11-20T17:28:35'
+CAP-RULES-VIEW-BIND:
+  parent: CAP-RULES-VIEW-BIND
+  parent_hash: sha256:a5234e8e7d0a73c38d61b2232df3c8457d5be64d489f7beb3b1beb10a843bfae
+  accepted_at: '2026-11-20T17:28:35'
+CAP-SETTLEMENT-GUIDE:
+  parent: CAP-SETTLEMENT-GUIDE
+  parent_hash: sha256:02b2556f7628b470fdc5b9a01ed4f2d0265ed1e70bfebe677998d3c38e180470
+  accepted_at: '2026-11-20T17:28:35'
+CAP-STEP-CLASS-MAP:
+  parent: CAP-STEP-CLASS-MAP
+  parent_hash: sha256:692efb3a02c55cc8e54cd43e87038d9b4f1bd13e4c8b57ea8a3fbfab785f40af
+  accepted_at: '2026-11-20T17:28:35'
+CAP-STEP-EVENT:
+  parent: CAP-STEP-EVENT
+  parent_hash: sha256:b2e1f872b1342698021f96f80fbf218e50e34e9cbc16aec893e8f5e860e2d033
+  accepted_at: '2026-11-20T17:28:35'
+CAP-STEP-PROTOCOL:
+  parent: CAP-STEP-PROTOCOL
+  parent_hash: sha256:34010f35615b9722aabfef2c6a28f35f4da23e7859bb685f3117c5be286ac1c6
+  accepted_at: '2026-11-20T17:28:35'
+CAP-STEP-VIEW:
+  parent: CAP-STEP-VIEW
+  parent_hash: sha256:b86770cab1d6b69f66c24bde95302863597b45df78a148a85c1a78ada349f56f
+  accepted_at: '2026-11-20T17:28:35'
+CAP-CONTROL-XS-REGISTRATION:
+  parent: CAP-RULES-CMD
+  parent_hash: sha256:b32d507fd4152e995c03e0352820deba0ed63bbe920e3f069274969324c19a62
+  accepted_at: '2026-11-20T17:28:35'
+CAP-DATA-XS:
+  parent: CAP-DATA-MODEL
+  parent_hash: sha256:5d187c561d056a178fecdec2fae4c9c5123a0606f60f9944e609e35fe1626ae3
+  accepted_at: '2026-11-20T17:28:35'
+CAP-FAN-XS:
+  parent: CAP-CONFIG-DEFINE
+  parent_hash: sha256:e1d7ee1c1e6eaae38323314e5e724b9e9afb6688e1882b02189facac84b79168
+  accepted_at: '2026-11-20T17:28:35'
+CAP-IDENTITY-SHARED-BUNDLE:
+  parent: CAP-CONFIG-DEFINE
+  parent_hash: sha256:e1d7ee1c1e6eaae38323314e5e724b9e9afb6688e1882b02189facac84b79168
+  accepted_at: '2026-11-20T17:28:35'
+CAP-PROTO-RELINK-XS:
+  parent: CAP-STEP-PROTOCOL
+  parent_hash: sha256:34010f35615b9722aabfef2c6a28f35f4da23e7859bb685f3117c5be286ac1c6
+  accepted_at: '2026-11-20T17:28:35'
+CAP-PROTO-XS-CONFIG:
+  parent: CAP-STEP-PROTOCOL
+  parent_hash: sha256:34010f35615b9722aabfef2c6a28f35f4da23e7859bb685f3117c5be286ac1c6
+  accepted_at: '2026-11-20T17:28:35'
+CAP-PROTO-XS-MESSAGES:
+  parent: CAP-STEP-PROTOCOL
+  parent_hash: sha256:34010f35615b9722aabfef2c6a28f35f4da23e7859bb685f3117c5be286ac1c6
+  accepted_at: '2026-11-20T17:28:35'
+CAP-VIEW-JUDATA-OVERRIDE:
+  parent: CAP-FGUI-VIEW-PLAYER
+  parent_hash: sha256:9b990a9291e89ae42d68bc4036f74ef10f6f72dcac520fd030bbbb992bd45f51
+  accepted_at: '2026-11-20T17:28:35'
+CAP-VIEW-XS:
+  parent: CAP-FGUI-VIEW-ANI
+  parent_hash: sha256:12e2dc920d906f271c79ce2e906d4cb56876845fa89082566c126017bb87fa17
+  accepted_at: '2026-11-20T17:28:35'
+CAP-CODE-XS-EXTRAS:
+  parent: CAP-VIEW-XS
+  parent_hash: ''
+  accepted_at: '2026-11-20T17:30:24'
+CAP-PROTO-HZMJ-SETTLE:
+  parent: CAP-STEP-PROTOCOL
+  parent_hash: sha256:34010f35615b9722aabfef2c6a28f35f4da23e7859bb685f3117c5be286ac1c6
+  accepted_at: '2026-11-20T17:28:35'

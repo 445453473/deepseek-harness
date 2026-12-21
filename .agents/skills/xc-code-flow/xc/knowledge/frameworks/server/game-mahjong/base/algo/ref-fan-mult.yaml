@@ -1,0 +1,8 @@
+version: 1
+# 番型倍率的登记口与列名（引擎只读取本文件，不写死）
+registry: 'SetFanMult\s*\(\s*([A-Za-z_]\w*)\s*,\s*(-?\d+)\s*\)'
+columns:
+  default: 默认
+  mult: 倍率
+  source: 倍率来源
+source_value: '(?:固定|配置|基线)\s*[:：]\s*(-?\d+)'

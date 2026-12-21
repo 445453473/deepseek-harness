@@ -10,11 +10,11 @@
 """Generic launcher: run profile task check script from knowledge template.
 
 Resolves:
-  .xflow/xc/knowledge/template/<profile>/task/scripts/tpl-tk-script-check-task-md.py
+  xc/knowledge/template/<profile>/task/scripts/tpl-tk-script-check-task-md.py
 
 Usage:
-  py -3 .xflow/xc/tools/task/tool-tk-check-task-md.py --module-dir … --lane server
-  py -3 .xflow/xc/tools/task/tool-tk-check-task-md.py --profile game-mahjong --module-dir …
+  py -3 xc/tools/task/tool-tk-check-task-md.py --module-dir … --lane server
+  py -3 xc/tools/task/tool-tk-check-task-md.py --profile game-mahjong --module-dir …
 """
 from __future__ import annotations
 

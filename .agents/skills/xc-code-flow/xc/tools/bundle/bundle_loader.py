@@ -8,9 +8,6 @@ This module provides category-agnostic helpers for:
 - resolving selected items and aliases
 - expanding dependencies
 - computing phase execution order
-
-Layout-agnostic: callers resolve `bundle_path` (DSH skill `xc/knowledge/...` or
-xc-flow `.xflow/xc/knowledge/...`) via `tools/common/bootstrap.py` before calling in.
 """
 
 from __future__ import annotations
@@ -205,11 +202,11 @@ def _resolve_auto_enable(bundle: Dict[str, Any], *, id_key: str, spec_dir: str =
 
     扫描所有 enabled_by_default: false 的文档：
     - 如果配置了 auto_enable.enabled: true，则检查其 input_files
-    - 对于 input_files 中指向 .xflow/xc/xtemp/{module}/spec_* 的文件，检查是否存在且有实质内容
+    - 对于 input_files 中指向 xtemp/{module}/spec_* 的文件，检查是否存在且有实质内容
     - 如果有实质内容的 spec 文件存在，自动将其 enabled_by_default 设为 True
     - 返回被自动启用的 doc_id 列表
 
-    spec_dir: .xflow/xc/xtemp/{module} 目录的绝对路径，用于解析 input_files 中的相对路径
+    spec_dir: xtemp/{module} 目录的绝对路径，用于解析 input_files 中的相对路径
     """
     auto_enabled_docs = []
 
@@ -226,7 +223,7 @@ def _resolve_auto_enable(bundle: Dict[str, Any], *, id_key: str, spec_dir: str =
 
         for f in input_files:
             f_str = str(f)
-            # 匹配 .xflow/xc/xtemp/{module}/spec_* 路径或直接的 spec_ 前缀文件
+            # 匹配 xtemp/{module}/spec_* 路径或直接的 spec_ 前缀文件
             if "spec_" not in f_str and "/spec" not in f_str:
                 continue
 

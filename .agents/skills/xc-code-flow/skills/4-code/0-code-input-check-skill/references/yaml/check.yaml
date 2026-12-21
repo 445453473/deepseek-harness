@@ -1,0 +1,12 @@
+version: 1
+
+yamls:
+  - 1-code-data-skill:data.yaml
+  - 2-code-core-skill:core.yaml
+  - 3-code-step-skill:step.yaml
+  - 4-code-logic-skill:logic.yaml
+
+required:
+  - xtemp/<module>/2-arch/hld_proto.md
+  - xtemp/<module>/3-design/runtime/bindings.yaml
+  - xtemp/<module>/3-design/server/units.yaml

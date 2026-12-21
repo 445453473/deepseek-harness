@@ -1,0 +1,10 @@
+version: 1
+
+phases:
+  - skills:
+      - server
+      - client
+      - test
+    mode: parallel
+    runner: cmd
+    model: biangfeng-gateway/deepseek-v4.1-flash-official

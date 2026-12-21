@@ -1,0 +1,34 @@
+version: 1
+
+publish: references/publish/design-detail-pub-client-stage.md
+agent: references/agents/stage-designer.md
+
+modules:
+  - type: client-stage
+    input_files:
+      # 每 stage 的实际输入以 runtime/stages/packets/<ST>.json 为准；
+      # 这里只列全局共用项，不再挂 spec_stage_*.md / spec_items / feature_index /
+      # hld_proto / client_baseline_index / knowledge 这些大文件。
+      - xtemp/<module>/2-arch/hld_config.md
+      - xtemp/<module>/2-arch/hld_flow.md
+      - xtemp/<module>/2-arch/hld_fan.md
+      - xtemp/<module>/2-arch/hld_define.md
+      - xtemp/<module>/3-design/runtime/code_orientation.json
+      - xtemp/<module>/3-design/runtime/stages/packets/*.json
+    lookup_paths:
+      - fw-client-guide.md
+      - step/fw-step-class-map.md
+      - step/fw-step-event.md
+      - step/fw-step-protocol.md
+      - step/fw-step-view.md
+      - data/fw-data-model.md
+      - rules/fw-rules-naming.md
+    output: 3-design/client/stages/spec_stage_*.md
+
+execution_plan:
+  phases:
+    - phase_id: client-stage
+      description: 按 1-spec stages 生成原子级需求设计（原子需求/实现方式/链路）
+      mode: sequential
+      output_kind: full
+      docs: [client-stage]

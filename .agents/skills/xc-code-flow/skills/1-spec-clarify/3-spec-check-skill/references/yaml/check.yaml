@@ -1,0 +1,6 @@
+version: 1
+input_files:
+  - xtemp/<module>/1-spec/source_manifest.json
+input_dir: stages
+output: spec_check_report.md
+publish: references/publish/spec_check_report.md

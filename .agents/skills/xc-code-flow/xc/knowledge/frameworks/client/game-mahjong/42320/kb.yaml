@@ -1,0 +1,57 @@
+version: 1
+template_id: "42320"
+name: 杭州麻将
+extends: "10001"
+
+# 已替换为杭州真实内容的卡片：25 个域卡 + client-delta.md。
+# client-delta.md 统一登记 assets/42320 代码中其他玩法扩展的能力/消息/View/缺口。
+# 注：fgui-view-2d/back/main/specf 已从纯指针改为 42320 override
+#（当前 2D 不使用 BaseMah2DViewController / Mah2DWall_Box，必须写真实实现）。
+overrides:
+  - config/fw-config-define.md
+  - config/fw-config-sound.md
+  - data/fw-data-model.md
+  - fgui/fw-fgui-guide.md
+  - fgui/fw-fgui-view-2d.md
+  - fgui/fw-fgui-view-back.md
+  - fgui/fw-fgui-view-main.md
+  - fgui/fw-fgui-view-player.md
+  - fgui/fw-fgui-view-ani.md
+  - fgui/fw-fgui-view-result.md
+  - fgui/fw-fgui-view-specf.md
+  - fw-client-guide.md
+  - rules/fw-rules-cmd.md
+  - rules/fw-rules-eslint.md
+  - rules/fw-rules-naming.md
+  - rules/fw-rules-new-enum.md
+  - rules/fw-rules-new-game.md
+  - rules/fw-rules-new-struct.md
+  - rules/fw-rules-spce-info-mapping.md
+  - rules/fw-rules-view-bind.md
+  - settlement/fw-settlement-guide.md
+  - step/fw-step-class-map.md
+  - step/fw-step-event.md
+  - step/fw-step-protocol.md
+  - step/fw-step-view.md
+
+# 无杭州专属新增文件：所有杭州专题内容均合并进上面的同路径卡。
+cards:
+  - client-delta.md
+
+# 4-code 前必须是真实内容（不能是 @template-ref 指针）的卡片。
+# 只保留杭州实际 override 的卡；其余 FGUI 卡按需读。
+code_gate_overrides:
+  - fgui/fw-fgui-view-result.md
+  - fgui/fw-fgui-view-ani.md
+  - step/fw-step-view.md
+  - step/fw-step-event.md
+  - config/fw-config-sound.md
+
+code_policy:
+  generated_files:
+    - "assets/42320/script/protocol/xiaoshanmj_protocol.ts"
+  type_shims:
+    - "dts/protobuf-global.d.ts"
+
+# 知识库只承载规范 / 方法 / 流程 / 功能说明 / 编码规范，不存代码与代码快照。
+# 代码事实以 3-design/runtime/client_baseline_index.json 与 4-code 快照为准。

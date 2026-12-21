@@ -1,0 +1,51 @@
+# 需求词 → 基线能力（召回用）。能力 ID 来自 xtemp/stable/<series>/<module>/baseline_manifest.yaml。
+version: 1
+aliases:
+  - term: "过手"
+    match: "hook:HuStep#CheckXunLimitHu"
+    kind: exact
+  - term: "查叫"
+    match: "hook:HuStep#CheckXunLimitHu"
+    kind: exact
+  - term: "限胡次数"
+    match: "hook:HuStep#CheckXunLimitHu"
+    kind: exact
+  - term: "番型"
+    match: "fan:*"
+    kind: wildcard
+  - term: "番"
+    match: "fan:*"
+    kind: wildcard
+  - term: "洗牌"
+    match: "step:CommonGameMixCard"
+    kind: exact
+  - term: "做牌"
+    match: "context:SendMixCard"
+    kind: exact
+  - term: "定庄"
+    match: "step:ZhuangStep"
+    kind: exact
+  - term: "出牌"
+    match: "step:PlayStep"
+    kind: exact
+  - term: "碰"
+    match: "step:PungStep"
+    kind: exact
+  - term: "吃"
+    match: "step:ChowStep"
+    kind: exact
+  - term: "杠"
+    match: "step:KongStep"
+    kind: exact
+  - term: "胡"
+    match: "step:HuStep"
+    kind: exact
+  - term: "结算"
+    match: "context:SendSettle"
+    kind: exact
+  - term: "重连"
+    match: "context:SendSceneOnRelink*"
+    kind: wildcard
+  - term: "创房配置"
+    match: "proto:MsgGameConfig"
+    kind: exact

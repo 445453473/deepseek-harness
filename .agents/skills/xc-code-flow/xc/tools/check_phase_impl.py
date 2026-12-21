@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Import/CLI shim → tool-common-check-phase-impl.py"""
+"""Import/CLI shim → common/tool-common-check-phase-impl.py"""
 from __future__ import annotations
 
 import importlib.util
@@ -7,7 +7,7 @@ import runpy
 import sys
 from pathlib import Path
 
-_TARGET = Path(__file__).with_name("tool-common-check-phase-impl.py")
+_TARGET = Path(__file__).resolve().parent / "common" / "tool-common-check-phase-impl.py"
 
 if __name__ == "__main__":
     sys.argv[0] = str(_TARGET)

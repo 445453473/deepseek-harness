@@ -1,0 +1,13 @@
+version: 1
+# 番型 ident 前缀白名单（引擎只读取本文件，不写死玩法名）
+# 命中规则：ident 以这些前缀之一开头 + 合法 C++ 标识符
+fan_ident_prefixes: [kGftid, kFT, kMftid]
+
+# 番型冻结表必需列（按顺序解析 hld_fan.md 表头）
+fan_freeze_columns: [番型名称, 枚举字段, 枚举值, 倍率, 落点]
+
+# 冻结表落点列合法标记
+fan_freeze_landing_markers: ["①", "②", "③"]
+
+# 枚举值是否要求按行序连续
+fan_freeze_enum_contiguous: true

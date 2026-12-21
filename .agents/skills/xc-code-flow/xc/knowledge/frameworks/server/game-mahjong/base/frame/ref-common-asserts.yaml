@@ -1,0 +1,40 @@
+version: 1
+# 麻将家族通用断言（代码级）。引擎按 project_profile 读本文件，只做存在性 / 正则校验。
+# 语义（断言哪份文件、什么正则、present/absent）只在本文件，不写进引擎脚本。
+asserts:
+- id: CA-FAN-COMBS
+  file: common_game/common_game_fan_type.cpp
+  pattern: combs_\.size\(\)\s*(>|>=|!=|==)\s*\d
+  expect: absent
+  why: combs_ 是 CountFan 拆牌结果，禁当 size 结构门槛；empty() 只排除占位拆牌，不算门槛
+- id: CA-FAN-NO-APPEND
+  file: common_game/common_game_algorithm.cpp
+  pattern: all_states_\.(push_back|emplace_back)
+  expect: absent
+  why: 配置标记禁进过程位
+- id: CA-FAN-SUM
+  file: common_game/common_game_init.cpp
+  pattern: SetFanFlag\([01]\)
+  expect: present
+  why: 显式设置番型合计。0 是各番点数相加，1 是各番点数连乘。选哪个看需求
+  scope: body
+  class: CommonGameInit
+  method: InitFanType
+- id: CA-FAN-WAIT
+  file: common_game/common_game_fan_type.cpp
+  pattern: is_wait_
+  expect: present
+  why: 查听不判过程番
+- id: CA-ADDFAN-FALLBACK
+  file: common_game/common_game_init.cpp
+  pattern: cfg_mult\s*<=\s*0
+  expect: absent
+  why: 配置 0 回落默认倍，不直接关番
+- id: CA-HUTYPE-DG
+  file: common_game/common_game_fan_type.cpp
+  pattern: kHtDianGangHua
+  expect: absent
+  why: 框架不写该值
+waivers:
+- id: CA-BAO-TYPE
+  reason: 沿用原配置豁免（design_conflicts 待收口）

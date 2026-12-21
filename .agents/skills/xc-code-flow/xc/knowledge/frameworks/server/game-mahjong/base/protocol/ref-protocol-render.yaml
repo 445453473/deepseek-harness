@@ -1,0 +1,157 @@
+# 协议渲染 / 重连校验口径（按 profile 维护；脚本通用，换玩法只改本表）
+version: 1
+
+# 框架阶段里不占阶段宏的名字
+step_drop: [Create, Cancel, Power, HuEx, MsgEndGame, Drawn]
+
+# 标准袋顺序：先按本表分配普通号，其余玩法袋排在 series_common 之后
+bag_order: [bag:config, bag:settle, bag:score]
+
+# 系列公共消息：不挂玩法原子项，按本表预置进 registry，普通号段顺序分配
+series_common:
+  - name: MsgMixCard
+    fields: [seats]
+  - name: MsgVsPlayerInfo
+    aliases: [MsgPlayInfo]
+    fields: [seat, room_lv, base_score, tax]
+
+# 单只非空闲重连（新框架）：系列/玩法各一只，整只嵌入框架 RelinkSceneBase，
+# 用 state 区分阶段；不再按阶段拆 MsgRelinkOn* 消息。Idle 单独一只。
+relink:
+  idle_message: MsgRelinkOnGameIdle
+  idle_fields: [flag]
+  scene:
+    message: MsgRelinkScene        # 单只非空闲重连消息名，以 hld_proto 冻结为准
+    embeds: RelinkSceneBase        # 必须整只嵌入框架基类
+    state_field: state             # 阶段判别字段
+  required_fields: [player_score]  # 家族必带（state_stage 只补各阶段增量）
+  # 快照字段兜底顺序（derive-slots 读 render.relink.snapshot_field_order）
+  snapshot_field_order: [MsgPlayerMah, MsgPlayerScore, MsgWaitInfos, MsgPlayLmts, MsgHuEx, MsgDrawn]
+
+protocol:
+  # 无回包（客户端发起即结束）的消息
+  no_response: [MsgCancel]
+  # 要提交缺 S→C 时补的框架回执
+  submit_ack: MsgPower
+  # 兜底失败码（Agent 未声明 error 槽时补）
+  default_errors:
+    - name: ActionFlag
+      client_visible: 行牌失败时按框架失败码提示原因，牌面与牌河不变
+    - name: kAFCancelFail
+      client_visible: 过失败时按失败码提示，保持原操作态
+
+# 结算结构口径（check-settle-shape / validate-proto-artifacts 读；脚本只做结构事实）
+settle_shape:
+  # 同义平铺重叠检查命中的结算消息（check-settle-shape）
+  overlap_message_patterns: ['^MsgSettle$']
+  # 结算袋消息名（validate-proto-artifacts 做袋形校验）
+  bag_name_patterns:
+    - 'Msg(?:Round|Final|Game)?Settle\w*'
+    - 'MsgSettle(?:Ex|Notify)?\b'
+    - 'Msg\w*Settle\b'
+  # 分项行
+  row_name: SettleItem
+  forbidden_row_names: [JuSettleItem]
+  end_type_field: end_type
+  row_required_fields: [seat, from_seats]
+  row_forbidden_fields: [from_seat, to_seat]
+  # 同义平铺重叠检查分组（label + flat + 可选 nested）
+  overlap_groups:
+    - {label: 结算分项, flat: [items, settle_items]}
+    - {label: 结束类型, flat: [end_type, type]}
+    - {label: 牌墙余量, flat: [remaining_wall_cards, wall_left, wall_count]}
+    - {label: 胡牌明细, flat: [hu_mah, hu_type, df_from, fan_ids, fan_point], nested: [hu_items]}
+    - {label: 手牌摊牌, flat: [seat, hands, combs, dan_fang], nested: [player_hands]}
+    - {label: 输赢分数, flat: [score, mult], nested: [win_losts, player_score]}
+
+# 换张结果行口径（validate-proto-artifacts 读）
+swap_row:
+  row_name_patterns: ['(?i)(?:Swap|Exchange)\w*Item\b']
+  body_hints: [换张结果, 换三张结果, 换牌结果]
+  from_field_patterns: ['\b(?:out_mah|out_mahs)\s*=']
+  to_field_patterns: ['\b(?:in_mah|in_mahs|mah|mahs)\s*=']
+
+# 财神信号口径（validate-proto-artifacts 读）：出现信号即要求每个非 Idle Relink 嵌 MsgJoker
+joker:
+  signal_patterns:
+    - '\bjoker_mah\b'
+    - '\bjoker_mode\b'
+    - 'message\s+MsgGameState\b[\s\S]{0,800}?joker'
+  required_type_pattern: '\w+_protocol\.MsgJoker\b'
+
+config_bag:
+  key_skip: [key, int32, bool, true, false, json, msg, config]
+
+  # 系列 OnAction 骨架下限（只可追加，不可删）
+  action_skeleton:
+    - {type: MsgEndWait}
+    - {type: MsgStartGame}
+    - {type: MsgJuData}
+    - {type: MsgThrowChip}
+    - {type: MsgWallMah}
+    - {type: MsgPlayerMah, repeated: true}
+    - {type: MsgOutMah, repeated: true}
+    - {type: MsgTurnData}
+    - {type: MsgPower}
+    - {type: MsgPlayLmts}
+    - {type: MsgHuEx, repeated: true}
+  # 换张结果类的行消息中文特征（用于识别跑错字段的行消息）
+  swap_row_hints: [换张结果, 换三张结果, 换牌结果]
+
+# 焊环步骤链主环必需步（fact-steps 硬卡）
+flow_required_steps:
+  - [start]
+  - [take, next_take, self_take]
+  - [play]
+  - [wait]
+  - [action]
+  - [hu]
+  - [result]
+
+# 焊环结构口径：脚本只做结构事实，家族语义全部在这里声明；缺此键 fail-closed
+step_chain:
+  # 汇合/终点步：前一步与后一步都必须填 —
+  hubs: [action, hu_choose]
+  tail: [result]
+  # 入口步：前一步必须填 —，后一步必须写出边
+  entries: [wait]
+  # 必须衔接：unique=后一步唯一后继；contains=后一步闭集必须包含
+  successors:
+    take_first: {unique: zhuang_self}
+    t_kong: {contains: [tkong_tally]}
+    tkong_tally: {unique: self_take}
+
+# 渲染口径（脚本不写死玩法词；不再由 build-slot-vocab 生成）
+rules:
+  # 结算袋形（通用，不含单款玩法词）
+  bag_settle_shape: end_type + repeated SettleItem + 按座牌面
+  # 并行结算袋（每行一条）
+  no_parallel_bag:
+    - MsgResultHu
+    - MsgGameScoreNotify(需求要求行中全服计分变化时)
+
+# 协议 lint 口径（脚本按此判定，不在代码里写死）
+protocol_lint:
+  state_exclude_suffixes: [Rec, C, Settle, Config]
+  state_roles: [state, success, no_response]
+  forbidden_message_name_patterns:
+    - 'auto[_-]?play'
+    - 'auto[_-]?bot'
+    - 'trust'
+    - 'bot[_-]?status'
+    - 'bot[_-]?action'
+    - 'bot[_-]?auto'
+  # 平行中态 Notify（每项一条正则，re.I）
+  mid_parallel_message_patterns:
+    - 'Msg(?:Tan|Float|GenZhuang|ChengBao|Lao|ShiFeng|Wind)\w*(?:Notify|Result|Info)\b'
+  # 平行财神揭晓（每项一条正则，re.I）
+  joker_parallel_message_patterns:
+    - '\bmessage\s+Msg(?:Fan)?CaiShen\w*\b'
+    - '\bmessage\s+Msg(?:Joker)?Unveil\w*\b'
+    - '\b(?:FAN_)?CAI_SHEN_(?:RESULT|UNVEIL|NOTIFY)\b'
+    - '\bMsgFanCaiShenResult\b'
+
+# Relink 内字段固定顺序（框架字段按 common_protocol 抄源顺序；其它字段接在后面）
+relink_field_order: [end_wait, start_game, game_config, ju_data, throw_chip, specf_power, specf_data, wall_mah,
+                     player_mah, out_mah, turn_data, take, take_first, power, play_lmts,
+                     wait_infos, hu_ex, player_score]

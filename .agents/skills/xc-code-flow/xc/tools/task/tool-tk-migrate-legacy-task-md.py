@@ -13,7 +13,7 @@
 Does NOT invent client tasks. If task.md is already an index shell, no-op.
 
 Usage:
-  py -3 migrate_legacy_task_md.py --module-dir .xflow/xc/xtemp/<module>
+  py -3 migrate_legacy_task_md.py --module-dir xtemp/<module>
   py -3 migrate_legacy_task_md.py --module-dir … --force-index
 """
 from __future__ import annotations

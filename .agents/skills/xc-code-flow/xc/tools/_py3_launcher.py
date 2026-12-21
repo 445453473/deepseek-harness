@@ -12,8 +12,9 @@ import sys
 from py3_cmd import PY3, py3_cmd  # noqa: E402
 
 
-def run_impl(impl_basename):
-    here = os.path.dirname(os.path.abspath(__file__))
+def run_impl(impl_basename, here=None):
+    if here is None:
+        here = os.path.dirname(os.path.abspath(__file__))
     impl = os.path.join(here, impl_basename)
     if not os.path.isfile(impl):
         sys.stderr.write("ERROR: missing impl: %s\n" % impl)

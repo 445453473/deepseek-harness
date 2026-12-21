@@ -12,14 +12,13 @@
 
 Usage:
   py -3 backup_codegen_artifacts.py \\
-    --module-dir .xflow/xc/xtemp/<module> \\
+    --module-dir xtemp/<module> \\
     --series-dir …/src/game_<series> \\
     --tag round1 --append-errors errors.md
 
 路径约定：
-  备份（可随 runtime 清理策略变动，仍建议保留）：
-    <module>/runtime/backup/code-<series>-YYYYMMDD-HHMMSS/{src,MANIFEST,ERRORS}
-  错误录（按模块；**不在 runtime/**，避免被 1-spec-clarify 全清 runtime 删掉）：
+  备份：仓库外 archive_root/<module>/4-code/YYYYMMDD-HHMMSS/{src,MANIFEST,ERRORS}
+  错误录（按模块；**不在 runtime/**，避免被 1-spec 全清 runtime 删掉）：
     <module>/_meta/codegen_error_log.md
     - gitignore（随 xtemp/）
     - 默认只追加；**仅** `--reset-log` 才清空后重写（须用户主动）
@@ -29,13 +28,33 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import importlib.util
 import shutil
 import sys
 from pathlib import Path
 
 
 def _repo_root() -> Path:
-    return Path(__file__).resolve().parents[4]
+    return Path(__file__).resolve().parents[3]
+
+
+def backup_root(module: str, stamp: str, override: str = "") -> Path:
+    root = _repo_root()
+    script = root / "xc/tools/common/tool-common-clean-stage.py"
+    spec = importlib.util.spec_from_file_location("common_clean_stage", script)
+    module_impl = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module_impl
+    spec.loader.exec_module(module_impl)
+    raw = override or module_impl.default_backup_root()
+    if not raw:
+        raise ValueError("未配置仓库外备份根目录")
+    archive = Path(raw)
+    if not archive.is_absolute():
+        archive = root / archive
+    archive = archive.resolve()
+    if archive == root.resolve() or root.resolve() in archive.parents:
+        raise ValueError("禁止备份到当前仓库内")
+    return archive / module / "4-code" / stamp
 
 
 def _count_files(root: Path) -> int:
@@ -85,6 +104,7 @@ def main(argv=None) -> int:
         help="清空模块错误录后再写入本轮（须主动指定；默认永不自动清空）",
     )
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--backup-dir", default="", help="仓库外备份根目录")
     args = p.parse_args(argv)
 
     module_dir = Path(args.module_dir)
@@ -100,12 +120,16 @@ def main(argv=None) -> int:
 
     stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
     series_name = series_dir.name
-    backup_root = module_dir / "runtime" / "backup" / ("code-%s-%s" % (series_name, stamp))
-    src_dst = backup_root / "src"
+    try:
+        backup_dir = backup_root(module_dir.name, stamp, args.backup_dir)
+    except ValueError as exc:
+        print("[ERR] %s" % exc, flush=True)
+        return 2
+    src_dst = backup_dir / "src"
 
     print("[backup] %s -> %s" % (series_dir, src_dst), flush=True)
     if not args.dry_run:
-        backup_root.mkdir(parents=True, exist_ok=True)
+        backup_dir.mkdir(parents=True, exist_ok=True)
         shutil.copytree(series_dir, src_dst)
 
     n_files = _count_files(src_dst) if not args.dry_run else _count_files(series_dir)
@@ -145,14 +169,14 @@ def main(argv=None) -> int:
         errors_md.append("_（备份时未附带错误条目；可后补 ERRORS.md）_\n")
 
     if not args.dry_run:
-        (backup_root / "MANIFEST.md").write_text("".join(manifest), encoding="utf-8")
-        (backup_root / "ERRORS.md").write_text("".join(errors_md), encoding="utf-8")
+        (backup_dir / "MANIFEST.md").write_text("".join(manifest), encoding="utf-8")
+        (backup_dir / "ERRORS.md").write_text("".join(errors_md), encoding="utf-8")
 
     if errors_body_parts and not args.no_module_log:
         log_path = _module_error_log(module_dir)
         block = [
             "\n## %s — `%s` — tag `%s`\n\n" % (stamp, series_name, tag or "-"),
-            "- backup: `runtime/backup/code-%s-%s/`\n\n" % (series_name, stamp),
+            "- backup: `%s`\n\n" % backup_dir.as_posix(),
         ]
         block.extend(errors_body_parts)
         block.append("\n")
@@ -178,7 +202,7 @@ def main(argv=None) -> int:
             flush=True,
         )
 
-    print("[OK] backup=%s files=%d" % (backup_root, n_files), flush=True)
+    print("[OK] backup=%s files=%d" % (backup_dir, n_files), flush=True)
     return 0
 
 

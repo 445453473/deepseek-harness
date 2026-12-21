@@ -1,0 +1,6 @@
+# 10001 fan 配置（extends _common；只写本游戏差异）；番型名/倍数/条件/通用配置变更在 knowledge.md。
+schema_version: xflow-feature-rules
+feature: fan
+extends: _common
+base: "10001"
+display_name: 番型胡法

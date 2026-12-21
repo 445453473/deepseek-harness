@@ -1,0 +1,13 @@
+version: 1
+default_template_id: '10001'
+templates:
+  '10001':
+    template_id: '10001'
+    name: 基础框架
+    extends: null
+    layer: base
+  '42320':
+    template_id: '42320'
+    name: 杭州麻将
+    extends: '10001'
+    layer: base

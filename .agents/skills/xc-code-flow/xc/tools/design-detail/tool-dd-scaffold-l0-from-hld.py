@@ -10,16 +10,16 @@
 """Generic launcher: run profile hld → L0 scaffold projection from knowledge template.
 
 Resolves (lane-aware; `<lane>` folder optional, falls back to flat layout):
-  .xflow/xc/knowledge/template/<profile>/design-detail/scripts/<lane>/tpl-dd-script-scaffold-l0-from-hld.py
-  .xflow/xc/knowledge/template/<profile>/design-detail/scripts/tpl-dd-script-scaffold-l0-from-hld.py
+  xc/knowledge/template/<profile>/design-detail/scripts/<lane>/tpl-dd-script-scaffold-l0-from-hld.py
+  xc/knowledge/template/<profile>/design-detail/scripts/tpl-dd-script-scaffold-l0-from-hld.py
 
 模块清单 / hld 章节解析假设 100% 在 profile 脚本里；本文件只做参数解析 + 路径解析 +
 转发（治理约束见 AGENTS.md §3.8）。`--lane` 只是通用分类占位（server/client/…），
 不含任何业务字面量；未声明 lane 子目录的 profile 自动落回旧的扁平布局，不受影响。
 
 Usage:
-  py -3 .xflow/xc/tools/design-detail/tool-dd-scaffold-l0-from-hld.py --module-dir .xflow/xc/xtemp/<module>
-  py -3 .xflow/xc/tools/design-detail/tool-dd-scaffold-l0-from-hld.py --profile game-mahjong --lane server --module-dir … --force-modules
+  py -3 xc/tools/design-detail/tool-dd-scaffold-l0-from-hld.py --module-dir xtemp/<module>
+  py -3 xc/tools/design-detail/tool-dd-scaffold-l0-from-hld.py --profile game-mahjong --lane server --module-dir … --force-modules
 """
 from __future__ import annotations
 

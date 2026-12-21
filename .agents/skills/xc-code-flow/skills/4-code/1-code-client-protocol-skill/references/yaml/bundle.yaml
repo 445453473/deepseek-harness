@@ -1,0 +1,12 @@
+# code-client-protocol-skill 配置
+# 只列本步输入与输出；生成由 scripts/tool-proto-ts.py 完成
+
+version: 1
+
+modules:
+  - type: client-protocol
+    input_files:
+      - xtemp/<module>/2-arch/protocol/*.proto
+      - xtemp/<module>/3-design/client/proto_parse_result.json
+    outputs:
+      - <client_code_root>/assets/<client_res_id>/script/protocol/*_protocol.ts

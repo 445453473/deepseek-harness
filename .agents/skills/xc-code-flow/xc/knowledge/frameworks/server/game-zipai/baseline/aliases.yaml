@@ -1,0 +1,78 @@
+# 需求词 → 基线能力（召回用）。能力 ID 来自 xtemp/stable/<series>/<module>/baseline_manifest.yaml。
+version: 1
+aliases:
+  - term: "过手"
+    match: "prop:is_xun_limit_hu"
+    kind: exact
+  - term: "查叫"
+    match: "prop:is_xun_limit_hu"
+    kind: exact
+  - term: "限胡次数"
+    match: "prop:is_xun_limit_hu"
+    kind: exact
+  - term: "限碰次数"
+    match: "prop:is_xun_limit_pung"
+    kind: exact
+  - term: "起胡"
+    match: "prop:ka_hu_qi_huxi"
+    kind: exact
+  - term: "胡息"
+    match: "field:MsgStartGame.start_huxi"
+    kind: exact
+  - term: "提"
+    match: "step:TiStep"
+    kind: exact
+  - term: "偎"
+    match: "step:WeiStep"
+    kind: exact
+  - term: "跑"
+    match: "step:RunStep"
+    kind: exact
+  - term: "坎"
+    match: "hook:LiangStep#CheckThreeTiFiveKanTianHu"
+    kind: exact
+  - term: "三提五坎"
+    match: "hook:LiangStep#CheckThreeTiFiveKanTianHu"
+    kind: exact
+  - term: "亮"
+    match: "step:LiangStep"
+    kind: exact
+  - term: "醒"
+    match: "hook:HuStep#CalcAndApplyXing"
+    kind: exact
+  - term: "丹方"
+    match: "prop:dan_fang_list"
+    kind: exact
+  - term: "番型"
+    match: "field:MsgHuItem.fan_items"
+    kind: exact
+  - term: "结算"
+    match: "hook:HuStep#ApplyWinLostSettle"
+    kind: exact
+  - term: "结算协议"
+    match: "proto:MsgResultHu"
+    kind: exact
+  - term: "重连"
+    match: "context:SendSceneOnRelink*"
+    kind: wildcard
+  - term: "创房配置"
+    match: "proto:MsgStartGame"
+    kind: exact
+  - term: "洗牌"
+    match: "step:CommGameMixCardStep"
+    kind: exact
+  - term: "出牌"
+    match: "step:PlayStep"
+    kind: exact
+  - term: "碰"
+    match: "step:PungStep"
+    kind: exact
+  - term: "吃"
+    match: "step:ChowStep"
+    kind: exact
+  - term: "胡"
+    match: "step:HuStep"
+    kind: exact
+  - term: "行牌动作"
+    match: "hook:ActionStep#DoAction*"
+    kind: wildcard

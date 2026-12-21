@@ -10,15 +10,15 @@
 """Generic launcher: run profile task-shard merge from knowledge template.
 
 Resolves (lane-aware; `<lane>` folder optional, falls back to flat layout):
-  .xflow/xc/knowledge/template/<profile>/task/scripts/<lane>/tpl-tk-script-merge-task-shards.py
-  .xflow/xc/knowledge/template/<profile>/task/scripts/tpl-tk-script-merge-task-shards.py
+  xc/knowledge/template/<profile>/task/scripts/<lane>/tpl-tk-script-merge-task-shards.py
+  xc/knowledge/template/<profile>/task/scripts/tpl-tk-script-merge-task-shards.py
 
 shard→FILL slot 映射表/阶段锚点 100% 在 profile 脚本里；本文件只做参数解析 + 路径解析 +
 转发（治理约束见 AGENTS.md §3.8）。`--lane` 只是通用分类占位（server/client/…），不含任何
 业务字面量；未声明 lane 子目录的 profile 自动落回旧的扁平布局，不受影响。
 
 Usage:
-  py -3 .xflow/xc/tools/task/tool-tk-merge-task-shards.py --module-dir .xflow/xc/xtemp/<module>
+  py -3 xc/tools/task/tool-tk-merge-task-shards.py --module-dir xtemp/<module>
 """
 from __future__ import annotations
 

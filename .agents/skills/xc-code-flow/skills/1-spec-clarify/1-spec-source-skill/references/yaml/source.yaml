@@ -1,0 +1,8 @@
+version: 1
+input:
+  requirement_dir: change.yaml.spec_info.spec_path
+  include: "**/*.md"
+  exclude: "**/index.md"
+output:
+  manifest: source_manifest.json
+  stages: stages

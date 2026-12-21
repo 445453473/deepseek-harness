@@ -1,0 +1,55 @@
+name: shared
+type: null
+# 模式轴：test-config 字段名；token → data 卡「模式」显示名
+mode_axis: cai_shen_modes
+modes: {none: 无财神, fixed: 固定财神, flip: 翻财神}
+# 模式轴对应的创房配置能力（{key, modes}）
+mode_config: wildcard.config
+# 阶梯清单附加列：机读键 → 列名
+ladder_columns: {cai: 财}
+capabilities:
+  seats.labels:
+    type: list
+    default: null
+    desc: 座位标签（按座位序）；null = 按 identity.players 取 A 起连续字母
+    consumers: [features/shared/game_ctx.py]
+  wildcard.type:
+    type: str
+    default: none
+    desc: 财神模式 none / fixed / flip
+    consumers: [features/shared/game_ctx.py]
+  wildcard.tile:
+    type: str
+    default: null
+    desc: 固定财神牌名（tiles.yaml 牌名）
+    consumers: [features/shared/game_ctx.py]
+  wildcard.substitute:
+    type: str
+    default: null
+    desc: 翻财神替身牌名；null = 同 wildcard.tile
+    consumers: [features/shared/game_ctx.py]
+  wildcard.flip_index:
+    type: int
+    default: null
+    desc: 翻财神牌墙位；null = 牌墙末第二张
+    consumers: [features/shared/game_ctx.py]
+  wildcard.config:
+    type: map
+    default: {}
+    desc: 玩法模式配置键与模式值 {key, modes}
+    consumers: [features/shared/game_ctx.py]
+  wildcard.declaration_kind:
+    type: int
+    default: null
+    desc: 翻财神开局声明码；翻财神必填，无缺省
+    consumers: [features/shared/game_ctx.py]
+  hu.forms:
+    type: list
+    default: [standard]
+    desc: 非预期胡窗检测的胡型（standard / seven_pairs / lan / thirteen_orphans / yaojiu_pair）
+    consumers: [features/operation/hooks.py]
+  hu.form_rules:
+    type: map
+    default: {}
+    desc: 胡型开关（胡型 → 模块规则键）；规则值为 0 时该胡型不参与非预期胡窗检测
+    consumers: [features/operation/hooks.py]

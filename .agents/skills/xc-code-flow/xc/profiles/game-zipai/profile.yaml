@@ -1,0 +1,78 @@
+# ============================================================================
+# profile.yaml — 环境契约（按 通用 / 服务端 / 客户端 分组）
+#
+# 谁读：
+#   - 各 skill 的 references/yaml/*.yaml：把 <...> 占位符在此展开后注入子 Agent。
+#   - 引擎（profile_yaml.py 会展开分组）：phase-gate / preflight / stage-run 等。
+#
+# 不放什么：
+#   - 玩法规则、番型、字段枚举 → knowledge/frameworks/server/<profile>/
+#   - 阶段顺序、mode、runner、model → 各 skill 的 references/yaml/flow*.yaml
+# ============================================================================
+
+# ---- 通用（与端无关） ------------------------------------------------------
+common:
+  version: 1
+  profile: game-zipai
+  knowledge_root: xc/knowledge
+  # 备份根：仓库外、按游戏分目录，只供人工回看 / compare，禁止当 input。
+  # 默认空；用 XFLOW_ARCHIVE_ROOT 或 --archive-root / --backup-dir 指定。
+  archive_root: ""
+  plugins:
+    checks: []
+  lanes:
+    server: true
+    client: false
+    test: false
+
+# ---- 服务端 ----------------------------------------------------------------
+server:
+  code_root: xcodeDev/game/server/Logic/paohuzi_server
+  reference_root: '{code_root}/src/game_simple'
+  clean:
+    code_targets:
+      - 'proj_win32/simulator/main/generated/{series}/{game}_server'
+      - 'proj_win32/simulator/config/{series}/{game}_server'
+      - 'proj_win32/simulator/x64/Debug_{game}_server'
+      - 'proj_win32/simulator/automation/reports/random_loop_{game}_server.json'
+      - 'proj_win32/simulator/props/{game}_server.props'
+      - 'proj_win32/simulator/ai_replays/{series}/{game}_server'
+      - 'proj_win32/simulator/ai_scenario/{series}/{game}_server'
+      - 'proj_win32/simulator/hu_replay/{series}/{game}_server'
+    code_globs:
+      - 'proj_win32/simulator/log/{game}_server_Simulator_*.log'
+
+  layout:
+    frame_dir: src/zi_frame
+    series_dir: src/game_paohuzi
+    common_dir: src/game_paohuzi/common_game
+    game_dir: src/game_paohuzi/paohuzi_{game}_server
+
+  files:
+    frame_define: "{frame_dir}/define/base_define.h"
+    common_define: "{common_dir}/comm_game_define.h"
+    common_config: "{common_dir}/comm_game_server_config.h"
+    common_data: "{common_dir}/comm_game_server_data.h"
+    common_context: "{common_dir}/comm_game_context.h"
+    common_algorithm: "{common_dir}/comm_game_algorithm.h"
+    common_fan_type: "{common_dir}/comm_game_define.h"
+    game_define: "{game_dir}/game_define.h"
+    game_fan_type: "{common_dir}/comm_game_define.h"
+    frame_proto: "{frame_dir}/protocol/base_protocol.proto"
+    common_proto: "{common_dir}/protocol/gm_protocol.proto"
+
+  ai:
+    model_dir: src/ai_model
+    common_ai_dir: src/game_paohuzi/common_game/common_ai_model
+    game_ai_dir: src/game_paohuzi/paohuzi_{game}_server/ai_model_game
+    ai_logic: "{model_dir}/ai_model_logic.h"
+    ai_verify: "{model_dir}/ai_model_verify.h"
+    ai_scenario: "{model_dir}/scenario/scenario_logic.h"
+    common_ai_logic: "{common_ai_dir}/replay/common_game_ai_model_logic.h"
+    common_ai_scenario: "{common_ai_dir}/scenario/common_game_scenario_logic.h"
+    game_ai_logic: "{game_ai_dir}/replay/game_ai_model_logic.h"
+    game_ai_scenario: "{game_ai_dir}/scenario/game_scenario_logic.h"
+
+# ---- 客户端 ----------------------------------------------------------------
+client:
+  code_root: xcodeDev/game/client

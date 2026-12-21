@@ -1,0 +1,63 @@
+version: 1
+stage: 6-test-verify
+phase: verified
+preflight: true
+
+# 6-test-verify 收口闸门：只校验"本轮验证确实跑完并留下证据"。
+# 编译/运行时的业务判定由各子 Agent 写入 result JSON，本清单不重复执行昂贵流程。
+checks:
+- id: step-timings
+  hint: 无分步耗时只记账，不阻断收口。有未结束或已中断的步骤仍须先补记
+  cmd:
+  - py
+  - -3
+  - xc/tools/common/tool-common-pipeline-timer.py
+  - gate
+  - --module
+  - '{module}'
+  - --stage
+  - '6'
+  report: '{module_dir}/runtime/step_timings.md'
+
+- id: verify-plan
+  hint: 先跑 build_verify_plan.py --write；节点/端/profile 变化后必须重建计划
+  cmd:
+  - py
+  - -3
+  - xc/tools/test-verify/build_verify_plan.py
+  - --module
+  - '{module}'
+  - --check
+  report: '{module_dir}/6-test-verify/runtime/verify_plan.json'
+  inputs:
+  - '{module_dir}/6-test-verify/runtime/verify_plan.json'
+
+- id: client-runtime-acceptance
+  lanes: [client]
+  hint: 先看 client_runtime_acceptance.json；record 模式允许 NOT_RUN，发布用 enforce
+  cmd:
+  - py
+  - -3
+  - xc/tools/client/tool-client-runtime-acceptance.py
+  - check
+  - --module-dir
+  - '{module_dir}'
+  - --phase
+  - verify
+  - --mode
+  - record
+  report: '{module_dir}/4-code/runtime/client_runtime_acceptance.json'
+  inputs:
+  - '{module_dir}/3-design/runtime/client_runtime_acceptance.yaml'
+  - '{module_dir}/4-code/runtime/client_runtime_acceptance.json'
+  - '{module_dir}/6-test-verify/runtime/gates/client/verify/runtime-acceptance-result.json'
+
+require_files:
+- path: '{module_dir}/5-test-rule/1-so/*debug-Logic*.so'
+- path: '{module_dir}/5-test-rule/runtime/state.json'
+- path: '{module_dir}/5-test-rule/5-run/report.md'
+- path: '{module_dir}/6-test-verify/runtime/verify_plan.json'
+- path: '{module_dir}/report_meta.json'
+- path: '{module_dir}/test_verify_report.md'
+- path: '{module_dir}/test_verify_report.html'
+- path: '{module_dir}/verify-repair-record.md'

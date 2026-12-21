@@ -1,0 +1,20 @@
+version: 1
+code_root: <code_root>
+phases:
+- skill: 1-design-arch-registry-skill
+  mode: sequential
+  runner: main
+- skill: 2-design-arch-scaffold-skill
+  mode: sequential
+  runner: main
+- skill: 3-design-arch-other-module-skill
+  mode: sequential
+  runner: main
+  model: biangfeng-gateway/deepseek-v4.1-flash-official
+- skill: 4-design-arch-proto-skill
+  mode: sequential
+  runner: main
+  model: biangfeng-gateway/deepseek-v4.1-flash-official
+- skill: 5-design-arch-gate-skill
+  mode: sequential
+  runner: main

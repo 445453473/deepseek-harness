@@ -1,0 +1,4 @@
+schema_version: xflow-feature-rules
+feature: fan
+extends: _common
+base: 42355

@@ -1,0 +1,58 @@
+# code-logic-skill 总配置
+# 每条 = 1 个 Agent：整份读本条 input_files；lookup_paths 只按符号检索。共用 publish / rules → output
+
+version: 1
+
+code_root: <code_root>
+
+modules:
+  - type: init
+    publish: references/publish/tpl-ci-pub-init.md
+    rules: references/rules/tpl-ci-rule-init.md
+    lookup_paths:
+      - knowledge/frameworks/server/<profile>/base/frame/how-specf-mixcard.md
+      - knowledge/frameworks/server/<profile>/base/algo/how-fan-add.md
+      - xtemp/<module>/3-design/server/dd_define.md
+      - xtemp/<module>/3-design/server/dd_config.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-gold-mode.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-pick.md
+      - knowledge/frameworks/server/<profile>/base/steps/how-step-api.md
+      - knowledge/frameworks/server/<profile>/base/arch/how-init.md
+      - knowledge/frameworks/server/<profile>/base/settle/how-score-module.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-stub.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - xtemp/<module>/3-design/server/units.yaml
+      - knowledge/frameworks/server/<profile>/base/frame/how-int-width.md
+      - knowledge/frameworks/server/_common/how-log.md
+      - knowledge/frameworks/server/_common/how-step-wiring.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-readonly.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-inherit-priority.md
+      - xtemp/<module>/3-design/server/dd_init.md
+
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md
+  - type: logic
+    publish: references/publish/tpl-ci-pub-logic.md
+    rules: references/rules/tpl-ci-rule-logic.md
+    lookup_paths:
+      - xtemp/<module>/3-design/runtime/rule_ledger.yaml
+      - xtemp/<module>/3-design/server/dd_define.md
+      - xtemp/<module>/3-design/server/dd_data.md
+      - xtemp/<module>/3-design/server/dd_config.md
+      - knowledge/frameworks/server/<profile>/base/config/how-data.md
+      - knowledge/frameworks/server/_common/how-step-wiring.md
+    input_files:
+      - knowledge/frameworks/server/<profile>/base/arch/how-logic.md
+      - knowledge/frameworks/server/<profile>/base/config/how-config.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-int-width.md
+      - knowledge/frameworks/server/_common/how-log.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-stub.md
+      - xtemp/<module>/3-design/runtime/bindings.yaml
+      - xtemp/<module>/3-design/server/units.yaml
+      - knowledge/frameworks/server/<profile>/base/frame/how-readonly.md
+      - knowledge/frameworks/server/<profile>/base/frame/how-inherit-priority.md
+      - xtemp/<module>/3-design/server/dd_logic.md
+
+      - knowledge/frameworks/server/_common/naming.md
+      - knowledge/frameworks/server/_common/base-rules.md

@@ -18,16 +18,16 @@
 ```yaml
 validation:
   tools:
-    - entry: .xflow/xc/tools/design-arch/tool-da-check-hld-md.py
-      args: ["--module-dir", ".xflow/xc/xtemp/<module>"]
+    - entry: xc/tools/design-arch/tool-da-check-hld-md.py
+      args: ["--module-dir", "xtemp/<module>"]
       when: after_hld
-    - entry: .xflow/xc/tools/design-arch/tool-da-validate-proto-artifacts.py
-      args: ["--module-dir", ".xflow/xc/xtemp/<module>", "--code-root", "<code-root?>", "--series", "<series?>"]
+    - entry: skills/2-design-arch/4-design-arch-proto-skill/scripts/tool-da-validate-proto-artifacts.py
+      args: ["--module-dir", "xtemp/<module>", "--code-root", "<code-root?>", "--series", "<series?>"]
       when: after_proto
 ```
 
 占位符规则：
-  - 嵌在字符串内的 `<key>`（如 `.xflow/xc/xtemp/<module>`）：必须有对应变量，否则报错退出
+  - 嵌在字符串内的 `<key>`（如 `xtemp/<module>`）：必须有对应变量，否则报错退出
     （这类占位符总是"结构性必需"，缺变量说明调用方没传对，不该静默跳过）。
   - 独占一个 token 的 `<key?>`（如单独的 `"<series?>"`）：可选——变量缺失/空时，
     丢弃这个 token；若它的前一个 token 是 `--flag` 形式的 flag，一并丢弃（保持 argv 合法）。
@@ -44,7 +44,7 @@ validation:
     py -3 tools/common/tool-common-bundle-gate-runner.py \
         --profile game-mahjong --stage design-arch \
         --when after_proto --when after_hld \
-        --var module=foo --var module-dir=.xflow/xc/xtemp/foo
+        --var module=foo --var module-dir=xtemp/foo
 """
 from __future__ import annotations
 
@@ -64,7 +64,7 @@ _TOOLS = Path(__file__).resolve().parent
 if str(_TOOLS) not in sys.path:
     sys.path.insert(0, str(_TOOLS))
 
-from bootstrap import repo_root, resolve_layout_path, template_dir  # noqa: E402
+from bootstrap import repo_root, template_dir  # noqa: E402
 
 _EXACT_PLACEHOLDER_RE = re.compile(r"^<([a-zA-Z0-9_-]+)(\?)?>$")
 _EMBEDDED_PLACEHOLDER_RE = re.compile(r"<([a-zA-Z0-9_-]+)>")
@@ -168,26 +168,14 @@ def run_bundle_gates(
         return 0
     launcher = _python_launcher()
     for t in tools:
-        raw_entry = str(t["entry"]).replace("\\", "/")
-        if raw_entry.startswith(".xflow/xc/") or raw_entry.startswith("xc/"):
-            entry = resolve_layout_path(raw_entry, root)
-        else:
-            entry = Path(t["entry"])
-            if not entry.is_absolute():
-                entry = root / entry
+        entry = Path(t["entry"])
+        if not entry.is_absolute():
+            entry = root / entry
         if not entry.is_file():
             print("[gate-runner] 找不到闸门脚本: %s" % entry.as_posix(), file=sys.stderr)
             return 2
         try:
             args = substitute_args([str(a) for a in (t.get("args") or [])], variables)
-            rewritten: list[str] = []
-            for tok in args:
-                norm = tok.replace("\\", "/")
-                if norm.startswith(".xflow/xc/") or norm.startswith("xc/"):
-                    rewritten.append(str(resolve_layout_path(tok, root)))
-                else:
-                    rewritten.append(tok)
-            args = rewritten
         except GateRunnerError as e:
             print("[gate-runner] %s" % e, file=sys.stderr)
             return 2
@@ -217,7 +205,7 @@ def _parse_cli(argv: list[str]) -> argparse.Namespace:
         action="append",
         default=[],
         metavar="key=value",
-        help="占位符变量，可重复；如 --var module=foo --var module-dir=.xflow/xc/xtemp/foo",
+        help="占位符变量，可重复；如 --var module=foo --var module-dir=xtemp/foo",
     )
     p.add_argument("--repo-root", default=None)
     p.add_argument("--dry-run", action="store_true", help="只打印命令，不执行")

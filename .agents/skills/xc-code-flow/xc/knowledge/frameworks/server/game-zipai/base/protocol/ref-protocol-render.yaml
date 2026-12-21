@@ -1,0 +1,70 @@
+# 协议渲染 / 重连校验口径（game-zipai：跑胡子 / 字牌系列）
+version: 1
+
+step_drop: [Create, Cancel, Power, HuEx, MsgEndGame, Drawn]
+
+# 单只非空闲重连（新框架）：系列/玩法各一只，整只嵌入框架 RelinkSceneBase，
+# 用 state 区分阶段；不再按阶段拆 MsgRelinkOn* 消息。Idle 单独一只。
+relink:
+  idle_message: MsgRelinkOnIdle
+  idle_fields: [flag]
+  scene:
+    message: MsgRelinkScene        # 单只非空闲重连消息名，以 hld_proto 冻结为准
+    embeds: RelinkSceneBase        # 必须整只嵌入框架基类
+    state_field: state             # 阶段判别字段
+  required_fields: [player_score]  # 家族必带（state_stage 只补各阶段增量）
+  # 快照字段兜底顺序（derive-slots 读 render.relink.snapshot_field_order）
+  snapshot_field_order: [MsgPlayerCards, MsgWallCards, MsgJuData, MsgTurnData, MsgWaitInfos, MsgPlayerScore, MsgResultHu]
+
+protocol:
+  no_response: [MsgCancel]
+  submit_ack: MsgActionNotify
+  default_errors:
+    - name: ActionFlag
+      client_visible: 行牌失败按框架失败码提示原因，牌面与牌河不变
+
+# 字牌结算在 MsgResultHu + MsgEndGame（result_end_type），无 SettleItem 分项行 + end_type 袋形状；
+# 显式声明本族无此检查（脚本 fail-closed 只在缺键时触发，enabled: false 视为不适用）。
+settle_shape:
+  enabled: false
+
+# 字牌无换张类结果行（洗牌走 MsgMixCard），显式声明不适用。
+swap_row:
+  enabled: false
+
+# 字牌无财神信号 / MsgJoker，显式声明不适用。
+joker:
+  enabled: false
+
+config_bag:
+  key_skip: [key, int32, bool, true, false, json, msg, config]
+  action_skeleton: []
+  swap_row_hints: []
+
+flow_required_steps:
+  - [start]
+  - [take_first, next_take, zhuang_self]
+  - [play]
+  - [action]
+  - [hu_choose]
+  - [result]
+
+# 焊环结构口径：脚本只做结构事实，家族语义全部在这里声明；缺此键 fail-closed
+step_chain:
+  hubs: [action]
+  tail: [result]
+  entries: []
+  successors: {}
+
+rules:
+  bag_settle_shape: end_type + repeated SettleItem + 按座牌面
+  no_parallel_bag: []
+
+protocol_lint:
+  state_exclude_suffixes: [Rec, C, Settle, Config]
+  state_roles: [state, success, no_response]
+  forbidden_message_name_patterns: []
+  mid_parallel_message_patterns: []
+  joker_parallel_message_patterns: []
+
+relink_field_order: [start_game, game_config, ju_data, wall_cards, player_cards, turn_data, wait_infos, result_hu, player_score]

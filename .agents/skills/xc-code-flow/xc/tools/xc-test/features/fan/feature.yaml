@@ -1,0 +1,62 @@
+name: fan
+type: FAN
+scenario_kind: fan
+scenario_scope: full
+default_assertion_profile: settlement_full
+allowed_assertion_profiles: [settlement_full, settlement_reach]
+order: 2
+display: 番型
+batch_id: KB-FAN
+# KB 优先（默认 true）：有同名同功能 → exact；仅无卡/功能不同 → new
+kb_first: true
+# new 在 xtemp 自写 scenario → 全绿后再 promote add；禁止指定前先落未验证卡
+new_requires_kb: false
+# 有 kb_ref 时用例 index 继承 KB Index段（验什么/限制）
+inherits_kb_index: true
+dimension_profiles: {}
+data_sections: [语义定义, 验什么, 限制, 改什么（相对基于阶）, 配置变更, <N> 人, 断言]
+data_subsections: [初始手牌, Action步骤, 终局]
+semantic_keys: [用例ID, 语义键, 番型名, 胡法, 模式, 边界]
+settlement_sections: [绑定, 期望结算]
+kb_headers: {语义键: semantic_key, 番型名: fan_name, 番型ID: fan_id}
+settlement_bind_keys: [番型ID]
+settlement_keywords: [胡牌分, 杠分, 跟庄分, 番型倍数]
+skill_lint: [番, 财, 飘, 自摸, 点炮, 牢庄, 敲响, 癞子, 鬼牌, 起胡, 封顶, 抢杠]
+upstream:
+  - {doc: 2-arch/hld_fan.md, anchor: "hld_fan#"}
+  - {doc: 2-arch/hld_config.md, anchor: ""}
+test_scope:
+  hu_methods:
+    type: list
+    desc: 模块测试范围内的胡法（self / discard / rob）；缺省 = 能力允许的全部胡法
+capabilities:
+  hu.discard:
+    type: bool
+    default: true
+    desc: 玩法是否可点炮胡（纯游戏能力；false = 不编点炮段、不查他家打出牌）；模块测不测由 test-config scope.hu_methods 表达
+    consumers: [features/fan/codec.py, features/operation/hooks.py]
+  hu.continuation:
+    type: str
+    default: single_winner
+    desc: 胡后续行口径 single_winner / multi_winner
+    consumers: [adapters/assets.py]
+  hu.continuation_config:
+    type: str
+    default: null
+    desc: 决定一炮多响的创房配置键（与 hu.continuation 一致性校验）
+    consumers: [adapters/assets.py]
+  settlement.banker_multiplier:
+    type: str
+    default: null
+    desc: 庄家倍率公式（变量为规则键）；null = 无庄家倍率 buff
+    consumers: [features/fan/codec.py]
+  settlement.point:
+    type: str
+    default: null
+    desc: 期望结算 point 口径：pow2_fan = 2^Σ番型分 / sum_fan = Σ番型分 / product = Π番型分；null = 不校验
+    consumers: [features/fan/hooks.py]
+  settlement.qiao_xiang:
+    type: bool
+    default: false
+    desc: 番型条件含报听时向赢家首次非财神出牌注入报听标记
+    consumers: [features/fan/codec.py]
