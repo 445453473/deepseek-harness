@@ -103,6 +103,12 @@ export interface UiWorkspace {
    */
   unarchiveSession(sessionId: SessionId): Promise<void>
   /**
+   * Permanently delete a Session and, when the current selection was removed,
+   * open a new Session on the same Workspace.
+   * @param sessionId - Session to erase.
+   */
+  deleteSession(sessionId: SessionId): Promise<void>
+  /**
    * Pin a Session on the Host, then lead it in its accounts' saved orders
    * (its Workspace group or Ungrouped, and the flat list). The order write
    * reads the memberships current at completion, so reorders that landed
@@ -422,6 +428,16 @@ class UiWorkspaceService extends Service implements UiWorkspace {
 
   async unarchiveSession(sessionId: SessionId): Promise<void> {
     await this.workspaces.unarchiveSession(sessionId)
+  }
+
+  async deleteSession(sessionId: SessionId): Promise<void> {
+    const workspace = this.workspaces.list.getSnapshot()
+    const workspaceId = workspace.items.find(item => item.sessionIds.includes(sessionId))?.workspaceId
+    const current = this.mainReference?.sessionId
+    const result = await this.sessions.delete(sessionId)
+    if (current !== undefined && result.deletedSessionIds.includes(current)) {
+      this.startSession(workspaceId)
+    }
   }
 
   async archiveAllSessions(workspaceId: WorkspaceId): Promise<readonly SessionId[]> {

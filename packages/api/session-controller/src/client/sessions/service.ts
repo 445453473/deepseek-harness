@@ -418,6 +418,26 @@ export class ClientSessions implements ISessions {
   }
 
   /**
+   * Apply one remotely forwarded Session deletion.
+   * @param sessionId - deleted Session identity.
+   */
+  handleSessionDeleted(sessionId: Parameters<SessionManager['handleSessionDeleted']>[0]): void {
+    this.manager.handleSessionDeleted(sessionId)
+  }
+
+  /**
+   * Permanently delete a Session on the Host and drop the confirmed ids locally.
+   * @param sessionId - Session to erase.
+   * @returns the deleted ids.
+   */
+  async delete(sessionId: SessionId): Promise<{ deleted: true; deletedSessionIds: readonly SessionId[] }> {
+    const result = await this.manager.delete(sessionId)
+    if (!result.ok) throw new Error(result.error.message)
+    this.projectList()
+    return result.value
+  }
+
+  /**
    * Apply one remotely forwarded running-state change.
    * @param args - Session identity and current Agent running state.
    */

@@ -410,6 +410,15 @@ export class SubagentRuntime extends TypertRemoteService {
   }
 
   /**
+   * Dispose one resident subagent Session and its resident descendants.
+   * Missing ids and manager-less compositions resolve without error.
+   * @param sessionId - durable child Session identity.
+   */
+  disposeResident(sessionId: SessionId): Promise<void> {
+    return this.manager?.disposeResident(sessionId) ?? Promise.resolve()
+  }
+
+  /**
    * Record a local child's complete model choice for future steps without
    * adding a message or changing user defaults. Selection and image admission
    * share the child's operation order; an already prepared step retains its model.

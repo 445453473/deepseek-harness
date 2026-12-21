@@ -247,6 +247,22 @@ export class SqliteSessionPersistence extends SessionPersistence {
   async flush(): Promise<void> { await this.sqlite.flush() }
 
   /**
+   * Permanently remove one stored Session from the selected backend.
+   * Missing ids resolve without error.
+   * @param id - the stored Session to erase.
+   */
+  async delete(id: SessionId): Promise<void> {
+    await this.start()
+    if (await this.selected(id)) {
+      await this.sqlite.delete(id)
+      await rm(this.markerPath(id), { force: true })
+      this.publishedRoutes.delete(id)
+      return
+    }
+    await this.jsonl.delete(id)
+  }
+
+  /**
    * Reclaim unused SQLite pages and truncate the WAL on an isolated worker connection.
    *
    * Explicit temporary design decision: kept internal to the SQLite provider rather than on `SessionPersistence`

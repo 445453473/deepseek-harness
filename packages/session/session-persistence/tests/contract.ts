@@ -612,39 +612,48 @@ export function runPersistenceContract(name: string, make: () => Promise<Contrac
       }
     })
 
-    it('delete removes a materialized session from list and load, and is idempotent', async () => {
+    it('delete removes a materialized session from list and open, and is idempotent', async () => {
       const { persistence, dispose } = await make()
       try {
         const kept = meta('kept', '/work')
         const gone = meta('gone', '/work')
-        await persistence.create(kept)
-        await persistence.append(kept.id, oneTurnLog())
-        await persistence.create(gone)
-        await persistence.append(gone.id, oneTurnLog())
+        const keptWriter = await persistence.create(kept)
+        await keptWriter.append(oneTurnLog())
+        await keptWriter.close()
+        const goneWriter = await persistence.create(gone)
+        await goneWriter.append(oneTurnLog())
+        await goneWriter.close()
 
         await persistence.delete(gone.id)
-        expect((await persistence.list()).map(header => header.id)).toEqual([kept.id])
-        await expect(persistence.load(gone.id)).rejects.toThrow(/not found/)
-        expect((await persistence.load(kept.id)).meta.id).toBe(kept.id)
+        expect((await persistence.list()).map(snapshot => snapshot.header.id)).toEqual([kept.id])
+        await expect(persistence.open(gone.id, 'read')).rejects.toBeInstanceOf(SessionPersistenceNotFoundError)
+        const keptReader = await persistence.open(kept.id, 'read')
+        expect(keptReader.header.id).toBe(kept.id)
+        await keptReader.close()
 
         await persistence.delete(gone.id)
-        expect((await persistence.list()).map(header => header.id)).toEqual([kept.id])
+        expect((await persistence.list()).map(snapshot => snapshot.header.id)).toEqual([kept.id])
       } finally {
         await dispose()
       }
     })
 
-    it('delete of a created-but-never-appended session leaves no list entry', async () => {
+    it('delete of a flushed empty session leaves no list entry and frees the id', async () => {
       const { persistence, dispose } = await make()
       try {
         const m = meta('lazy-gone')
-        await persistence.create(m)
-        expect(await persistence.list()).toEqual([])
+        const created = await persistence.create(m)
+        await created.flush()
+        await created.close()
+        expect((await persistence.list()).map(snapshot => snapshot.header.id)).toEqual([m.id])
         await persistence.delete(m.id)
         expect(await persistence.list()).toEqual([])
-        await persistence.create(m)
-        await persistence.append(m.id, oneTurnLog())
-        expect((await persistence.load(m.id)).meta.id).toBe(m.id)
+        const recreated = await persistence.create(m)
+        await recreated.append(oneTurnLog())
+        await recreated.close()
+        const reader = await persistence.open(m.id, 'read')
+        expect(reader.header.id).toBe(m.id)
+        await reader.close()
       } finally {
         await dispose()
       }

@@ -1444,6 +1444,55 @@ export class SqliteStore {
    */
   reportFailure(id: SessionId, error: unknown): void { this.report(id, error) }
 
+  /**
+   * Permanently remove one stored Session. Missing ids resolve without error.
+   * An active writer refuses the delete; remaining read handles are closed first.
+   * Shared fork-prefix Segments stay while another Session still references them.
+   * @param id - the stored Session to erase.
+   */
+  async delete(id: SessionId): Promise<void> {
+    this.check()
+    if (this.writers.has(id)) throw new SessionAlreadyOwnedError(id)
+    for (const handle of [...this.handles]) {
+      if (handle.id === id) await handle.close()
+    }
+    this.pendingCreates.delete(id)
+    this.chains.delete(id)
+    if (!await this.exists()) return
+    const db = await this.database()
+    if (this.row(db, id) === undefined) return
+    const archives: string[] = []
+    await this.commit(db, () => {
+      const members = db.prepare('SELECT segment_id FROM session_segments WHERE session_id = ?').all(id) as Array<{ segment_id: number }>
+      db.exec('DROP TRIGGER IF EXISTS events_no_delete')
+      db.exec('DROP TRIGGER IF EXISTS paths_no_delete')
+      try {
+        db.prepare('DELETE FROM sessions WHERE session_id = ?').run(id)
+        const derived = ['llm_calls', 'tool_calls', 'tool_results', 'compactions']
+        for (const member of members) {
+          const stillUsed = db.prepare('SELECT 1 AS used FROM session_segments WHERE segment_id = ? LIMIT 1').get(member.segment_id)
+          if (stillUsed !== undefined) continue
+          for (const table of derived) {
+            try { db.prepare(`DELETE FROM ${table} WHERE segment_id = ?`).run(member.segment_id) }
+            catch { /* derived tables are rebuilt independently of Session deletion */ }
+          }
+          const cold = db.prepare('SELECT archive FROM cold_segments WHERE segment_id = ?').get(member.segment_id) as { archive: string } | undefined
+          if (cold !== undefined) archives.push(cold.archive)
+          db.prepare('DELETE FROM cold_segments WHERE segment_id = ?').run(member.segment_id)
+          db.prepare('DELETE FROM events WHERE segment_id = ?').run(member.segment_id)
+          db.prepare('DELETE FROM segment_paths WHERE segment_id = ? OR member_id = ?').run(member.segment_id, member.segment_id)
+          db.prepare('DELETE FROM segments WHERE segment_id = ?').run(member.segment_id)
+        }
+      } finally {
+        db.exec('CREATE TRIGGER events_no_delete BEFORE DELETE ON events BEGIN SELECT RAISE(ABORT, \'events are append-only\'); END;')
+        db.exec('CREATE TRIGGER paths_no_delete BEFORE DELETE ON segment_paths BEGIN SELECT RAISE(ABORT, \'segment ancestry is immutable\'); END;')
+      }
+    })
+    for (const archive of archives) {
+      await rm(join(this.archiveDirectory, `${archive}.jsonl.zst`), { force: true })
+    }
+  }
+
   /** Join all admitted writer operations; commits already use FULL synchronous durability. */
   async flush(): Promise<void> {
     this.check()

@@ -231,6 +231,14 @@ export abstract class SessionPersistence extends Service {
    * @returns one snapshot per stored session.
    */
   abstract list(options?: SessionPersistenceListOptions): Promise<readonly SessionPersistenceSnapshot[]>
+
+  /**
+   * Permanently remove one stored session. Missing ids resolve without error.
+   * An active write handle refuses the delete; callers close writers first.
+   * Open read handles for the same id are closed before the artifact is removed.
+   * @param id - the stored session to erase.
+   */
+  abstract delete(id: SessionId): Promise<void>
 }
 
 export default SessionPersistence

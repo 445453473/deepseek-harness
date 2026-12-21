@@ -574,6 +574,19 @@ export class SessionManager {
   }
 
   /**
+   * Permanently delete a Session and apply the Host-confirmed deleted ids locally.
+   * @param sessionId - Session to erase.
+   * @returns the deleted ids, or the Remote failure.
+   */
+  async delete(sessionId: SessionId): Promise<RemoteResult<{ deleted: true; deletedSessionIds: readonly SessionId[] }>> {
+    const result = await this.remote.session.delete({ sessionId })
+    if (result.ok) {
+      for (const id of result.value.deletedSessionIds) this.handleSessionDeleted(id)
+    }
+    return result
+  }
+
+  /**
    * Merge a Host summary, replacing live state and filling missing metadata.
    * Local create/fork placeholders only fill metadata on an existing row.
    */
@@ -698,6 +711,20 @@ export class SessionManager {
     if (!durableSubagent && (catalog === undefined || catalog.length === 0)) {
       this.projectionStores.delete(sessionId)
     }
+    this.pruneEngagement(sessionId, this.retainedIds(this.summaries))
+    this.projectionInflight.get(sessionId)?.controller.abort()
+    this.projectionInflight.delete(sessionId)
+    this.projectionLoads.delete(sessionId)
+  }
+
+  /**
+   * Drop one permanently deleted Session from the list, including durable subagent rows.
+   * @param sessionId - deleted Session identity.
+   */
+  handleSessionDeleted(sessionId: SessionId): void {
+    this.recordMutation({ kind: 'remove', sessionId })
+    this.sessions.get(sessionId)?.handleRemoved(true)
+    this.projectionStores.delete(sessionId)
     this.pruneEngagement(sessionId, this.retainedIds(this.summaries))
     this.projectionInflight.get(sessionId)?.controller.abort()
     this.projectionInflight.delete(sessionId)

@@ -14,6 +14,8 @@ import type {
 } from '@deepseek-ai/dsh-attachment'
 import type { FileUploadReceiptId, StagedAttachment } from '@deepseek-ai/dsh-client-file-upload/types'
 import type {} from '@deepseek-ai/dsh-client-file-upload'
+import type {} from '@deepseek-ai/dsh-session-persistence'
+import type {} from '@deepseek-ai/dsh-session-projection-cache'
 import {
   type ReasoningEffortId, createUserMessage, freezeMessage,
 } from '@deepseek-ai/dsh-llm'
@@ -41,6 +43,8 @@ import type {
   SessionCancelValue,
   SessionCreateRequest,
   SessionCreateValue,
+  SessionDeleteRequest,
+  SessionDeleteValue,
   SessionForkRequest,
   SessionForkValue,
   SessionPromptRequest,
@@ -220,6 +224,45 @@ export class SessionCommandController {
   }
 
   /**
+   * Permanently delete one Session, its `origin: 'subagent'` descendants, and
+   * the Workspace accounting those ids occupy. Fork peers stay. Running work is
+   * interrupted by disposing the live Activations first.
+   * @param request - Session identity to erase.
+   * @returns the deleted ids, leaves first.
+   */
+  async delete(request: SessionDeleteRequest): Promise<SessionDeleteValue> {
+    const records = await this.ctx.sessionQuery.listSessions()
+    const live = this.ctx.sessions.get(request.sessionId)
+    const target = records.find(record => record.header.id === request.sessionId)
+      ?? (live === undefined ? undefined : { header: live.header })
+    if (target === undefined) {
+      throw new RemoteError('session/not-found', `session "${request.sessionId}" not found`, {
+        sessionId: request.sessionId,
+      })
+    }
+    const deletedSessionIds = collectSubagentDeletionIds(records, request.sessionId)
+    const persistence = this.ctx.get('sessionPersistence')
+    if (persistence === undefined) {
+      throw new RemoteError('gateway/internal', 'session deletion requires session persistence', {})
+    }
+    for (const sessionId of deletedSessionIds) {
+      await this.agents.disposeOwned(sessionId)
+      if (this.ctx.agents.get(sessionId) !== undefined || this.ctx.sessions.get(sessionId) !== undefined) {
+        throw new RemoteError(
+          'gateway/internal',
+          `session "${sessionId}" is still live after disposal`,
+          {},
+        )
+      }
+      await persistence.delete(sessionId)
+      await this.ctx.workspaceRegistry.forgetSession(sessionId)
+      await this.ctx.get('sessionProjectionCache')?.forget(sessionId)
+      this.ctx.emit('api-session/deleted', sessionId)
+    }
+    return { deleted: true, deletedSessionIds }
+  }
+
+  /**
    * Create a new ordinary Session from an exact event prefix. An explicit
    * `atSeq` is the inclusive cut; an omitted value selects the latest
    * completed-turn prefix. An open cut receives synthetic fork closers. A
@@ -299,7 +342,6 @@ export class SessionCommandController {
     const composition = await this.agents.composeAgent(this.agents.presetForObservation(source))
     try {
       const { provider, model } = this.ctx.agentDefaultModel.currentSelection()
-      const agents = this.ctx.agents
       const child = await source.data.fork(childId, {
         at: boundary,
         meta: {
@@ -310,7 +352,7 @@ export class SessionCommandController {
             : { agentPreset: composition.agentPreset }),
         },
       })
-      await agents.createFromData(child, {
+      await this.agents.createFromData(child, {
         mode: 'create',
         agentOptions: { provider, model },
         setup: composition.setup,
@@ -628,4 +670,25 @@ function resolvePromptFileReceipts(
     return attachment
   })
   return { content: resolved, receiptIds: [...receiptIds] }
+}
+
+/** Collect `origin: 'subagent'` descendants of `rootId`, leaves first, then the root. */
+function collectSubagentDeletionIds(
+  records: readonly { header: SessionHeader }[],
+  rootId: SessionId,
+): SessionId[] {
+  const children = new Map<SessionId, SessionId[]>()
+  for (const record of records) {
+    if (record.header.origin !== 'subagent' || record.header.parentSession === undefined) continue
+    const siblings = children.get(record.header.parentSession) ?? []
+    siblings.push(record.header.id)
+    children.set(record.header.parentSession, siblings)
+  }
+  const ordered: SessionId[] = []
+  const walk = (sessionId: SessionId): void => {
+    for (const childId of children.get(sessionId) ?? []) walk(childId)
+    ordered.push(sessionId)
+  }
+  walk(rootId)
+  return ordered
 }

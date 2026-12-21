@@ -315,7 +315,7 @@ export class TestSessions implements ISessions {
 
   /** Calls observed on the service-level face, newest last. */
   readonly calls: {
-    method: 'create' | 'refreshProjections' | 'refresh' | 'search' | 'fork'
+    method: 'create' | 'refreshProjections' | 'refresh' | 'search' | 'fork' | 'delete'
     args: unknown[]
   }[] = []
 
@@ -685,6 +685,11 @@ export class TestSessions implements ISessions {
   fork(opts: Parameters<ISessions['fork']>[0]): Promise<SessionId> {
     this.calls.push({ method: 'fork', args: [opts] })
     return Promise.resolve(opts.sessionId)
+  }
+
+  delete(sessionId: SessionId): Promise<{ deleted: true; deletedSessionIds: readonly SessionId[] }> {
+    this.calls.push({ method: 'delete', args: [sessionId] })
+    return Promise.resolve({ deleted: true, deletedSessionIds: [sessionId] })
   }
 
   /**

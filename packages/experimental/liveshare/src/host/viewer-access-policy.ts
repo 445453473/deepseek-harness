@@ -170,6 +170,7 @@ const VIEWER_SESSION_READ_ROLE: RemoteAccessRole<'session'> = {
     'event:api-session/added',
     'event:api-session/error',
     'event:api-session/removed',
+    'event:api-session/deleted',
     'event:api-session/status',
   ],
 }

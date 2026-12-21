@@ -163,6 +163,12 @@ export interface ISessions {
     origin?: 'side'
   }): Promise<SessionId>
   /**
+   * Permanently delete a Session and its subagent descendants.
+   * @param sessionId - Session to erase.
+   * @returns the ids the Host removed.
+   */
+  delete(sessionId: SessionId): Promise<{ deleted: true; deletedSessionIds: readonly SessionId[] }>
+  /**
    * Borrow an already-retained Agent-scoped Context without extending its lifetime.
    * @param id - session id.
    * @returns the live scoped Context, or undefined without a retained generation.

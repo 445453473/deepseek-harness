@@ -470,6 +470,21 @@ export class JsonlBackendTracker {
     return this.writers.get(id)?.closeCompletion
   }
 
+  /** Whether this process currently holds write ownership or a constructing claim for `id`. */
+  hasWriter(id: SessionId): boolean {
+    return this.writers.has(id)
+  }
+
+  /** Open handles addressing `id`, including readers that must close before the artifact is removed. */
+  handlesOf(id: SessionId): SessionHandle[] {
+    return [...this.openHandles].filter(handle => handle.id === id)
+  }
+
+  /** Drop a created-but-unmaterialized session that never reached disk. */
+  dropPending(id: SessionId): void {
+    this.pending.delete(id)
+  }
+
   /**
    * Iterate the pending sessions for listing.
    * @returns the pending entries, keyed by session id.

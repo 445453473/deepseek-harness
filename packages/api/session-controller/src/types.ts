@@ -265,6 +265,17 @@ export interface SessionForkValue {
   readonly sessionId: SessionId
 }
 
+/** Session deletion request. */
+export interface SessionDeleteRequest {
+  readonly sessionId: SessionId
+}
+
+/** Sessions whose logs and Workspace slots were permanently removed. */
+export interface SessionDeleteValue {
+  readonly deleted: true
+  readonly deletedSessionIds: readonly SessionId[]
+}
+
 /** Session prompt request. */
 export interface SessionPromptRequest {
   /** Client-minted identity persisted on the accepted inbox input, including empty continuation. */
@@ -622,6 +633,13 @@ declare module '@deepseek-ai/cordis' {
      * @param sessionId - removed Session identity.
      */
     'api-session/removed'(sessionId: SessionId): void
+    /**
+     * A Session log was permanently deleted. Every origin, including subagents,
+     * must leave the Client list.
+     * @mode emit
+     * @param sessionId - deleted Session identity.
+     */
+    'api-session/deleted'(sessionId: SessionId): void
     /**
      * One Agent changed running state.
      * @mode emit

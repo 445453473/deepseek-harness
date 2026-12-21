@@ -622,10 +622,17 @@ export class WorkspaceRegistry extends Service {
       this.sessionPaths.delete(sessionId)
       this.invalidSessionPaths.delete(sessionId)
       const state = this.requireState()
-      if (state.archivedSessionIds.includes(sessionId)) {
+      const archived = state.archivedSessionIds.includes(sessionId)
+      const pinned = state.pinnedSessionIds.includes(sessionId)
+      if (archived || pinned) {
         await this.setState({
           ...state,
-          archivedSessionIds: state.archivedSessionIds.filter(id => id !== sessionId),
+          archivedSessionIds: archived
+            ? state.archivedSessionIds.filter(id => id !== sessionId)
+            : state.archivedSessionIds,
+          pinnedSessionIds: pinned
+            ? state.pinnedSessionIds.filter(id => id !== sessionId)
+            : state.pinnedSessionIds,
         })
       }
       for (const entity of this.entities.values()) {

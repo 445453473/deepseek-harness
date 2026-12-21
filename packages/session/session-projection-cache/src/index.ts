@@ -211,6 +211,15 @@ export class SessionProjectionCache extends Service {
    * @param session - the live session to checkpoint.
    * @returns resolution after durability and event emission.
    */
+  /**
+   * Drop the durable checkpoint for one session. Missing ids resolve without error.
+   * @param id - the session whose cache row is removed.
+   */
+  async forget(id: SessionId): Promise<void> {
+    if (this.table === undefined) return
+    await this.table.delete(id)
+  }
+
   async write(session: Session): Promise<void> {
     const snapshot = session.readonlyView().getStates()
     const rows: Record<string, { ver: number; seq: SessionSeqCursor; val: unknown }> = {}

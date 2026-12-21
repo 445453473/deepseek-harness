@@ -23,7 +23,7 @@ import pLimit, { type LimitFunction } from 'p-limit'
 import {
   SessionPersistence, SessionFormatUnsupportedError,
   SessionPersistenceCorruptionError,
-  SessionAlreadyExistsError, SessionPersistenceNotFoundError,
+  SessionAlreadyExistsError, SessionAlreadyOwnedError, SessionPersistenceNotFoundError,
   assertStoredId, materializeCreateHeader, sessionFormatVersionRefusal, validateStoredEvents,
   type SessionAccess, type SessionHandle,
   type SessionHandleReadResult,
@@ -586,6 +586,29 @@ export class JsonlSessionPersistence extends SessionPersistence {
    */
   flush(): Promise<void> {
     return this.tracker.flushAll()
+  }
+
+  /**
+   * Permanently remove one stored session directory and any pending create.
+   * Missing ids resolve without error. An active writer refuses the delete.
+   * @param id - the stored session to erase.
+   */
+  async delete(id: SessionId): Promise<void> {
+    await this.tracker.closeCompletion(id)
+    if (this.tracker.hasWriter(id)) throw new SessionAlreadyOwnedError(id)
+    for (const handle of this.tracker.handlesOf(id)) await handle.close()
+    this.tracker.dropPending(id)
+    this.coldLogMemo.delete(id)
+    await this.ensureRootEncoding()
+    const selected = await this.findLog(id)
+    if (selected !== undefined) {
+      await rm(dirname(selected.sourcePath), { recursive: true, force: true })
+      this.listedHeaders.delete(selected.sourcePath)
+      return
+    }
+    for (const project of await this.listProjectDirs()) {
+      await rm(join(project, encodeSegment(id)), { recursive: true, force: true })
+    }
   }
 
   /**

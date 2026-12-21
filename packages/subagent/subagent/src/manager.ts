@@ -924,6 +924,22 @@ export class SubagentManager {
     return this.close(activation, () => this.finishDisposal(activation, true))
   }
 
+  /**
+   * Dispose one resident child and every resident descendant, leaves first.
+   * Missing ids resolve without error.
+   * @param sessionId - durable child Session identity.
+   */
+  async disposeResident(sessionId: SessionId): Promise<void> {
+    const descendants = [...this.resident.values()]
+      .filter(activation => activation.ancestors.includes(sessionId) || activation.root.id === sessionId)
+      .sort((left, right) => right.ancestors.length - left.ancestors.length)
+    for (const activation of descendants) {
+      if (activation.childId !== sessionId) await this.dispose(activation)
+    }
+    const activation = this.resident.get(sessionId)
+    if (activation !== undefined) await this.dispose(activation)
+  }
+
   /** Close admission synchronously and share one release, including startup rollback. */
   private close(activation: Activation, release: () => Promise<void>): Promise<void> {
     if (activation.closing !== undefined) return activation.closing
