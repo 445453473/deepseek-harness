@@ -615,6 +615,7 @@ export function runPersistenceContract(name: string, make: () => Promise<Contrac
     it('delete removes a materialized session from list and open, and is idempotent', async () => {
       const { persistence, dispose } = await make()
       try {
+        if (!persistence.capabilities().delete) return
         const kept = meta('kept', '/work')
         const gone = meta('gone', '/work')
         const keptWriter = await persistence.create(kept)
@@ -624,14 +625,16 @@ export function runPersistenceContract(name: string, make: () => Promise<Contrac
         await goneWriter.append(oneTurnLog())
         await goneWriter.close()
 
-        await persistence.delete(gone.id)
+        const goneReservation = await persistence.reserveDeletion(gone.id)
+        await goneReservation.delete()
         expect((await persistence.list()).map(snapshot => snapshot.header.id)).toEqual([kept.id])
         await expect(persistence.open(gone.id, 'read')).rejects.toBeInstanceOf(SessionPersistenceNotFoundError)
         const keptReader = await persistence.open(kept.id, 'read')
         expect(keptReader.header.id).toBe(kept.id)
         await keptReader.close()
 
-        await persistence.delete(gone.id)
+        const again = await persistence.reserveDeletion(gone.id)
+        await again.delete()
         expect((await persistence.list()).map(snapshot => snapshot.header.id)).toEqual([kept.id])
       } finally {
         await dispose()
@@ -641,12 +644,14 @@ export function runPersistenceContract(name: string, make: () => Promise<Contrac
     it('delete of a flushed empty session leaves no list entry and frees the id', async () => {
       const { persistence, dispose } = await make()
       try {
+        if (!persistence.capabilities().delete) return
         const m = meta('lazy-gone')
         const created = await persistence.create(m)
         await created.flush()
         await created.close()
         expect((await persistence.list()).map(snapshot => snapshot.header.id)).toEqual([m.id])
-        await persistence.delete(m.id)
+        const reservation = await persistence.reserveDeletion(m.id)
+        await reservation.delete()
         expect(await persistence.list()).toEqual([])
         const recreated = await persistence.create(m)
         await recreated.append(oneTurnLog())

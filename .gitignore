@@ -66,3 +66,4 @@ native/system/test/bin/
 .agents/skills/xc-code-flow/xc/xcodeDev/
 .agents/skills/xc-code-flow/xc/xtemp/
 .agents/skills/xc-code-flow/xc/xref/
+/review-*.html

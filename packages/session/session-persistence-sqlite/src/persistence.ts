@@ -10,7 +10,8 @@ import { HarnessError } from '@deepseek-ai/dsh-llm'
 import { assertNever } from '@deepseek-ai/dsh-util-values'
 import { SessionPersistence, SessionAlreadyExistsError, SessionPersistenceNotFoundError, materializeCreateHeader } from '@deepseek-ai/dsh-session-persistence'
 import type { SessionAccess, SessionPersistenceCreateOptions, SessionPersistenceOpenOptions,
-  SessionPersistenceStatOptions, SessionPersistenceListOptions, SessionPersistenceSnapshot } from '@deepseek-ai/dsh-session-persistence'
+  SessionPersistenceStatOptions, SessionPersistenceListOptions, SessionPersistenceSnapshot,
+  SessionDeletionReservation, SessionPersistenceCapabilities } from '@deepseek-ai/dsh-session-persistence'
 import { SessionId } from '@deepseek-ai/dsh-session'
 import type { SessionHeader } from '@deepseek-ai/dsh-session'
 import { publishNewFileWin32, ensureDurableDirectoryWin32 } from './win32.ts'
@@ -247,19 +248,21 @@ export class SqliteSessionPersistence extends SessionPersistence {
   async flush(): Promise<void> { await this.sqlite.flush() }
 
   /**
-   * Permanently remove one stored Session from the selected backend.
-   * Missing ids resolve without error.
-   * @param id - the stored Session to erase.
+   * Report that this backend cannot delete a Session.
+   * @returns `delete: false`.
    */
-  async delete(id: SessionId): Promise<void> {
-    await this.start()
-    if (await this.selected(id)) {
-      await this.sqlite.delete(id)
-      await rm(this.markerPath(id), { force: true })
-      this.publishedRoutes.delete(id)
-      return
-    }
-    await this.jsonl.delete(id)
+  capabilities(): SessionPersistenceCapabilities {
+    return { delete: false }
+  }
+
+  /**
+   * Refuse deletion: shared fork Segments make a single Session's rows undeletable here.
+   * @param id - the Session the caller asked to reserve.
+   * @returns never; always rejects.
+   * @throws {HarnessError} with `SESSION_DELETE_UNSUPPORTED`.
+   */
+  reserveDeletion(id: SessionId): Promise<SessionDeletionReservation> {
+    return Promise.reject(new HarnessError(`Session "${id}" cannot be deleted: SQLite Session persistence does not support deletion`, 'SESSION_DELETE_UNSUPPORTED'))
   }
 
   /**
