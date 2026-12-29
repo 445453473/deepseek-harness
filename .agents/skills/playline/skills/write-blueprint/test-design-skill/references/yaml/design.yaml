@@ -1,0 +1,105 @@
+# blueprint/test 节点图：终态 specified（plan_ready + spec_ready）
+# 人读：test/{2-common,3-req,4-case,5-plan,6-stages/**/index.md,7-check/PLAN.md}
+# 机读：runtime/test/{1-sources,2-common,3-req,4-case,5-plan,6-stages,7-check}
+# data / fixtures 在 replay-table，不在本图。
+
+flow: design
+skill: test-design-skill
+command: >-
+  python3 <技能包根>/scripts/xc-test/cli.py
+  {sources|check|draft}
+  --module <module> [--stage <stage_id>]
+entry: sources
+terminal: check
+stage_order: [sources, common, req, cases, plan, spec, check]
+spec_once: [common, req, cases, plan, spec]
+per_stage: []
+exit_codes:
+  "0": pass
+  "1": gate_or_check_failed
+  "2": input_or_config_error
+
+nodes:
+  - id: sources
+    skill: 1-test-source-skill
+    runner: agent
+    depends_on: []
+    result:
+      - blueprint/runtime/test/1-sources/inputs.lock.json
+      - blueprint/runtime/test/1-sources/module.yaml
+      - blueprint/runtime/test/1-sources/kb-catalog.json
+      - blueprint/runtime/test/1-sources/ladder.yaml
+      - blueprint/runtime/test/1-sources/taxonomy.yaml
+    blocked_if_missing:
+      - blueprint/test/test-config.yaml
+      - change.yaml
+
+  - id: common
+    skill: 2-test-common-skill
+    runner: agent
+    depends_on: [sources]
+    result:
+      - blueprint/test/2-common/config.md
+      - blueprint/test/2-common/settlement.md
+      - blueprint/test/2-common/hu-prereq.md
+    blocked_if_missing:
+      - blueprint/runtime/test/1-sources/inputs.lock.json
+
+  - id: req
+    skill: 3-test-base-skill
+    runner: agent
+    depends_on: [common]
+    result:
+      - blueprint/test/3-req/upstream.md
+      - blueprint/test/3-req/requirements.md
+    blocked_if_missing:
+      - blueprint/runtime/test/1-sources/ladder.yaml
+
+  - id: cases
+    skill: 4-test-case-skill
+    runner: agent
+    depends_on: [req]
+    gate: req_ready
+    result:
+      - blueprint/test/4-case/base-cases.md
+      - blueprint/test/4-case/derived-cases.md
+    blocked_if_missing:
+      - blueprint/runtime/test/3-req/check.json
+
+  - id: plan
+    skill: 5-test-plan-skill
+    runner: main
+    depends_on: [cases]
+    gate: case_ready
+    result:
+      - blueprint/test/5-plan/order.md
+      - blueprint/runtime/test/5-plan/order.yaml
+      - blueprint/runtime/test/5-plan/plan.lock.json
+      - blueprint/runtime/test/5-plan/check.json
+    blocked_if_missing:
+      - blueprint/runtime/test/4-case/check.json
+
+  - id: spec
+    skill: 6-test-stage-skill
+    runner: agent
+    depends_on: [plan]
+    gate: plan_ready
+    result:
+      - blueprint/test/6-stages/<stage_id>/index.md
+      - blueprint/test/6-stages/<stage_id>/<case_id>/index.md
+      - blueprint/runtime/test/6-stages/<stage_id>/stage.yaml
+      - blueprint/runtime/test/6-stages/<stage_id>/<case_id>/case.yaml
+    blocked_if_missing:
+      - blueprint/runtime/test/5-plan/order.yaml
+
+  - id: check
+    skill: 7-test-check-skill
+    runner: main
+    depends_on: [spec]
+    gate: spec_ready
+    result:
+      - blueprint/runtime/test/7-check/status.json
+      - blueprint/runtime/test/7-check/coverage.json
+      - blueprint/test/7-check/PLAN.md
+    blocked_if_missing:
+      - blueprint/runtime/test/5-plan/order.yaml

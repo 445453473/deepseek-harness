@@ -1,0 +1,32 @@
+# code-client-define-skill 配置
+# 从 M-client-define.md 生成 {PlayKey}GameDefine.ts
+# 落点由 publish + 本条详设产物动态决定；禁止 yaml 写死路径
+
+version: 1
+
+profile_contract:
+  ref: profile
+  section: client
+
+agent: references/agents/define-implementer.md
+
+modules:
+  - type: client-define
+    publish: references/publish/code-pub-client-define.md
+    outputs:
+      - assets/<client_res_id>/script/config/{PlayKey}GameDefine.ts
+    input_files:
+      - rules/fw-rules-coding.md
+      - rules/fw-rules-eslint.md
+      - rules/fw-rules-naming.md
+      - rules/fw-rules-new-enum.md
+      - run/<module>/land-source/runtime/client_atoms.define.md
+      - run/<module>/land-source/runtime/client_action_plan.define.json
+      - run/<module>/blueprint/client/M-client-define.md
+execution_plan:
+  phases:
+    - phase_id: client-define
+      description: 生成 {PlayKey}GameDefine.ts（枚举/常量/番型/事件）
+      mode: sequential
+      output_kind: full
+      docs: [client-define]

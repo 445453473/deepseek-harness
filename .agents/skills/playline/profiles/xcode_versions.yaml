@@ -1,0 +1,28 @@
+# 三个玩法共用的检出清单，不按玩法拆，也不写进各自的 profile.yaml。
+# 与手册 2.0「当前分支」一致。分支名表示跟该分支最新；要钉死某次提交时改成提交号或标签。
+client:
+  url: https://git.bianfeng.com/GameAbcTea_mobile/ai_code/ai_xuanwu_client.git
+  ref: main_v3
+  submodules:
+    assets/biz_modules: xcflow_main
+    assets/node_modules: xcflow_main
+    dts: main
+    xuanwu_tools: main
+server:
+  url: https://git.bianfeng.com/GameAbcTea_mobile/ai_code/gamemahjongserver.git
+  ref: main_v3
+  submodules:
+    include: master
+    lib: master
+    protocol: master
+    Logic/mahjong_server: dev_xflow
+    Logic/mahjong_server/src/mah_frame: dev_xflow
+  repositories:
+    Logic/paohuzi_server:
+      url: https://git.bianfeng.com/GameAbcTea_mobile/commonlobbyframe/server/gamelogic/paohuzi_server.git
+      ref: dev_xflow
+      submodules:
+        src/zi_frame: dev_xflow
+local-dev:
+  url: https://git.bianfeng.com/GameAbcTea_mobile/ai_code/gamelocaldocker_mahjong.git
+  ref: main_v3

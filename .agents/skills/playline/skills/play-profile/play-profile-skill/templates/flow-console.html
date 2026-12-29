@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>playline</title>
+<style>
+:root {
+  color: #17291e;
+  background: #f2f6f2;
+  font: 16px/1.6 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1110px; margin: auto; padding: 45px 24px; }
+header { margin-bottom: 28px; }
+h1, h2, p { margin: 0 0 12px; }
+h1 { font-size: clamp(2rem, 6vw, 3.3rem); line-height: 1.15; }
+h2 { font-size: 1.25rem; }
+.eyebrow { color: #216a49; font-size: .78rem; font-weight: 750; letter-spacing: .16em; }
+.subtitle, .muted, small { color: #51665a; overflow-wrap: anywhere; }
+.layout { display: grid; grid-template-columns: minmax(255px, 310px) minmax(0, 1fr); align-items: start; gap: 20px; }
+.panel { border: 1px solid #d8e3da; border-radius: 16px; background: #fff; padding: 23px; margin-bottom: 16px; }
+.task { min-height: 260px; }
+.stack { display: grid; gap: 12px; }
+label { display: grid; gap: 5px; font-weight: 650; }
+input, select { display: block; width: 100%; min-width: 0; color: inherit; background: #f9fcf9; border: 1px solid #bbcdbf; border-radius: 8px; font: inherit; padding: 8px; }
+button, .primary { border: 1px solid transparent; border-radius: 8px; background: #17623f; color: white; cursor: pointer; font: inherit; font-weight: 650; padding: 8px 12px; }
+button:hover:not(:disabled) { filter: brightness(.92); }
+button:disabled { opacity: .58; cursor: not-allowed; }
+button.ghost { background: #ecf5ef; color: #20553a; }
+button.stop { background: #fce8e6; color: #9e2c25; }
+:focus-visible { outline: 2px solid #278e64; outline-offset: 2px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.runs { max-height: 40vh; overflow-y: auto; padding: 0; list-style: none; margin: 0; }
+.runs li + li { margin-top: 7px; }
+.run-button { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: #f4f8f4; color: #173525; }
+.run-button span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.run-button small { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.run-button[aria-current] { border-color: #6ba487; background: #e1f0e7; }
+.dot { width: 9px; height: 9px; border-radius: 50%; flex: none; background: #b7c6bb; }
+.dot.ok { background: #21935f; animation: pulse 1.4s ease-in-out infinite; }
+.dot.busy { background: #d97a13; }
+.dot.done { background: #17623f; }
+.dot.err { background: #c2382f; }
+@keyframes pulse { 50% { opacity: .35; } }
+.task-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 5px 14px; }
+.task-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 10px; min-width: 0; }
+.task-title h2 { margin: 0; }
+.badge { background: #e8f3ec; color: #235b3f; padding: 3px 11px; border-radius: 20px; font-size: .85rem; white-space: nowrap; }
+.badge.busy { background: #fef3c7; color: #8b4d11; }
+.badge.err { background: #fce8e6; color: #9e2c25; }
+.phases { display: flex; gap: 7px 26px; flex-wrap: wrap; margin: 8px 0 18px; padding-left: 24px; color: #51665a; }
+.phases li { padding: 2px 4px; border-radius: 6px; }
+.phases li.pickable { cursor: pointer; }
+.phases li.picked { background: #e1f0e7; }
+.phases .current { color: #17623f; font-weight: 750; }
+.phases .finished { color: #17623f; }
+.phases .finished::marker { content: "√  "; color: #21935f; }
+.phases .held { color: #9e2c25; font-weight: 750; }
+.phases .phase-time { color: #7b8c82; font-weight: 400; }
+.running-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px; }
+.running-row p { margin: 0; flex: 1; min-width: 0; }
+.inbox { margin: 0 0 14px; padding: 12px; background: #fff6e8; border-radius: 8px; white-space: pre-wrap; }
+.error { color: #9e2c25; white-space: pre-wrap; }
+.activity { margin-top: 24px; padding-top: 16px; border-top: 1px solid #d8e3da; }
+.activity-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-bottom: 6px; }
+.activity-heading h3 { margin: 0; font-size: 1.05rem; }
+.activity-heading button { color: #20553a; background: #ecf5ef; padding: 2px 9px; font-size: .85rem; }
+.activity-current { background: #ecf5ef; color: #20553a; padding: 8px 10px; border-radius: 8px; margin: 8px 0; font-size: .9rem; }
+.agents { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 6px 0 0; padding: 0; list-style: none; }
+.agents button { padding: 1px 8px; border: 1px solid #d8e3da; border-radius: 999px; background: #f7fbf8; color: #173226; font-size: .78rem; line-height: 1.5; }
+.agents button.running { border-color: #17623f; }
+.agents button[aria-pressed="true"] { background: #17623f; border-color: #17623f; color: #fff; }
+.activity-list { list-style: none; max-height: 520px; overflow: auto; padding: 0 12px; margin: 8px 0 0; border: 1px solid #d8e3da; border-radius: 8px; }
+.activity-list li { padding: 10px 0; }
+.activity-list li + li { border-top: 1px solid #e9f0eb; }
+.activity-entry { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.activity-entry strong { font-size: .86rem; color: #51665a; }
+.activity-list time { color: #51665a; font-size: .83rem; font-variant-numeric: tabular-nums; }
+.activity-list pre { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+@media (max-width: 680px) {
+  main { padding: 25px 14px; }
+  .layout { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">PLAYLINE</p>
+    <h1>流程进度</h1>
+    <p class="subtitle">阶段在当前 DSH 会话执行 /playline 或对应阶段 skill。本页只展示进度和对话。</p>
+  </header>
+  <div class="layout">
+    <aside>
+      <section class="panel">
+        <h2>执行</h2>
+        <div class="stack">
+          <p>在 DSH 会话里运行 <code>/playline</code>，或单独运行 <code>/lock-brief</code>、<code>/freeze-contract</code>、<code>/write-blueprint</code>、<code>/land-source</code>、<code>/replay-table</code>。</p>
+          <small id="form-hint">固定七步：环境初始化、需求澄清、概要设计、详细设计、写码、规则测试、验收验证。控制台不代跑阶段。</small>
+          <p class="error" id="err" role="alert"></p>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>任务记录</h2>
+        <ul class="runs" id="jobs"></ul>
+        <p class="muted" id="jobs-empty">暂无任务。</p>
+      </section>
+    </aside>
+    <section class="panel task" aria-live="polite">
+      <div class="task-header">
+        <div class="task-title">
+          <h2 id="title">任务详情</h2>
+        </div>
+        <span class="badge" id="badge" hidden>未启动</span>
+      </div>
+      <p class="muted" id="meta"><small id="meta-text">选择左侧任务查看进度。</small></p>
+      <ol class="phases" id="phases"></ol>
+      <div class="running-row" id="running" hidden>
+        <p id="running-text"></p>
+        <button class="stop" id="stop" type="button">终止</button>
+      </div>
+      <div class="inbox" id="inbox" hidden></div>
+      <section class="activity">
+        <div class="activity-heading">
+          <h3>阶段执行过程</h3>
+          <small id="activity-live" hidden>实时更新 · 每 2 秒</small>
+          <button type="button" id="activity-refresh">刷新</button>
+        </div>
+        <p class="activity-current" id="activity-current" hidden></p>
+        <ul class="agents" id="agents" hidden></ul>
+        <small id="activity-checked" hidden></small>
+        <ol class="activity-list" id="messages" aria-label="执行记录"></ol>
+      </section>
+    </section>
+  </div>
+</main>
+<script>
+const PHASES = [
+  ["ready-host", "环境初始化", "正在初始化本地环境。"],
+  ["lock-brief", "需求澄清", "正在澄清需求。"],
+  ["freeze-contract", "概要设计", "正在生成双端概要。"],
+  ["write-blueprint", "详细设计", "正在生成详细设计。"],
+  ["land-source", "写码", "正在按详设写代码。"],
+  ["replay-table", "规则测试", "正在做规则测试。"],
+  ["accept-build", "验收验证", "正在做验收验证。"]
+];
+const badgeText = { running: "运行中", queued: "等待本机", parked: "等待处理", passed: "已通过", failed: "已停止", stale: "已中断" };
+const who = { user: "本步提示", assistant: "助手", thinking: "思考", tool: "工具", system: "系统" };
+let jobId = localStorage.getItem("playline-job") || "";
+let pinned = "";
+let agentPick = "";
+let stick = true;
+let followRunning = true;
+let talkKey = "";
+let refreshGen = 0;
+let processTimer = 0;
+const PROCESS_MS = 2000;
+const clock = new Intl.DateTimeFormat("zh-CN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+const messagesEl = document.getElementById("messages");
+messagesEl.addEventListener("scroll", () => {
+  stick = messagesEl.scrollTop < 40;
+});
+
+function duration(ms) {
+  const seconds = Math.max(0, Math.round(ms / 1000));
+  if (seconds < 60) return seconds + "秒";
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return minutes + "分" + (seconds % 60) + "秒";
+  return Math.floor(minutes / 60) + "时" + (minutes % 60) + "分";
+}
+
+function phaseTime(step) {
+  if (!step || !step.started) return "";
+  const start = Date.parse(step.started);
+  if (!Number.isFinite(start)) return "";
+  const end = step.ended ? Date.parse(step.ended) : (step.status === "running" ? Date.now() : NaN);
+  if (!Number.isFinite(end) || end < start) return "";
+  return duration(end - start);
+}
+
+async function api(path, options) {
+  let response;
+  try {
+    response = await fetch(path, options);
+  } catch (error) {
+    throw new Error("连不上控制台：" + (error.message || "网络失败"));
+  }
+  const raw = await response.text();
+  let data = {};
+  try { data = raw ? JSON.parse(raw) : {}; }
+  catch (error) { throw new Error(raw.slice(0, 300) || "控制台返回了无法识别的内容"); }
+  if (!response.ok) throw new Error(data.error || raw.slice(0, 300) || "请求失败");
+  return data;
+}
+
+function setError(text) {
+  document.getElementById("err").textContent = text || "";
+}
+
+function clearConnectionError() {
+  const node = document.getElementById("err");
+  if ((node.textContent || "").indexOf("连不上控制台") === 0) node.textContent = "";
+}
+
+function jobLive(status) {
+  return Boolean(status && status.alive);
+}
+
+function dotClass(job) {
+  if (job.alive || job.status === "running") return "ok";
+  if (job.status === "parked") return "busy";
+  if (job.status === "passed") return "done";
+  if (job.status === "failed") return "err";
+  return "";
+}
+
+function relTime(mtime) {
+  const diff = Date.now() - mtime * 1000;
+  if (diff < 60e3) return "刚刚";
+  if (diff < 3600e3) return Math.floor(diff / 60e3) + " 分钟前";
+  if (diff < 86400e3) return Math.floor(diff / 3600e3) + " 小时前";
+  return Math.floor(diff / 86400e3) + " 天前";
+}
+
+async function loadMeta() {
+  const meta = await api("/api/meta");
+  const hint = document.querySelector("#form-hint") || document.querySelector(".stack small");
+  if (hint && meta.module) hint.textContent = "当前模块 " + meta.module + (meta.profile ? " · " + meta.profile : "") + "。固定七步：环境初始化、需求澄清、概要设计、详细设计、写码、规则测试、验收验证。控制台不代跑阶段。";
+  if (meta.role === "web") {
+    document.querySelector(".subtitle").textContent = "网页在容器里。阶段仍在当前 DSH 会话执行。";
+  }
+}
+
+function renderJobs(jobs) {
+  const list = document.getElementById("jobs");
+  const empty = document.getElementById("jobs-empty");
+  list.replaceChildren();
+  empty.hidden = jobs.length > 0;
+  for (const job of jobs) {
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "run-button";
+    if (job.id === jobId) button.setAttribute("aria-current", "true");
+    const name = document.createElement("span");
+    name.textContent = job.module || job.id;
+    const time = document.createElement("small");
+    time.textContent = relTime(job.mtime || 0);
+    const dot = document.createElement("i");
+    dot.className = "dot " + dotClass(job);
+    button.append(name, time, dot);
+    button.addEventListener("click", () => {
+      jobId = job.id;
+      followRunning = false;
+      pinned = "";
+      agentPick = "";
+      talkKey = "";
+      localStorage.setItem("playline-job", jobId);
+      refresh();
+    });
+    item.appendChild(button);
+    list.appendChild(item);
+  }
+}
+
+function phaseState(step, passed, live) {
+  if (!step) return "idle";
+  if (live && (step.status === "running" || step.status === "stale")) return "current";
+  if (passed || step.status === "pass") return "finished";
+  if (step.status === "running") return "current";
+  if (step.status === "stale" || step.status === "parked" || step.status === "stop" || step.status === "failed") return "held";
+  return "";
+}
+
+function fillPhase(node, step, label, hint, live) {
+  node.textContent = label;
+  const spent = phaseTime(step);
+  if (spent) {
+    const time = document.createElement("small");
+    time.className = "phase-time";
+    time.textContent = " · " + spent;
+    node.appendChild(time);
+  }
+  if (!step) return;
+  node.title = step.status === "stale" && !live ? "这一步已中断，点继续从这里接着跑。" : hint;
+  node.addEventListener("click", () => { pinned = step.log; agentPick = ""; talkKey = ""; refresh(); });
+}
+
+function renderPhases(status) {
+  const list = document.getElementById("phases");
+  list.replaceChildren();
+  const steps = (status && status.steps) || [];
+  const bySkill = {};
+  for (const step of steps) bySkill[step.skill] = step;
+  const live = jobLive(status);
+  const passed = Boolean(status && status.status === "passed" && !live);
+  for (const [skill, label, hint] of PHASES) {
+    const step = bySkill[skill];
+    const item = document.createElement("li");
+    const state = phaseState(step, passed, live);
+    item.className = [state, step ? "pickable" : "", step && pinned === step.log ? "picked" : ""].filter(Boolean).join(" ");
+    fillPhase(item, step, label, hint, live);
+    list.appendChild(item);
+  }
+}
+
+function renderTask(status) {
+  const title = document.getElementById("title");
+  const badge = document.getElementById("badge");
+  const meta = document.getElementById("meta-text");
+  const running = document.getElementById("running");
+  const runningText = document.getElementById("running-text");
+  const stop = document.getElementById("stop");
+  if (!status) {
+    title.textContent = "任务详情";
+    badge.hidden = true;
+    meta.textContent = "选择左侧任务查看进度。";
+    running.hidden = true;
+    document.getElementById("inbox").hidden = true;
+    renderPhases(null);
+    return;
+  }
+  const alive = jobLive(status);
+  let name = alive ? "running" : (status.status || "");
+  if (alive && status.status === "queued") name = "queued";
+  if (!alive && (name === "running" || (status.steps || []).some((step) => step.status === "stale"))) name = "stale";
+  title.textContent = status.module || status.id;
+  badge.hidden = false;
+  badge.textContent = badgeText[name] || name || "未开始";
+  badge.className = "badge" + (name === "parked" || name === "stale" ? " busy" : name === "failed" ? " err" : "");
+  const bits = [status.id, status.model].filter(Boolean);
+  meta.textContent = bits.join(" · ");
+  renderPhases(status);
+  const current = (status.steps || []).find((step) => ["running", "stale", "parked", "failed", "stop"].includes(step.status));
+  const known = current && PHASES.find((item) => item[0] === current.skill);
+  const hint = current && current.status === "stale" && !alive ? "这一步已中断。请在当前 DSH 会话继续。" : (known && known[2]) || "";
+  running.hidden = false;
+  runningText.textContent = current ? hint + (current.reason ? " " + current.reason : "") : (status.status === "passed" ? "各步都已通过。" : "");
+  stop.disabled = !status.alive;
+  const inbox = document.getElementById("inbox");
+  if (status.status === "parked" && status.inbox) {
+    inbox.hidden = false;
+    inbox.textContent = status.inbox;
+  } else {
+    inbox.hidden = true;
+  }
+  if (alive) setError("");
+  else if (status.exit_code && status.status !== "passed" && status.status !== "parked" && status.driver_log) {
+    setError(status.driver_log.trim().split("\n").slice(-6).join("\n"));
+  }
+}
+
+function currentLabel(message) {
+  if (!message) return "阶段会话正在推进任务";
+  if (message.agent) return message.agent;
+  if (message.role === "thinking") return "模型正在分析";
+  if (message.role === "assistant") return "模型正在输出";
+  if (message.role === "tool") return "正在执行：" + String(message.text || "").split(" · ")[0];
+  if (message.role === "user") return "本步提示已发出";
+  return "阶段会话正在推进任务";
+}
+
+function renderAgents(talk) {
+  const list = document.getElementById("agents");
+  const agents = talk.agents || [];
+  list.replaceChildren();
+  if (agentPick && !agents.some((agent) => agent.name === agentPick)) agentPick = "";
+  if (!agents.length) {
+    list.hidden = true;
+    return;
+  }
+  const statusText = { running: "进行中", completed: "已结束", error: "失败" };
+  const main = document.createElement("li");
+  const mainButton = document.createElement("button");
+  mainButton.type = "button";
+  mainButton.textContent = "主 agent";
+  mainButton.setAttribute("aria-pressed", agentPick ? "false" : "true");
+  mainButton.addEventListener("click", () => pickAgent(""));
+  main.appendChild(mainButton);
+  list.appendChild(main);
+  for (const agent of agents) {
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    if (agent.status === "running") button.className = "running";
+    const state = statusText[agent.status] || "";
+    button.textContent = state ? agent.name + " · " + state : agent.name;
+    button.title = agent.action || agent.name;
+    button.setAttribute("aria-pressed", agent.name === agentPick ? "true" : "false");
+    button.title = agent.name === agentPick ? "收起，回到主 agent" : (agent.action || agent.name);
+    button.addEventListener("click", () => pickAgent(agent.name === agentPick ? "" : agent.name));
+    item.appendChild(button);
+    list.appendChild(item);
+  }
+  if (agentPick) {
+    const close = document.createElement("li");
+    const closeButton = document.createElement("button");
+    closeButton.type = "button";
+    closeButton.textContent = "收起";
+    closeButton.addEventListener("click", () => pickAgent(""));
+    close.appendChild(closeButton);
+    list.appendChild(close);
+  }
+  list.hidden = false;
+}
+
+function pickAgent(name) {
+  agentPick = name || "";
+  stick = true;
+  talkKey = "";
+  refresh();
+}
+
+function renderActivityChrome(talk, alive) {
+  const live = document.getElementById("activity-live");
+  const button = document.getElementById("activity-refresh");
+  const current = document.getElementById("activity-current");
+  const checked = document.getElementById("activity-checked");
+  renderAgents(talk);
+  const messages = talk.messages || [];
+  const latest = messages[messages.length - 1];
+  live.hidden = !alive;
+  button.hidden = Boolean(alive);
+  if (!alive && !messages.length) {
+    current.hidden = true;
+    checked.hidden = true;
+    return;
+  }
+  const now = Date.now();
+  current.hidden = !alive;
+  if (alive) {
+    let line = agentPick ? "子 agent：" + agentPick : "主 agent · " + currentLabel(latest);
+    if (latest && Number.isFinite(latest.time)) line += " · 已持续 " + Math.max(0, Math.floor((now - latest.time) / 1000)) + " 秒";
+    current.textContent = line;
+  }
+  checked.hidden = false;
+  let note = "最近检查：" + clock.format(now);
+  const stamped = [...messages].reverse().find((message) => Number.isFinite(message.time));
+  if (stamped) note += " · 最近记录：" + clock.format(stamped.time);
+  checked.textContent = note;
+}
+
+function renderTalk(talk, alive) {
+  if (talk.file && !pinned) pinned = talk.file;
+  renderActivityChrome(talk, alive);
+  const key = agentPick + "\n" + (talk.file || "") + "\n" + (talk.agents || []).map((agent) => agent.name + agent.status).join("\n") + "\n" + (talk.messages || []).map((message) => (message.agent || "") + "\n" + message.role + "\n" + message.text).join("\n");
+  if (key === talkKey) return;
+  talkKey = key;
+  const top = messagesEl.scrollTop;
+  messagesEl.replaceChildren();
+  const messages = talk.messages || [];
+  if (!messages.length) {
+    const item = document.createElement("li");
+    item.className = "muted";
+    item.textContent = agentPick ? "这个子 agent 还没有过程记录。" : (alive ? "等待主 agent 产生执行记录…" : (jobId ? "这一步还没有执行记录。" : "在 DSH 会话执行阶段后，这里显示过程。"));
+    messagesEl.appendChild(item);
+    return;
+  }
+  const shown = messages.slice().reverse().slice(0, 80);
+  for (const message of shown) {
+    const item = document.createElement("li");
+    const head = document.createElement("div");
+    head.className = "activity-entry";
+    if (Number.isFinite(message.time)) {
+      const time = document.createElement("time");
+      time.textContent = clock.format(message.time);
+      head.appendChild(time);
+    }
+    const whoName = document.createElement("strong");
+    whoName.textContent = message.agent || who[message.role] || message.role;
+    head.appendChild(whoName);
+    const body = document.createElement("pre");
+    const cap = message.role === "tool" ? 500 : 8000;
+    body.textContent = message.text.length > cap ? message.text.slice(0, cap) + "…" : message.text;
+    item.append(head, body);
+    messagesEl.appendChild(item);
+  }
+  if (stick) messagesEl.scrollTop = 0;
+  else messagesEl.scrollTop = top;
+}
+
+function scheduleProcess() {
+  clearTimeout(processTimer);
+  processTimer = setTimeout(refresh, PROCESS_MS);
+}
+
+async function refresh() {
+  clearTimeout(processTimer);
+  const gen = ++refreshGen;
+  try {
+    const listed = await api("/api/jobs");
+    if (gen !== refreshGen) return;
+    const jobs = listed.jobs || [];
+    const selected = jobs.find((job) => job.id === jobId);
+    const running = jobs.find((job) => job.alive) || jobs.find((job) => job.status === "running");
+    const background = jobs.find((job) => job.id === job.module);
+    if (!selected) jobId = (running && running.id) || (background && background.id) || (jobs[0] && jobs[0].id) || "";
+    else if (followRunning && running && !selected.alive) jobId = running.id;
+    renderJobs(jobs);
+    if (!jobId) {
+      renderTask(null);
+      renderTalk({ messages: [] }, false);
+      clearConnectionError();
+      return;
+    }
+    localStorage.setItem("playline-job", jobId);
+    const status = await api("/api/jobs/" + encodeURIComponent(jobId));
+    if (gen !== refreshGen) return;
+    renderTask(status);
+    const params = new URLSearchParams();
+    if (pinned) params.set("file", pinned);
+    if (agentPick) params.set("agent", agentPick);
+    const query = params.toString() ? "?" + params.toString() : "";
+    const talk = await api("/api/jobs/" + encodeURIComponent(jobId) + "/conversation" + query);
+    if (gen !== refreshGen) return;
+    renderTalk(talk, Boolean(status.alive));
+    renderPhases(status);
+    clearConnectionError();
+  } catch (error) {
+    if (gen === refreshGen) setError(error.message);
+  } finally {
+    if (gen === refreshGen) scheduleProcess();
+  }
+}
+
+document.getElementById("stop").addEventListener("click", async () => {
+  if (!jobId) return;
+  setError("");
+  try {
+    await api("/api/jobs/" + encodeURIComponent(jobId) + "/stop", { method: "POST" });
+    await refresh();
+  } catch (error) {
+    setError(error.message);
+  }
+});
+
+document.getElementById("activity-refresh").addEventListener("click", () => { refresh(); });
+loadMeta().catch((error) => setError(error.message || "控制台没有连上")).then(refresh);
+renderPhases(null);
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+version: 1
+
+# 通用分析步骤配置：只声明分片、输入和检查项，不含玩法判定。
+# 键约定：context=全阶段共享注入，缺了停；lookup_paths=只按符号检索，缺了停。
+# 分析 Agent 只读；findings 由 merge 汇总，fix 由阶段原修复链执行。
+
+stages:
+  brief:
+    stage_dir: brief
+    skill_root: skills/lock-brief
+    shards:
+      kind: files
+      source: brief/stages
+      glob: "**/*.md"
+    context:
+      - brief/source_manifest.json
+    checklist:
+      - 四个职责槽承接原卡结果，不另写规则
+      - 服务端职责、客户端职责、协作边界、状态与恢复互相一致
+      - 跨卡引用已承接，本卡差异没有漏
+      - 原卡没写的事实按基线从近到远沿用
+    report_title: 需求语义分析
+    fix_kind: requirement
+
+  contract:
+    stage_dir: contract
+    skill_root: skills/freeze-contract
+    semantic_review: true
+    shards:
+      kind: catalog
+      sources:
+        - skill_dir: skills/freeze-contract/3-contract-other-module-skill
+          yaml: other.yaml
+        - skill_dir: skills/freeze-contract/4-contract-proto-skill
+          yaml: proto.yaml
+    peer_glob: "contract/hld_*.md"
+    track_all_inputs: true
+    dependency_scope: declared
+    context:
+      - brief/source_manifest.json
+      - brief/stages
+      - contract/runtime/truth_index.yaml
+    lookup_paths:
+      - contract/runtime/baseline_manifest.yaml
+    high_risk_only: true
+    checklist:
+      - 原子到消息/配置/流程/重连的映射
+      - 跨文件语义一致性
+      - 高风险原子的边界与冲突
+      - 不可由脚本判定的业务口径
+    report_title: 概要语义分析
+    fix_kind: design
+
+  blueprint:
+    stage_dir: blueprint
+    skill_root: skills/write-blueprint
+    semantic_review: true
+    track_all_inputs: true
+    dependency_scope: declared
+    shards:
+      kind: files
+      source: blueprint/server
+      glob: "dd_*.md"
+    context:
+      - frameworks/server/_common/naming.md
+      - blueprint/server/units.yaml
+      - blueprint/runtime/bindings.yaml
+      - brief/source_manifest.json
+    lookup_paths:
+      - brief/stages
+      - contract/hld_proto.md
+      - contract/runtime/baseline_manifest.yaml
+    checklist:
+      - 输入与取值范围
+      - 原卡与 HLD 的跨约束、互斥和状态生命周期在相关详设中一致
+      - 输出与接收对象
+      - 正常分支与拒绝分支
+      - 状态迁移与重复请求
+      - 异常与边界。超时只核对协议清单里该需求编号、且主流程阶段就是本步的接口
+      - 重连只核对协议清单里该需求编号、且主流程阶段就是本步的接口
+      - 落点与复用依据
+      - 可判定验收
+    report_title: 详设语义分析
+    fix_kind: design
+
+  land-source:
+    stage_dir: land-source
+    skill_root: skills/land-source
+    shards:
+      kind: files
+      source: blueprint/server
+      glob: "dd_*.md"
+    context:
+      - blueprint/server/units.yaml
+      - blueprint/runtime/bindings.yaml
+    code: true
+    checklist:
+      - dd 符号与编号步骤落地
+      - 配置 key 读取
+      - 协议字段与期望一致
+      - 状态迁移与窗口时序
+      - 拒绝分支与异常
+      - 重连子态
+      - Data 袋清理
+    report_title: 代码全量分析
+    fix_kind: code
+    report: land-source/runtime/analyze_phase1.md
+    findings: land-source/runtime/analysis_findings.json
+    fix_plan: land-source/runtime/analysis_fix_plan.md

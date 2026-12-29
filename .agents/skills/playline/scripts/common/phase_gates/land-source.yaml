@@ -1,0 +1,466 @@
+version: 1
+stage: land-source
+phase: source_landed
+preflight: true
+checks:
+- id: step-timings
+  hint: 无分步耗时只记账，不阻断收口。有未结束或已中断的步骤仍须先补记
+  cmd:
+  - py
+  - -3
+  - scripts/common/tool-common-pipeline-timer.py
+  - gate
+  - --module
+  - '{module}'
+  - --stage
+  - '4'
+  report: '{module_dir}/runtime/step_timings.md'
+- id: input-check
+  lanes:
+  - server
+  hint: 输入缺口写 land-source/runtime/blockers.md 后停，不回跑 blueprint/contract
+  cmd:
+  - py
+  - -3
+  - scripts/common/tool-common-stage-gate.py
+  - --manifest
+  - skills/land-source/0-code-input-check-skill/references/yaml/gate.yaml
+  - --group
+  - input
+  - --module-dir
+  - '{module_dir}'
+  - --code-root
+  - '{code_root}'
+  - --series
+  - '{series}'
+  report: '{module_dir}/runtime/gate_input.md'
+  inputs:
+  - '{module_dir}/contract/hld_proto.md'
+  - '{module_dir}/blueprint/runtime/bindings.yaml'
+  - '{module_dir}/blueprint/server/units.yaml'
+  - '{module_dir}/blueprint/server/dd_*.md'
+  - '{code_root}/src/**/*.proto'
+  - 'skills/land-source/0-code-input-check-skill/references/yaml/check.yaml'
+  - 'skills/land-source/1-code-data-skill/references/yaml/**/*.yaml'
+  - 'skills/land-source/2-code-core-skill/references/yaml/**/*.yaml'
+  - 'skills/land-source/3-code-step-skill/references/yaml/**/*.yaml'
+  - 'skills/land-source/land-source-logic-skill/references/yaml/**/*.yaml'
+- id: compile-evidence
+  lanes:
+  - server
+  hint: 编译证据缺失或失败，回 6-code-analyze-compile
+  cmd:
+  - py
+  - -3
+  - skills/land-source/7-code-coverage-skill/scripts/tool-compile-evidence.py
+  - --code-root
+  - '{code_root}'
+  - --series
+  - '{series}'
+  - --game
+  - '{game}'
+  - --module-dir
+  - '{module_dir}'
+  - --out
+  - '{module_dir}/land-source/runtime/compile_evidence.md'
+  - --gate
+  report: '{module_dir}/land-source/runtime/compile_evidence.md'
+  inputs:
+  - '{code_root}/src/game_{series}/**/*.cpp'
+  - '{code_root}/src/game_{series}/**/*.h'
+  - '{workspace}/packs/{profile}/profile.yaml'
+  - '{module_dir}/land-source/runtime/compile_rounds.jsonl'
+  - '{module_dir}/land-source/runtime/compile_requested'
+  - '{module_dir}/land-source/runtime/waivers.yaml'
+  - '{module_dir}/land-source/runtime/compile_waiver.yaml'
+  - '{module_dir}/land-source/runtime/contract_waiver.yaml'
+  - '{module_dir}/../change.yaml'
+  evidence_env:
+  - XC_LOCAL_COMPILE
+  - XC_COMPILE_MODE
+- id: existing-code-unchanged
+  lanes: [server]
+  hint: 存量源码被修改/删除；只允许新增文件，改存量需逐文件授权
+  cmd: [py, -3, "skills/land-source/6-code-analyze-compile-skill/scripts/tool-ci-check-existing-code.py", "--module-dir", "{module_dir}", "--code-root", "{code_root}", "--series", "{series}", "--game", "{game}", "--check", "--gate"]
+  report: "{module_dir}/land-source/runtime/existing_code_check.md"
+  inputs:
+  - '{code_root}/src/game_{series}/common_game/**/*.h'
+  - '{code_root}/src/game_{series}/common_game/**/*.cpp'
+  - '{code_root}/src/game_{series}/{game}_server/**/*.h'
+  - '{code_root}/src/game_{series}/{game}_server/**/*.cpp'
+  - '{module_dir}/land-source/runtime/existing_code_hashes.json'
+  - '{module_dir}/land-source/runtime/code_auth_allow.yaml'
+  - '{module_dir}/land-source/runtime/code_ownership.yaml'
+  - '{module_dir}/contract/runtime/code_ownership.yaml'
+- id: baseline-code
+  lanes:
+  - server
+  hint: 需求改完后的基线能力。缺失符号补回，禁止删快照。不在对照原卡期间跑，不改详设
+  cmd:
+  - py
+  - -3
+  - scripts/common/tool-common-stage-gate.py
+  - --manifest
+  - skills/land-source/6-code-analyze-compile-skill/references/yaml/gate.yaml
+  - --group
+  - baseline
+  - --module-dir
+  - '{module_dir}'
+  - --code-root
+  - '{code_root}'
+  - --series
+  - '{series}'
+  report: '{module_dir}/land-source/runtime/baseline_parity_check.md'
+  inputs:
+  - '{code_root}/src/**/*.h'
+  - '{code_root}/src/**/*.cpp'
+  - '{module_dir}/land-source/runtime/code_ownership.yaml'
+  - '{module_dir}/land-source/runtime/waivers.yaml'
+  - '{module_dir}/../stable/{series}/{module}/baseline_capabilities.json'
+  - '{module_dir}/../change.yaml'
+- id: structure-code
+  lanes:
+  - server
+  hint: 只修 json 取值。基线能力在 baseline-code。不改详细设计，不对原卡
+  cmd:
+  - py
+  - -3
+  - scripts/common/tool-common-stage-gate.py
+  - --manifest
+  - skills/land-source/6-code-analyze-compile-skill/references/yaml/gate.yaml
+  - --group
+  - code_structure
+  - --module-dir
+  - '{module_dir}'
+  - --code-root
+  - '{code_root}'
+  - --series
+  - '{series}'
+  report: '{module_dir}/runtime/gate_code_structure.md'
+  inputs:
+  - '{code_root}/src/**/*.h'
+  - '{code_root}/src/**/*.cpp'
+  - '{module_dir}/land-source/runtime/code_ownership.yaml'
+  - '{module_dir}/../change.yaml'
+- id: coverage-report
+  lanes:
+  - server
+  depends_on:
+  - structure-code
+  hint: 先跑 7-code-coverage 生成覆盖报告
+  cmd:
+  - py
+  - -3
+  - skills/land-source/7-code-coverage-skill/scripts/tool-ci-coverage-report.py
+  - --module-dir
+  - '{module_dir}'
+  - --code-root
+  - '{code_root}'
+  - --series
+  - '{series}'
+  - --game
+  - '{game}'
+  - --module
+  - '{module}'
+  - --report
+  - '{module_dir}/land-source/reports/coverage_report.md'
+  report: '{module_dir}/land-source/reports/coverage_report.md'
+  inputs:
+  - '{module_dir}/land-source/runtime/step_timings.md'
+  - '{module_dir}/land-source/runtime/json_api_check.md'
+  - '{module_dir}/blueprint/runtime/bindings.yaml'
+  - '{module_dir}/blueprint/runtime/field_contract_check.md'
+  - '{module_dir}/blueprint/server/units.yaml'
+  - '{module_dir}/blueprint/server/dd_*.md'
+  - '{module_dir}/contract/hld_*.md'
+  - '{module_dir}/brief/runtime/spec_items.json'
+  - '{module_dir}/brief/feature_index.json'
+  - '{module_dir}/brief/stages/**/*.md'
+  - 'skills/write-blueprint/6-blueprint-check-skill/scripts/tool-dd-check-blueprint.py'
+  - 'skills/write-blueprint/6-blueprint-check-skill/scripts/dd_step_entries.py'
+  - 'scripts/common/profile_yaml.py'
+  - 'scripts/common/coverage_base.py'
+  - 'scripts/common/server/fan_ident.py'
+  - 'scripts/common/requirement_cards.py'
+- id: coverage-gate
+  lanes:
+  - server
+  depends_on:
+  - coverage-report
+  hint: 改写 coverage_report.md 的
+  cmd:
+  - py
+  - -3
+  - skills/land-source/7-code-coverage-skill/scripts/tool-ci-coverage-gate.py
+  - --report
+  - '{module_dir}/land-source/reports/coverage_report.md'
+  report: '{module_dir}/land-source/reports/coverage_report.md'
+  inputs:
+  - '{module_dir}/land-source/reports/coverage_report.md'
+- id: reports-check
+  lanes:
+  - server
+  depends_on:
+  - coverage-report
+  hint: 先按 land-source/runtime 报告修质量 / 覆盖结论
+  cmd:
+  - py
+  - -3
+  - skills/land-source/7-code-coverage-skill/scripts/tool-ci-check-reports.py
+  - --module-dir
+  - '{module_dir}'
+  report: '{module_dir}/land-source/runtime/reports_check.md'
+  inputs:
+  - '{module_dir}/land-source/reports/coverage_report.md'
+  - '{module_dir}/land-source/reports/quality_report.md'
+- id: client-skill-config
+  lanes:
+  - client
+  hint: 先修 bundle.yaml 与 SKILL.md / flow-client.yaml 的不一致（孤儿配置、模板缺失、顺序漂移）
+  cmd:
+  - py
+  - -3
+  - scripts/client/tool-client-skill-config.py
+  - check
+  - --out
+  - '{module_dir}/land-source/runtime/client_skill_config_check.json'
+  report: '{module_dir}/land-source/runtime/client_skill_config_check.json'
+- id: client-input
+  lanes:
+  - client
+  hint: 先按 client_input_check.md 回 blueprint 补客户端交卷
+  cmd:
+  - py
+  - -3
+  - skills/land-source/0-code-client-input-check-skill/scripts/tool-ci-client-input-check.py
+  - --module-dir
+  - '{module_dir}'
+  report: '{module_dir}/land-source/runtime/client_input_check.md'
+  inputs:
+  - '{module_dir}/blueprint/client/**/*.md'
+  - '{module_dir}/contract/protocol/*.proto'
+  - '{module_dir}/blueprint/runtime/client_scope.yaml'
+  - '{module_dir}/blueprint/runtime/client_baseline_index.json'
+  - '{module_dir}/blueprint/runtime/client_change_set.yaml'
+  - '{module_dir}/blueprint/runtime/client_waivers.yaml'
+  - '{module_dir}/blueprint/runtime/client_runtime_acceptance.yaml'
+  - '{module_dir}/blueprint/runtime/stages/.stage-done'
+- id: client-import
+  lanes:
+  - client
+  hint: 先按 client_import_check.json 修相对 import
+  cmd:
+  - py
+  - -3
+  - skills/land-source/land-source-client-cmd-skill/scripts/tool-import-check.py
+  - --dir
+  - '{client_code_root}/assets/{client_res_id}/script'
+  - --module-dir
+  - '{module_dir}'
+  - --out
+  - '{module_dir}/land-source/runtime/client_import_check.json'
+  report: '{module_dir}/land-source/runtime/client_import_check.json'
+  inputs:
+  - '{client_code_root}/assets/{client_res_id}/script/**/*.ts'
+- id: client-rules
+  lanes:
+  - client
+  hint: 先按 client_rule_check.json 修 flatMap / 不安全 cast
+  cmd:
+  - py
+  - -3
+  - skills/land-source/7-code-client-check-fix-skill/scripts/tool-check-fix.py
+  - --scan-dir
+  - '{client_code_root}/assets/{client_res_id}/script'
+  - --from-plan
+  - '{module_dir}/land-source/runtime/client_action_plan.json'
+  - --gate
+  - --out
+  - '{module_dir}/land-source/runtime/client_rule_check.json'
+  report: '{module_dir}/land-source/runtime/client_rule_check.json'
+  inputs:
+  - '{client_code_root}/assets/{client_res_id}/script/**/*.ts'
+- id: client-view-listen
+  lanes:
+  - client
+  hint: 先按 client_view_listen_check.json 补齐 @gf.listen 空实现
+  cmd:
+  - py
+  - -3
+  - skills/land-source/7-code-client-check-fix-skill/scripts/tool-view-listen-check.py
+  - --scan-dir
+  - '{client_code_root}/assets/{client_res_id}/script'
+  - --gate
+  - --out
+  - '{module_dir}/land-source/runtime/client_view_listen_check.json'
+  report: '{module_dir}/land-source/runtime/client_view_listen_check.json'
+  inputs:
+  - '{client_code_root}/assets/{client_res_id}/script/**/*.ts'
+- id: client-eslint
+  lanes:
+  - client
+  hint: 先按 client_eslint_check.json 修剩余 ESLint error
+  cmd:
+  - py
+  - -3
+  - skills/land-source/7-code-client-check-fix-skill/scripts/tool-eslint-check.py
+  - --game-id
+  - '{module}'
+  - --client-res-id
+  - '{client_res_id}'
+  - --code-root
+  - '{client_code_root}'
+  - --from-plan
+  - '{module_dir}/land-source/runtime/client_action_plan.json'
+  - --baseline
+  - '{module_dir}/land-source/runtime/client_eslint_baseline.json'
+  - --gate
+  - --no-fix
+  - --out
+  - '{module_dir}/land-source/runtime/client_eslint_check.json'
+  report: '{module_dir}/land-source/runtime/client_eslint_check.json'
+  inputs:
+  - '{client_code_root}/assets/{client_res_id}/script/**/*.ts'
+- id: client-dup-symbol
+  lanes:
+  - client
+  hint: 先按 client_dup_symbol_check.json 修重复实现/重复事件
+  cmd:
+  - py
+  - -3
+  - skills/land-source/7-code-client-check-fix-skill/scripts/tool-dup-symbol-check.py
+  - --module-dir
+  - '{module_dir}'
+  - --from-plan
+  - '{module_dir}/land-source/runtime/client_action_plan.json'
+  - --gate
+  - --out
+  - '{module_dir}/land-source/runtime/client_dup_symbol_check.json'
+  report: '{module_dir}/land-source/runtime/client_dup_symbol_check.json'
+  inputs:
+  - '{client_code_root}/assets/{client_res_id}/script/**/*.ts'
+  - '{module_dir}/land-source/runtime/client_action_plan.json'
+- id: client-compile-ready
+  lanes:
+  - client
+  hint: 先按 client_compile_ready.md 修 compile.config / bundle.meta / protobuf type shim / tsconfig / splash
+  cmd:
+  - py
+  - -3
+  - scripts/client/tool-client-compile-ready.py
+  - --module-dir
+  - '{module_dir}'
+  - --strict
+  report: '{module_dir}/land-source/runtime/client_compile_ready.md'
+  inputs:
+  - '{client_code_root}/.cocoscli/compile.config.json'
+  - '{client_code_root}/assets/{client_res_id}.meta'
+  - '{client_code_root}/dts/protobuf-global.d.ts'
+  - '{module_dir}/land-source/runtime/client_action_plan.json'
+- id: client-stage
+  lanes:
+  - client
+  hint: 先跑 blueprint 0-stage，确保 modules/.stage-done 存在且未过期
+  cmd:
+  - py
+  - -3
+  - scripts/client/tool-client-stage.py
+  - verify-done
+  - --module-dir
+  - '{module_dir}'
+  - --strict
+  report: '{module_dir}/blueprint/runtime/client_stage_done_check.json'
+  inputs:
+  - '{module_dir}/blueprint/client/stages/spec_stage_*.md'
+  - '{module_dir}/blueprint/runtime/stages/.stage-done'
+- id: simulator-config
+  lanes:
+  - server
+  hint: 先按 simulator_check.md 修模拟器消息映射（config/<series>/<game>/simulator_client.json）
+  cmd:
+  - py
+  - '-3'
+  - skills/land-source/6-code-analyze-compile-skill/scripts/tool-ci-check-simulator.py
+  - --code-root
+  - '{code_root}'
+  - --series
+  - '{series}'
+  - --game
+  - '{game}'
+  - --gate
+  report: '{code_root}/proj_win32/simulator/config/{series}/{game}_server/simulator_check.md'
+  inputs:
+  - '{code_root}/src/game_{series}/common_game/protocol/{series}_protocol.proto'
+  - '{code_root}/proj_win32/simulator/config/{series}/{game}_server/simulator_client.json'
+- id: stage-direction
+  reuse: false
+  hint: 上游阶段禁止引用下游阶段；先按 stage_direction_check.md 修 skill/命令/gate 路径
+  cmd:
+  - py
+  - -3
+  - scripts/common/tool-common-check-stage-direction.py
+  - --report
+  - '{module_dir}/runtime/stage_direction_check.md'
+  - --gate
+  report: '{module_dir}/runtime/stage_direction_check.md'
+- id: gate-catalog
+  reuse: false
+  hint: 先按 gate_catalog_check.md 修 phase_gates 与 gate.yaml 的悬空/重复
+  cmd:
+  - py
+  - -3
+  - scripts/common/tool-common-check-gate-catalog.py
+  - --report
+  - '{module_dir}/runtime/gate_catalog_check.md'
+  - --stage
+  - 'land-source'
+  - --gate
+  report: '{module_dir}/runtime/gate_catalog_check.md'
+require_files:
+- path: '{module_dir}/land-source/reports/quality_report.md'
+  lanes:
+  - server
+- path: '{module_dir}/land-source/reports/coverage_report.md'
+  lanes:
+  - server
+- path: '{module_dir}/land-source/runtime/compile_evidence.md'
+  lanes:
+  - server
+- path: '{module_dir}/land-source/runtime/client_input_check.md'
+  lanes:
+  - client
+- path: '{module_dir}/land-source/runtime/client_import_check.json'
+  lanes:
+  - client
+- path: '{module_dir}/land-source/runtime/client_rule_check.json'
+  lanes:
+  - client
+- path: '{module_dir}/land-source/runtime/client_view_listen_check.json'
+  lanes:
+  - client
+- path: '{module_dir}/land-source/runtime/client_eslint_check.json'
+  lanes:
+  - client
+- path: '{module_dir}/land-source/runtime/client_compile_ready.md'
+  lanes:
+  - client
+- path: '{module_dir}/land-source/runtime/client_change_check.md'
+  lanes:
+  - client
+- path: '{module_dir}/land-source/runtime/client_artifact_check.json'
+  lanes:
+  - client
+- path: '{module_dir}/land-source/runtime/client_dup_symbol_check.json'
+  lanes:
+  - client
+- path: '{module_dir}/land-source/runtime/client_prewrite_log.json'
+  # 没有 edit/create/delete 时不会产生 prewrite 记录，不能当成缺产物
+  when: client_has_edits
+  lanes:
+  - client
+- path: '{module_dir}/land-source/runtime/client_runtime_acceptance.json'
+  lanes:
+  - client
+- path: '{module_dir}/blueprint/runtime/client_change_set.yaml'
+  lanes:
+  - client

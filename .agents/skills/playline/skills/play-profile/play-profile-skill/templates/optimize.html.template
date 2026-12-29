@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>优化分析报告 | {{phase}} | {{tid}}</title>
+<style>{{css}}</style>
+</head>
+<body>
+<nav class="top-nav">
+  <span class="logo">xc-profile 优化分析</span>
+  <div class="nav-links">
+    <a href="#overview">概览</a>
+    <a href="#bottleneck">瓶颈 Top3</a>
+    <a href="#breakdown">耗时占比</a>
+    <a href="#history">历史回归</a>
+    <a href="#cost">成本洞察</a>
+    <a href="#rec">优化建议</a>
+  </div>
+</nav>
+<header class="hero" id="overview">
+  <h1>性能优化分析报告</h1>
+  <div class="subtitle">{{tid}}</div>
+  <span class="st-badge {{status_cls}}">{{status_zh}}</span>
+  <span class="st-badge st-warn">{{flow_type}}</span>
+  <span style="font-size:0.8rem;color:var(--muted);margin-left:0.5rem">{{phase}}</span>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num num-total">{{duration}}</div><div class="label">总耗时</div></div>
+    <div class="hero-stat"><div class="num" style="color:var(--purple)">{{reasoning_pct}}</div><div class="label">推理占比</div></div>
+    <div class="hero-stat"><div class="num" style="color:var(--warning)">{{tool_pct}}</div><div class="label">工具占比</div></div>
+    <div class="hero-stat"><div class="num" style="color:var(--danger)">{{gap_pct}}</div><div class="label">Gap 占比</div></div>
+    <div class="hero-stat"><div class="num" style="color:var(--accent)">{{tokens_total}}</div><div class="label">Token 总量</div></div>
+    <div class="hero-stat"><div class="num" style="color:var(--cyan)">{{cost}}</div><div class="label">成本</div></div>
+  </div>
+  <div style="font-size:0.82rem;color:var(--muted)">
+    <strong>LLM 步骤:</strong> <span class="mono">{{llm_steps}}</span>
+    &nbsp; <strong>工具调用:</strong> <span class="mono">{{tool_count}}</span>
+    &nbsp; <strong>上下文增长:</strong> <span class="mono">{{context_growth}}</span>
+    &nbsp; <strong>数据源:</strong> <span class="mono">{{src}}</span>
+  </div>
+  <div style="font-size:0.78rem;color:var(--muted);margin-top:0.5rem">{{regression_note}}</div>
+</header>
+<hr class="divider">
+<section id="bottleneck" class="section">
+  <div class="section-header"><h2>性能瓶颈 Top3</h2><span class="tag tag-tools">瓶颈定位</span></div>
+  <p class="desc">最慢 LLM 步骤与最慢 span，优先优化这些点收益最大。</p>
+  <div class="slowest-grid">
+    {{slowest_steps_html}}
+    {{slowest_spans_html}}
+    <div class="slowest-card"><h3>说明</h3>
+      <div class="slowest-item"><span class="name">慢 LLM 步骤</span><span class="val" style="color:var(--accent)">推理重</span></div>
+      <div class="slowest-item"><span class="name">慢 Span</span><span class="val" style="color:var(--accent)">阶段瓶颈</span></div>
+      <div class="slowest-item"><span class="name">建议</span><span class="val" style="color:var(--success)">拆分/并行</span></div>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+<section id="breakdown" class="section">
+  <div class="section-header"><h2>耗时占比拆解</h2><span class="tag tag-span">Time Breakdown</span></div>
+  <p class="desc">Reasoning（推理）/ Tool（工具）/ API/Other（网络与其他）/ Gap（步骤间空隙）四段占比。Gap 高说明阶段间等待多，Reasoning 高说明推理重。</p>
+  {{breakdown_bar}}
+  <div class="desc" style="margin-top:0.75rem">
+    <strong>API/Other:</strong> {{api_pct}}（LLM 墙钟扣除 Reasoning+Tool 后的剩余，含网络与框架开销）
+  </div>
+</section>
+<hr class="divider">
+<section id="history" class="section">
+  <div class="section-header"><h2>历史回归对比</h2><span class="tag tag-diag">vs P50/P95</span></div>
+  <p class="desc">本次指标与 runs.jsonl 同 flow_type 历史 P50/P95/平均对比，判定是否回归。</p>
+  {{history_table}}
+</section>
+<hr class="divider">
+<section id="cost" class="section">
+  <div class="section-header"><h2>成本洞察</h2><span class="tag tag-tokens">费用拆解</span></div>
+  <p class="desc">实际成本 vs 无缓存估算成本，展示缓存价值与各项占比。规则式建议中已纳入成本维度。</p>
+  {{cost_insight}}
+</section>
+<hr class="divider">
+<section id="rec" class="section">
+  <div class="section-header"><h2>优化建议</h2><span class="tag tag-tools">规则式建议</span></div>
+  <p class="desc">按优先级（紧急/高/中/低）排列，每条含预期收益估算。绿色边界 = 低优先级，红色 = 紧急。</p>
+  {{recommendations}}
+</section>
+<hr class="divider">
+<footer>
+  <p>xc-profile 优化分析报告 | 数据源 {{src}} | 生成于 {{gen_time}} | 单文件零依赖 HTML</p>
+  <p class="src">play-profile-skill · 基于 flow-profiler trace 数据</p>
+</footer>
+<script type="application/json" id="profile-meta">{{meta_json}}</script>
+</body>
+</html>

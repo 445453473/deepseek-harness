@@ -1,0 +1,22 @@
+syntax = "proto3";
+package scenario;
+
+// ============================================================
+// scmj 【川麻】系列 —— 场景配置枚举扩展（本系列专属，独立编译）
+// ------------------------------------------------------------
+// 公共冻结枚举见 ai_model/scenario/protocol/scenario_enums.proto（基类不含任何游戏值）。
+// 各系列相互独立，枚举值允许与其它系列重复。
+// ============================================================
+
+// ActionType 扩展（yaojimj 换幺鸡）。
+enum GameActionType {
+  kActUnknown = 0;
+  kActHuanYaoJi = 7; // 换幺鸡
+}
+
+// 声明机制码扩展（StartDeclaration.kind）。
+enum DeclarationKind {
+  kDeclUnknown = 0;
+  kDeclHuanPai = 1; // 换牌
+  kDeclDingQue = 2; // 定缺
+}

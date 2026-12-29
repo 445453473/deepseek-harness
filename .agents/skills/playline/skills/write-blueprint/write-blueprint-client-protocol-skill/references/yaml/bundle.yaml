@@ -1,0 +1,27 @@
+# blueprint-client-protocol-skill 配置
+# 协议号注册、消息 ID 映射、proto 文件注册链、gameCmd 目录 Cmd 文件清单
+# 两段式：① 脚本解析 proto → JSON；② Agent 读 JSON + 模板填表
+
+version: 1
+
+publish: references/publish/blueprint-pub-client-protocol.md
+agent: references/agents/protocol-designer.md
+
+modules:
+  - type: client-protocol
+    stage_module: protocol
+    input_files:
+      - run/<module>/blueprint/runtime/stages/by_module/protocol.md
+      - run/<module>/blueprint/client/proto_parse_result.json
+    lookup_paths:
+      - step/fw-step-protocol.md
+      - rules/fw-rules-new-struct.md
+    output: blueprint/client/M-client-protocol.md
+
+execution_plan:
+  phases:
+    - phase_id: client-protocol
+      description: 协议号注册、消息 ID 映射、proto 文件注册链、gameCmd 目录 Cmd 文件清单（两段式：脚本解析 → Agent 填表）
+      mode: sequential
+      output_kind: full
+      docs: [client-protocol]

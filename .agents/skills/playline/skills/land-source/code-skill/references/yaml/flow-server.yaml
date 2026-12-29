@@ -1,0 +1,29 @@
+version: 1
+
+code_root: <code_root>
+
+phases:
+  - skill: 0-code-input-check-skill
+    mode: sequential
+    runner: main
+  - skill: 1-code-data-skill
+    mode: sequential
+    runner: main
+  - skill: 2-code-core-skill
+    mode: sequential
+    runner: main
+  - skill: 3-code-step-skill
+    mode: sequential
+    runner: main
+  - skill: land-source-logic-skill
+    mode: sequential
+    runner: main
+  - skill: 5-code-ai-skill
+    mode: sequential
+    runner: main
+  - skill: 6-code-analyze-compile-skill
+    mode: sequential
+    runner: main
+  - skill: 7-code-coverage-skill
+    mode: sequential
+    runner: main

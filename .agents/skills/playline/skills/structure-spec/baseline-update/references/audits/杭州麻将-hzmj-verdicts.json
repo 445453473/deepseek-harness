@@ -1,0 +1,5977 @@
+[
+  {
+    "ruleId": "R01-001",
+    "verdict": "pass",
+    "evidence": "基座 ST-001 T-SYNC-01/起点（一小局开始）+ A-START-01/起播（收到开局）表达开局已开始状态；头像准备状态显示与重连判断属房间准备/重连范围"
+  },
+  {
+    "ruleId": "R01-002",
+    "verdict": "pass",
+    "evidence": "基座 ST-005 R-WALL-01/条件（牌墙 136 张、剩余张数下发）+ V-WALL-01（开局下发牌墙总数后显示）；首出提示对应 V-BANKTIP-01/出现条件（用牌墙张数判断）；记牌器为契约外辅助功能"
+  },
+  {
+    "ruleId": "R01-003",
+    "verdict": "pass",
+    "evidence": "本局最大倍数对应基座封顶倍数（ST-007 K-FAN-01 多档同时、ST-008 F-SCORE-01/公式，默认 -1 不封顶）；底分概念见 F-SCORE-01/输入（底分默认 1）；匹配场底分数值属金币场专属数值，基线作用域不写具体值"
+  },
+  {
+    "ruleId": "R01-004",
+    "verdict": "na",
+    "reason": "托管与预托管为通用基座范围声明排除项（只写打牌，托管不在这里），杭麻基线同样声明不写托管",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R01-005",
+    "verdict": "incomplete",
+    "evidence": "基座 ST-005 A-DEAL-01/顺序（庄家首摸后等待 2 秒，自家翻牌理牌结束才回复）",
+    "note": "检查点描述非第一局发牌阶段自动确认（跳过动画等待）分支，基线 A-DEAL-01 只表达首局等待理牌动画后回复，未表达非首局自动确认分支",
+    "question": "非第一局发牌阶段是否自动确认（不等待发牌动画）？需要补入 A-DEAL-01 或新卡"
+  },
+  {
+    "ruleId": "R01-006",
+    "verdict": "na",
+    "reason": "好运来/请神图标与魅力道具引导属通用基座范围声明排除项（请神不在这里）",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」"
+  },
+  {
+    "ruleId": "R01-007",
+    "verdict": "pass",
+    "evidence": "基座 ST-001 A-START-01/顺序（头像渐隐完就回复开局等待）+ 播完进入（回复 T-SYNC-01 推进流程）"
+  },
+  {
+    "ruleId": "R01-008",
+    "verdict": "pass",
+    "evidence": "基座 ST-001 A-START-01/起播（包厢当前轮数为 1 才播，不是包厢时每一小局都播）"
+  },
+  {
+    "ruleId": "R01-009",
+    "verdict": "incomplete",
+    "evidence": "基座 ST-006 I-TURN-01（按钮出现条件与不占位规则）",
+    "note": "开局时收起吃碰杠胡按钮未在基线明确表达（仅隐含于出现条件）；隐藏匹配倒计时与换桌按钮属匹配场/换座范围外",
+    "question": "开局时操作按钮区的清空复位是否需要写入 I-TURN-01 出现条件？"
+  },
+  {
+    "ruleId": "R01-010",
+    "verdict": "pass",
+    "evidence": "庄标记清除：基座 ST-003 V-BANK-01/位置（先清掉本桌全部庄标记）+ 不出现（点继续准备下一局时全部清掉）；头像发光框复位：基座 ST-006 A-TURN-01/画面（先熄灭各家头像框）；加倍标记属金币场加倍范围外"
+  },
+  {
+    "ruleId": "R01-011",
+    "verdict": "na",
+    "reason": "背景美术状态切换、空闲图标隐藏属客户端界面皮肤状态管理，匹配场底分文字属金币场界面；基线契约（BC-START~BC-FINAL 打牌能力）不含界面皮肤与匹配场信息",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "R01-012",
+    "verdict": "pass",
+    "evidence": "基座 ST-001 A-START-01/起播（包厢轮数为 1 或非包厢每局播）+ 画面（按人数挂头像昵称分数）+ 顺序（渐隐后放行服务端）；开局音效细节未写（音效为展示细节）"
+  },
+  {
+    "ruleId": "R01-013",
+    "verdict": "na",
+    "reason": "萧山玩法专有（先骰子后升庄排队），杭麻基线声明萧山专有不写入",
+    "evidence": "杭麻 index 不写声明「萧山专有的大对子、清一色、天胡、地胡、乱风、正风、豪杠、杠分、无限连庄、打片不写入」"
+  },
+  {
+    "ruleId": "R02-001",
+    "verdict": "pass",
+    "evidence": "基座 ST-003 R-BANK-01/结果（定庄后下发局数据）；服务端座位与本地座位对应见 ST-003 V-DESK-01/出现条件（自己的服务端座位是 0 时落到本地 3）"
+  },
+  {
+    "ruleId": "R02-002",
+    "verdict": "pass",
+    "evidence": "基座 ST-003 V-BANK-01/文案格式（连庄数随局数据下发）；杭麻 ST-003 V-BANK-01/文案格式（牢庄一至三档 xN，用于头像与结算显示）"
+  },
+  {
+    "ruleId": "R02-003",
+    "verdict": "pass",
+    "evidence": "基座 ST-003 V-DESK-01/出现条件（东风位取门风里值 65 的座位；后续局门风为空按座位 -1 换算）；找不到东风按庄家摆正属客户端异常兜底细节，基线以正常分支表达"
+  },
+  {
+    "ruleId": "R02-004",
+    "verdict": "na",
+    "reason": "实现耦合维护提示，非独立行为规则；升庄广播与重连开局属萧山/重连范围外；连庄档位本身的规则已由杭麻 R-BANK-03、V-BANK-01、V-SETTLE-02 覆盖",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R02-005",
+    "verdict": "na",
+    "reason": "方位盘底图与风向灯的美术资源依赖，基线契约不含资源管理；方位盘人数规则已由基座 V-DESK-01/文案格式 表达",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R02-006",
+    "verdict": "pass",
+    "evidence": "基座 ST-003 V-BANK-01（清庄标记并显示庄状态）；杭麻 ST-003 V-BANK-01/文案格式（庄字标记按牢庄一至三档显示图标，旁写 xN）；萧山可变数字组件属萧山范围外"
+  },
+  {
+    "ruleId": "R02-007",
+    "verdict": "na",
+    "reason": "匹配场（金币场）头像庄标记显示，基线作用域为杭州麻将好友房打牌差异，金币场只在默认值和好友房不同时写明；三档封顶规则本身与杭麻 V-BANK-01 一致",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "R02-008",
+    "verdict": "pass",
+    "evidence": "基座 ST-003 V-DESK-01/出现条件（收到局数据就重画，东风位取门风值 65）+ 文案格式（按人数的方位规则）；异常跳过刷新属客户端容错细节"
+  },
+  {
+    "ruleId": "R03-001",
+    "verdict": "pass",
+    "evidence": "基座 ST-005 R-WALL-01/条件（记下开牌下标并下发骰子）+ A-DICE-01/画面（皮设成下发的 1 到 6）；重连与回放的静态还原属重连/回放范围外"
+  },
+  {
+    "ruleId": "R03-002",
+    "verdict": "na",
+    "reason": "重连场景表现，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R03-003",
+    "verdict": "na",
+    "reason": "重连场景表现，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R03-004",
+    "verdict": "na",
+    "reason": "纯补数据协议通道细节，无规则行为语义",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R03-005",
+    "verdict": "incomplete",
+    "evidence": "基座 ST-005 A-DICE-01（起播：骰子结果到达；画面：滚动停在皮上；结束：有人拿到操作权后隐藏）",
+    "note": "检查点写播放结束后自动隐藏并有 5 秒异常兜底，与基线隐藏时机（有人拿到操作权后隐藏）表述不一致，且基线无异常兜底分支",
+    "question": "骰子动画隐藏时机是播放结束自动隐藏还是拿到操作权后隐藏？异常兜底是否需要补卡"
+  },
+  {
+    "ruleId": "R03-006",
+    "verdict": "na",
+    "reason": "匹配场加倍标记清除，金币场加倍流程属基线作用域外（金币场只在默认值和好友房不同时写明）",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "R03-007",
+    "verdict": "na",
+    "reason": "骰子播放期间倒计时区域与方位灯的展示互斥细节，基线契约无倒计时能力；基座 A-DICE-01/顺序（骰子可以盖着财神和发牌，不挡住它们）表达层级关系",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R03-008",
+    "verdict": "na",
+    "reason": "萧山好友房升庄排队（先骰子后升庄），杭麻基线声明萧山专有不写入；好友房升庄动画已由杭麻 A-BANK-01 覆盖",
+    "evidence": "杭麻 index 不写声明「萧山专有的大对子、清一色、天胡、地胡、乱风、正风、豪杠、杠分、无限连庄、打片不写入」"
+  },
+  {
+    "ruleId": "R04-001",
+    "verdict": "na",
+    "reason": "预约洗牌角标属洗牌道具功能，通用基座范围声明洗牌道具不在这里，杭麻基线同样不写",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R04-002",
+    "verdict": "na",
+    "reason": "洗牌道具动画表现，两基线均声明不写洗牌道具",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R04-003",
+    "verdict": "na",
+    "reason": "重连场景加洗牌道具，两基线均声明不写重连与洗牌道具",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R04-004",
+    "verdict": "na",
+    "reason": "协议补数据通道细节加洗牌道具，无独立规则行为",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R04-005",
+    "verdict": "na",
+    "reason": "洗牌道具动画与音效，两基线均声明不写洗牌道具",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R04-006",
+    "verdict": "na",
+    "reason": "洗牌道具祈福动画与流程确认，两基线均声明不写洗牌道具",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R04-007",
+    "verdict": "na",
+    "reason": "预约洗牌角标属洗牌道具功能，两基线均声明不写",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R05-001",
+    "verdict": "na",
+    "reason": "牌墙数据结构起点奇偶对齐的内部实现细节，无规则行为；基线 R-WALL-01 已表达取牌方向（发牌摸牌从头部、杠补从尾部）",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R05-002",
+    "verdict": "pass",
+    "evidence": "基座 ST-005 R-WALL-01/结果（剩余张数下发）+ V-WALL-01；首出提示 V-BANKTIP-01/出现条件"
+  },
+  {
+    "ruleId": "R05-003",
+    "verdict": "pass",
+    "evidence": "基座 ST-005 R-WALL-01/条件（发牌、普通摸牌、庄家首摸从牌墙头部拿，杠后补牌从尾部拿）表达起点与方向的行为语义"
+  },
+  {
+    "ruleId": "R05-004",
+    "verdict": "pass",
+    "evidence": "基座 ST-005 V-WALL-01/出现条件+保持到（洗牌、定财神、发牌、摸牌后再改数字）"
+  },
+  {
+    "ruleId": "R05-005",
+    "verdict": "na",
+    "reason": "历史遗留协议通知，界面无接收方，无规则行为语义",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R05-006",
+    "verdict": "pass",
+    "evidence": "基座 ST-005 V-WALL-01/位置（牌桌中央偏右叠在牌背上）+ 不出现（清理桌面时隐藏）"
+  },
+  {
+    "ruleId": "R05-007",
+    "verdict": "pass",
+    "evidence": "基座 ST-005 V-WALL-01/出现条件（客户端不摆逐张牌墙，只显示剩余张数）"
+  },
+  {
+    "ruleId": "R05-008",
+    "verdict": "na",
+    "reason": "遗留界面通知无监听方，无规则行为语义",
+    "evidence": "检查点为文档元信息或无规则语义行；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "R06-001",
+    "verdict": "pass",
+    "evidence": "基座 ST-005 T-DEAL-01/步骤（每家拿 13 张一次下发）+ R-DEAL-01/条件（手牌只把牌面发给对应玩家）"
+  },
+  {
+    "ruleId": "R06-002",
+    "verdict": "pass",
+    "evidence": "基座 ST-005 T-DEAL-01（发牌阶段）与 A-DEAL-01 挂接表达桌面进入发牌流程"
+  },
+  {
+    "ruleId": "R06-003",
+    "verdict": "na",
+    "reason": "记牌器为契约外辅助功能，基线能力契约（BC-START~BC-FINAL）无记牌器能力",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R06-004",
+    "verdict": "na",
+    "reason": "多财神未胡的好运判断属好运来/请神道具，通用基座范围声明请神不在这里",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」"
+  },
+  {
+    "ruleId": "R06-005",
+    "verdict": "pass",
+    "evidence": "基座 ST-005 A-DEAL-01/起播（庄家首摸到达才播，在此之前只收下 13 张不播）"
+  },
+  {
+    "ruleId": "R06-006",
+    "verdict": "pass",
+    "evidence": "基座 ST-005 A-DEAL-01/画面（打乱前 13 张再按正式顺序翻开）+ 顺序（自家翻牌理牌结束才回复）+ 结束（庄家可以出牌）"
+  },
+  {
+    "ruleId": "R06-007",
+    "verdict": "pass",
+    "evidence": "基座 ST-005 A-DEAL-01/画面（别人只看到牌背，同样 4 张一墩出现）"
+  },
+  {
+    "ruleId": "R06-008",
+    "verdict": "pass",
+    "evidence": "基座 ST-005 A-DEAL-01/起播（庄家首摸到达才播发牌动画，只收到发牌不播）"
+  },
+  {
+    "ruleId": "R06-009",
+    "verdict": "pass",
+    "evidence": "基座 ST-005 V-WALL-01/保持到（发牌时按每家张数扣减，庄家首摸再扣 1，开播时一次刷成扣完的数）"
+  },
+  {
+    "ruleId": "R06-010",
+    "verdict": "pass",
+    "evidence": "基座 ST-005 A-DEAL-01/起播（发牌消息到达不播，庄家首摸到达才播）"
+  },
+  {
+    "ruleId": "R07-001",
+    "verdict": "pass",
+    "evidence": "基座 ST-004 R-WILD-01/条件（翻牌方式登记财神牌面）+ 结果（只登记一张财神牌面）"
+  },
+  {
+    "ruleId": "R07-002",
+    "verdict": "na",
+    "reason": "自己手里财神张数的内部统计无独立行为，其下游好运判断属好运来/请神道具范围外",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」"
+  },
+  {
+    "ruleId": "R07-003",
+    "verdict": "pass",
+    "evidence": "基座 ST-004 R-WILD-01/条件（这张成为财神并从牌墙删除）+ R-WALL-01/验收（翻牌方式发牌前牌墙少 1 张）；记牌器减一为契约外辅助功能"
+  },
+  {
+    "ruleId": "R07-004",
+    "verdict": "incomplete",
+    "evidence": "基座 ST-004 R-WILD-01/条件（白板方式不翻牌，翻牌方式从尾部取牌）+ 基座/杭麻 A-WILD-01",
+    "note": "翻出白板时只有规则选择白板财神才播翻牌动画的条件分支未表达；杭麻 A-WILD-01 写白板和翻牌都播",
+    "question": "翻牌方式翻到白板时翻牌动画的播放条件是否需要补入"
+  },
+  {
+    "ruleId": "R07-005",
+    "verdict": "incomplete",
+    "evidence": "基座 ST-004 V-WILD-01/文案格式（自己手牌里的财神牌刷成红色）+ 杭麻 ST-004 R-WILD-01/结果（牌河财神红高亮）+ 基座 ST-009 V-SETTLE-01（结算财神刷红）",
+    "note": "副露与胡牌区的财神染色在基线中未表达",
+    "question": "局内副露与胡牌区的财神染色范围是否需要补卡"
+  },
+  {
+    "ruleId": "R07-006",
+    "verdict": "na",
+    "reason": "重连场景补发表现，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R07-007",
+    "verdict": "pass",
+    "evidence": "基座 ST-004 V-WILD-01/位置（牌桌中央偏左）+ 文案格式（中央只显示财神牌面）；杭麻 A-WILD-01（飞到左侧财神位）"
+  },
+  {
+    "ruleId": "R07-008",
+    "verdict": "incomplete",
+    "evidence": "染红：基座 ST-004 V-WILD-01/文案格式；禁打置灰刷新：基座 ST-006 V-GRAY-01/保持到（手牌重画之后）",
+    "note": "摸牌后手牌重排使财神固定靠左的局内行为未表达（仅发牌动画 A-DEAL-01 有财神排最前）",
+    "question": "局内手牌重排是否将财神固定排最前，需要补入"
+  },
+  {
+    "ruleId": "R07-009",
+    "verdict": "incomplete",
+    "evidence": "基座 ST-004 V-WILD-01/文案格式（手牌刷红）+ 杭麻 ST-004 R-WILD-01/结果（牌河红高亮）",
+    "note": "与 R07-005 同类：河牌副露胡牌区统一染色的完整范围未表达",
+    "question": "河牌副露胡牌区财神统一染色的范围是否需要补卡（与 R07-005 同一问题）"
+  },
+  {
+    "ruleId": "R07-010",
+    "verdict": "conflict",
+    "evidence": "基座 ST-004 A-WILD-01/顺序（服务端不等待这段动画，定完就发牌）+ 杭麻 ST-004 R-WILD-01/结果（定完等待 3 秒再发牌）",
+    "note": "检查点为翻牌动画结束向服务端确认推进流程并有 2 秒兜底，与基线的固定等待/不等待机制不一致",
+    "question": "定财神后发牌放行时机是固定等待（杭麻 3 秒）还是翻牌动画结束确认"
+  },
+  {
+    "ruleId": "R07-011",
+    "verdict": "na",
+    "reason": "翻财神动画音效细节，基线能力契约无音效能力项",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R08-001",
+    "verdict": "na",
+    "reason": "记牌器为契约外辅助功能，基线能力契约无记牌器能力",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R08-002",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 R-DRAW-01/结果（别人只看到摸牌）+ A-TURN-01/顺序（服务端时钟写该看向谁，否则看有出牌权的那家）"
+  },
+  {
+    "ruleId": "R08-003",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 R-DRAW-01/条件（普通摸牌从牌墙头部拿 1 张放进单放）；摸到财神张数统计的下游为好运来范围外"
+  },
+  {
+    "ruleId": "R08-004",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 A-COUPAI-01（自己摸牌后判断凑牌并按顺子刻子杠跳一组）"
+  },
+  {
+    "ruleId": "R08-005",
+    "verdict": "incomplete",
+    "evidence": "基座 ST-006 A-COUPAI-01（凑牌光效规则）",
+    "note": "简洁模式不播光效、已有财神时摸到财神白板不播光效的抑制分支未表达；杭麻 A-TAN-01 侧面确认存在简洁模式概念但无凑牌分支",
+    "question": "简洁模式与已有财神时的凑牌光效抑制是否需要补入 A-COUPAI-01"
+  },
+  {
+    "ruleId": "R08-006",
+    "verdict": "na",
+    "reason": "敬神（刻）特效属玄学/魅力特效系统，基线能力契约无此能力项",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R08-007",
+    "verdict": "incomplete",
+    "evidence": "基座 ST-006 A-COUPAI-01/画面（按顺子刻子杠顺序跳一组与花色样式）",
+    "note": "不含财神参与的排除条件未表达（财神默认白板方式下参与凑牌的显示分支缺）",
+    "question": "财神参与时的凑牌光效排除规则是否需要补入（与 R08-005 同批确认）"
+  },
+  {
+    "ruleId": "R08-008",
+    "verdict": "na",
+    "reason": "玄学/魅力特效系统与内部标记，基线能力契约无此能力项",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R08-009",
+    "verdict": "na",
+    "reason": "摸牌抓牌音效细节，基线能力契约无音效能力项",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R08-010",
+    "verdict": "pass",
+    "evidence": "基座 ST-005 A-DEAL-01（庄家首摸到达播四家发牌动画）"
+  },
+  {
+    "ruleId": "R08-011",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 R-DRAW-01/条件（放进单放）+ A-COUPAI-01/起播（摸牌动画结束后跳凑牌）"
+  },
+  {
+    "ruleId": "R08-012",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 R-DRAW-01/结果（别人只看到摸牌）"
+  },
+  {
+    "ruleId": "R08-013",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 A-COUPAI-01/画面（万条筒用对应花色，字牌用默认样式）"
+  },
+  {
+    "ruleId": "R08-014",
+    "verdict": "pass",
+    "evidence": "基座 ST-005 V-WALL-01/出现条件（摸牌后再改数字）"
+  },
+  {
+    "ruleId": "R08-015",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 I-TING-01/触发（当前不是自己的出牌权才显示）+ 禁止（自己正有出牌权时不显示听牌按钮）"
+  },
+  {
+    "ruleId": "R08-016",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 V-HIGH-01/出现条件（本端新摸牌或提起一张牌）+ 基座 ST-006 V-HIGH-01/位置（牌河副露已胡出的牌）；财神颜色让位见杭麻 R-WILD-01/结果"
+  },
+  {
+    "ruleId": "R08-017",
+    "verdict": "na",
+    "reason": "复盘模式为战绩回放范围，通用基座范围声明战绩回放不在这里",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」"
+  },
+  {
+    "ruleId": "R09-001",
+    "verdict": "na",
+    "reason": "记牌器为契约外辅助功能，基线能力契约无记牌器能力",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R09-002",
+    "verdict": "na",
+    "reason": "托管出牌次数统计属托管功能，通用基座范围声明托管不在这里，杭麻基线同样不写",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R09-003",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 R-DISCARD-01/结果（离开手牌进入自己的牌河）"
+  },
+  {
+    "ruleId": "R09-004",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 V-TING-01/出现条件（打出某张后能听显示箭头）+ 保持到（出牌后按新数据重算）"
+  },
+  {
+    "ruleId": "R09-005",
+    "verdict": "na",
+    "reason": "重连时恢复箭头位置，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R09-006",
+    "verdict": "na",
+    "reason": "好运来图标切换与道具引导属好运来/请神道具，通用基座范围声明请神不在这里",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」"
+  },
+  {
+    "ruleId": "R09-007",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-004 R-WILD-01/结果（打出的财神进牌河保留白板牌面并叠加财神红色高亮）"
+  },
+  {
+    "ruleId": "R09-008",
+    "verdict": "na",
+    "reason": "复盘模式为战绩回放范围，通用基座范围声明战绩回放不在这里",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」"
+  },
+  {
+    "ruleId": "R09-009",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 R-DISCARD-01/结果（离开手牌）+ I-TURN-01/同次其余操作（按钮收起后才能出牌）"
+  },
+  {
+    "ruleId": "R09-010",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 R-DISCARD-02/结果（没被取走的牌留在出牌者的牌河）；出牌落地特效与动画设置开关为契约外展示细节"
+  },
+  {
+    "ruleId": "R09-011",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 V-PUT-01（他人打出的牌放大，自己打出的不放大）；财神染色见杭麻 ST-004 R-WILD-01/结果（出牌放大同样带红）；放大出牌设置开关为契约外设置项"
+  },
+  {
+    "ruleId": "R09-012",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 V-TING-01/保持到（出牌、吃碰杠或手牌变化后按新数据重算）"
+  },
+  {
+    "ruleId": "R09-013",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 I-TING-01/触发（自己已有听口且非出牌权）+ 同次其余操作（出牌后听口还在按钮重新出现）；可胡状态标记细节未单独表达"
+  },
+  {
+    "ruleId": "R09-014",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 A-TING-01（听的牌从没有变成有扫光一次）"
+  },
+  {
+    "ruleId": "R09-015",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 I-TING-01/反馈文案（剩余数字和张）；剩余张数口径见杭麻 ST-006 I-TING-01/反馈文案（剩余张数 = 4 减已知张数）"
+  },
+  {
+    "ruleId": "R09-016",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 I-TURN-01（按钮收起）+ I-TURN-02/I-TURN-03（取消回按钮排）+ V-TIP-01/保持到（1.5 秒消失）；过胡后手牌恢复见 R-DISCARD-03/验收"
+  },
+  {
+    "ruleId": "R09-017",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 V-GRAY-01/保持到（自己打出一张牌、手牌重画之后）"
+  },
+  {
+    "ruleId": "R09-018",
+    "verdict": "na",
+    "reason": "出牌方言语音与音效细节，基线能力契约无音效能力项",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R10-001",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-CHI-01（吃成立流程）"
+  },
+  {
+    "ruleId": "R10-002",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-CHI-01/结果（三张顺子亮出）+ 杭麻 ST-006 V-MELD-01/文案格式（顺子按点数从小到大摆放，来源箭头叠在吃到的那张上）"
+  },
+  {
+    "ruleId": "R10-003",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-CHI-01/结果（弃牌离开牌河）"
+  },
+  {
+    "ruleId": "R10-004",
+    "verdict": "na",
+    "reason": "记牌器为契约外辅助功能，基线能力契约无记牌器能力",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R10-005",
+    "verdict": "na",
+    "reason": "记牌器与听牌张数换算的准确性说明，记牌器为契约外辅助功能",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R10-006",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 T-TURN-05（吃后只能出牌、暗杠、补杠）+ V-GRAY-02（参与吃碰杠的牌保持亮度其余压暗）；三缺一待出状态的内部显示细节未单独表达"
+  },
+  {
+    "ruleId": "R10-007",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-TAN-01/条件（吃每次给被吃的那一家记 1 摊）+ A-TAN-01（满 3 摊播三摊落地）"
+  },
+  {
+    "ruleId": "R10-008",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 V-PUT-01/不出现（这张牌被吃、碰、杠、胡取走）"
+  },
+  {
+    "ruleId": "R10-009",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 A-FOCUS-01（该玩家方位打出对应的字并播放对应语音；结束：字效结束）"
+  },
+  {
+    "ruleId": "R10-010",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 I-TURN-01（权限按钮只在收到权限时出现）+ V-TIP-01/保持到"
+  },
+  {
+    "ruleId": "R10-011",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 V-COMB-01（箭头对准刚进来的那一张）+ 杭麻 ST-006 V-MELD-01（副露区增加组牌与来源箭头）+ 杭麻 ST-004 R-WILD-01（财神高亮让位）"
+  },
+  {
+    "ruleId": "R10-012",
+    "verdict": "na",
+    "reason": "托管时的头像操作属托管功能，两基线均声明不写托管",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R10-013",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 I-TING-01/反馈文案（剩余数字和张）+ 杭麻 ST-006 I-TING-01（剩余张数口径与变灰规则）"
+  },
+  {
+    "ruleId": "R11-001",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-PONG-01（碰成立流程）"
+  },
+  {
+    "ruleId": "R11-002",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-PONG-01/结果（三张刻子亮出）+ 杭麻 ST-006 V-MELD-01/文案格式（碰组三张正面与来源箭头）"
+  },
+  {
+    "ruleId": "R11-003",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-PONG-01/结果（弃牌离开牌河）"
+  },
+  {
+    "ruleId": "R11-004",
+    "verdict": "na",
+    "reason": "记牌器为契约外辅助功能，基线能力契约无记牌器能力",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R11-005",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-TAN-01/条件（碰算摊开启时碰和明杠各记 1 摊）+ A-TAN-01（第 3 个有效摊播三摊落地）"
+  },
+  {
+    "ruleId": "R11-006",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-PONG-01/结果（弃牌离开牌河，三张刻子亮出）；无进牌的异常分支为容错细节"
+  },
+  {
+    "ruleId": "R11-007",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 T-TURN-05（碰后只能出牌、暗杠、补杠）+ V-GRAY-02（参与碰的牌保持亮度其余压暗）"
+  },
+  {
+    "ruleId": "R11-008",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 V-PUT-01/不出现（这张牌被吃、碰、杠、胡取走）"
+  },
+  {
+    "ruleId": "R11-009",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 A-FOCUS-01（该玩家方位打出对应字并播放语音；结束：字效结束）"
+  },
+  {
+    "ruleId": "R11-010",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 I-TURN-01（按钮只在收到权限时出现）+ V-TIP-01/保持到（1.5 秒消失）"
+  },
+  {
+    "ruleId": "R11-011",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 V-MELD-01/文案格式（碰组三张正面，来源箭头上家←对家↑下家→）+ 基座 ST-007 V-COMB-01（箭头对准刚进来的那一张）"
+  },
+  {
+    "ruleId": "R11-012",
+    "verdict": "na",
+    "reason": "托管时的头像操作属托管功能，两基线均声明不写托管",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R11-013",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 I-TING-01/反馈文案（剩余数字和张）+ 杭麻 ST-006 I-TING-01（剩余张数口径）"
+  },
+  {
+    "ruleId": "R12-001",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-KONG-01/R-KONG-02/R-KONG-03（三类杠流程）"
+  },
+  {
+    "ruleId": "R12-002",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 V-MELD-01/文案格式（直杠来源箭头、加杠标记【补】、暗杠手掌标记下层牌背顶张正面，新组按成立顺序追加）"
+  },
+  {
+    "ruleId": "R12-003",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-KONG-01/结果（四张亮出，弃牌离开牌河）"
+  },
+  {
+    "ruleId": "R12-004",
+    "verdict": "na",
+    "reason": "记牌器为契约外辅助功能，基线能力契约无记牌器能力",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R12-005",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 T-KONG-01/步骤（补牌后可以胡、暗杠、补杠或出牌）+ V-TING-01（出牌权与新听口重算）"
+  },
+  {
+    "ruleId": "R12-006",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-KONG-03/结果（四张暗置）；别人可见内容为牌背由协议决定"
+  },
+  {
+    "ruleId": "R12-007",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 I-TURN-03（同一时机两种及以上杠法进入多种杠面板）"
+  },
+  {
+    "ruleId": "R12-008",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 I-TURN-01 + I-TURN-03（取消回到按钮排）"
+  },
+  {
+    "ruleId": "R12-009",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 V-PUT-01/不出现（被吃碰杠胡取走）"
+  },
+  {
+    "ruleId": "R12-010",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 A-FOCUS-01（直杠暗杠补杠都打「杠」；暗杠另外播盖牌音，字仍是杠）",
+    "note": "明杠与补杠语音按类型各一条的细分未表达，基线仅表达暗杠盖牌音差异"
+  },
+  {
+    "ruleId": "R12-011",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 V-MELD-01/文案格式（直杠暗杠新增一组，按成立顺序追加）"
+  },
+  {
+    "ruleId": "R12-012",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-KONG-02/结果（碰变成四张）+ 杭麻 ST-006 V-MELD-01（加杠补入原碰牌组沿用原位置，标记【补】）"
+  },
+  {
+    "ruleId": "R12-013",
+    "verdict": "na",
+    "reason": "托管时的头像操作属托管功能，两基线均声明不写托管",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R12-014",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 I-TING-01/反馈文案 + 杭麻 ST-006 I-TING-01（剩余张数口径与 0 张变灰）"
+  },
+  {
+    "ruleId": "R13-001",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 I-TURN-01/触发（自己收到吃碰杠胡权限）+ A-TURN-01/起播（收到发给自己的权限）；询问编号为协议细节"
+  },
+  {
+    "ruleId": "R13-002",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 R-DISCARD-01/触发（T-TURN-02、T-TURN-03、T-TURN-05 的玩家有出牌权）"
+  },
+  {
+    "ruleId": "R13-003",
+    "verdict": "na",
+    "reason": "机器人自动报听预设属机器人 AI 策略，基线能力契约无机器人策略能力项；基座 I-TURN-01 明确基座不报听",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R13-004",
+    "verdict": "na",
+    "reason": "连续未胡次数统计的下游为玄学/魅力特效与祈福提示系统，基线能力契约无此能力项",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R13-005",
+    "verdict": "na",
+    "reason": "玄学/魅力道具特效，基线能力契约无此能力项",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R13-006",
+    "verdict": "na",
+    "reason": "做牌类界面属做牌功能，两基线均声明不写做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R13-007",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 V-GRAY-01/出现条件（自己有出牌权并且本手下发了禁打牌）表达两者依赖关系"
+  },
+  {
+    "ruleId": "R13-008",
+    "verdict": "incomplete",
+    "evidence": "杭麻 ST-006 I-TURN-01/禁止（倒计时归零后按钮仍可点击、系统继续等待手动操作）",
+    "note": "最后 3 秒红色字体、倒计时提示音、8 秒未操作催促提示未表达",
+    "question": "行牌倒计时的展示与提醒规则（最后 3 秒变红、提示音、8 秒未操作催促）是否需要补卡"
+  },
+  {
+    "ruleId": "R13-009",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 A-TURN-01/画面（方位盘亮在自己这一侧）"
+  },
+  {
+    "ruleId": "R13-010",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 A-TURN-01/画面（先熄灭各家头像框，再让自己的头像框循环亮）"
+  },
+  {
+    "ruleId": "R13-011",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 I-TURN-01/禁止（别人的权限不显示这排按钮）"
+  },
+  {
+    "ruleId": "R13-012",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 I-TURN-01（自己收到权限时的按钮组与行为）"
+  },
+  {
+    "ruleId": "R13-013",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 I-TING-01/禁止（自己正有出牌权时不显示听牌按钮）+ V-TING-01/不出现"
+  },
+  {
+    "ruleId": "R13-014",
+    "verdict": "na",
+    "reason": "番型/规则说明弹窗为客户端帮助界面，基线能力契约无此能力项",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R13-015",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 V-GRAY-01（禁打的牌变灰并且不能点）"
+  },
+  {
+    "ruleId": "R13-016",
+    "verdict": "na",
+    "reason": "托管时无操作权的界面处理属托管功能，两基线均声明不写托管",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R13-017",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 V-BANKTIP-01（首出提示出现条件与按是否庄家切换文案）+ A-DICE-01/结束（有人拿到操作权后隐藏）"
+  },
+  {
+    "ruleId": "R13-018",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 A-TING-01/顺序（非庄家在第一次出牌阶段就已经听扫光，庄家起手已听不扫）"
+  },
+  {
+    "ruleId": "R13-019",
+    "verdict": "na",
+    "reason": "祈福弹窗（听牌连续不胡等玄学提示）属玄学/魅力特效系统，基线能力契约无此能力项",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R13-020",
+    "verdict": "na",
+    "reason": "元素与变化的章节表头行，无规则语义",
+    "evidence": "检查点为文档元信息或无规则语义行；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "R13-021",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 I-TURN-01/触发（自己收到权限时显示按钮组）"
+  },
+  {
+    "ruleId": "R13-022",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 I-TURN-01/控件（从左到右吃碰杠胡报听过；基座不报听报听不出现）+ 杭麻 I-TURN-01（吃碰杠胡过顺序）"
+  },
+  {
+    "ruleId": "R13-023",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 I-TURN-03（只有一种杠直接提交，多种杠列牌面列表）"
+  },
+  {
+    "ruleId": "R13-024",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 I-TURN-01/控件（胡按钮上有本次要胡的牌面）"
+  },
+  {
+    "ruleId": "R13-025",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 I-TURN-01/控件（自摸用自摸样式，点炮和抢杠用胡样式）"
+  },
+  {
+    "ruleId": "R13-026",
+    "verdict": "conflict",
+    "evidence": "基座 ST-006 I-TURN-01/控件（默认封顶倍数 -1，所以默认对局只要出现胡，封顶标记就在）",
+    "note": "检查点写显示 X 倍且封顶标识隐藏，与基线默认不封顶时封顶标记仍在的表述相反",
+    "question": "默认不封顶时胡按钮旁的封顶标识是显示还是隐藏"
+  },
+  {
+    "ruleId": "R13-027",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 V-GRAY-02（杠的那张不是刚摸到的单放时整手不置灰）+ 杭麻 ST-006 V-GRAY-02（可杠组只由原有牌组成时不压暗，不点过可出牌）"
+  },
+  {
+    "ruleId": "R13-028",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 I-TURN-01/控件（吃碰杠胡带循环光，过不带）"
+  },
+  {
+    "ruleId": "R13-029",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 I-TURN-02（选项合成一块靠右的横排，一次只能选一组）"
+  },
+  {
+    "ruleId": "R14-001",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 R-DISCARD-01/条件（不在本手下发的禁打牌里则不能打出）+ V-GRAY-01"
+  },
+  {
+    "ruleId": "R14-002",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 V-GRAY-01/文案格式（禁的是刚摸的单张时只灰这张）"
+  },
+  {
+    "ruleId": "R14-003",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 V-GRAY-01/不出现（没有禁打牌时不出现）"
+  },
+  {
+    "ruleId": "R14-004",
+    "verdict": "na",
+    "reason": "时间线标记行（刷新财神颜色或手牌重排之后），无独立规则语义",
+    "evidence": "检查点为文档元信息或无规则语义行；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "R14-005",
+    "verdict": "na",
+    "reason": "时间线标记行（权限到达之后），无独立规则语义",
+    "evidence": "检查点为文档元信息或无规则语义行；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "R14-006",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 V-GRAY-01/保持到（自己打出一张牌、手牌重画之后）"
+  },
+  {
+    "ruleId": "R14-007",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 V-GRAY-01/文案格式（禁打牌变灰不能点；只灰被禁的那张，同牌值其他牌不受影响）"
+  },
+  {
+    "ruleId": "R14-008",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 V-GRAY-01/保持到（手牌重画之后置灰清除）；仅当前操作者是自己才刷新为内部刷新时机优化，无行为差异"
+  },
+  {
+    "ruleId": "R15-001",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 I-TING-01/触发（自己已有听口）表达查听语义；字段编码为协议细节"
+  },
+  {
+    "ruleId": "R15-002",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 V-TING-01/出现条件（打出某张后能听）表达打听语义"
+  },
+  {
+    "ruleId": "R15-003",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 V-TING-01/保持到（出牌权没了就清空；手牌变化后按新数据重算）"
+  },
+  {
+    "ruleId": "R15-004",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 I-TING-01/允许（任意牌可胡固定单行面板，上行写爆头N番财飘N番，下行写摸任意一张可胡）"
+  },
+  {
+    "ruleId": "R15-005",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 V-TING-01/出现条件（自己有出牌权）+ 杭麻 I-TING-01/反馈文案（其他家看不到本家的标签和面板）"
+  },
+  {
+    "ruleId": "R15-006",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 V-TING-01/文案格式（最右边那张用大、多或优；左边同牌值的张用普通箭头）"
+  },
+  {
+    "ruleId": "R15-007",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 V-TING-01（同一牌值每一张都有箭头，按打出后能听计算）"
+  },
+  {
+    "ruleId": "R15-008",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 I-TING-01/反馈文案（剩余数字和张）+ 杭麻 I-TING-01/反馈文案（剩余张数 = 4 减已知张数，负数按 0，含手牌牌河牌组口径）；任意牌单行面板不列张数见杭麻下行文案"
+  },
+  {
+    "ruleId": "R15-009",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 V-TING-01/保持到（出牌、吃碰杠或手牌变化后按新数据重算）"
+  },
+  {
+    "ruleId": "R15-010",
+    "verdict": "na",
+    "reason": "重连兜底恢复，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R15-011",
+    "verdict": "na",
+    "reason": "重连后补数据刷新听牌按钮，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R15-012",
+    "verdict": "na",
+    "reason": "只补数据通道的箭头刷新跳过，属重连补数据协议细节",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R15-013",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 I-TING-01（触发与按钮显示）+ 杭麻 I-TING-01/禁止（胡牌或本局结束时收起）；托管与报听按钮状态属托管范围外与基座不报听"
+  },
+  {
+    "ruleId": "R15-014",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 I-TING-01/反馈文案（「飘」=可财飘红标，「爆」=可爆头金标，标签优先级飘爆优大多）+ 基座 V-TING-01（大、多、优）"
+  },
+  {
+    "ruleId": "R15-015",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 I-TING-01（面板按倍数从高到低排，封顶N倍或无封顶）+ 杭麻 I-TING-01（每格 N 倍 M 张，白板财神固定第一格，每行最多 4 项）"
+  },
+  {
+    "ruleId": "R15-016",
+    "verdict": "na",
+    "reason": "玄学/魅力特效系统，基线能力契约无此能力项",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R15-017",
+    "verdict": "na",
+    "reason": "祈福弹窗（杠牌不能胡提示）属祈福提示系统，基线能力契约无此能力项",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R16-001",
+    "verdict": "pass",
+    "evidence": "庄家等级：杭麻 ST-009 V-SETTLE-02（庄家行写 xN）；番型明细：杭麻 V-SETTLE-02（牌组上方番型全名拼一行）；摊与承包：杭麻 R-TAN-01、R-BAO-01、V-SETTLE-02（承包反承包）；加倍信息属金币场加倍范围外"
+  },
+  {
+    "ruleId": "R16-002",
+    "verdict": "pass",
+    "evidence": "基座 ST-009 V-SETTLE-01（手牌和副露摊开，为结算摊牌依据）"
+  },
+  {
+    "ruleId": "R16-003",
+    "verdict": "pass",
+    "evidence": "基座 ST-008 A-SCORE-01/起播（还没播的局中飘分丢掉）；复盘权限属战绩回放范围外；番型字重置见杭麻 A-SETTLE-01"
+  },
+  {
+    "ruleId": "R16-004",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-ROUNDEND-01/条件（有人胡就停）+ ST-009 V-SETTLE-02（胡牌者标自摸点炮胡抢杠胡）"
+  },
+  {
+    "ruleId": "R16-005",
+    "verdict": "pass",
+    "evidence": "基座 ST-009 V-SETTLE-01（胡的那张带胡标记）+ V-SETTLE-02（胡牌方式标记）"
+  },
+  {
+    "ruleId": "R16-006",
+    "verdict": "na",
+    "reason": "萧山玩法番型表现，杭麻基线声明萧山专有不写入",
+    "evidence": "杭麻 index 不写声明「萧山专有的大对子、清一色、天胡、地胡、乱风、正风、豪杠、杠分、无限连庄、打片不写入」"
+  },
+  {
+    "ruleId": "R16-007",
+    "verdict": "pass",
+    "evidence": "基座 ST-009 V-SETTLE-02（供牌者标点炮）+ 杭麻 V-SETTLE-02（点炮赢家标吃胡，放炮者标点炮）"
+  },
+  {
+    "ruleId": "R16-008",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-009 V-SETTLE-02（番型全名、承包、跟庄拼成一行）+ 基座 V-SETTLE-03（分项类型接分数）"
+  },
+  {
+    "ruleId": "R16-009",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-ROUNDEND-01（有人胡就停，本局只结算一次）"
+  },
+  {
+    "ruleId": "R16-010",
+    "verdict": "pass",
+    "evidence": "基座 ST-008 A-SCORE-01（飘分用这一次的各家得失）+ P-SELF-01/P-SHOOT-01/P-ROB-01 展示用哪一份数"
+  },
+  {
+    "ruleId": "R16-011",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-009 A-SETTLE-01/顺序（先刷新头像旁的累计积分）"
+  },
+  {
+    "ruleId": "R16-012",
+    "verdict": "na",
+    "reason": "多财神未胡记录的下游为好运来道具，通用基座范围声明请神不在这里",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」"
+  },
+  {
+    "ruleId": "R16-013",
+    "verdict": "pass",
+    "evidence": "基座 ST-009 V-SETTLE-01/V-SETTLE-02/V-SETTLE-03（小结算渲染依据结算数据）；回放使用属战绩回放范围外"
+  },
+  {
+    "ruleId": "R16-014",
+    "verdict": "pass",
+    "evidence": "基座 ST-009 V-SETTLE-02（胡牌方式标记：自摸点炮胡抢杠胡、供牌者标点炮）"
+  },
+  {
+    "ruleId": "R16-015",
+    "verdict": "na",
+    "reason": "好运来图标曝光属好运来道具，通用基座范围声明请神不在这里",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」"
+  },
+  {
+    "ruleId": "R16-016",
+    "verdict": "conflict",
+    "evidence": "基座 ST-009 T-SETTLE-01/中断（胡牌字效或飘分没完，小结算不打开）+ A-SCORE-01/播完进入（打开小结算）",
+    "note": "检查点为固定 3 秒定时弹出，与基线动画结束回调驱动机制不一致",
+    "question": "小结算打开时机是飘分动画结束回调还是固定 3 秒定时"
+  },
+  {
+    "ruleId": "R16-017",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-WIN-03/结果（弃牌从牌河移除）+ R-CLAIM-02/结果（这张弃牌离开牌河）"
+  },
+  {
+    "ruleId": "R16-018",
+    "verdict": "na",
+    "reason": "匹配场专用结算层属匹配场（金币场）界面，基线作用域为好友房打牌差异",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "R16-019",
+    "verdict": "conflict",
+    "evidence": "基座 ST-009 A-SETTLE-02/画面（胡牌打「对局结束」，流局打「流局」）",
+    "note": "检查点写按自摸/点炮/流局等显示对应横幅，基线为自摸与点炮统一打对局结束",
+    "question": "结束横幅是统一对局结束还是按自摸点炮流局区分文案"
+  },
+  {
+    "ruleId": "R16-020",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 I-TURN-01（按钮只在权限期间出现）+ V-TIP-01/保持到（1.5 秒消失）"
+  },
+  {
+    "ruleId": "R16-021",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 V-PUT-01/不出现（这张牌被取走或进入结算）"
+  },
+  {
+    "ruleId": "R16-022",
+    "verdict": "pass",
+    "evidence": "基座 ST-009 V-SETTLE-01（手牌副露摊开，胡的那张带胡标记，暗杠前三张盖住）+ V-COMB-01（副露来源箭头）+ R-WIN-03（点炮弃牌移除）+ A-SETTLE-01（供牌者方位播点炮）"
+  },
+  {
+    "ruleId": "R16-023",
+    "verdict": "na",
+    "reason": "胡牌光柱与穿戴特效属特效穿戴系统，基线能力契约无此能力项",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R16-024",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 I-TING-01/禁止（胡牌或本局结束时收起面板）"
+  },
+  {
+    "ruleId": "R16-025",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 R-CLAIM-02（一炮多响关闭只结算一个胡牌者）+ 基座 ST-009 A-SETTLE-01（点炮在供牌者方位播点炮字）"
+  },
+  {
+    "ruleId": "R16-026",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-009 A-SETTLE-01（最高倍番型有对应皮时打番型字，爆头财飘无皮仍打自摸或胡；字效结束后飘分）；方言语音为契约外音效细节"
+  },
+  {
+    "ruleId": "R16-027",
+    "verdict": "pass",
+    "evidence": "基座 ST-008 A-SCORE-01（正数加号得分字体，负数失分字体，0 不出现；一组播完再播下一组）；得分音效与 3 秒兜底为契约外细节"
+  },
+  {
+    "ruleId": "R16-028",
+    "verdict": "incomplete",
+    "evidence": "基座 ST-009 V-SETTLE-01（终局摊牌：手牌副露摊开）",
+    "note": "自己手牌缩小右移为布局细节；延迟 1 秒向服务端确认的推进时序未表达，与 R16-016 的定时机制属同一问题",
+    "question": "结算推进是延迟定时确认还是动画结束回调（与 R16-016 同一问题）"
+  },
+  {
+    "ruleId": "R16-029",
+    "verdict": "incomplete",
+    "evidence": "基座 ST-009 T-SETTLE-01（小结算打开时序）",
+    "note": "主界面延迟 1 秒回应服务端推进结算的机制未表达，与 R16-016 同一问题",
+    "question": "结算推进是延迟定时确认还是动画结束回调（与 R16-016 同一问题）"
+  },
+  {
+    "ruleId": "R16-030",
+    "verdict": "conflict",
+    "evidence": "基座 ST-009 T-SETTLE-01/中断（飘分没完小结算不打开）",
+    "note": "3 秒后弹出小结算与基线动画回调机制不一致，与 R16-016 同一问题",
+    "question": "小结算打开时机是固定定时还是动画回调（与 R16-016 同一问题）"
+  },
+  {
+    "ruleId": "R16-031",
+    "verdict": "pass",
+    "evidence": "基座 ST-010 T-SETTLE-02（小结算打开后再补足 2 秒打开大结算）表达延迟 2 秒弹总战绩时序"
+  },
+  {
+    "ruleId": "R16-032",
+    "verdict": "na",
+    "reason": "手机震动反馈细节，基线能力契约无震动能力项",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R17-001",
+    "verdict": "na",
+    "reason": "无数据记录的界面收尾说明行，无独立规则语义；牌桌清理已由各显示卡的清理桌面时隐藏表达",
+    "evidence": "检查点为文档元信息或无规则语义行；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "R17-002",
+    "verdict": "na",
+    "reason": "倒计时清空属倒计时能力，基线能力契约无倒计时能力项",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R17-003",
+    "verdict": "na",
+    "reason": "头像离线灰态与离线倒计时属离线状态展示，基线能力契约无此能力项；清头像发光框已由基座 A-TURN-01/画面表达",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R17-004",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 I-TING-01/禁止（胡牌或本局结束时收起听牌面板）；祈福按钮属祈福系统契约外"
+  },
+  {
+    "ruleId": "R17-005",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 I-TING-01/禁止（胡牌或本局结束时收起）；祈福按钮属祈福系统契约外"
+  },
+  {
+    "ruleId": "R17-006",
+    "verdict": "pass",
+    "evidence": "基座 ST-008 A-SCORE-01（飘分结束）+ ST-009 T-SETTLE-01（飘分结束后打开小结算）表达清空与放行时序"
+  },
+  {
+    "ruleId": "R18-001",
+    "verdict": "na",
+    "reason": "询问编号协议细节，无独立规则语义",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R18-002",
+    "verdict": "incomplete",
+    "evidence": "基座 ST-005 A-DEAL-01/顺序（庄家首摸后等待 2 秒，自家翻牌理牌结束才回复）",
+    "note": "非第一局发牌阶段自动回应服务端的分支未表达，与 R01-005 同一问题",
+    "question": "非第一局发牌阶段是否自动确认（与 R01-005 同一问题）"
+  },
+  {
+    "ruleId": "R18-003",
+    "verdict": "na",
+    "reason": "消息自身不改界面的说明行，无独立规则语义",
+    "evidence": "检查点为文档元信息或无规则语义行；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "R18-004",
+    "verdict": "pass",
+    "evidence": "基座 ST-001 A-START-01/播完进入（回复推进后续流程）+ ST-005 A-DEAL-01/顺序（理牌结束才回复，等待结束进入行牌）"
+  },
+  {
+    "ruleId": "R18-005",
+    "verdict": "na",
+    "reason": "回放模式行为，战绩回放为通用基座范围声明排除项",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」"
+  },
+  {
+    "ruleId": "R18-006",
+    "verdict": "pass",
+    "evidence": "基座 ST-001 A-START-01/播完进入（回复被丢掉只能等超时）+ ST-005 A-DEAL-01/顺序（理牌结束才回复）+ ST-004 A-WILD-01/顺序（播完尝试回复但没有等待）"
+  },
+  {
+    "ruleId": "R19-001",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-009 A-SETTLE-01/顺序（先刷新头像旁的累计积分）+ 基座 ST-010 V-MATCH-02（总分按座位号取）"
+  },
+  {
+    "ruleId": "R19-002",
+    "verdict": "pass",
+    "evidence": "基座 ST-008 A-SCORE-01/画面（这一笔得失，不是累计总分）与头像累计分为两套显示"
+  },
+  {
+    "ruleId": "R19-003",
+    "verdict": "na",
+    "reason": "消息顺序容错的实现说明，无独立行为规则；累计分显示已由杭麻 A-SETTLE-01/顺序表达",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R19-004",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-009 A-SETTLE-01/顺序（刷新头像旁的累计积分）"
+  },
+  {
+    "ruleId": "R19-005",
+    "verdict": "na",
+    "reason": "匹配场（金币场）头像分数与匹配分数缩写显示，基线作用域为好友房打牌差异",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "R20-001",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 V-TIP-01/文案格式（按对应规则区分提示文案）"
+  },
+  {
+    "ruleId": "R20-002",
+    "verdict": "na",
+    "reason": "点过「知道了」不再重复的一次性规则提示弹窗记忆，基线能力契约无此能力项",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R20-003",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 R-FOLLOW-01/结果（全桌提示「跟庄成功」约 1.3 秒）"
+  },
+  {
+    "ruleId": "R20-004",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 V-TIP-01/保持到（显示 1.5 秒后这条提示消失）；普通与强制清除的打断优先级为内部提示队列细节"
+  },
+  {
+    "ruleId": "R20-005",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 R-FOLLOW-01/结果（全桌提示跟庄成功；摇骰子赔付时中央再掷两颗骰子）"
+  },
+  {
+    "ruleId": "R20-006",
+    "verdict": "na",
+    "reason": "情况与界面对照表头行，无独立规则语义",
+    "evidence": "检查点为文档元信息或无规则语义行；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "R20-007",
+    "verdict": "incomplete",
+    "evidence": "杭麻 ST-008 R-FOLLOW-01/结果（全桌提示跟庄成功约 1.3 秒；摇骰子赔付时牌桌中央再掷两颗骰子）",
+    "note": "简洁模式下跳过跟庄动效的分支未表达",
+    "question": "简洁模式下跟庄成功动效是否跳过（简洁模式展示抑制类问题）"
+  },
+  {
+    "ruleId": "R20-008",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 V-TIP-01/文案格式（约 1.3 到 1.5 秒）"
+  },
+  {
+    "ruleId": "R20-009",
+    "verdict": "na",
+    "reason": "情况与文案对照表头行，无独立规则语义",
+    "evidence": "检查点为文档元信息或无规则语义行；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "R20-010",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 V-TIP-01/文案格式（当前未过手，无法碰牌）"
+  },
+  {
+    "ruleId": "R20-011",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 V-TIP-01/文案格式（当前未过手，无法吃胡）"
+  },
+  {
+    "ruleId": "R20-012",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 V-TIP-01/文案格式（守庄规则生效中）"
+  },
+  {
+    "ruleId": "R20-013",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 V-TIP-01/文案格式（吃禁手规则生效中）"
+  },
+  {
+    "ruleId": "R20-014",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 V-TIP-01/文案格式（有财必拷响规则生效中）"
+  },
+  {
+    "ruleId": "R20-015",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 V-TIP-01/文案格式（只碰不吃规则生效中）"
+  },
+  {
+    "ruleId": "R20-016",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 V-TIP-01/文案格式（有财未到 2 番写「有财2番起胡」）"
+  },
+  {
+    "ruleId": "R21-001",
+    "verdict": "missing",
+    "evidence": "基线 ST-002 开局前准备阶段无任何卡；配置项散见于基座 K-FAN-01（封顶倍数默认 -1）、R-WIN-01（is_2_bei_qi_hu）等，无统一房间配置表达",
+    "note": "能力契约 BC-CONFIG 要求开局配置阶段有配置卡（ID/项/取值），基线缺承载",
+    "question": "是否需要在 ST-002 补房间配置卡，列出配置项清单与读取方"
+  },
+  {
+    "ruleId": "R21-002",
+    "verdict": "incomplete",
+    "evidence": "基座 ST-006 I-TING-01/反馈文案（封顶倍数大于 0 时写封顶N倍）+ K-FAN-01（封顶倍数默认 -1）",
+    "note": "是否播放翻财神动画的配置开关分支未表达，与 R07-004 同一问题",
+    "question": "翻财神动画的配置开关是否需要补卡（与 R07-004 同一问题）"
+  },
+  {
+    "ruleId": "R21-003",
+    "verdict": "na",
+    "reason": "重连流程执行配置消息的表现，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R21-004",
+    "verdict": "incomplete",
+    "evidence": "染红：基座 ST-004 V-WILD-01/文案格式（自己手牌里的财神牌刷成红色）",
+    "note": "禁打置灰优先于财神染红的叠加优先级未表达（杭麻 R-WILD-01 只表达同牌高亮优先于红色）",
+    "question": "禁打置灰与财神染红同时存在时的显示优先级是否需要补卡"
+  },
+  {
+    "ruleId": "R22-001",
+    "verdict": "na",
+    "reason": "做牌功能，通用基座范围声明做牌不在这里，杭麻基线同样声明不写做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R22-002",
+    "verdict": "na",
+    "reason": "做牌功能，两基线均声明不写做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R22-003",
+    "verdict": "na",
+    "reason": "做牌界面与数据填充，两基线均声明不写做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R22-004",
+    "verdict": "na",
+    "reason": "做牌界面弹出条件，两基线均声明不写做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R22-005",
+    "verdict": "na",
+    "reason": "重连到做牌阶段，两基线均声明不写重连与做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R22-006",
+    "verdict": "na",
+    "reason": "做牌界面，两基线均声明不写做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R22-007",
+    "verdict": "na",
+    "reason": "做牌候选牌池，两基线均声明不写做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R22-008",
+    "verdict": "na",
+    "reason": "做牌座位显示，两基线均声明不写做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R22-009",
+    "verdict": "na",
+    "reason": "做牌已选张数显示，两基线均声明不写做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R22-010",
+    "verdict": "na",
+    "reason": "做牌功能页按钮组，两基线均声明不写做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R22-011",
+    "verdict": "na",
+    "reason": "做牌选中效果，两基线均声明不写做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R23-001",
+    "verdict": "na",
+    "reason": "做牌候选牌数据，两基线均声明不写做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R23-002",
+    "verdict": "na",
+    "reason": "做牌界面渲染时序，两基线均声明不写做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R23-003",
+    "verdict": "na",
+    "reason": "重连到做牌阶段弹界面，两基线均声明不写重连与做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R23-004",
+    "verdict": "na",
+    "reason": "做牌情况对照表头行，两基线均声明不写做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R23-005",
+    "verdict": "na",
+    "reason": "做牌界面打开与牌池显示，两基线均声明不写做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R23-006",
+    "verdict": "na",
+    "reason": "无做牌权时只存数据，两基线均声明不写做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R24-001",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-TAN-01（吃碰明杠记摊规则）+ R-BAO-01（满 3 摊承包关系与付款改写）；回放读取属战绩回放范围外"
+  },
+  {
+    "ruleId": "R24-002",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BAO-01（摊的一方胡被摊方承包全部应付）+ ST-009 V-SETTLE-02（小结算流水写承包反承包）"
+  },
+  {
+    "ruleId": "R24-003",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 A-TAN-01/位置（四端桌面中央，方位盘下方）"
+  },
+  {
+    "ruleId": "R24-004",
+    "verdict": "na",
+    "reason": "情况与界面对照表头行，无独立规则语义",
+    "evidence": "检查点为文档元信息或无规则语义行；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "R24-005",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 A-TAN-01（第 3 个有效摊播金色「三摊落地」，全桌中央；简洁模式或三摊承包关闭时不播）；回放不播属战绩回放范围外"
+  },
+  {
+    "ruleId": "R24-006",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-TAN-01/A-TAN-01 仅在满 3 摊时播落地动画，基线无摊数常驻显示卡，与检查点一致"
+  },
+  {
+    "ruleId": "R25-001",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BAOTOU-01/条件（连续飘财按座位独立计数，每小局从 0 起）"
+  },
+  {
+    "ruleId": "R25-002",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01（财飘档参与连乘）+ ST-010 V-MATCH-01（财飘次数进入大结算统计）"
+  },
+  {
+    "ruleId": "R25-003",
+    "verdict": "na",
+    "reason": "重连恢复不播动画，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R25-004",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 R-PIAO-01/结果（飘财次数大于 0 时在该座位碰杠位播放「飘」字）"
+  },
+  {
+    "ruleId": "R25-005",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 R-PIAO-01/结果（没有常驻标签，只播「飘」字）"
+  },
+  {
+    "ruleId": "R26-001",
+    "verdict": "na",
+    "reason": "加倍阶段为金币场专属流程，基线作用域声明金币场只在默认值和好友房不同时写明，加倍流程不写入",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "R26-002",
+    "verdict": "na",
+    "reason": "加倍操作区互斥属金币场加倍流程，基线作用域不写",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "R26-003",
+    "verdict": "na",
+    "reason": "加倍标记与桌面标签属金币场加倍流程，基线作用域不写",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "R26-004",
+    "verdict": "na",
+    "reason": "加倍或不加倍按钮与选择倒计时属金币场加倍流程，基线作用域不写",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "R26-005",
+    "verdict": "na",
+    "reason": "头像加倍常驻标记属金币场加倍流程，基线作用域不写",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "R26-006",
+    "verdict": "na",
+    "reason": "桌面加倍标签属金币场加倍流程，基线作用域不写",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "R26-007",
+    "verdict": "na",
+    "reason": "匹配场加倍显示属金币场界面，基线作用域不写",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "R26-008",
+    "verdict": "na",
+    "reason": "开局动画中的加倍标记属金币场加倍流程，基线作用域不写",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "R27-001",
+    "verdict": "na",
+    "reason": "跟庄骰子数据供回放拖动跳转静态还原，战绩回放为通用基座范围声明排除项",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」"
+  },
+  {
+    "ruleId": "R27-002",
+    "verdict": "na",
+    "reason": "骰子期间倒计时屏蔽属倒计时能力，基线能力契约无倒计时能力项",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R27-003",
+    "verdict": "na",
+    "reason": "回放静态重放不确认服务端，战绩回放为范围排除项",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」"
+  },
+  {
+    "ruleId": "R27-004",
+    "verdict": "na",
+    "reason": "倒计时区临时屏蔽属倒计时能力，基线能力契约无倒计时能力项",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R27-005",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 R-FOLLOW-01/结果（赔付方式是摇骰子时，牌桌中央再掷一次两颗骰子）"
+  },
+  {
+    "ruleId": "R27-006",
+    "verdict": "incomplete",
+    "evidence": "杭麻 ST-008 R-FOLLOW-01/结果（全桌提示「跟庄成功」约 1.3 秒）+ ST-006 V-TIP-01（跟庄成功提示条）",
+    "note": "在指定座位播放跟庄动画的表现未表达，基线为全桌提示条",
+    "question": "跟庄表现是全桌提示还是指定座位播放跟庄动画"
+  },
+  {
+    "ruleId": "R27-007",
+    "verdict": "incomplete",
+    "evidence": "杭麻 ST-008 R-FOLLOW-01/结果（这笔立刻记入本局输赢）+ ST-009 V-SETTLE-02（流水写跟庄+N/0/-N）",
+    "note": "骰子与跟庄动画结束后在对应座位播放赔付飘分的即时表现未表达",
+    "question": "跟庄赔付是否在动画结束后立即飘分显示"
+  },
+  {
+    "ruleId": "R27-008",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 R-FOLLOW-01/结果（赔付方式是摇骰子时牌桌中央再掷一次两颗骰子）+ 基座动画结束回执机制（ST-001 A-START-01/播完进入：回复推进后续流程）"
+  },
+  {
+    "ruleId": "R28-001",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-003 R-LAO-01（庄家胡或流局连庄时加 1，到 3 停）+ V-BANK-01（牢档图标）+ ST-009 V-SETTLE-02（庄家行写 xN）"
+  },
+  {
+    "ruleId": "R28-002",
+    "verdict": "na",
+    "reason": "萧山好友房先骰子后升庄排队，杭麻基线声明萧山专有不写入",
+    "evidence": "杭麻 index 不写声明「萧山专有的大对子、清一色、天胡、地胡、乱风、正风、豪杠、杠分、无限连庄、打片不写入」"
+  },
+  {
+    "ruleId": "R28-003",
+    "verdict": "na",
+    "reason": "回放中加庄并入掷骰子步播放，战绩回放为通用基座范围声明排除项",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」"
+  },
+  {
+    "ruleId": "R28-004",
+    "verdict": "na",
+    "reason": "玩法与界面对照表头行，无独立规则语义",
+    "evidence": "检查点为文档元信息或无规则语义行；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "R28-005",
+    "verdict": "na",
+    "reason": "萧山好友房升庄排队控制，杭麻基线声明萧山专有不写入",
+    "evidence": "杭麻 index 不写声明「萧山专有的大对子、清一色、天胡、地胡、乱风、正风、豪杠、杠分、无限连庄、打片不写入」"
+  },
+  {
+    "ruleId": "R28-006",
+    "verdict": "pass",
+    "evidence": "基座 ST-003 V-BANK-01/位置（先清掉本桌全部庄标记再点亮这一家）+ 杭麻 V-BANK-01/文案格式（庄字标记按牢庄一至三档显示图标，到三牢后不再升高）"
+  },
+  {
+    "ruleId": "R28-007",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-003 A-BANK-01（加庄动画刷新图标；加庄不成立、没有骰子或动效节点缺失时不播）",
+    "note": "简单模式下跳过加庄动画的分支未表达"
+  },
+  {
+    "ruleId": "R29-001",
+    "verdict": "na",
+    "reason": "匹配场专属消息，基线作用域为杭州麻将好友房打牌差异，金币场只在默认值和好友房不同时写明",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "R29-002",
+    "verdict": "na",
+    "reason": "匹配场底分处理，基线作用域为好友房",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "R29-003",
+    "verdict": "na",
+    "reason": "匹配场底分保存，基线作用域为好友房",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "R29-004",
+    "verdict": "na",
+    "reason": "背景底分仅匹配场显示，好友房底分已由基座 F-SCORE-01（底分默认 1，只能改 1、2 或 5）表达",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "R29-005",
+    "verdict": "na",
+    "reason": "匹配场重连补底分数据，重连与匹配场均为范围外",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R29-006",
+    "verdict": "na",
+    "reason": "匹配场背景底分文字显示，基线作用域为好友房",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "R29-007",
+    "verdict": "na",
+    "reason": "匹配场背景状态页切换，基线作用域为好友房",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "R29-008",
+    "verdict": "na",
+    "reason": "背景牌桌美术字按玩法切换，界面皮肤状态非规则契约内容",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R29-009",
+    "verdict": "na",
+    "reason": "房间名显示为房间信息界面，基线作用域为打牌规则",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」"
+  },
+  {
+    "ruleId": "R30-001",
+    "verdict": "na",
+    "reason": "重连开局阶段数据写入，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R30-002",
+    "verdict": "na",
+    "reason": "重连带匹配场底分，重连与匹配场均为范围外",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R30-003",
+    "verdict": "na",
+    "reason": "重连场景保存配置并刷财神颜色，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R30-004",
+    "verdict": "na",
+    "reason": "重连开局清残留说明，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R30-005",
+    "verdict": "na",
+    "reason": "重连等待确认回应，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R30-006",
+    "verdict": "na",
+    "reason": "重连清手牌顺序说明，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R30-007",
+    "verdict": "na",
+    "reason": "重连开局界面复位，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R30-008",
+    "verdict": "na",
+    "reason": "重连清手牌重刷财神颜色，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R30-009",
+    "verdict": "na",
+    "reason": "重连隐藏听牌按钮，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R30-010",
+    "verdict": "na",
+    "reason": "重连隐藏剩余张数，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R30-011",
+    "verdict": "na",
+    "reason": "重连隐藏胡牌方式标记，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R30-012",
+    "verdict": "na",
+    "reason": "重连清空桌面牌面，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R30-013",
+    "verdict": "na",
+    "reason": "重连隐藏落地特效，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R30-014",
+    "verdict": "na",
+    "reason": "重连清头像标记，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R30-015",
+    "verdict": "na",
+    "reason": "重连清提示动画层，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R30-016",
+    "verdict": "na",
+    "reason": "重连关闭小结算，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R31-001",
+    "verdict": "na",
+    "reason": "重连场景开始旧协议的开局数据与表现，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R31-002",
+    "verdict": "na",
+    "reason": "重连带匹配场底分，重连与匹配场均为范围外",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R31-003",
+    "verdict": "na",
+    "reason": "重连场景保存配置，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R31-004",
+    "verdict": "na",
+    "reason": "重连等待确认自动回应，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R31-005",
+    "verdict": "na",
+    "reason": "重连旧快照播放开局动画的局数判断，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R31-006",
+    "verdict": "na",
+    "reason": "新旧流程迁移说明行，无独立规则语义且属重连范围",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R31-007",
+    "verdict": "na",
+    "reason": "来源与界面对照表头行，无独立规则语义",
+    "evidence": "检查点为文档元信息或无规则语义行；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "R31-008",
+    "verdict": "na",
+    "reason": "重连开局界面复位与开局动画，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R31-009",
+    "verdict": "na",
+    "reason": "重连场景财神颜色刷新，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R31-010",
+    "verdict": "na",
+    "reason": "重连等待确认自动回应，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R32-001",
+    "verdict": "na",
+    "reason": "重连场景做牌阶段开局数据，两基线均声明不写重连与做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R32-002",
+    "verdict": "na",
+    "reason": "重连带匹配场底分，重连与匹配场均为范围外",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R32-003",
+    "verdict": "na",
+    "reason": "重连场景配置刷新，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R32-004",
+    "verdict": "na",
+    "reason": "重连恢复庄家标记与方位盘，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R32-005",
+    "verdict": "na",
+    "reason": "重连静态显示骰子，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R32-006",
+    "verdict": "na",
+    "reason": "重连恢复牌墙与剩余张数，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R32-007",
+    "verdict": "na",
+    "reason": "重连做牌数据与界面，两基线均声明不写重连与做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R32-008",
+    "verdict": "na",
+    "reason": "重连做牌权限与界面，两基线均声明不写重连与做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R32-009",
+    "verdict": "na",
+    "reason": "重连弹做牌界面说明，两基线均声明不写重连与做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R32-010",
+    "verdict": "na",
+    "reason": "重连做牌消息顺序说明，两基线均声明不写重连与做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R32-011",
+    "verdict": "na",
+    "reason": "重连做牌阶段不恢复手牌说明，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R32-012",
+    "verdict": "na",
+    "reason": "重连背景恢复，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R32-013",
+    "verdict": "na",
+    "reason": "重连头像标记恢复，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R32-014",
+    "verdict": "na",
+    "reason": "重连牌桌中央恢复，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R32-015",
+    "verdict": "na",
+    "reason": "重连做牌界面弹出，两基线均声明不写重连与做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R32-016",
+    "verdict": "na",
+    "reason": "重连加倍阶段按钮收起，加倍与重连均为范围外",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R33-001",
+    "verdict": "na",
+    "reason": "重连场景发牌旧协议开局数据，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R33-002",
+    "verdict": "na",
+    "reason": "重连带匹配场底分，重连与匹配场均为范围外",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R33-003",
+    "verdict": "na",
+    "reason": "重连场景配置，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R33-004",
+    "verdict": "na",
+    "reason": "重连恢复庄家与方位，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R33-005",
+    "verdict": "na",
+    "reason": "重连静态显示骰子，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R33-006",
+    "verdict": "na",
+    "reason": "重连恢复牌墙与剩余张数，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R33-007",
+    "verdict": "na",
+    "reason": "重连恢复手牌与副露，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R33-008",
+    "verdict": "na",
+    "reason": "重连恢复庄家标记，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R33-009",
+    "verdict": "na",
+    "reason": "重连牌桌中央恢复，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R33-010",
+    "verdict": "na",
+    "reason": "重连恢复手牌副露与来源箭头，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R33-011",
+    "verdict": "na",
+    "reason": "重连财神颜色刷新，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R34-001",
+    "verdict": "na",
+    "reason": "重连场景动作只补数据，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R34-002",
+    "verdict": "na",
+    "reason": "重连场景配置刷新，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R34-003",
+    "verdict": "na",
+    "reason": "重连恢复庄家标记与方位盘，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R34-004",
+    "verdict": "na",
+    "reason": "重连恢复牌墙与剩余张数，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R34-005",
+    "verdict": "na",
+    "reason": "重连恢复财神先于手牌的顺序依赖，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R34-006",
+    "verdict": "na",
+    "reason": "重连恢复手牌与副露，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R34-007",
+    "verdict": "na",
+    "reason": "重连恢复河牌与出牌箭头，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R34-008",
+    "verdict": "na",
+    "reason": "重连恢复杭州专属字段（牢庄摊加倍飘禁打），重连为范围排除项；牢庄与摊规则本身已由杭麻 R-LAO-01、R-TAN-01、R-PIAO-01 覆盖",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R34-009",
+    "verdict": "na",
+    "reason": "重连权限晚于出牌限制的顺序依赖，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R34-010",
+    "verdict": "na",
+    "reason": "重连恢复倒计时与头像框，倒计时为契约外能力且属重连范围",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R34-011",
+    "verdict": "na",
+    "reason": "重连等待确认回应，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R34-012",
+    "verdict": "na",
+    "reason": "重连顺序依赖说明，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R34-013",
+    "verdict": "na",
+    "reason": "重连顺序依赖说明，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R34-014",
+    "verdict": "na",
+    "reason": "重连只补数据与置灰联动说明，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R34-015",
+    "verdict": "na",
+    "reason": "重连不恢复胡牌摊牌说明，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R34-016",
+    "verdict": "na",
+    "reason": "重连按当前操作者恢复倒计时头像框，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R34-017",
+    "verdict": "na",
+    "reason": "重连背景恢复，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R34-018",
+    "verdict": "na",
+    "reason": "重连牌桌中央恢复，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R34-019",
+    "verdict": "na",
+    "reason": "重连牌面恢复与财神染色，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R34-020",
+    "verdict": "na",
+    "reason": "重连头像标记恢复，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R34-021",
+    "verdict": "na",
+    "reason": "重连操作区恢复，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R34-022",
+    "verdict": "na",
+    "reason": "重连加倍标记恢复，加倍与重连均为范围外",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R34-023",
+    "verdict": "na",
+    "reason": "重连骰子保持隐藏说明，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R35-001",
+    "verdict": "na",
+    "reason": "重连结算场景覆盖累计分，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R35-002",
+    "verdict": "na",
+    "reason": "重连结算遍历得失刷头像，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R35-003",
+    "verdict": "na",
+    "reason": "重连恢复加倍状态，加倍与重连均为范围外",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R35-004",
+    "verdict": "na",
+    "reason": "重连结算界面打开依赖说明，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R35-005",
+    "verdict": "na",
+    "reason": "重连后桌面无飘分数字的已知差异说明，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R35-006",
+    "verdict": "na",
+    "reason": "累计分与得失分来源区分的实现说明，无独立规则语义且属重连范围",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R35-007",
+    "verdict": "na",
+    "reason": "消息无只补数据分支的说明，属重连范围",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R35-008",
+    "verdict": "na",
+    "reason": "重连头像分数刷新（含匹配场匹配分数），重连与匹配场均为范围外",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R35-009",
+    "verdict": "na",
+    "reason": "重连加倍标记恢复，加倍与重连均为范围外",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R36-001",
+    "verdict": "na",
+    "reason": "重连加倍场景开局数据，加倍与重连均为范围外",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R36-002",
+    "verdict": "na",
+    "reason": "重连场景配置刷新，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R36-003",
+    "verdict": "na",
+    "reason": "重连恢复庄家与方位，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R36-004",
+    "verdict": "na",
+    "reason": "重连加倍状态保存与刷新，加倍与重连均为范围外",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R36-005",
+    "verdict": "na",
+    "reason": "重连加倍阶段不恢复手牌说明，加倍与重连均为范围外",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R36-006",
+    "verdict": "na",
+    "reason": "重连后看不到加倍按钮的排查说明，加倍与重连均为范围外",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R36-007",
+    "verdict": "na",
+    "reason": "重连加倍日志排查说明，加倍与重连均为范围外",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R36-008",
+    "verdict": "na",
+    "reason": "重连头像庄标记与加倍标记，加倍与重连均为范围外",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R36-009",
+    "verdict": "na",
+    "reason": "重连方位盘恢复，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R36-010",
+    "verdict": "na",
+    "reason": "重连加倍按钮页与倒计时，加倍与重连均为范围外",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R36-011",
+    "verdict": "na",
+    "reason": "重连桌面加倍标签清除，加倍与重连均为范围外",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R36-012",
+    "verdict": "na",
+    "reason": "重连开局动画头像加倍标记，加倍与重连均为范围外",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R37-001",
+    "verdict": "na",
+    "reason": "重连洗牌场景只补数据，两基线均声明不写重连；洗牌道具亦为范围排除项",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R37-002",
+    "verdict": "na",
+    "reason": "重连带匹配场底分，重连与匹配场均为范围外",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R37-003",
+    "verdict": "na",
+    "reason": "重连场景配置刷新，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R37-004",
+    "verdict": "na",
+    "reason": "重连恢复庄家与方位，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R37-005",
+    "verdict": "na",
+    "reason": "重连静态显示骰子，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R37-006",
+    "verdict": "na",
+    "reason": "重连恢复牌墙与剩余张数，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R37-007",
+    "verdict": "na",
+    "reason": "重连恢复洗牌座位数据，重连与洗牌道具均为范围外",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R37-008",
+    "verdict": "na",
+    "reason": "重连洗牌动画评估说明，重连与洗牌道具均为范围外",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R37-009",
+    "verdict": "na",
+    "reason": "重连骰子常驻表现说明，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R37-010",
+    "verdict": "na",
+    "reason": "重连牌桌中央恢复，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R37-011",
+    "verdict": "na",
+    "reason": "重连庄家标记恢复，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R37-012",
+    "verdict": "na",
+    "reason": "重连财神颜色刷新，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R37-013",
+    "verdict": "na",
+    "reason": "重连不播洗牌动画，重连与洗牌道具均为范围外",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R38-001",
+    "verdict": "pass",
+    "evidence": "基座 ST-009 T-SETTLE-01（结算消息到达打开小结算）+ V-SETTLE-01/V-SETTLE-02/V-SETTLE-03 渲染结算数据"
+  },
+  {
+    "ruleId": "R38-002",
+    "verdict": "incomplete",
+    "evidence": "庄家等级与连庄：杭麻 ST-009 V-SETTLE-02（庄家行写 xN）；得失分与胡牌方式：基座 V-SETTLE-02；手牌副露摊开：V-SETTLE-01；流水文案与承包：杭麻 V-SETTLE-02（番型承包跟庄拼一行）；点开明细：基座 I-SETTLE-03",
+    "note": "小结算显示剩余牌墙数未表达；加倍信息属金币场范围外；连庄数与桌面庄家标记同源未单独表达",
+    "question": "小结算界面是否显示剩余牌墙数"
+  },
+  {
+    "ruleId": "R38-003",
+    "verdict": "pass",
+    "evidence": "基座 ST-010 T-SETTLE-02（小结算打开后再补足 2 秒打开大结算）"
+  },
+  {
+    "ruleId": "R38-004",
+    "verdict": "na",
+    "reason": "安全中心按钮与洗牌道具数量、预约洗牌状态属安全中心与洗牌道具范围外；查看总结算按钮已由基座 I-SETTLE-02 表达",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R38-005",
+    "verdict": "conflict",
+    "evidence": "基座 ST-009 I-SETTLE-05（按下满 0.05 秒整页透明度设 0 露出终局牌桌，松手恢复）",
+    "note": "检查点写长按使桌面财神牌高亮、松手取消，与基线整页透明露桌机制描述不同",
+    "question": "长按看牌桌的表现是整页透明露出还是财神牌高亮"
+  },
+  {
+    "ruleId": "R38-006",
+    "verdict": "conflict",
+    "evidence": "基座 ST-009 T-SETTLE-01/中断（飘分没完小结算不打开）",
+    "note": "固定 3 秒弹出与基线动画回调机制不一致，与 R16-016 同一问题",
+    "question": "小结算打开时机是固定定时还是动画回调（与 R16-016 同一问题）"
+  },
+  {
+    "ruleId": "R38-007",
+    "verdict": "na",
+    "reason": "手机震动反馈细节，基线能力契约无震动能力项",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R38-008",
+    "verdict": "na",
+    "reason": "回放模式直接弹出结算，战绩回放为通用基座范围声明排除项",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」"
+  },
+  {
+    "ruleId": "R38-009",
+    "verdict": "na",
+    "reason": "结算组件资源缺失的兜底样式为资源容错细节，基线能力契约无此能力项",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R38-010",
+    "verdict": "pass",
+    "evidence": "基座 ST-009 T-SETTLE-01（小结算打开）+ V-SETTLE-01/出现条件（小结算打开）"
+  },
+  {
+    "ruleId": "R38-011",
+    "verdict": "pass",
+    "evidence": "行序与摊牌：基座 V-SETTLE-01（本家下家对家上家）+ 杭麻 V-SETTLE-01；庄标记与倍数：基座 V-SETTLE-02 + 杭麻 V-SETTLE-02（xN 与番型全名）；流水明细：基座 I-SETTLE-03（只有本家能点开）；承保标记：杭麻 V-SETTLE-02（承包反承包）；萧山可变等级与加倍状态为范围外"
+  },
+  {
+    "ruleId": "R38-012",
+    "verdict": "pass",
+    "evidence": "基座 ST-009 V-SETTLE-03/位置（财神在左下角）+ 文案格式（左下角有财神时展示那张牌并刷红）+ 杭麻 V-SETTLE-02（左下角单独展示本局财神正面牌）"
+  },
+  {
+    "ruleId": "R38-013",
+    "verdict": "partial",
+    "evidence": "关闭与继续：基座 ST-009 I-SETTLE-02（点左上角关闭只关掉小结算；非末局继续游戏，末局查看结算）+ I-SETTLE-04（大结算按钮）；安全中心与洗牌道具按钮为范围外",
+    "note": "公共按钮中安全中心、洗牌道具数量在基线范围外，关闭继续与查看结算已有承载"
+  },
+  {
+    "ruleId": "R38-014",
+    "verdict": "na",
+    "reason": "手机震动反馈细节，基线能力契约无震动能力项",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R39-001",
+    "verdict": "pass",
+    "evidence": "基座 ST-010 V-MATCH-02/文案格式（总分按座位号取，列表不按分数排序）"
+  },
+  {
+    "ruleId": "R39-002",
+    "verdict": "pass",
+    "evidence": "基座 ST-010 V-MATCH-02/文案格式（上方有房间号、局数、房主、开始时间、结束时间）+ I-SETTLE-04/允许（离开回大厅）；玩法名与解散者信息未列"
+  },
+  {
+    "ruleId": "R39-003",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-010 V-MATCH-01（每人四行统计：胡爆头财飘财神次数）"
+  },
+  {
+    "ruleId": "R39-004",
+    "verdict": "pass",
+    "evidence": "基座 ST-010 V-MATCH-01/V-MATCH-02（大结算依据总结算数据渲染）"
+  },
+  {
+    "ruleId": "R39-005",
+    "verdict": "pass",
+    "evidence": "基座 ST-010 T-SETTLE-02（总结算消息到达后的打开时机由流程控制，不立刻抢开）"
+  },
+  {
+    "ruleId": "R39-006",
+    "verdict": "na",
+    "reason": "游戏控制器处理流程引导行，无独立规则语义",
+    "evidence": "检查点为文档元信息或无规则语义行；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "R39-007",
+    "verdict": "na",
+    "reason": "安全监控为安全中心能力，基线能力契约无此能力项",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R39-008",
+    "verdict": "na",
+    "reason": "回放与房间解散场景，战绩回放与超时解散均为基线范围排除项",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」"
+  },
+  {
+    "ruleId": "R39-009",
+    "verdict": "pass",
+    "evidence": "基座 ST-009 I-SETTLE-02/控件（非末局「继续游戏」，末局「查看结算」）"
+  },
+  {
+    "ruleId": "R39-010",
+    "verdict": "pass",
+    "evidence": "基座 ST-010 T-SETTLE-02（小结算打开后补足 2 秒打开大结算）",
+    "note": "已被标记不弹则跳过的标记机制未表达"
+  },
+  {
+    "ruleId": "R39-011",
+    "verdict": "na",
+    "reason": "统计解析失败跳过的实现容错细节，无规则行为语义",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R39-012",
+    "verdict": "pass",
+    "evidence": "基座 ST-010 V-MATCH-02/文案格式（上方有局数、房间号、房主等信息）"
+  },
+  {
+    "ruleId": "R39-013",
+    "verdict": "na",
+    "reason": "条目与内容对照表头行，无独立规则语义",
+    "evidence": "检查点为文档元信息或无规则语义行；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "R39-014",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-010 V-MATCH-01（胡 N次）"
+  },
+  {
+    "ruleId": "R39-015",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-010 V-MATCH-01（爆头 N次）"
+  },
+  {
+    "ruleId": "R39-016",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-010 V-MATCH-01（财飘 N次，含财飘双财飘三财飘）"
+  },
+  {
+    "ruleId": "R39-017",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-010 V-MATCH-01（财神 N次，计手牌、胡的那张和自己打出的财神）"
+  },
+  {
+    "ruleId": "R40-001",
+    "verdict": "na",
+    "reason": "普通房与匹配场两套头像界面的架构维护提示，匹配场为金币场范围外",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "R40-002",
+    "verdict": "na",
+    "reason": "加倍常驻标记与桌面标签生命周期，金币场加倍流程为基线作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "R40-003",
+    "verdict": "na",
+    "reason": "头像进入时的准备状态判断属房间准备阶段，通用基座范围声明只写打牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」"
+  },
+  {
+    "ruleId": "R40-004",
+    "verdict": "na",
+    "reason": "外部通知与头像变化对照表头行，无独立规则语义",
+    "evidence": "检查点为文档元信息或无规则语义行；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "R40-005",
+    "verdict": "na",
+    "reason": "玩家进入的头像信息刷新属房间玩家管理，通用基座只写打牌；玄学头像组件为契约外特效系统",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R40-006",
+    "verdict": "na",
+    "reason": "玩家数据刷新昵称头像，房间玩家管理范围外",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」"
+  },
+  {
+    "ruleId": "R40-007",
+    "verdict": "na",
+    "reason": "玩家离开清座位头像，房间玩家管理范围外；萧山可变庄标为萧山范围外",
+    "evidence": "杭麻 index 不写声明「萧山专有的大对子、清一色、天胡、地胡、乱风、正风、豪杠、杠分、无限连庄、打片不写入」"
+  },
+  {
+    "ruleId": "R40-008",
+    "verdict": "na",
+    "reason": "玩家准备状态与预约洗牌角标，房间准备阶段与洗牌道具均为范围外",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R40-009",
+    "verdict": "na",
+    "reason": "预约洗牌角标属洗牌道具，两基线均声明不写洗牌道具",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R40-010",
+    "verdict": "na",
+    "reason": "换座动画，通用基座范围声明换座不在这里",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」"
+  },
+  {
+    "ruleId": "R40-011",
+    "verdict": "na",
+    "reason": "VIP 展示气泡属个人信息范围，通用基座范围声明个人信息不在这里",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」"
+  },
+  {
+    "ruleId": "R40-012",
+    "verdict": "na",
+    "reason": "聊天与方言聊天语音，基线能力契约无聊天能力项",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R40-013",
+    "verdict": "na",
+    "reason": "微信授权红点属平台授权功能，基线能力契约无此能力项",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R40-014",
+    "verdict": "na",
+    "reason": "人数变化切头像页属房间人数管理，通用基座只写打牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」"
+  },
+  {
+    "ruleId": "R40-015",
+    "verdict": "na",
+    "reason": "入座与准备状态标记属房间准备阶段，通用基座只写打牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」"
+  },
+  {
+    "ruleId": "R40-016",
+    "verdict": "na",
+    "reason": "头像显隐与进入动画属房间阶段表现，通用基座只写打牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」"
+  },
+  {
+    "ruleId": "R40-017",
+    "verdict": "na",
+    "reason": "头像自由态与局内位置切换属房间阶段表现，通用基座只写打牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」"
+  },
+  {
+    "ruleId": "R40-018",
+    "verdict": "na",
+    "reason": "开局安全校验属安全中心能力，基线能力契约无此能力项",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "R40-019",
+    "verdict": "na",
+    "reason": "游戏结果返回后的准备状态显示属房间准备阶段，通用基座只写打牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」"
+  },
+  {
+    "ruleId": "R40-020",
+    "verdict": "na",
+    "reason": "托管弹窗与自动托管，两基线均声明不写托管",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "R40-021",
+    "verdict": "na",
+    "reason": "变化与来源对照表头行，无独立规则语义",
+    "evidence": "检查点为文档元信息或无规则语义行；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "R40-022",
+    "verdict": "pass",
+    "evidence": "基座 ST-003 V-BANK-01/挂（局数据）+ 杭麻 ST-003 A-BANK-01（升庄后庄标按升后牢数改写）"
+  },
+  {
+    "ruleId": "R40-023",
+    "verdict": "na",
+    "reason": "加倍标记来源加倍阶段，金币场加倍流程为基线作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "R40-024",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 A-TURN-01（收到发给自己的权限亮头像框）"
+  },
+  {
+    "ruleId": "R40-025",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-009 A-SETTLE-01/顺序（先刷新头像旁的累计积分）"
+  },
+  {
+    "ruleId": "R40-026",
+    "verdict": "na",
+    "reason": "桌面表现与头像无关的说明行，无独立规则语义",
+    "evidence": "检查点为文档元信息或无规则语义行；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "RP-001",
+    "verdict": "na",
+    "reason": "PRD 背景与目标章节的文档元信息，不属于打牌规则契约",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-002",
+    "verdict": "na",
+    "reason": "PRD 背景与目标章节的文档元信息，不属于打牌规则契约",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-003",
+    "verdict": "na",
+    "reason": "PRD 写作口径说明，不属于打牌规则契约",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-004",
+    "verdict": "na",
+    "reason": "PRD 文档目标说明，不属于打牌规则契约",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-005",
+    "verdict": "na",
+    "reason": "PRD 文档质量目标，不属于打牌规则契约",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-006",
+    "verdict": "na",
+    "reason": "PRD 写作口径说明，不属于打牌规则契约",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-007",
+    "verdict": "na",
+    "reason": "PRD 写作范围声明（不定义视觉动效），不属于打牌规则契约",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-008",
+    "verdict": "na",
+    "reason": "PRD 写作范围声明（不含运营功能），不属于打牌规则契约",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-009",
+    "verdict": "na",
+    "reason": "PRD 覆盖率质量指标，不属于打牌规则契约",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-010",
+    "verdict": "na",
+    "reason": "PRD 验收覆盖率质量指标，不属于打牌规则契约",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-011",
+    "verdict": "na",
+    "reason": "PRD 联调闭环率指标，不属于打牌规则契约",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-012",
+    "verdict": "na",
+    "reason": "PRD 回归质量指标，不属于打牌规则契约",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-013",
+    "verdict": "na",
+    "reason": "PRD 范围声明（2/3/4 人基准杭麻）；人数规则本身已由基座 R-BANK-01 验收（4/3/2 人门风）与 V-DESK-01 覆盖",
+    "evidence": "检查点为 PRD 文档元信息或范围声明行，非规则行为；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "RP-014",
+    "verdict": "na",
+    "reason": "PRD 范围声明（好友房与金币场）；杭麻基线作用域为好友房打牌差异，金币场只在默认值和好友房不同时写明",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-015",
+    "verdict": "na",
+    "reason": "PRD 范围声明（覆盖阶段清单）；对应阶段能力已由基线 ST-001~ST-010 卡承载",
+    "evidence": "检查点为 PRD 文档元信息或范围声明行，非规则行为；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "RP-016",
+    "verdict": "na",
+    "reason": "PRD 范围排除声明（非杭麻玩法不在范围），不属于打牌规则契约",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-017",
+    "verdict": "na",
+    "reason": "PRD 范围排除声明（视觉动效布局文案），不属于打牌规则契约",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-018",
+    "verdict": "na",
+    "reason": "PRD 范围排除声明（运营功能），不属于打牌规则契约",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-019",
+    "verdict": "na",
+    "reason": "PRD 范围排除声明（AI 回放牌库干预基类能力），不属于打牌规则契约",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」"
+  },
+  {
+    "ruleId": "RP-020",
+    "verdict": "na",
+    "reason": "PRD 阅读约定，不属于打牌规则契约",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-021",
+    "verdict": "na",
+    "reason": "PRD 阅读约定（权威口径规则），不属于打牌规则契约",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-022",
+    "verdict": "na",
+    "reason": "PRD 阅读约定，不属于打牌规则契约",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-023",
+    "verdict": "na",
+    "reason": "PRD 阅读约定（待确认项不作验收依据），不属于打牌规则契约",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-024",
+    "verdict": "na",
+    "reason": "PRD 阅读约定（跨动作共用规则的定义位置说明）；摊承包跟庄十风杠链飘禁手规则本身已由杭麻 R-TAN-01、R-BAO-01、R-FOLLOW-01、R-WIND-01、K-FAN-01、R-BLOCK-01 等卡承载",
+    "evidence": "检查点为 PRD 文档元信息或范围声明行，非规则行为；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "RP-025",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-004 R-WILD-01/条件（默认白板四张白板都是财神；翻牌方式这张成为财神并从牌墙移除）"
+  },
+  {
+    "ruleId": "RP-026",
+    "verdict": "pass",
+    "evidence": "基座 ST-004 R-WILD-02/条件（翻出的不是白板时，白板先换成这张财神的牌面再参与拆牌，不能当成任意牌）+ 杭麻 R-WILD-01/条件（翻出的不是白板时白板改为胡牌替代）"
+  },
+  {
+    "ruleId": "RP-027",
+    "verdict": "incomplete",
+    "evidence": "杭麻 ST-007 R-QIAO-01（手里有财神时进张前必须敲响）+ R-BAOTOU-01（连续打出财神按张数升档）",
+    "note": "手牌财神数与财神总数的计数公式（实际财神数、进张加一、出牌区累计）未表达",
+    "question": "财神计数口径（手牌财神数与财神总数的精确定义）是否需要补卡"
+  },
+  {
+    "ruleId": "RP-028",
+    "verdict": "incomplete",
+    "evidence": "杭麻 ST-010 V-MATCH-01（大结算财神次数计手牌、胡的那张和自己打出的财神）",
+    "note": "局内财神总数（手牌+出牌区）的统计口径未表达，与 RP-027 同一问题",
+    "question": "财神计数口径是否需要补卡（与 RP-027 同一问题）"
+  },
+  {
+    "ruleId": "RP-029",
+    "verdict": "pass",
+    "evidence": "基座 ST-004 R-WILD-02/否则（吃碰杠不能拿财神当替牌，不能吃碰杠财神）+ 杭麻 R-WILD-01/结果（财神不能吃碰杠，胡牌时可以代替任意牌）"
+  },
+  {
+    "ruleId": "RP-030",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-QIAO-01/条件（敲响指摸任意牌都能和财神做成将，判定于进张前）"
+  },
+  {
+    "ruleId": "RP-031",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-QIAO-01/条件（敲响指摸任意牌都能和财神做成将）表达存在任意牌等待即敲响的判定语义"
+  },
+  {
+    "ruleId": "RP-032",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-QIAO-01/条件（手里有财神时进张前必须是敲响）隐含无财神不构成敲响"
+  },
+  {
+    "ruleId": "RP-033",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BAOTOU-01（爆头触发为自摸且进张前手牌是敲响；敲响后连续打出财神升档，没敲响就打出财神飘等级归零）",
+    "note": "检查点对实际胡牌是否强制敲响标注【待确认】，基线已取「爆头要求进张前敲响、有财必拷响开启时自摸必须敲响」的口径"
+  },
+  {
+    "ruleId": "RP-034",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01/多档同时（杠链在杠成功时加 1）",
+    "note": "暗杠额外记录含暗杠标记用于杠开档位区分的细节未表达"
+  },
+  {
+    "ruleId": "RP-035",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01/多档同时（打出非财神、没敲响就打财神、以及吃或碰，杠链归零）"
+  },
+  {
+    "ruleId": "RP-036",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01/多档同时（没敲响就打财神，杠链归零）"
+  },
+  {
+    "ruleId": "RP-037",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01/多档同时（敲响后打财神不归零）"
+  },
+  {
+    "ruleId": "RP-038",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01/多档同时（吃或碰，杠链归零）"
+  },
+  {
+    "ruleId": "RP-039",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01（杠开取一个最高，杠链参与杠飘杠档）+ R-BAOTOU-01/结果（杠开可以和基础番连乘）"
+  },
+  {
+    "ruleId": "RP-040",
+    "verdict": "na",
+    "reason": "好友房配置加载覆盖顺序为配置系统实现机制；基线以各规则卡的配置项与否则槽表达配置联动，不单独承载加载顺序",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-041",
+    "verdict": "na",
+    "reason": "金币场配置覆盖顺序，杭麻基线作用域声明金币场只在默认值和好友房不同时写明",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-042",
+    "verdict": "na",
+    "reason": "金币场等级规则覆盖顺序，基线作用域不写金币场等级机制",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-043",
+    "verdict": "na",
+    "reason": "JSON 字段缺省保持默认值为配置解析机制；基线在具体规则卡中以字段出现与否表达（如杭麻 R-LIMIT-01 字段不出现时保持不限制）",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-044",
+    "verdict": "na",
+    "reason": "底分下发的校验与日志为配置解析容错细节；好友房底分规则已由基座 F-SCORE-01（底分默认 1，只能改 1、2 或 5）表达",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-045",
+    "verdict": "incomplete",
+    "evidence": "杭麻 ST-007 R-BAO-01/否则（好友房默认开启，仅有 3、4 人局可开，2 人不能开）+ R-LIMIT-01/结果（三摊承包 JSON 字段明确写成关闭时次数同时改成最多 2 次）",
+    "note": "「承包开启但人数不足 2 人局被忽略时是否同时置吃碰限制 2」的联动分支未表达",
+    "question": "好友房 2 人局三摊承包开启被忽略时是否同时置吃碰次数限制 2"
+  },
+  {
+    "ruleId": "RP-046",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-GUARD-01/否则（默认关闭。2 人强制关闭）"
+  },
+  {
+    "ruleId": "RP-047",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-LIMIT-01/结果（三摊承包的 JSON 字段如果明确写成关闭，次数同时改成最多 2 次）",
+    "note": "好友房随后下发吃碰限制可再次覆盖与金币场不解析该字段为配置覆盖机制细节"
+  },
+  {
+    "ruleId": "RP-048",
+    "verdict": "incomplete",
+    "evidence": "杭麻 ST-007 R-LIMIT-01/条件（限制开启后对同一出牌者合计已有 2 次不给；选「只能碰」时同时禁止吃）",
+    "note": "配置值 1 等价于「限制 2 次且只能碰不能吃」并同时开启只碰不吃的映射未表达",
+    "question": "吃碰次数限制配置值 1 的等价语义是否需要补入 R-LIMIT-01"
+  },
+  {
+    "ruleId": "RP-049",
+    "verdict": "na",
+    "reason": "金币场全局与本桌等级规则覆盖边界的待确认项，杭麻基线作用域声明金币场只在默认值和好友房不同时写明",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-050",
+    "verdict": "incomplete",
+    "evidence": "杭麻 ST-007 R-LIMIT-01（吃碰次数限制规则）+ R-BAO-01（三摊承包）",
+    "note": "「好友房三摊承包开启时吃碰次数限制配置不生效」的互斥关系未表达",
+    "question": "三摊承包开启时吃碰次数限制配置是否不生效"
+  },
+  {
+    "ruleId": "CFG-01",
+    "verdict": "na",
+    "reason": "加载默认配置为配置系统机制；基线以各规则卡的配置项与否则槽表达默认值与联动，不单独承载配置加载",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "CFG-02",
+    "verdict": "na",
+    "reason": "好友房 JSON 逐项覆盖与非法值容错为配置解析机制；基线在具体规则卡表达配置项生效语义",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "CFG-03",
+    "verdict": "na",
+    "reason": "金币场入场配置解析，杭麻基线作用域声明金币场只在默认值和好友房不同时写明",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "CFG-04",
+    "verdict": "na",
+    "reason": "金币场等级规则覆盖，基线作用域不写金币场等级机制",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "CFG-05",
+    "verdict": "pass",
+    "evidence": "三摊 2 人不能开：杭麻 R-BAO-01/否则；守庄 2 人强制关闭：R-GUARD-01/否则；缺一色仅 2 或 3 人生效（4 人不生效）：杭麻 R-WALL-01/条件",
+    "note": "只碰不吃与跟庄不校验人数为否定性说明，跟庄好友房固定关闭已由 R-FOLLOW-01 表达"
+  },
+  {
+    "ruleId": "CFG-06",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-LIMIT-01/结果（三摊承包 JSON 字段明确写成关闭时次数同时改成最多 2 次）",
+    "note": "与 RP-047 同源；金币场特殊覆盖下可能同时生效的待确认项为金币场范围外"
+  },
+  {
+    "ruleId": "CFG-07",
+    "verdict": "incomplete",
+    "evidence": "有财必拷响默认关：杭麻 R-QIAO-01；三摊承包默认开：R-BAO-01；吃碰次数：R-LIMIT-01",
+    "note": "配置下发消息的字段清单（含简洁模式、局 ID）无承载卡，与 R21-001 的配置卡缺失为同一问题",
+    "question": "是否需要在 ST-002 补配置下发卡（与 R21-001 同一问题）"
+  },
+  {
+    "ruleId": "RP-051",
+    "verdict": "incomplete",
+    "evidence": "杭麻 R-QIAO-01、R-BAO-01、R-LIMIT-01 表达对应配置项与默认值",
+    "note": "游戏配置消息下发字段清单（含简洁模式与局 ID）无承载卡，与 R21-001 同一问题",
+    "question": "是否需要补配置下发卡（与 R21-001 同一问题）"
+  },
+  {
+    "ruleId": "RP-052",
+    "verdict": "na",
+    "reason": "金币场配置下发与虚拟玩家信息，基线作用域为好友房打牌差异",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-053",
+    "verdict": "na",
+    "reason": "加倍阶段为金币场专属流程，基线作用域声明金币场只在默认值和好友房不同时写明",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-054",
+    "verdict": "na",
+    "reason": "金币场加倍倒计时，金币场加倍流程为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-055",
+    "verdict": "na",
+    "reason": "金币场加倍提交校验，金币场加倍流程为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-056",
+    "verdict": "na",
+    "reason": "金币场加倍超时处理，金币场加倍流程为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-057",
+    "verdict": "na",
+    "reason": "金币场加倍断线处理，金币场加倍流程为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-058",
+    "verdict": "na",
+    "reason": "金币场加倍阶段结束广播，金币场加倍流程为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-059",
+    "verdict": "na",
+    "reason": "金币场加倍开关跳过，金币场加倍流程为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-060",
+    "verdict": "pass",
+    "evidence": "基座 ST-003 R-BANK-01/条件（首局随机庄，连庄数写成 1）+ 杭麻 ST-003 R-LAO-01/条件（默认平庄起第一局就是 1 牢，可改起算 2 或 3 牢）"
+  },
+  {
+    "ruleId": "RP-061",
+    "verdict": "pass",
+    "evidence": "基座 ST-003 R-BANK-02/条件（换庄后连庄数写成 1）+ 杭麻 R-BANK-03/否则（换庄时连庄数回到 1）"
+  },
+  {
+    "ruleId": "RP-062",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 R-CLAIM-02（一炮多响关闭只确定一个胡牌者）+ 基座 ST-003 R-BANK-02/条件（一炮多响关闭时只胡一家取权重更高的那家，离行动座位越近的下家权重越高）"
+  },
+  {
+    "ruleId": "RP-063",
+    "verdict": "pass",
+    "evidence": "基座 ST-005 R-WALL-01/条件（两颗骰子各 1 到 6，记下开牌下标并下发；只有翻牌财神才用点数和从尾部取牌）"
+  },
+  {
+    "ruleId": "RP-064",
+    "verdict": "na",
+    "reason": "洗牌道具发牌前广播与停留，两基线均声明不写洗牌道具",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "RP-065",
+    "verdict": "na",
+    "reason": "做牌指定牌阶段，两基线均声明不写做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "RP-066",
+    "verdict": "na",
+    "reason": "做牌指定牌发牌，两基线均声明不写做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "RP-067",
+    "verdict": "na",
+    "reason": "好友房做牌模式时序，两基线均声明不写做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "RP-068",
+    "verdict": "na",
+    "reason": "做牌操作入口与展示待核实项，两基线均声明不写做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "RP-069",
+    "verdict": "pass",
+    "evidence": "基座 ST-004 R-WILD-01/结果（只登记一张财神牌面，同一牌面每一张都是财神）"
+  },
+  {
+    "ruleId": "RP-070",
+    "verdict": "pass",
+    "evidence": "基座 ST-004 R-WILD-01/条件（白板方式不翻牌，四张白板都是财神，不从牌墙拿走）"
+  },
+  {
+    "ruleId": "RP-071",
+    "verdict": "na",
+    "reason": "翻财神章节引导标题行，无独立规则语义；翻牌规则已由基座/杭麻 R-WILD-01 承载",
+    "evidence": "检查点为 PRD 文档元信息或待核实标注行，非规则行为；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "RP-072",
+    "verdict": "pass",
+    "evidence": "基座 ST-004 R-WILD-01/条件（翻到白板时白板就是财神不再另登记替代）+ R-WILD-02/条件（翻出的不是白板时白板才顶替）+ 杭麻 R-WILD-01/结果（翻牌方式牌墙少一张）"
+  },
+  {
+    "ruleId": "RP-073",
+    "verdict": "pass",
+    "evidence": "基座 ST-004 R-WILD-02（财神参与胡牌拆牌）+ 杭麻 ST-006 I-TING-01（任意牌可胡听牌面板）"
+  },
+  {
+    "ruleId": "RP-074",
+    "verdict": "pass",
+    "evidence": "基座 ST-004 R-WILD-02/否则（财神这张牌从吃碰杠牌组里拿掉，不能吃碰杠财神）+ R-PONG-01/否则（白板不能碰）"
+  },
+  {
+    "ruleId": "RP-075",
+    "verdict": "conflict",
+    "evidence": "杭麻 ST-004 R-WILD-01/结果（定完等待 3 秒再发牌）",
+    "note": "检查点为等待客户端动画确认、超时 3 秒兜底推进，与基线固定等待 3 秒机制不一致，与 R07-010 同一问题",
+    "question": "定财神后发牌放行是固定等待还是动画确认加超时兜底（与 R07-010 同一问题）"
+  },
+  {
+    "ruleId": "RP-076",
+    "verdict": "conflict",
+    "evidence": "基座 ST-005 R-WALL-01/条件（骰子记下开牌下标并下发。发牌、普通摸牌、庄家首摸都从牌墙头部拿，不按这个下标）",
+    "note": "检查点写按骰子开牌位置发牌，与基线不按下标、固定头部取牌相反",
+    "question": "发牌是按骰子开牌位置还是固定从牌墙头部取牌"
+  },
+  {
+    "ruleId": "RP-077",
+    "verdict": "pass",
+    "evidence": "基座 ST-005 T-DEAL-01/步骤（庄家再从牌墙头部拿 1 张）+ 结束（庄家首摸后服务端等待 2 秒）"
+  },
+  {
+    "ruleId": "RP-078",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 V-TING-01/出现条件（自己有出牌权且打出某张后能听）"
+  },
+  {
+    "ruleId": "RP-079",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 I-TING-01/反馈文案（爆头N番、财飘N番、十风N倍等口径）+ I-TURN-01/控件（预览等于番型倍数乘单笔庄闲倍率）+ ST-009 V-SETTLE-02（结算侧另有封顶承包加倍）"
+  },
+  {
+    "ruleId": "RP-080",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 V-TING-01（听牌箭头仅提示）+ 杭麻 I-TING-01/禁止（面板只展示，点牌面不出牌）"
+  },
+  {
+    "ruleId": "RP-081",
+    "verdict": "na",
+    "reason": "客户端展示形式待核实标注行；听牌展示已由基座 V-TING-01 与杭麻 I-TING-01 承载",
+    "evidence": "检查点为 PRD 文档元信息或待核实标注行，非规则行为；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "RP-082",
+    "verdict": "incomplete",
+    "evidence": "基座 ST-006 V-TING-01（打出某张后能听的箭头）+ 杭麻 I-TING-01（任意牌可胡单行面板）",
+    "note": "两张实际财神打出一张后仍敲响时补打财神听任意牌提示、有财必拷响开启仅一张财神时的普通听牌提示补充、排除再次摸到财神进张的规则未表达",
+    "question": "打财神听任意牌与有财必拷响下的听牌提示补充规则是否需要补卡"
+  },
+  {
+    "ruleId": "OPEN-01",
+    "verdict": "pass",
+    "evidence": "基座 ST-001 T-SYNC-01/起点（一小局开始）+ ST-003 V-BANK-01/不出现（点继续准备下一局时清掉庄标记）+ ST-005 V-WALL-01/不出现（清理桌面时隐藏）"
+  },
+  {
+    "ruleId": "OPEN-02",
+    "verdict": "na",
+    "reason": "金币场加倍初始化，金币场加倍流程为基线作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "OPEN-03",
+    "verdict": "na",
+    "reason": "金币场加倍上报，金币场加倍流程为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "OPEN-04",
+    "verdict": "na",
+    "reason": "金币场加倍超时离线，金币场加倍流程为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "OPEN-05",
+    "verdict": "na",
+    "reason": "金币场加倍完成广播，金币场加倍流程为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "OPEN-06",
+    "verdict": "incomplete",
+    "evidence": "基座 ST-003 R-BANK-01/条件（第一局在参战座位里随机庄，用 rand 对人数取余）",
+    "note": "检查点写随机或房主，房主坐庄模式在基线中未表达",
+    "question": "首局定庄是否存在房主坐庄模式需要确认"
+  },
+  {
+    "ruleId": "OPEN-07",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-003 R-BANK-03（流局连庄开启庄家不变，关闭时庄家换成下家连庄数回到 1）"
+  },
+  {
+    "ruleId": "OPEN-08",
+    "verdict": "pass",
+    "evidence": "基座 ST-003 R-BANK-02/否则（换庄方式默认 0 赢家坐庄；是 1 时庄家没胡则换成下家）"
+  },
+  {
+    "ruleId": "OPEN-09",
+    "verdict": "conflict",
+    "evidence": "基座 ST-005 R-WALL-01/条件（记下开牌下标并下发，发牌摸牌不按这个下标；只有翻牌财神用点数和）",
+    "note": "检查点写掷骰决定开牌位，与基线开牌下标不用于取牌的表述冲突，与 RP-076 同一问题",
+    "question": "骰子开牌位是否实际决定发牌位置（与 RP-076 同一问题）"
+  },
+  {
+    "ruleId": "OPEN-10",
+    "verdict": "na",
+    "reason": "洗牌道具检测广播与停留 5 秒，两基线均声明不写洗牌道具",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "OPEN-11",
+    "verdict": "na",
+    "reason": "做牌记录指定牌，两基线均声明不写做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "OPEN-12",
+    "verdict": "na",
+    "reason": "做牌发牌按指定牌取牌，两基线均声明不写做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "OPEN-13",
+    "verdict": "pass",
+    "evidence": "基座 ST-004 R-WILD-01/条件（白板方式四张白板都是财神，不从牌墙拿走）"
+  },
+  {
+    "ruleId": "OPEN-14",
+    "verdict": "pass",
+    "evidence": "基座 ST-004 R-WILD-01/条件（翻牌方式用两颗骰子点数和从牌墙尾部往前数，这张成为财神并从牌墙删除）"
+  },
+  {
+    "ruleId": "OPEN-15",
+    "verdict": "pass",
+    "evidence": "基座 ST-004 R-WILD-01/条件（翻到白板时白板就是财神不再另登记替代）"
+  },
+  {
+    "ruleId": "OPEN-16",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-004 R-WILD-01/结果（定完等待 3 秒再发牌）"
+  },
+  {
+    "ruleId": "OPEN-17",
+    "verdict": "conflict",
+    "evidence": "基座 ST-005 R-WALL-01/条件（发牌从牌墙头部拿，不按开牌下标）+ T-DEAL-01/步骤（每家每次从牌墙头部拿 1 张）",
+    "note": "检查点写按开牌位发牌，与基线固定头部取牌冲突，与 RP-076 同一问题",
+    "question": "发牌位置规则确认（与 RP-076 同一问题）"
+  },
+  {
+    "ruleId": "OPEN-18",
+    "verdict": "pass",
+    "evidence": "基座 ST-005 T-DEAL-01/步骤+结束（庄家拿第 14 张，首摸后服务端等待 2 秒）"
+  },
+  {
+    "ruleId": "OPEN-19",
+    "verdict": "incomplete",
+    "evidence": "首摸听牌：基座 ST-005 R-DEAL-01（闲 13 张庄 14 张）+ ST-006 V-TING-01；只提示不授报听：基座 I-TURN-01/控件（基座不报听，报听不出现）",
+    "note": "符合条件的打财神听任意牌提示补充规则未表达，与 RP-082 同一问题",
+    "question": "打财神听牌提示补充规则是否需要补卡（与 RP-082 同一问题）"
+  },
+  {
+    "ruleId": "RP-083",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 T-TURN-02/T-TURN-03（出牌、暗杠、补杠、胡）+ R-DISCARD-03（有出牌权时过只收起按钮）"
+  },
+  {
+    "ruleId": "RP-084",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 R-CLAIM-01/条件（胡高于碰和直杠，碰和直杠同级，都高于吃）"
+  },
+  {
+    "ruleId": "RP-085",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 R-CLAIM-01/否则（高的还没选，低的先选了也不生效）+ 结果（高优先级成立后低优先级不再成立）"
+  },
+  {
+    "ruleId": "RP-086",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 R-CLAIM-02/否则（多人可胡时每家都收到胡，近者胡则远者不成立）+ 基座 R-CLAIM-02/条件（关闭时只由出牌者下家方向最近一家胡成）+ R-CLAIM-01（碰直杠从座位号 0 找第一个够牌的人）"
+  },
+  {
+    "ruleId": "RP-087",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 T-TURN-05（吃碰后只能出牌暗杠补杠）+ T-TURN-06（杠后补张）+ R-KONG-02/结果（别人可以按 R-WIN-04 抢）"
+  },
+  {
+    "ruleId": "RP-088",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 R-DISCARD-02/结果（下家按座位环摸牌）+ T-TURN-04/结束（没人要弃牌留牌河下家摸牌）"
+  },
+  {
+    "ruleId": "RP-089",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 R-DISCARD-01/条件（打出的牌在立牌或单放里且不在禁打牌里）"
+  },
+  {
+    "ruleId": "RP-090",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 R-PIAO-01/条件（出牌只能打出本次常规摸进的牌，已暗杠补牌后只能打补进的那张）"
+  },
+  {
+    "ruleId": "RP-091",
+    "verdict": "pass",
+    "evidence": "飘财窗口换主：杭麻 R-PIAO-01/结果（所有者下一次出牌先关窗再判断重开）；十风计数：R-WIND-01/条件；杠链：K-FAN-01/多档同时；跟庄状态：R-FOLLOW-01/否则；解除吃碰禁手：R-BLOCK-01/结果；响应分发：基座 T-TURN-04"
+  },
+  {
+    "ruleId": "RP-092",
+    "verdict": "na",
+    "reason": "出牌阶段不修改财神与牌墙为实现边界说明，牌墙变动已由 R-DRAW-01（摸牌）与 T-KONG-01（杠补）表达，无独立规则语义",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "TURN-01",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 R-DRAW-01/条件（普通摸牌从牌墙头部拿 1 张放进单放）"
+  },
+  {
+    "ruleId": "TURN-02",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 T-KONG-01/步骤（从牌墙尾部摸 1 张）"
+  },
+  {
+    "ruleId": "TURN-03",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 R-DISCARD-01/否则（牌不在手里或落在禁打牌里出牌不成立）+ 杭麻 R-PIAO-01/条件（受飘财限制只能打刚摸的牌）"
+  },
+  {
+    "ruleId": "TURN-04",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 R-DISCARD-01/结果（这张牌离开手牌进入牌河，再按 T-TURN-04 等待）"
+  },
+  {
+    "ruleId": "TURN-05",
+    "verdict": "pass",
+    "evidence": "与 RP-091 同源：杭麻 R-PIAO-01、R-WIND-01、K-FAN-01、R-FOLLOW-01 表达出牌对番型与赔付的联动"
+  },
+  {
+    "ruleId": "TURN-06",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BLOCK-01/结果（本家完成合法出牌后清除本次禁手）"
+  },
+  {
+    "ruleId": "TURN-07",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 R-DISCARD-03（过只放弃这一张牌上的这一次权限）+ 杭麻 R-DISCARD-03（过上行放弃服务端确认）",
+    "note": "先广播过牌提示再做合法性校验、非法也先广播的时序细节未表达"
+  },
+  {
+    "ruleId": "RP-093",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-CHI-01/条件（吃的人是出牌座位的下一个座位号）"
+  },
+  {
+    "ruleId": "RP-094",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-CHI-01/条件（不跳过破产座位）+ 否则（下家已破产不出现吃）+ 杭麻 R-PIAO-01/条件（受飘财限制的人不能吃）"
+  },
+  {
+    "ruleId": "RP-095",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-LIMIT-01/条件（限制开启后对同一出牌者的吃碰明杠合计已有 2 次这次不给）"
+  },
+  {
+    "ruleId": "RP-096",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-TAN-01/结果（闲家对闲家已有 2 摊第 3 次吃碰明杠不给；庄和闲之间不设上限）"
+  },
+  {
+    "ruleId": "RP-097",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-LIMIT-01/条件（选「只能碰」时同时禁止吃）+ ST-006 V-TIP-01/文案格式（吃被只碰不吃拒绝写「只碰不吃规则生效中」）"
+  },
+  {
+    "ruleId": "RP-098",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BLOCK-01/条件（吃完手里全部是禁张时这个吃法不给）+ ST-006 V-TIP-01（能吃但吃完没牌可打写「吃禁手规则生效中」）"
+  },
+  {
+    "ruleId": "RP-099",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-CHI-01/结果（三张顺子亮出）+ 杭麻 ST-006 V-MELD-01（吃成立后新增一组正面顺子）"
+  },
+  {
+    "ruleId": "RP-100",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-TAN-01/条件（吃每次给被吃的那一家记 1 摊）+ 验收（碰算摊关闭时吃仍然增加）"
+  },
+  {
+    "ruleId": "RP-101",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-LIMIT-01/条件（合计已有 2 次不给，即计数累加）"
+  },
+  {
+    "ruleId": "RP-102",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-TAN-01/结果（满 3 摊播 A-TAN-01，第 3 个有效摊使承包关系成立）+ R-BAO-01/条件（某一方向满 3 摊承包）"
+  },
+  {
+    "ruleId": "RP-103",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BLOCK-01/条件（吃中间禁打中间牌；吃在一侧禁打刚吃进那张和另一侧延伸牌）"
+  },
+  {
+    "ruleId": "RP-104",
+    "verdict": "pass",
+    "evidence": "中断跟庄：杭麻 R-FOLLOW-01/否则（有人吃碰杠不赔）；十风失效：R-WIND-01/否则（吃碰明杠暗杠补杠本局资格作废）；清杠链：K-FAN-01/多档同时（吃或碰杠链归零）"
+  },
+  {
+    "ruleId": "CHOW-01",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-CHI-01/条件（只有出牌座位下家能吃）+ 否则（下家已破产不出现）+ 杭麻 R-PIAO-01（飘财受限不能吃）"
+  },
+  {
+    "ruleId": "CHOW-02",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-LIMIT-01（限制开启后合计 2 次不给）"
+  },
+  {
+    "ruleId": "CHOW-03",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-TAN-01/结果（闲闲 2 摊后第 3 次不给）"
+  },
+  {
+    "ruleId": "CHOW-04",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-LIMIT-01/条件（只能碰时禁止吃）+ V-TIP-01（只碰不吃提示）"
+  },
+  {
+    "ruleId": "CHOW-05",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-CHI-01/条件（下家立牌里能配出一组或多组，多组按 I-TURN-02 选）"
+  },
+  {
+    "ruleId": "CHOW-06",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BLOCK-01/条件（吃完全部是禁张的吃法不给）+ V-TIP-01（吃禁手提示）"
+  },
+  {
+    "ruleId": "CHOW-07",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-CHI-01/结果（弃牌离开牌河，三张顺子亮出）+ 杭麻 V-MELD-01"
+  },
+  {
+    "ruleId": "CHOW-08",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-TAN-01/条件（吃恒记摊）"
+  },
+  {
+    "ruleId": "CHOW-09",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-LIMIT-01（限制计数累加）"
+  },
+  {
+    "ruleId": "CHOW-10",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-TAN-01/结果（满 3 摊播三摊落地）+ R-BAO-01（承包成立）"
+  },
+  {
+    "ruleId": "CHOW-11",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BLOCK-01/条件（吃中禁中吃边禁边）+ 结果（合法出牌后解除）"
+  },
+  {
+    "ruleId": "CHOW-12",
+    "verdict": "pass",
+    "evidence": "杭麻 R-FOLLOW-01/否则（吃碰杠中断跟庄）+ R-WIND-01/否则（十风资格作废）+ K-FAN-01（杠链归零）+ 基座 T-TURN-05（吃后由该玩家出牌）"
+  },
+  {
+    "ruleId": "RP-105",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-PONG-01/否则（出牌者本人不能碰）+ R-CLAIM-01/条件（碰和直杠从座位号 0 往上找跳过出牌者）"
+  },
+  {
+    "ruleId": "RP-106",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-PONG-01/条件（跳过破产座位）+ 杭麻 R-PIAO-01/条件（受飘财限制的人不能碰）"
+  },
+  {
+    "ruleId": "RP-107",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-LIMIT-01/条件（对同一出牌者的吃碰明杠合计已有 2 次不给）"
+  },
+  {
+    "ruleId": "RP-108",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-TAN-01/结果（碰算摊开启时碰记摊；闲闲 2 摊第 3 次不给）"
+  },
+  {
+    "ruleId": "RP-109",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-GUARD-01（守庄拦截碰）+ ST-006 V-TIP-01/文案格式（守庄规则生效中）"
+  },
+  {
+    "ruleId": "RP-110",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-PONG-01/条件（立牌至少两张与弃牌相同）+ 否则（白板不能碰）"
+  },
+  {
+    "ruleId": "RP-111",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-PONG-01/结果（三张刻子亮出）+ 杭麻 V-MELD-01"
+  },
+  {
+    "ruleId": "RP-112",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-FORBID-01（下一次出牌前不能打被碰的那张；打出任意一张后解除）"
+  },
+  {
+    "ruleId": "RP-113",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-TAN-01/条件（碰算摊开启时碰记 1 摊）+ R-BAO-01（满 3 摊承包）+ A-TAN-01（三摊落地广播）"
+  },
+  {
+    "ruleId": "RP-114",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-LIMIT-01 + R-TAN-01（碰算摊开启时碰计入）"
+  },
+  {
+    "ruleId": "RP-115",
+    "verdict": "pass",
+    "evidence": "杭麻 R-FOLLOW-01/否则（有人吃碰杠不赔）+ R-WIND-01/否则（碰使十风资格作废）+ K-FAN-01/多档同时（吃或碰杠链归零）"
+  },
+  {
+    "ruleId": "PUNG-01",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-PONG-01/条件（从座位号 0 向大找跳过破产座位和出牌者）+ 杭麻 R-PIAO-01"
+  },
+  {
+    "ruleId": "PUNG-02",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-PONG-01/条件+否则（两张相同；白板不能碰）"
+  },
+  {
+    "ruleId": "PUNG-03",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-TAN-01/R-LIMIT-01（碰算摊与次数限制）"
+  },
+  {
+    "ruleId": "PUNG-04",
+    "verdict": "conflict",
+    "evidence": "杭麻 ST-007 R-GUARD-01/条件（庄家的上家手里没有财神时不能碰庄家打出的牌；4 人时还不能碰庄家下家打出的牌）",
+    "note": "检查点写 3 人禁碰庄家弃牌、4 人禁碰庄家与庄家下家弃牌，条件结构（按人数）与基线（按上家是否无财神）不同",
+    "question": "守庄禁碰条件是按人数（3 人禁庄弃牌）还是按庄家上家是否无财神"
+  },
+  {
+    "ruleId": "PUNG-05",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-PONG-01/条件（只把碰给第一个够两张的人）+ R-CLAIM-01（碰和直杠同级选一小成立）"
+  },
+  {
+    "ruleId": "PUNG-06",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-PONG-01/结果（弃牌离开牌河，三张刻子亮出）"
+  },
+  {
+    "ruleId": "PUNG-07",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-PONG-01/结果（弃牌离开牌河）"
+  },
+  {
+    "ruleId": "PUNG-08",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-FORBID-01（禁打被碰牌，出牌后解除）"
+  },
+  {
+    "ruleId": "PUNG-09",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-TAN-01 + R-BAO-01 + A-TAN-01"
+  },
+  {
+    "ruleId": "PUNG-10",
+    "verdict": "incomplete",
+    "evidence": "杭麻 ST-007 R-LIMIT-01/条件（对同一出牌者的吃碰明杠合计 2 次不给）",
+    "note": "检查点写碰仅在碰算摊开启时才计入次数限制，基线 R-LIMIT-01 无此前提条件",
+    "question": "碰计入吃碰次数限制是否以碰算摊开启为前提"
+  },
+  {
+    "ruleId": "PUNG-11",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 R-FOLLOW-01/否则（有人吃碰杠不赔）"
+  },
+  {
+    "ruleId": "PUNG-12",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIND-01/否则（吃碰明杠暗杠补杠使十风资格作废不能重开）"
+  },
+  {
+    "ruleId": "PUNG-13",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01/多档同时（吃或碰杠链归零）",
+    "note": "暗杠标记随碰清零的细节未表达"
+  },
+  {
+    "ruleId": "PUNG-14",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 T-TURN-05（碰后由碰方出牌）+ R-PONG-01/结果"
+  },
+  {
+    "ruleId": "PUNG-15",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 R-PIAO-01/条件（受飘财限制的不能碰，所有者不受限仍可正常操作）"
+  },
+  {
+    "ruleId": "PUNG-16",
+    "verdict": "na",
+    "reason": "托管与重连的碰响应，两基线均声明不写托管与重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "RP-116",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 R-DRAW-01/条件（杠成立前剩余张数不少于 21，即补牌 1 张加荒局线 20）+ 基座 ST-007 R-KONG-01/条件（牌墙至少还有 1 张）"
+  },
+  {
+    "ruleId": "RP-117",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-KONG-01/条件（跳过破产座位）+ 杭麻 R-PIAO-01（受限不能明杠）"
+  },
+  {
+    "ruleId": "RP-118",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-LIMIT-01 + R-TAN-01（闲闲摊数限制）"
+  },
+  {
+    "ruleId": "RP-119",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-KONG-01/条件（立牌里还有三张与弃牌相同）"
+  },
+  {
+    "ruleId": "RP-120",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-KONG-01/结果（四张亮出）+ 杭麻 V-MELD-01（直杠来源箭头）"
+  },
+  {
+    "ruleId": "RP-121",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-TAN-01/条件（碰算摊开启时明杠记 1 摊）+ R-BAO-01"
+  },
+  {
+    "ruleId": "RP-122",
+    "verdict": "incomplete",
+    "evidence": "杭麻 ST-007 R-LIMIT-01 + R-TAN-01",
+    "note": "明杠计入次数限制是否以碰算摊开启为前提未表达，与 PUNG-10 同一问题",
+    "question": "碰算摊前提问题（与 PUNG-10 同一问题）"
+  },
+  {
+    "ruleId": "RP-123",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01/多档同时（杠链在杠成功时加 1；杠飘和飘杠只在杠上花与财飘同时是基础档时合成一条）",
+    "note": "暗杠标记不变化的实现细节未表达"
+  },
+  {
+    "ruleId": "RP-124",
+    "verdict": "pass",
+    "evidence": "杭麻 R-FOLLOW-01/否则（有人吃碰杠不赔）+ R-WIND-01/否则（明杠使十风资格作废）"
+  },
+  {
+    "ruleId": "RP-125",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 T-KONG-01/步骤（从牌墙尾部摸 1 张）"
+  },
+  {
+    "ruleId": "RP-126",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-KONG-03/条件（牌墙至少还有 1 张）+ 杭麻 R-DRAW-01（好友房不少于 21）"
+  },
+  {
+    "ruleId": "RP-127",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-KONG-03/条件（自己回合立牌四张相同）",
+    "note": "未破产与未听牌等待的排除条件未表达；基座 P-SELF-01 明确本玩法不标记破产"
+  },
+  {
+    "ruleId": "RP-128",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-KONG-03/条件（立牌里有四张相同）"
+  },
+  {
+    "ruleId": "RP-129",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 R-PIAO-01/条件（受限制的人仍可胡牌和暗杠）"
+  },
+  {
+    "ruleId": "RP-130",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-KONG-03/结果（四张暗置）+ 杭麻 ST-006 V-MELD-01（暗杠手掌标记下层牌背顶张正面）"
+  },
+  {
+    "ruleId": "RP-131",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-TAN-01/条件（暗杠、补杠不记摊）+ R-LIMIT-01（限制只计吃碰明杠）"
+  },
+  {
+    "ruleId": "RP-132",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01/多档同时（杠链在杠成功时加 1；杠开档含暗杠系列）",
+    "note": "暗杠标记置真的实现细节未表达"
+  },
+  {
+    "ruleId": "RP-133",
+    "verdict": "pass",
+    "evidence": "杭麻 R-FOLLOW-01/否则（有人吃碰杠不赔）+ R-WIND-01/否则（暗杠使十风资格作废）"
+  },
+  {
+    "ruleId": "RP-134",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 T-KONG-01"
+  },
+  {
+    "ruleId": "RP-135",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 R-PIAO-01/条件（受飘财限制不能补杠）",
+    "note": "未破产与未听牌等待条件未表达，同 RP-127"
+  },
+  {
+    "ruleId": "RP-136",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-KONG-02/条件（牌墙至少还有 1 张）+ 杭麻 R-DRAW-01（好友房 21 张线）"
+  },
+  {
+    "ruleId": "RP-137",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-KONG-02/条件（已亮出某张的碰，立牌里还有一张相同的牌）"
+  },
+  {
+    "ruleId": "RP-138",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-KONG-02/否则（同巡禁补杠默认关闭，开局配置没有这项；打开后刚碰完这一手不能补刚碰的那张）"
+  },
+  {
+    "ruleId": "RP-139",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-KONG-02/结果（碰变成四张）+ 杭麻 ST-006 V-MELD-01（加杠补入原碰牌组沿用原位置标记【补】）"
+  },
+  {
+    "ruleId": "RP-140",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIN-04/结果（付分按 P-ROB-01）+ ST-008 P-ROB-01/分配顺序（补杠者付）"
+  },
+  {
+    "ruleId": "RP-141",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01/多档同时（杠链在杠成功时加 1）",
+    "note": "暗杠标记不变与飘杠先后记录的实现细节未表达（杠飘飘杠合成档已由 K-FAN-01 表达）"
+  },
+  {
+    "ruleId": "RP-142",
+    "verdict": "pass",
+    "evidence": "杭麻 R-FOLLOW-01/否则（有人吃碰杠不赔）+ R-WIND-01/否则（补杠使十风资格作废）"
+  },
+  {
+    "ruleId": "RP-143",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-KONG-02/结果（别人可以按 R-WIN-04 抢；没人抢时按 T-KONG-01 补牌）+ ST-006 T-TURN-06（补杠先等抢杠）"
+  },
+  {
+    "ruleId": "KONG-01",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-KONG-01/条件（牌墙至少 1 张；三张相同；跳过破产座位）+ 杭麻 R-PIAO-01/R-DRAW-01"
+  },
+  {
+    "ruleId": "KONG-02",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-LIMIT-01/R-TAN-01（碰算摊与闲闲摊数限制）"
+  },
+  {
+    "ruleId": "KONG-03",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-KONG-01/结果（四张亮出弃牌离开牌河）+ 杭麻 V-MELD-01"
+  },
+  {
+    "ruleId": "KONG-04",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-TAN-01/R-BAO-01/A-TAN-01"
+  },
+  {
+    "ruleId": "KONG-05",
+    "verdict": "pass",
+    "evidence": "杭麻 R-FOLLOW-01/否则 + R-WIND-01/否则 + K-FAN-01（杠链加一与杠飘飘杠合成）+ 基座 T-KONG-01（进入补牌）"
+  },
+  {
+    "ruleId": "KONG-06",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-KONG-03/条件（自己回合牌墙至少 1 张四张相同）+ 杭麻 R-PIAO-01（飘窗口不限制暗杠）",
+    "note": "破产与听牌等待排除条件未表达，同 RP-127"
+  },
+  {
+    "ruleId": "KONG-07",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-KONG-03/结果（四张暗置）"
+  },
+  {
+    "ruleId": "KONG-08",
+    "verdict": "pass",
+    "evidence": "杭麻 R-FOLLOW-01/否则 + R-WIND-01/否则 + R-TAN-01（暗杠不记摊）+ K-FAN-01（杠链加一）",
+    "note": "暗杠标记置真细节未表达"
+  },
+  {
+    "ruleId": "KONG-09",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-KONG-02/条件+否则（已碰牌加同张；同巡禁补杠默认关闭，开启时排除刚碰的同张）+ 杭麻 R-PIAO-01（飘受限不能补杠）"
+  },
+  {
+    "ruleId": "KONG-10",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-KONG-02/结果 + 杭麻 P-ROB-01（记录补杠者为赔付方）"
+  },
+  {
+    "ruleId": "KONG-11",
+    "verdict": "pass",
+    "evidence": "杭麻 R-FOLLOW-01/否则 + R-WIND-01/否则 + K-FAN-01 + 基座 R-WIN-04（抢杠窗口）"
+  },
+  {
+    "ruleId": "KONG-12",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 T-TURN-06（补杠先等抢杠，没人抢才补张）+ ST-007 R-WIN-04"
+  },
+  {
+    "ruleId": "KONG-13",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-WIN-04/结果（补杠还原成碰，补杠者不补牌）",
+    "note": "抢杠还原不新增摊数由 R-TAN-01 触发条件（吃碰明杠成立才记摊）隐含"
+  },
+  {
+    "ruleId": "RP-144",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-ROUNDEND-01/条件（有人胡就停，本局只结算一次）隐含本局未胡过；基座 P-SELF-01 明确本玩法不标记破产，破产条件不适用"
+  },
+  {
+    "ruleId": "RP-145",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-WIN-01/条件（四面子加一对或七对；已亮出的吃碰杠算进面子）"
+  },
+  {
+    "ruleId": "RP-146",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-WIN-01/条件（最小倍数默认 0，平胡 1 倍可以胡；is_2_bei_qi_hu 开启至少 2 倍）+ 杭麻 ST-006 V-TIP-01（有财未到 2 番写「有财2番起胡」）"
+  },
+  {
+    "ruleId": "RP-147",
+    "verdict": "na",
+    "reason": "有财必拷响判定条目的标题引导行，无独立规则语义；规则已由杭麻 R-QIAO-01 承载",
+    "evidence": "检查点为 PRD 文档元信息或待核实标注行，非规则行为；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "RP-148",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIN-01/条件（十风累计不少于 10 张后自摸不要求成牌）+ R-WIND-01/条件（每次自摸都能胡）"
+  },
+  {
+    "ruleId": "RP-149",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-QIAO-01/否则（十风自摸豁免）"
+  },
+  {
+    "ruleId": "RP-150",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIN-03/条件（放铳开关开启）"
+  },
+  {
+    "ruleId": "RP-151",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIN-03/条件（出牌者和胡牌者必须一边是庄、一边是闲）表达庄闲放铳限制"
+  },
+  {
+    "ruleId": "RP-152",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIN-03/条件（当前牢数不少于 3）"
+  },
+  {
+    "ruleId": "RP-153",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIN-03/条件+否则（庄闲相对才成立；闲家打给闲家不能点炮）"
+  },
+  {
+    "ruleId": "RP-154",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIN-03/条件（打出的牌不是财神）+ 否则（打出的是财神不能点炮）"
+  },
+  {
+    "ruleId": "RP-155",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIN-04/条件（放铳开关开启且三牢才可抢）+ 基座 R-WIN-04/条件（抢杠默认开启）"
+  },
+  {
+    "ruleId": "RP-156",
+    "verdict": "conflict",
+    "evidence": "杭麻 ST-007 R-WIN-04/条件（放铳开关开启并且当前牢数不少于 3。不要求必须是庄和闲相对）",
+    "note": "检查点写抢杠也要求庄闲放铳开关，基线明确抢杠不要求庄闲相对",
+    "question": "抢杠是否要求庄闲相对"
+  },
+  {
+    "ruleId": "RP-157",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-WIN-04/条件（能胡的人都可以抢）+ 杭麻 R-WIN-04（不要求庄闲相对）"
+  },
+  {
+    "ruleId": "RP-158",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-004 R-WILD-01/结果（财神不能吃碰杠）+ 基座 R-WILD-02/否则（不能碰杠财神）"
+  },
+  {
+    "ruleId": "RP-159",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-WIN-01/结果（按 K-FAN-01 算倍再按 F-SCORE-01 收分）+ 杭麻 ST-009 V-SETTLE-02（流水写番型与胡牌方式）"
+  },
+  {
+    "ruleId": "RP-160",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01/多档同时（三财、四财按配置再乘）"
+  },
+  {
+    "ruleId": "RP-161",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 R-CLAIM-02（一炮多响关闭只确定一个胡牌者）"
+  },
+  {
+    "ruleId": "RP-162",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-WIN-04/结果（补杠还原成碰）+ 杭麻 R-TAN-01（摊数仅在吃碰明杠成立时记）"
+  },
+  {
+    "ruleId": "RP-163",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-ROUNDEND-01/结果（然后进入 T-SETTLE-01）"
+  },
+  {
+    "ruleId": "HU-01",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-WIN-01/条件（拆牌与最小倍数）+ R-WIN-02（自摸）"
+  },
+  {
+    "ruleId": "HU-02",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIN-03（放铳+三牢+庄闲相对+财神不能点炮）"
+  },
+  {
+    "ruleId": "HU-03",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIN-04/条件（放铳+三牢可抢）+ 基座 R-WIN-04（补杠者自己不能抢，能胡的人都可以抢）"
+  },
+  {
+    "ruleId": "HU-04",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-QIAO-01（开启且自摸手里有财神必须敲响；点炮和抢杠不走；十风自摸豁免）",
+    "note": "简洁模式下抑制提示的分支未表达（简洁模式类问题）"
+  },
+  {
+    "ruleId": "HU-05",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIND-01/条件（累计不少于 10 张后每次自摸都能胡）+ R-WIN-01"
+  },
+  {
+    "ruleId": "HU-06",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-WIN-01/条件（只拆两种：四面子加一对或七对）+ 杭麻 R-WIN-01/否则（不是十风自摸不能胡）"
+  },
+  {
+    "ruleId": "HU-07",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 K-FAN-01/多档同时（多种拆法各自算完取得分高的一种）+ R-WIN-01/否则（倍数低于最小倍数不能胡）"
+  },
+  {
+    "ruleId": "HU-08",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01（三组取高连乘、三财四财按配置再乘、十风每多 1 张再乘 2）+ 基座 K-FAN-01（封顶倍数截断）"
+  },
+  {
+    "ruleId": "HU-09",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-WIN-01/结果 + 杭麻 ST-009 V-SETTLE-02（胡型进张来源番型进入流水）"
+  },
+  {
+    "ruleId": "HU-10",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-WIN-04/结果（补杠还原成碰）"
+  },
+  {
+    "ruleId": "HU-11",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 R-CLAIM-02/否则（近者胡则远者不成立，以服务端下发为准）"
+  },
+  {
+    "ruleId": "HU-12",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-WIN-01/结果（本局结束进入结算）+ 杭麻 R-CLAIM-02（只结算一个胡牌者）"
+  },
+  {
+    "ruleId": "RP-164",
+    "verdict": "incomplete",
+    "evidence": "基座 ST-006 R-DISCARD-03（过放弃本次权限）",
+    "note": "过牌向全桌广播提示的表现未表达（基线 A-FOCUS-01 仅有吃碰杠字效，无过牌提示）",
+    "question": "过牌是否向全桌广播提示"
+  },
+  {
+    "ruleId": "RP-165",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 R-DISCARD-03/条件（只放弃这一张牌上的这一次权限）+ T-TURN-04/结束（都放弃下家摸牌）"
+  },
+  {
+    "ruleId": "RP-166",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 R-DISCARD-03/结果（过本身不再记一笔永久禁令，同一张以后默认还能再胡）+ 杭麻 R-DISCARD-03/结果（之后按新弃牌重新判断）"
+  },
+  {
+    "ruleId": "RP-167",
+    "verdict": "incomplete",
+    "evidence": "基座 ST-006 R-DISCARD-03",
+    "note": "先广播后校验、非法请求也广播的处理时序未表达且检查点自带待确认标记，与 RP-164 同一问题",
+    "question": "过牌广播与校验时序确认（与 RP-164 同一问题）"
+  },
+  {
+    "ruleId": "GUO-01",
+    "verdict": "incomplete",
+    "evidence": "基座 ST-006 R-DISCARD-03",
+    "note": "先广播过牌提示再做合法性校验的时序未表达，与 RP-164 同一问题",
+    "question": "过牌广播与校验时序确认（与 RP-164 同一问题）"
+  },
+  {
+    "ruleId": "GUO-02",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 R-DISCARD-03（放弃本次权限）+ 杭麻 R-DISCARD-03/结果（不额外设置禁张，之后按新弃牌重新判断）"
+  },
+  {
+    "ruleId": "RP-168",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 R-PIAO-01/条件（打出财神的人成为所有者并限制另外三家）+ 结果（飘财次数大于 0 时播放「飘」字）"
+  },
+  {
+    "ruleId": "RP-169",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BAOTOU-01/条件（敲响后连续打出财神升档；没敲响就打出财神飘等级归零）+ K-FAN-01/多档同时（没敲响打财神杠链归零）"
+  },
+  {
+    "ruleId": "RP-170",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 R-PIAO-01/条件（受限的人仍可胡牌和暗杠，不能吃碰明杠补杠；出牌只能打本次常规摸进的牌）"
+  },
+  {
+    "ruleId": "RP-171",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 R-PIAO-01/结果（所有者自己下一次出牌时先关闭当前窗口再判断重开）"
+  },
+  {
+    "ruleId": "RP-172",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 R-PIAO-01/结果（窗口换人后灰掉的牌按最新一次限制重新计算；记录在小局开始时全部清空）"
+  },
+  {
+    "ruleId": "RP-173",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 R-PIAO-01/条件（之后再有人打出财神窗口直接换到这个人，两次限制不叠加）"
+  },
+  {
+    "ruleId": "RP-174",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BAOTOU-01/条件（打出非财神归零；吃碰杠不清这个等级）+ K-FAN-01/多档同时（吃或碰杠链归零）"
+  },
+  {
+    "ruleId": "RP-175",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIND-01/条件（第一张必须是字牌）+ 否则（中途打出非字牌资格作废）"
+  },
+  {
+    "ruleId": "RP-176",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIND-01/条件（累计不少于 10 张后每次自摸都能胡不要求成牌）"
+  },
+  {
+    "ruleId": "RP-177",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIND-01/否则（中途打出非字牌或吃碰明杠暗杠补杠本局资格作废不能重开）"
+  },
+  {
+    "ruleId": "RP-178",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIND-01/结果（只记十风不叠加平胡或爆头）+ K-FAN-01（三财四财按配置再乘）+ 基座 K-FAN-01（封顶倍数）"
+  },
+  {
+    "ruleId": "RP-179",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIND-01/结果（10 张 ×2，每多 1 张再 ×2）+ 验收（第 11 张后自摸倍数是 4）"
+  },
+  {
+    "ruleId": "RP-180",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIND-01/否则（点炮和抢杠不算十风）"
+  },
+  {
+    "ruleId": "RP-181",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIND-01/条件（风和中发白都算，白板也计入字牌；同时打出白板按 R-PIAO-01 处理）"
+  },
+  {
+    "ruleId": "RP-182",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-QIAO-01/否则（十风自摸豁免）"
+  },
+  {
+    "ruleId": "RP-183",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BAO-01/条件（只看庄和胡牌者或者庄和某个闲家之间）+ R-TAN-01/结果（庄和闲之间不设摊数上限，闲闲有 2 摊上限）"
+  },
+  {
+    "ruleId": "RP-184",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-TAN-01/条件（吃每次记 1 摊；碰算摊开启时碰和明杠各记 1 摊；暗杠补杠不记）"
+  },
+  {
+    "ruleId": "RP-185",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-TAN-01/结果（满 3 摊播 A-TAN-01）+ R-BAO-01/条件（某一方向满 3 摊）"
+  },
+  {
+    "ruleId": "RP-186",
+    "verdict": "na",
+    "reason": "承包结算规则标题引导行，无独立规则语义；规则已由杭麻 R-BAO-01、P-SHOOT-01、P-ROB-01 承载",
+    "evidence": "检查点为 PRD 文档元信息或待核实标注行，非规则行为；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "RP-187",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BAO-01/结果（点炮时只有放铳者本人是承包对方才改付款人）+ ST-008 P-SHOOT-01/一笔怎么分（其他承包关系不参与）"
+  },
+  {
+    "ruleId": "RP-188",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 P-SELF-01/一笔怎么分（承包方胡被承包方付全部应付其余人为 0）+ P-SHOOT-01（整体改写）"
+  },
+  {
+    "ruleId": "RP-189",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 P-ROB-01/一笔怎么分（承包倒承包以总额为基数叠加；加杠者兼付款方时付原额加承包额）+ R-BAO-01/结果（抢杠不取消补杠者原付总额）"
+  },
+  {
+    "ruleId": "RP-190",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-TAN-01/结果（闲闲已有 2 摊第 3 次不给；碰和明杠只在碰算摊开启时记摊）"
+  },
+  {
+    "ruleId": "RP-191",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 R-FOLLOW-01/条件（软跟时最后一人可以用财神代替；硬跟必须是同一张）"
+  },
+  {
+    "ruleId": "RP-192",
+    "verdict": "na",
+    "reason": "跟庄状态机标题引导行，无独立规则语义；规则已由杭麻 R-FOLLOW-01 承载",
+    "evidence": "检查点为 PRD 文档元信息或待核实标注行，非规则行为；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "RP-193",
+    "verdict": "na",
+    "reason": "跟庄成功赔付标题引导行，无独立规则语义；赔付已由杭麻 R-FOLLOW-01/结果承载",
+    "evidence": "检查点为 PRD 文档元信息或待核实标注行，非规则行为；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "RP-194",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 R-FOLLOW-01/结果（赔付方式是摇骰子时牌桌中央再掷一次两颗骰子；骰子点数和乘底分）",
+    "note": "广播骰子与赔付和后停留 3 秒的时长未表达"
+  },
+  {
+    "ruleId": "RP-195",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 R-FOLLOW-01/结果（这笔立刻记入本局输赢）+ ST-006 R-DRAW-01/结果（流局时已经记下的跟庄分保留）"
+  },
+  {
+    "ruleId": "RP-196",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 R-FOLLOW-01/条件（庄家打出第一张后其余人各自的第一张依次跟同一张，仅首轮）"
+  },
+  {
+    "ruleId": "RP-197",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 R-FOLLOW-01/否则（这一轮没跟完都不赔）+ ST-006 R-DRAW-01/结果（跟庄分保留）"
+  },
+  {
+    "ruleId": "RP-198",
+    "verdict": "na",
+    "reason": "好友房跟庄固定关闭（杭麻 R-FOLLOW-01/触发），4 人校验限制在目标玩法不可达；服务端校验细节为实现说明",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-199",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-GUARD-01/条件（庄家的上家…不能碰庄家打出的牌，触发对象为庄家上家）"
+  },
+  {
+    "ruleId": "RP-200",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-GUARD-01/条件（手里没有财神时不能碰）"
+  },
+  {
+    "ruleId": "RP-201",
+    "verdict": "na",
+    "reason": "守庄限制范围标题引导行，无独立规则语义；规则已由杭麻 R-GUARD-01 承载",
+    "evidence": "检查点为 PRD 文档元信息或待核实标注行，非规则行为；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "RP-202",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-GUARD-01/否则（吃和杠不禁）"
+  },
+  {
+    "ruleId": "RP-203",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 V-TIP-01/文案格式（守庄被拦写「守庄规则生效中」）",
+    "note": "简洁模式下不提示的分支未表达（简洁模式类问题）"
+  },
+  {
+    "ruleId": "RP-204",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-003 R-LAO-01/结果（1 牢 ×2，2 牢 ×4，3 牢 ×8）"
+  },
+  {
+    "ruleId": "RP-205",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-003 R-LAO-01/条件（庄家胡或流局连庄时加 1，到 3 停止）+ R-BANK-03/结果（连庄时牢数加 1）"
+  },
+  {
+    "ruleId": "RP-206",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-003 R-LAO-01/否则（闲家胡或流局连庄关掉后换庄，牢数回到起算档；可改笃二老庄或笃三老庄起算）"
+  },
+  {
+    "ruleId": "RP-207",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-003 R-LAO-01/条件（到 3 停止）+ V-BANK-01/文案格式（到三牢后继续连庄图标不再升高）"
+  },
+  {
+    "ruleId": "RP-208",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BLOCK-01/条件（吃中间禁打中间牌；吃在一侧禁打刚吃进那张和另一侧延伸牌）"
+  },
+  {
+    "ruleId": "RP-209",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-FORBID-01/条件（下一次出牌前不能打出被碰的那张牌）"
+  },
+  {
+    "ruleId": "RP-210",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BLOCK-01/结果（本家完成合法出牌后清除本次禁手）+ R-FORBID-01/结果（打出任意一张后解除）+ 基座 V-GRAY-01（本手下发的禁打牌置灰）"
+  },
+  {
+    "ruleId": "RP-211",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BLOCK-01/条件（吃完手里全部是禁张时这个吃法不给）"
+  },
+  {
+    "ruleId": "RP-212",
+    "verdict": "incomplete",
+    "evidence": "杭麻 ST-007 R-BLOCK-01/结果（禁张不含财神，剩余财神仍可合法打出）",
+    "note": "翻财神模式下禁张与白板替代牌之间的归一化换算未表达",
+    "question": "翻财神模式禁张与白板替代牌的归一化换算是否需要补卡"
+  },
+  {
+    "ruleId": "RP-213",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-005 R-WALL-01/条件（缺一色开启且人数是 2 或 3 时去掉万；去掉万字后为 100 张）"
+  },
+  {
+    "ruleId": "RP-214",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-005 R-WALL-01/条件（去风开启时去掉风、红中、发财，白板留 4 张；去风后 112 张）"
+  },
+  {
+    "ruleId": "RP-215",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-005 R-WALL-01/条件（缺一色与去风两个开关各自规则，同时开启时都执行）",
+    "note": "同时开启时先去风再去万的执行顺序与 76 张总数未明写，可由两条件推导"
+  },
+  {
+    "ruleId": "RP-216",
+    "verdict": "incomplete",
+    "evidence": "杭麻 ST-006 V-TIP-01（守庄、吃禁手、有财必拷响、只碰不吃等提示清单）",
+    "note": "简洁模式开启时抑制这些规则提示的表达未写入 V-TIP-01 出现条件",
+    "question": "简洁模式对规则提示的抑制清单是否需要补入 V-TIP-01"
+  },
+  {
+    "ruleId": "RP-217",
+    "verdict": "incomplete",
+    "evidence": "杭麻 R-FOLLOW-01/结果（全桌提示跟庄成功）+ R-PIAO-01/结果（飘财播「飘」字）",
+    "note": "简洁模式不抑制跟庄与飘财广播的边界未表达，与 RP-216 同一问题",
+    "question": "简洁模式抑制边界是否需要补卡（与 RP-216 同一问题）"
+  },
+  {
+    "ruleId": "RP-218",
+    "verdict": "incomplete",
+    "evidence": "杭麻 ST-007 A-TAN-01/顺序（简洁模式或三摊承包关闭时不播三摊落地）",
+    "note": "三摊落地的简洁模式抑制已表达；摸财神动效是否抑制未表达",
+    "question": "摸财神动效的简洁模式抑制是否需要补卡"
+  },
+  {
+    "ruleId": "RP-219",
+    "verdict": "incomplete",
+    "evidence": "基线各规则卡表达规则本体",
+    "note": "简洁模式「规则仍生效仅影响提示与动效」的总纲未表达，与 RP-216 同一问题",
+    "question": "简洁模式作用范围总纲是否需要补卡（与 RP-216 同一问题）"
+  },
+  {
+    "ruleId": "RP-220",
+    "verdict": "na",
+    "reason": "打片为萧山专有玩法，杭麻基线声明萧山专有的打片不写入",
+    "evidence": "杭麻 index 不写声明「萧山专有的大对子、清一色、天胡、地胡、乱风、正风、豪杠、杠分、无限连庄、打片不写入」"
+  },
+  {
+    "ruleId": "RP-221",
+    "verdict": "na",
+    "reason": "打片片数与大结算触发为萧山打片玩法，杭麻基线声明不写入",
+    "evidence": "杭麻 index 不写声明「萧山专有的大对子、清一色、天胡、地胡、乱风、正风、豪杠、杠分、无限连庄、打片不写入」"
+  },
+  {
+    "ruleId": "RP-222",
+    "verdict": "na",
+    "reason": "打片连庄不占局数判定为萧山打片玩法，杭麻基线声明不写入",
+    "evidence": "杭麻 index 不写声明「萧山专有的大对子、清一色、天胡、地胡、乱风、正风、豪杠、杠分、无限连庄、打片不写入」"
+  },
+  {
+    "ruleId": "RP-223",
+    "verdict": "na",
+    "reason": "打片流局不检查片数为萧山打片玩法，杭麻基线声明不写入",
+    "evidence": "杭麻 index 不写声明「萧山专有的大对子、清一色、天胡、地胡、乱风、正风、豪杠、杠分、无限连庄、打片不写入」"
+  },
+  {
+    "ruleId": "RP-224",
+    "verdict": "na",
+    "reason": "打片付款与片数截断说明为萧山打片玩法，杭麻基线声明不写入",
+    "evidence": "杭麻 index 不写声明「萧山专有的大对子、清一色、天胡、地胡、乱风、正风、豪杠、杠分、无限连庄、打片不写入」"
+  },
+  {
+    "ruleId": "RP-225",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 P-SELF-01/余额用尽（好友房单局输分封顶大于 0 时每个输家本局累计输分不超过这个数，赢家按封顶后的和重算）+ ST-006 R-DRAW-01/结果（流局跟庄分保留不经胡牌封顶）"
+  },
+  {
+    "ruleId": "RP-226",
+    "verdict": "na",
+    "reason": "托管自动摸打，两基线均声明不写托管",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "RP-227",
+    "verdict": "missing",
+    "evidence": "基线（基座与杭麻）无明牌配置与手牌互见规则；杭麻基线不写清单中亦未声明排除明牌",
+    "note": "杭麻 PRD 7.12 明牌属于杭麻功能，基线无承载卡",
+    "question": "明牌功能（配置开启后所有玩家手牌互见）是否需要补入基线"
+  },
+  {
+    "ruleId": "RP-228",
+    "verdict": "missing",
+    "evidence": "基线无明牌配置表达",
+    "note": "与 RP-227 同一问题：明牌关闭时仅自己可见为默认表现（R-DEAL-01 别人收到牌背），缺明牌开启分支",
+    "question": "明牌功能是否需要补卡（与 RP-227 同一问题）"
+  },
+  {
+    "ruleId": "RP-229",
+    "verdict": "na",
+    "reason": "重连场景的明牌可见性，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "RP-230",
+    "verdict": "pass",
+    "evidence": "基座 ST-009 V-SETTLE-01/文案格式（手牌和副露摊开，不 受可见性配置限制）"
+  },
+  {
+    "ruleId": "SPEC-01",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 R-PIAO-01/条件+结果（窗口所有者为出牌者，飘财次数播「飘」字）"
+  },
+  {
+    "ruleId": "SPEC-02",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BAOTOU-01/条件（敲响后升档，没敲响归零）+ K-FAN-01（杠链归零与财飘档）"
+  },
+  {
+    "ruleId": "SPEC-03",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 R-PIAO-01/条件（非所有者只能打刚摸的牌，禁吃碰明杠补杠，暗杠允许）"
+  },
+  {
+    "ruleId": "SPEC-04",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 R-PIAO-01/结果（所有者再出牌先关窗；任何人打财神切换所有者；灰牌按最新限制重算）"
+  },
+  {
+    "ruleId": "SPEC-05",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIND-01/条件+否则（首张字牌才存活，非字牌或吃碰杠永久失效）"
+  },
+  {
+    "ruleId": "SPEC-06",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIND-01/条件（计数不少于 10 且自摸任意牌可胡）+ 否则（点炮抢杠不算十风）"
+  },
+  {
+    "ruleId": "SPEC-07",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIND-01/结果（独占，10 张 ×2 每多 1 张再 ×2）+ R-QIAO-01/否则（十风自摸豁免）+ K-FAN-01（三财四财仍按配置乘）"
+  },
+  {
+    "ruleId": "SPEC-08",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIND-01/否则（资格作废不能重开）"
+  },
+  {
+    "ruleId": "SPEC-09",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-TAN-01/条件（吃恒记摊，碰明杠仅碰算摊时记，暗杠补杠不计）"
+  },
+  {
+    "ruleId": "SPEC-10",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BAO-01/条件（庄闲方向满 3 摊；双向都满 3 按倒承包）+ R-TAN-01（闲闲不承包，2 摊上限）"
+  },
+  {
+    "ruleId": "SPEC-11",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BAO-01/条件（摊方胡被摊方承包全部应付；被摊方胡倒承包付两倍）+ 结果（点炮仅放铳者本人）+ ST-008 P-ROB-01（抢杠独立叠加）"
+  },
+  {
+    "ruleId": "SPEC-12",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-TAN-01/结果（闲闲最多 2 摊第 3 次拦截；碰明杠仅碰算摊时受限）"
+  },
+  {
+    "ruleId": "SPEC-13",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 R-FOLLOW-01/条件（庄家首张后各人首张跟同张；软跟末家可用财神；硬跟必须原张）"
+  },
+  {
+    "ruleId": "SPEC-14",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 R-FOLLOW-01/否则（吃碰杠、跟错、重复出牌、没跟完都不赔）"
+  },
+  {
+    "ruleId": "SPEC-15",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 R-FOLLOW-01/结果（固定 1 片等于底分；摇骰为点数和乘底分；庄家付给其他每家；摇骰时中央再掷骰）",
+    "note": "骰子阶段停 3 秒的时长未表达"
+  },
+  {
+    "ruleId": "SPEC-16",
+    "verdict": "conflict",
+    "evidence": "杭麻 ST-007 R-GUARD-01/条件（庄家上家无财神禁碰庄家弃牌；4 人还禁碰庄家下家弃牌）",
+    "note": "检查点写 3 人禁碰庄家弃牌、4 人禁碰庄家与下家弃牌，与基线条件结构不同，与 PUNG-04 同一问题",
+    "question": "守庄禁碰条件口径确认（与 PUNG-04 同一问题）"
+  },
+  {
+    "ruleId": "SPEC-17",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BLOCK-01（吃中禁中吃边禁边）+ R-FORBID-01（碰后禁被碰牌，出牌后解除）"
+  },
+  {
+    "ruleId": "SPEC-18",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-005 R-WALL-01/条件（缺一色 2 或 3 人去万；去风去风牌红中发财留白板；4 人缺一色不生效）"
+  },
+  {
+    "ruleId": "SPEC-19",
+    "verdict": "incomplete",
+    "evidence": "杭麻 A-TAN-01（简洁模式不播三摊落地）",
+    "note": "简洁模式的提示抑制清单与边界未系统表达，与 RP-216 同一问题",
+    "question": "简洁模式抑制清单是否需要补卡（与 RP-216 同一问题）"
+  },
+  {
+    "ruleId": "SPEC-20",
+    "verdict": "na",
+    "reason": "打片为萧山专有玩法，杭麻基线声明萧山专有的打片不写入",
+    "evidence": "杭麻 index 不写声明「萧山专有的大对子、清一色、天胡、地胡、乱风、正风、豪杠、杠分、无限连庄、打片不写入」"
+  },
+  {
+    "ruleId": "SPEC-21",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 P-SELF-01/余额用尽（单局输分封顶调整付款，赢家按调整后合计重算）"
+  },
+  {
+    "ruleId": "SPEC-22",
+    "verdict": "na",
+    "reason": "托管自动摸打，两基线均声明不写托管；金币场默认开为金币场范围",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "SPEC-23",
+    "verdict": "missing",
+    "evidence": "基线无明牌配置与手牌互见规则表达",
+    "note": "与 RP-227 同一问题；结算亮牌另算已由基座 V-SETTLE-01 表达",
+    "question": "明牌功能是否需要补卡（与 RP-227 同一问题）"
+  },
+  {
+    "ruleId": "RP-231",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01 基座差异行（基础番含平胡）+ ST-007 R-WIN-01/条件（四面子加一对）"
+  },
+  {
+    "ruleId": "RP-232",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-QIAO-01/结果（未敲响时这次自摸不成立）"
+  },
+  {
+    "ruleId": "RP-233",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01（基础番组取最高，平胡为最低基础档）"
+  },
+  {
+    "ruleId": "RP-234",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01/表里没有的档（大对子不在杭州注册，全刻子按平胡基础档计）"
+  },
+  {
+    "ruleId": "RP-235",
+    "verdict": "conflict",
+    "evidence": "杭麻 ST-007 R-QIAO-01/触发（这次是自摸）+ 否则（点炮和抢杠不走这条）",
+    "note": "检查点写点炮抢杠手牌含财神会在胡权限阶段被拦截，基线明确拷响仅约束自摸",
+    "question": "有财必拷响是否拦截点炮与抢杠"
+  },
+  {
+    "ruleId": "RP-236",
+    "verdict": "incomplete",
+    "evidence": "杭麻 ST-007 K-FAN-01（七对档与豪华档）+ ST-009 A-SETTLE-01（七对到三豪华清七对的番型皮）",
+    "note": "四张相同组数的计数口径（统计出现次数、财神补成单张扣除得真实张数）未表达",
+    "question": "豪华七对的四张组计数口径是否需要补卡"
+  },
+  {
+    "ruleId": "RP-237",
+    "verdict": "incomplete",
+    "evidence": "杭麻 ST-007 K-FAN-01（七对与豪七档）",
+    "note": "财神补张扣除的真实张数计算未表达，与 RP-236 同一问题",
+    "question": "豪七计数口径（与 RP-236 同一问题）"
+  },
+  {
+    "ruleId": "RP-238",
+    "verdict": "incomplete",
+    "evidence": "杭麻 ST-007 K-FAN-01（七对与豪七档）",
+    "note": "财神替豪七开关关闭时的计数规则未表达，与 RP-236 同一问题",
+    "question": "豪七计数口径（与 RP-236 同一问题）"
+  },
+  {
+    "ruleId": "RP-239",
+    "verdict": "na",
+    "reason": "财神替豪七开启的标题引导行，无独立规则语义；归入 RP-236 豪七计数口径问题",
+    "evidence": "检查点为 PRD 文档元信息或待核实标注行，非规则行为；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "RP-240",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01/多档同时（基础或七对取一个最高）"
+  },
+  {
+    "ruleId": "RP-241",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01/多档同时（杠链在杠成功时加 1；打出非财神、没敲响打财神、吃或碰归零）"
+  },
+  {
+    "ruleId": "RP-242",
+    "verdict": "incomplete",
+    "evidence": "杭麻 ST-007 K-FAN-01（杠开档与杠链取档键）+ R-BAOTOU-01/结果（杠开可与基础番连乘）",
+    "note": "杠开系列仅自摸成立、点炮抢杠不命中的限制未明写",
+    "question": "杠开系列是否仅自摸命中（点炮抢杠不命中）"
+  },
+  {
+    "ruleId": "RP-243",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01/多档同时（杠开取一个最高）"
+  },
+  {
+    "ruleId": "RP-244",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BAOTOU-01/触发（自摸）+ 否则（不是自摸或进张前不是敲响不算爆头和财飘）"
+  },
+  {
+    "ruleId": "RP-245",
+    "verdict": "na",
+    "reason": "公共前提的标题引导行，无独立规则语义；成将判定已由 R-QIAO-01 与 R-BAOTOU-01 承载",
+    "evidence": "检查点为 PRD 文档元信息或待核实标注行，非规则行为；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "RP-246",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 I-TING-01/反馈文案（「爆」=可爆头金标、「飘」=可财飘红标）+ ST-007 R-QIAO-01（敲响为摸任意牌都能和财神做成将）"
+  },
+  {
+    "ruleId": "RP-247",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BAOTOU-01/触发（自摸并且进张前手牌是敲响）",
+    "note": "检查点的【待确认】项基线已取「爆头要求进张前敲响」口径，与 RP-033 同源"
+  },
+  {
+    "ruleId": "RP-248",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BAOTOU-01/条件（按张数升到财飘双财飘三财飘）+ K-FAN-01（财神番取一个最高）"
+  },
+  {
+    "ruleId": "RP-249",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BAOTOU-01/否则（进张前不是敲响不算爆头和财飘）",
+    "note": "检查点「进张与财神成将」与基线「进张前敲响」的口径关系见 RP-033 note"
+  },
+  {
+    "ruleId": "RP-250",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01/多档同时（财神番取一个最高）"
+  },
+  {
+    "ruleId": "RP-251",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIND-01/否则（点炮和抢杠不算十风）"
+  },
+  {
+    "ruleId": "RP-252",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIND-01/条件（累计不少于 10 张）"
+  },
+  {
+    "ruleId": "RP-253",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIN-01/条件（十风满 10 后自摸不要求成牌）"
+  },
+  {
+    "ruleId": "RP-254",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIND-01/结果（只记十风不叠加）+ K-FAN-01（三财四财按配置再乘）+ 基座 K-FAN-01（封顶）"
+  },
+  {
+    "ruleId": "RP-255",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIND-01/结果（10 张 ×2 每多 1 张再 ×2）"
+  },
+  {
+    "ruleId": "RP-256",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01/多档同时（杠飘和飘杠只在杠上花与财飘同时是基础档时合成一条）"
+  },
+  {
+    "ruleId": "RP-257",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01/多档同时（更高档继续连乘）"
+  },
+  {
+    "ruleId": "RP-258",
+    "verdict": "incomplete",
+    "evidence": "杭麻 ST-007 K-FAN-01/多档同时（杠飘和飘杠合成条）",
+    "note": "飘杠与杠飘的区分判定（杠执行时的飘等级是否大于 0）未表达",
+    "question": "杠飘与飘杠的区分判定是否需要补入 K-FAN-01"
+  },
+  {
+    "ruleId": "RP-259",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01/多档同时（三财、四财按配置再乘）"
+  },
+  {
+    "ruleId": "RP-260",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01/多档同时（四财按配置再乘）"
+  },
+  {
+    "ruleId": "RP-261",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01/多档同时（三财四财与三组连乘）"
+  },
+  {
+    "ruleId": "RP-262",
+    "verdict": "incomplete",
+    "evidence": "杭麻 ST-010 V-MATCH-01（大结算财神计数口径）",
+    "note": "番型判定用财神总数（手牌加出牌区、不含副露）的口径未表达，与 RP-027 同一问题",
+    "question": "财神计数口径（与 RP-027 同一问题）"
+  },
+  {
+    "ruleId": "RP-263",
+    "verdict": "na",
+    "reason": "金币场可配置最大倍数封顶，杭麻基线作用域声明金币场只在默认值和好友房不同时写明；好友房封顶已由基座 K-FAN-01（封顶倍数默认 -1）表达",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-264",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIND-01/结果（只记十风）+ R-WIN-01/条件（十风满 10 自摸不要求成牌）"
+  },
+  {
+    "ruleId": "RP-265",
+    "verdict": "na",
+    "reason": "三组取番的标题引导行，无独立规则语义；三组连乘已由杭麻 K-FAN-01 承载",
+    "evidence": "检查点为 PRD 文档元信息或待核实标注行，非规则行为；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "RP-266",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01/多档同时（杠上花与财飘同时是基础档时合成杠飘或飘杠）"
+  },
+  {
+    "ruleId": "RP-267",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01/多档同时（基础杠开财神三组连乘）"
+  },
+  {
+    "ruleId": "RP-268",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01/多档同时（三财四财按配置再乘；十风每多 1 张再乘 2）"
+  },
+  {
+    "ruleId": "RP-269",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 K-FAN-01/多档同时（封顶倍数大于 0 时连乘结果不超过封顶倍数）"
+  },
+  {
+    "ruleId": "RP-270",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01/表里没有的档（没有基础番又不是十风时不能胡）"
+  },
+  {
+    "ruleId": "RP-271",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 K-FAN-01/多档同时（多种拆法各自算完取得分高的一种）",
+    "note": "同番时的平局裁决（财神将、展示拆解对齐）未表达"
+  },
+  {
+    "ruleId": "RP-272",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 K-FAN-01 基座差异行（没有单独的点炮倍数）+ ST-008 P-SHOOT-01（出牌者付带牢的一份）"
+  },
+  {
+    "ruleId": "RP-273",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 P-ROB-01/一笔怎么分（按实际在局人数折算：庄家胡付对手人数份带牢，闲家胡付 1 份带牢加其余闲家不带牢）"
+  },
+  {
+    "ruleId": "RP-274",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 P-SELF-01/一笔怎么分（闲家胡时庄家付带牢的一份，其他闲家只付不带牢的一份）"
+  },
+  {
+    "ruleId": "RP-275",
+    "verdict": "pass",
+    "evidence": "基座 ST-008 A-SCORE-01/画面（负数用数字里的负号失分字体）+ ST-009 V-SETTLE-02（本局得失带正负展示）",
+    "note": "付款记负值的记账符号为实现约定，输赢方向已表达"
+  },
+  {
+    "ruleId": "RP-276",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BAO-01/触发（三摊承包开启）+ 验收（承包关闭时自摸仍按 P-SELF-01 付）"
+  },
+  {
+    "ruleId": "RP-277",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 P-SHOOT-01/一笔怎么分（仅放铳者本人是承包对方时改写，其他承包关系不参与）"
+  },
+  {
+    "ruleId": "RP-278",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BAO-01/条件（只看庄和胡牌者或庄和某个闲家之间）+ R-TAN-01/结果（闲闲设 2 摊上限即闲闲不承包）"
+  },
+  {
+    "ruleId": "RP-279",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BAO-01/结果（点炮时只有放铳者本人是承包对方才改付款人）"
+  },
+  {
+    "ruleId": "RP-280",
+    "verdict": "na",
+    "reason": "承包对处理循环的标题引导行，无独立规则语义；规则已由杭麻 R-BAO-01 与 P-SELF/P-SHOOT/P-ROB 承载",
+    "evidence": "检查点为 PRD 文档元信息或待核实标注行，非规则行为；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "RP-281",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BAO-01/验收（承包关闭时自摸仍由其余各家按 P-SELF-01 付）"
+  },
+  {
+    "ruleId": "RP-282",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 P-ROB-01/一笔怎么分（承包倒承包以总额为基数叠加）+ R-BAO-01/结果（抢杠不取消补杠者原付总额）"
+  },
+  {
+    "ruleId": "RP-283",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 P-SELF-01/一笔怎么分（被承包方付全部应付其余人为 0）+ P-SHOOT-01（按 1 或 2 倍整体改写不另加原分）"
+  },
+  {
+    "ruleId": "RP-284",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-009 V-SETTLE-02/文案格式（赢家写承包或反承包，赔付方写三摊承包或反承包，随流水下发）"
+  },
+  {
+    "ruleId": "RP-285",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 P-SELF-01/一笔怎么分（链式时各关系分别叠加，第四家为 0）",
+    "note": "检查点对多承包对各按全部基数承担标注【待确认】，基线已取链式分别叠加口径"
+  },
+  {
+    "ruleId": "RP-286",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-009 V-SETTLE-02（承包流水与封顶标记并存展示）",
+    "note": "承包明细为封顶前口径不随后续封顶重算的口径说明未单独表达；加倍补乘为金币场范围外"
+  },
+  {
+    "ruleId": "RP-287",
+    "verdict": "na",
+    "reason": "金币场加倍补乘（D胜/D付），金币场加倍流程为基线作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-288",
+    "verdict": "na",
+    "reason": "金币场加倍补乘，金币场加倍流程为基线作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-289",
+    "verdict": "na",
+    "reason": "金币场加倍补乘，金币场加倍流程为基线作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-290",
+    "verdict": "na",
+    "reason": "金币场加倍补乘，金币场加倍流程为基线作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-291",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 P-SELF-01/余额用尽（好友房单局输分封顶大于 0 时生效）"
+  },
+  {
+    "ruleId": "RP-292",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 P-SELF-01/余额用尽（每个输家本局累计输分不超过封顶数，本次付款相应调整）"
+  },
+  {
+    "ruleId": "RP-293",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-009 V-SETTLE-02/文案格式（倍数封顶和输分封顶共用「封顶」标记展示）"
+  },
+  {
+    "ruleId": "RP-294",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 P-SELF-01/余额用尽（赢家按封顶后的和重算）+ R-FOLLOW-01/结果（跟庄分记入本局输赢）"
+  },
+  {
+    "ruleId": "RP-295",
+    "verdict": "na",
+    "reason": "跟庄超上限产生正应付的边界联调待确认项，非规则本体；封顶语义已由杭麻 P-SELF-01 表达",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-296",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 P-SELF-01/余额用尽（胡牌结算时调整）+ ST-006 R-DRAW-01/结果（流局跟庄分保留）"
+  },
+  {
+    "ruleId": "RP-297",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 F-SCORE-01/公式（带牢的一份）+ P-SELF-01/P-SHOOT-01/P-ROB-01"
+  },
+  {
+    "ruleId": "RP-298",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BAO-01 + ST-008 P-SELF-01/P-SHOOT-01/P-ROB-01（承包改写付款人）"
+  },
+  {
+    "ruleId": "RP-299",
+    "verdict": "na",
+    "reason": "付款方个人加倍补乘属金币场加倍流程，基线作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-300",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 P-SELF-01/余额用尽"
+  },
+  {
+    "ruleId": "RP-301",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 P-SELF-01/余额用尽（赢家按调整后和重算）+ R-FOLLOW-01（合并跟庄分）"
+  },
+  {
+    "ruleId": "RP-302",
+    "verdict": "na",
+    "reason": "金币场财富与携带封顶，杭麻基线作用域声明金币场只在默认值和好友房不同时写明",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-303",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-010 V-MATCH-01（跨局累计胡、爆头、财飘、财神次数）"
+  },
+  {
+    "ruleId": "RP-304",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-009 V-SETTLE-02/文案格式（庄家行写 xN 为本局结算时牢档）+ ST-003 R-LAO-01/触发（下一局定庄时才按新牢数）"
+  },
+  {
+    "ruleId": "RP-305",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 F-SCORE-01/公式（带牢的一份）+ P-SELF-01（逐座位收付）"
+  },
+  {
+    "ruleId": "RP-306",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-003 R-LAO-01/触发（定庄以及之后连庄或换庄）+ 基座 R-BANK-01/R-BANK-02/R-BANK-03（下一局定庄判定）"
+  },
+  {
+    "ruleId": "RP-307",
+    "verdict": "na",
+    "reason": "打片房大结算判定为萧山打片玩法，杭麻基线声明萧山专有的打片不写入",
+    "evidence": "杭麻 index 不写声明「萧山专有的大对子、清一色、天胡、地胡、乱风、正风、豪杠、杠分、无限连庄、打片不写入」"
+  },
+  {
+    "ruleId": "RP-308",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-ROUNDEND-01（本局结束只结算一次）"
+  },
+  {
+    "ruleId": "RP-309",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 R-DRAW-01/结果（流局的胡牌得失为 0）+ 基座 ST-008 P-DRAW-01（各家 0）"
+  },
+  {
+    "ruleId": "RP-310",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 R-DRAW-01/结果（已经记下的跟庄分保留）+ ST-008 R-FOLLOW-01（跟庄分记入输赢）"
+  },
+  {
+    "ruleId": "RP-311",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 R-FOLLOW-01/否则（这一轮没跟完都不赔）"
+  },
+  {
+    "ruleId": "RP-312",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-003 R-BANK-03（流局连庄开启庄家不变；关闭换下家）"
+  },
+  {
+    "ruleId": "RP-313",
+    "verdict": "pass",
+    "evidence": "基座 ST-008 P-DRAW-01/一笔怎么分（各家 0）+ ST-009 V-SETTLE-02/文案格式（0 不加号仍显示）"
+  },
+  {
+    "ruleId": "RP-314",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 P-SELF-01/余额用尽（胡牌结算时才调整）+ ST-006 R-DRAW-01/结果（流局跟庄分保留不经封顶）",
+    "note": "打片房流局不检查片数为萧山打片范围外"
+  },
+  {
+    "ruleId": "RP-315",
+    "verdict": "pass",
+    "evidence": "基座 ST-010 V-MATCH-02（总分按座位取并展示）+ T-SETTLE-02（整场总结算消息到达打开大结算）",
+    "note": "解散触发的大结算为超时解散范围外"
+  },
+  {
+    "ruleId": "RP-316",
+    "verdict": "pass",
+    "evidence": "基座 ST-010 V-MATCH-02/文案格式（分数最高且大于 0 的人标大赢家）"
+  },
+  {
+    "ruleId": "RP-317",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-010 V-MATCH-01（胡爆头财飘财神四项统计；财神计手牌、胡的那张和自己打出的）"
+  },
+  {
+    "ruleId": "RP-318",
+    "verdict": "pass",
+    "evidence": "基座 ST-009 A-SETTLE-02（胡牌打「对局结束」流局打「流局」）",
+    "note": "被动结束类型属解散等范围外场景"
+  },
+  {
+    "ruleId": "RP-319",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-009 V-SETTLE-02（胡牌方式标吃胡/点炮，番型全名流水）+ 基座 V-SETTLE-01（胡的那张带胡标记）+ V-SETTLE-02（供牌者标点炮）"
+  },
+  {
+    "ruleId": "RP-320",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-009 V-SETTLE-02（本局得失、倍数封顶标记、庄家 xN）",
+    "note": "破产状态基座 V-SETTLE-02 明确代码未写不出现，不适用"
+  },
+  {
+    "ruleId": "RP-321",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-009 V-SETTLE-02/文案格式（承包方写承包或反承包，赔付方写三摊承包或反承包）"
+  },
+  {
+    "ruleId": "RP-322",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-009 V-SETTLE-02/文案格式（跟庄+N/跟庄0/跟庄-N）+ 不出现（没有承包跟庄分时该行隐藏）"
+  },
+  {
+    "ruleId": "RP-323",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-009 V-SETTLE-02/文案格式（庄家行写 xN）"
+  },
+  {
+    "ruleId": "RP-324",
+    "verdict": "na",
+    "reason": "加倍信息属金币场加倍流程，基线作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-325",
+    "verdict": "pass",
+    "evidence": "基座 ST-009 V-SETTLE-01（胡的那张带胡标记，手牌副露摊开）",
+    "note": "剩余牌墙是否展示为产品待确认项，与 R38-002 同一问题"
+  },
+  {
+    "ruleId": "RP-326",
+    "verdict": "pass",
+    "evidence": "基座 ST-009 V-SETTLE-02/文案格式（本局得失是各分项加总）"
+  },
+  {
+    "ruleId": "RP-327",
+    "verdict": "na",
+    "reason": "番型明细缺失时的容错展示口径，无规则本体；番型展示已由杭麻 V-SETTLE-02 与 A-SETTLE-01 表达",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-328",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-009 V-SETTLE-01/文案格式（十风时手牌以字牌序列替代并显示「十风」，保持服务端顺序不拆副露）"
+  },
+  {
+    "ruleId": "RP-329",
+    "verdict": "na",
+    "reason": "结算亮牌与重连可见性的对比说明行；结算亮牌已由基座 V-SETTLE-01 表达，重连为范围外",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "RP-330",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-009 V-SETTLE-02（本局牢档 xN）+ ST-003 R-LAO-01/触发（连庄换庄到下一局定庄才生效新档）"
+  },
+  {
+    "ruleId": "RP-331",
+    "verdict": "na",
+    "reason": "金币场按视角结算为金币场范围外；承包明细封顶前口径同 RP-286 note",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-332",
+    "verdict": "na",
+    "reason": "番型倍率注册与配置倍率的实现现状与联调说明，非规则本体；番型展示已由杭麻 V-SETTLE-02 表达",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-333",
+    "verdict": "incomplete",
+    "evidence": "基座 ST-009 V-SETTLE-01（手牌副露摊开）",
+    "note": "剩余牌墙是否全部展示为产品待确认项，与 R38-002 同一问题",
+    "question": "小结算是否展示剩余牌墙（与 R38-002 同一问题）"
+  },
+  {
+    "ruleId": "RP-334",
+    "verdict": "na",
+    "reason": "番型明细为空时的展示待确认项，容错口径非规则本体",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "SET-01",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 P-SHOOT-01（出牌者付底分×番型×牢倍数的带牢一份）+ ST-007 R-WIN-03（三牢与放铳开关）",
+    "note": "公式中的加倍 D胜 为金币场范围外"
+  },
+  {
+    "ruleId": "SET-02",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 P-ROB-01/一笔怎么分（补杠者按自摸口径付各家份的和，庄赢付对手人数份带牢，闲赢付 1 份带牢加其余不带牢）",
+    "note": "加倍 D付 为金币场范围外"
+  },
+  {
+    "ruleId": "SET-03",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 P-SELF-01/一笔怎么分（庄家胡每家付带牢一份；闲家胡庄家付带牢、其他闲家付不带牢）",
+    "note": "加倍 D 为金币场范围外"
+  },
+  {
+    "ruleId": "SET-04",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BAO-01/条件+结果（摊方胡被摊方承包、被摊方胡倒承包两倍、双向倒承包、点炮仅放铳者、抢杠叠加）"
+  },
+  {
+    "ruleId": "SET-05",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 P-SELF-01/一笔怎么分（链式时各关系分别叠加）",
+    "note": "多承包对各按全部基数承担为检查点待确认项，基线取链式叠加口径，同 RP-285"
+  },
+  {
+    "ruleId": "SET-06",
+    "verdict": "na",
+    "reason": "加倍补乘属金币场加倍流程，基线作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "SET-07",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 P-SELF-01/余额用尽（累计输分不超过封顶，赢家按调整后和重算）",
+    "note": "可能正应付的边界为联调待确认项，同 RP-295"
+  },
+  {
+    "ruleId": "SET-08",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 P-SELF-01/余额用尽 + R-FOLLOW-01/结果（跟庄分合并）"
+  },
+  {
+    "ruleId": "SET-09",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-010 V-MATCH-01（跨局累计统计）"
+  },
+  {
+    "ruleId": "SET-10",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-009 V-SETTLE-01/V-SETTLE-02（胡牌手牌输赢番型承包十风明细）+ 基座 V-SETTLE-03",
+    "note": "加倍展示为金币场范围外"
+  },
+  {
+    "ruleId": "SET-11",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 P-SELF-01（逐座位收付入账）+ ST-009 A-SETTLE-01/顺序（刷新头像旁累计积分）",
+    "note": "金币场写分规则为金币场范围外"
+  },
+  {
+    "ruleId": "SET-12",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-003 R-LAO-01（庄胡或流局连庄升牢、换庄重置、到 3 停止）"
+  },
+  {
+    "ruleId": "SET-13",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 R-DRAW-01/结果（流局得失 0、跟庄分保留）+ ST-008 R-FOLLOW-01/否则（未完成不赔）+ 基座 P-DRAW-01",
+    "note": "打片检查为萧山范围外"
+  },
+  {
+    "ruleId": "SET-14",
+    "verdict": "pass",
+    "evidence": "基座 ST-010 V-MATCH-02（总分与统计展示）+ T-SETTLE-02（总结算消息打开大结算）",
+    "note": "打片触发与解散触发为萧山与解散范围外"
+  },
+  {
+    "ruleId": "RP-335",
+    "verdict": "na",
+    "reason": "金币场入场配置的底分区间匹配与台费解析，杭麻基线作用域声明金币场只在默认值和好友房不同时写明",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-336",
+    "verdict": "na",
+    "reason": "金币场逐视角底分计算，金币场配置机制为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-337",
+    "verdict": "na",
+    "reason": "金币场底分统一待确认项，金币场配置机制为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-338",
+    "verdict": "na",
+    "reason": "金币场结算读取开局底分记录，金币场配置机制为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-339",
+    "verdict": "na",
+    "reason": "金币场输赢上限按权重分配算法，金币场专属机制为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-340",
+    "verdict": "na",
+    "reason": "金币场个人上限封顶算法，金币场专属机制为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-341",
+    "verdict": "na",
+    "reason": "金币场封顶后余额分摊算法，金币场专属机制为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-342",
+    "verdict": "na",
+    "reason": "金币场分配循环算法，金币场专属机制为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-343",
+    "verdict": "na",
+    "reason": "金币场整除余数补齐算法，金币场专属机制为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-344",
+    "verdict": "na",
+    "reason": "金币场视角快照平衡校正算法，金币场专属机制为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-345",
+    "verdict": "na",
+    "reason": "金币场快照平衡口径说明，金币场专属机制为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-346",
+    "verdict": "na",
+    "reason": "金币场混级房入账口径待联调项，金币场专属机制为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-347",
+    "verdict": "na",
+    "reason": "金币场写分读取视角对角线，金币场专属机制为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-348",
+    "verdict": "na",
+    "reason": "金币场虚拟分携带台费，金币场专属机制为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-349",
+    "verdict": "na",
+    "reason": "金币场结算埋点数据，金币场专属机制为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "GOLD-01",
+    "verdict": "na",
+    "reason": "金币场底分匹配功能点，金币场专属机制为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "GOLD-02",
+    "verdict": "na",
+    "reason": "金币场非混级归一功能点，金币场专属机制为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "GOLD-03",
+    "verdict": "na",
+    "reason": "金币场逐视角口径功能点，金币场专属机制为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "GOLD-04",
+    "verdict": "na",
+    "reason": "金币场最大倍数截断功能点，金币场专属机制为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "GOLD-05",
+    "verdict": "na",
+    "reason": "金币场财富携带封顶功能点，金币场专属机制为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "GOLD-06",
+    "verdict": "na",
+    "reason": "金币场封顶状态标记功能点，金币场专属机制为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "GOLD-07",
+    "verdict": "na",
+    "reason": "金币场平衡校正功能点，金币场专属机制为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "GOLD-08",
+    "verdict": "na",
+    "reason": "金币场写分与埋点功能点，金币场专属机制为作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-350",
+    "verdict": "na",
+    "reason": "断线重连按阶段恢复，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "RP-351",
+    "verdict": "na",
+    "reason": "各阶段恢复内容标题引导行，重连为范围排除项",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "RP-352",
+    "verdict": "na",
+    "reason": "重连手牌可见性与明牌，重连为范围排除项；明牌缺失已由 RP-227 记录",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "RP-353",
+    "verdict": "na",
+    "reason": "空闲状态重连场景，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "RELINK-01",
+    "verdict": "na",
+    "reason": "重连开局阶段补发，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "RELINK-02",
+    "verdict": "na",
+    "reason": "重连定庄阶段补发局数据，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "RELINK-03",
+    "verdict": "na",
+    "reason": "重连掷骰发牌阶段补发，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "RELINK-04",
+    "verdict": "na",
+    "reason": "重连做牌阶段补发，重连与做牌均为范围排除项",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "RELINK-05",
+    "verdict": "na",
+    "reason": "重连洗牌阶段补发，重连与洗牌道具均为范围排除项",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "RELINK-06",
+    "verdict": "na",
+    "reason": "重连加倍阶段补发，重连与加倍均为范围排除项",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "RELINK-07",
+    "verdict": "na",
+    "reason": "重连定财神阶段补发，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "RELINK-08",
+    "verdict": "na",
+    "reason": "重连首摸等待补发，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "RELINK-09",
+    "verdict": "na",
+    "reason": "重连摸打循环补发，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "RELINK-10",
+    "verdict": "na",
+    "reason": "重连结算阶段补发，两基线均声明不写重连",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "RP-354",
+    "verdict": "na",
+    "reason": "客户端展示形式按产品确认的口径说明行，无独立规则语义",
+    "evidence": "检查点为 PRD 文档元信息或待核实标注行，非规则行为；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "RP-355",
+    "verdict": "pass",
+    "evidence": "基座 ST-009 V-SETTLE-02/文案格式（本局得失是各分项加总，以结算为准）"
+  },
+  {
+    "ruleId": "RP-356",
+    "verdict": "incomplete",
+    "evidence": "杭麻 ST-006 V-TIP-01（规则提示清单）",
+    "note": "规则提示受简洁模式影响的边界未表达，与 RP-216 同一问题",
+    "question": "简洁模式与提示展示边界（与 RP-216 同一问题）"
+  },
+  {
+    "ruleId": "RP-357",
+    "verdict": "na",
+    "reason": "重连时手牌可见性展示，重连为范围排除项；明牌缺失已由 RP-227 记录",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "RP-358",
+    "verdict": "na",
+    "reason": "PRD 风险与假设章节的文档元信息，不属于打牌规则契约",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-359",
+    "verdict": "na",
+    "reason": "PRD 风险与假设章节的文档元信息，不属于打牌规则契约",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-360",
+    "verdict": "na",
+    "reason": "PRD 风险与假设章节的文档元信息，不属于打牌规则契约",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-361",
+    "verdict": "na",
+    "reason": "混级金币场守恒风险为金币场范围，基线作用域排除",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "RP-362",
+    "verdict": "na",
+    "reason": "联调风险说明行，文档元信息；相关展示已由基线对应卡承载",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "RP-363",
+    "verdict": "na",
+    "reason": "PRD 基准范围说明行，文档元信息",
+    "evidence": "检查点为 PRD 文档元信息或待核实标注行，非规则行为；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "RP-364",
+    "verdict": "na",
+    "reason": "PRD 视觉待定说明行，文档元信息",
+    "evidence": "检查点为 PRD 文档元信息或待核实标注行，非规则行为；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "AC-01",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-005 R-WALL-01/条件（缺一色开启且人数 2 或 3 时去掉万，牌墙 100 张）"
+  },
+  {
+    "ruleId": "AC-02",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-005 R-WALL-01/条件（去风去掉风红中发财白板留 4 张，牌墙 112 张）"
+  },
+  {
+    "ruleId": "AC-03",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-005 R-WALL-01/条件（两个开关同时开启时都执行，76 张可推导）",
+    "note": "组合执行顺序与总数未明写，同 RP-215 note"
+  },
+  {
+    "ruleId": "AC-04",
+    "verdict": "na",
+    "reason": "金币场等级规则组合场景，金币场为基线作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "AC-05",
+    "verdict": "incomplete",
+    "evidence": "杭麻 ST-007 R-LIMIT-01/结果（三摊承包 JSON 字段明确写成关闭时次数同时改成最多 2 次）",
+    "note": "显式关三摊且同时传入吃碰次数限制时的覆盖顺序（传入值是否覆盖联动置 2）未表达",
+    "question": "显式关三摊与传入吃碰次数限制同时存在时的生效顺序"
+  },
+  {
+    "ruleId": "AC-06",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 R-CLAIM-02/否则（近者胡则远者不成立）+ 基座 R-CLAIM-02/条件（关闭时下家方向最近一家胡成）"
+  },
+  {
+    "ruleId": "AC-07",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 R-PIAO-01/结果（受限者出牌按最新限制重算；任何人打财神切换所有者）"
+  },
+  {
+    "ruleId": "AC-08",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIND-01（十风番型）+ K-FAN-01（三财四财按配置再乘）"
+  },
+  {
+    "ruleId": "AC-09",
+    "verdict": "na",
+    "reason": "混级金币场视角快照核对场景，金币场为基线作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "AC-10",
+    "verdict": "na",
+    "reason": "打片房大结算触发场景，萧山打片为杭麻基线声明排除项",
+    "evidence": "杭麻 index 不写声明「萧山专有的大对子、清一色、天胡、地胡、乱风、正风、豪杠、杠分、无限连庄、打片不写入」"
+  },
+  {
+    "ruleId": "AC-11",
+    "verdict": "na",
+    "reason": "重连时明牌可见性场景，重连为范围排除项",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "AC-12",
+    "verdict": "na",
+    "reason": "重连时明牌可见性场景，重连为范围排除项",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "AC-13",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 R-FOLLOW-01/否则（没跟完不赔）+ ST-006 R-DRAW-01/结果（已记下的跟庄分保留）"
+  },
+  {
+    "ruleId": "AC-14",
+    "verdict": "na",
+    "reason": "金币场携带值与破产标记场景，金币场为基线作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "AC-15",
+    "verdict": "conflict",
+    "evidence": "杭麻 ST-007 R-QIAO-01/触发（这次是自摸）+ 否则（点炮和抢杠不走这条）",
+    "note": "检查点写拷响开启时点炮胡不授予胡权限，基线明确拷响仅约束自摸，与 RP-235 同一问题",
+    "question": "有财必拷响是否拦截点炮（与 RP-235 同一问题）"
+  },
+  {
+    "ruleId": "AC-16",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-QIAO-01/结果（未敲响时这次自摸不成立并提示）",
+    "note": "简洁模式抑制提示分支未表达，同简洁模式类问题"
+  },
+  {
+    "ruleId": "AC-17",
+    "verdict": "incomplete",
+    "evidence": "基座 ST-004 R-WILD-01/条件（用两颗骰子点数和从牌墙尾部往前数）",
+    "note": "点数和超出牌墙数时回退白板不翻牌的边界规则未表达",
+    "question": "翻财神点数和越界时的回退规则是否需要补卡"
+  },
+  {
+    "ruleId": "AC-18",
+    "verdict": "incomplete",
+    "evidence": "杭麻 ST-007 K-FAN-01（七对与豪七档）",
+    "note": "财神替豪七开关两种计数口径未表达，与 RP-236 同一问题",
+    "question": "豪七计数口径（与 RP-236 同一问题）"
+  },
+  {
+    "ruleId": "AC-19",
+    "verdict": "incomplete",
+    "evidence": "杭麻 ST-007 K-FAN-01/多档同时（杠飘飘杠合成条；平胡加杠飘 8 倍）",
+    "note": "杠在前与飘在前分别记杠飘或飘杠的区分判定未表达，与 RP-258 同一问题",
+    "question": "杠飘与飘杠区分判定（与 RP-258 同一问题）"
+  },
+  {
+    "ruleId": "AC-20",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BAOTOU-01/否则（进张前不是敲响不算爆头和财飘）"
+  },
+  {
+    "ruleId": "AC-21",
+    "verdict": "na",
+    "reason": "金币场三摊与次数限制边界场景，金币场为基线作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "AC-22",
+    "verdict": "na",
+    "reason": "二人金币场开三摊场景，金币场为基线作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "AC-23",
+    "verdict": "pass",
+    "evidence": "基座 ST-004 R-WILD-01/条件（翻到白板时白板就是财神不再另登记替代）"
+  },
+  {
+    "ruleId": "AC-24",
+    "verdict": "na",
+    "reason": "做牌指定牌场景，两基线均声明不写做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "AC-25",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-WIN-04/结果（补杠还原成碰）+ 杭麻 R-TAN-01（摊数仅在吃碰明杠成立时记）"
+  },
+  {
+    "ruleId": "AC-26",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 P-SELF-01/一笔怎么分（链式时各关系分别叠加）",
+    "note": "两名闲家分别按全部输分乘 2 为检查点待确认场景，基线取链式叠加口径，同 RP-285"
+  },
+  {
+    "ruleId": "AC-27",
+    "verdict": "na",
+    "reason": "金币场等级规则时间配置场景，金币场为基线作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "AC-28",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-009 V-SETTLE-01/文案格式（十风时手牌以字牌序列替代，全桌手牌按实际）",
+    "note": "结算数据含剩余牌墙字段未表达，与 R38-002 同一问题"
+  },
+  {
+    "ruleId": "AC-29",
+    "verdict": "na",
+    "reason": "番型明细是否为空的联调验证项，非规则本体",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "AC-30",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 I-TING-01（听牌提示按番型口径）+ ST-009 V-SETTLE-02（结算含承包封顶等）"
+  },
+  {
+    "ruleId": "AC-31",
+    "verdict": "na",
+    "reason": "跟庄超上限正应付的联调观察项，同 RP-295 边界待确认",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "AC-32",
+    "verdict": "na",
+    "reason": "加倍阶段重连倒计时场景，重连与加倍均为范围排除项",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "AC-33",
+    "verdict": "incomplete",
+    "evidence": "杭麻 ST-006 V-TIP-01 + A-TAN-01（三摊落地简洁模式不播）",
+    "note": "简洁模式抑制与不抑制的完整清单未表达，与 RP-216 同一问题",
+    "question": "简洁模式抑制清单（与 RP-216 同一问题）"
+  },
+  {
+    "ruleId": "AC-34",
+    "verdict": "missing",
+    "evidence": "基线无明牌配置与手牌互见规则表达",
+    "note": "与 RP-227 同一问题",
+    "question": "明牌功能是否需要补卡（与 RP-227 同一问题）"
+  },
+  {
+    "ruleId": "AC-35",
+    "verdict": "na",
+    "reason": "托管自动摸打场景，两基线均声明不写托管",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "AC-36",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BAOTOU-01/条件（打出非财神归零）+ K-FAN-01/多档同时（杠链归零）",
+    "note": "暗杠标记清零细节未表达"
+  },
+  {
+    "ruleId": "AC-37",
+    "verdict": "incomplete",
+    "evidence": "杭麻 ST-006 I-TING-01（任意牌可胡单行面板）",
+    "note": "两张实际财神打出一张后仍万能听的打财神提示规则未表达，与 RP-082 同一问题",
+    "question": "打财神听牌提示补充规则（与 RP-082 同一问题）"
+  },
+  {
+    "ruleId": "AC-38",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-QIAO-01/否则（十风自摸豁免）+ R-WIND-01/条件（满 10 任意牌可胡）"
+  },
+  {
+    "ruleId": "AC-39",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-WIND-01/条件（白板计入字牌）+ ST-006 R-PIAO-01/条件（打出当前财神才开窗）+ ST-004 R-WILD-01/条件（翻出非白板时白板为替代牌）"
+  },
+  {
+    "ruleId": "AC-40",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 K-FAN-01/多档同时（多种拆法取得分高的一种）+ 杭麻 K-FAN-01（七对档倍数）"
+  },
+  {
+    "ruleId": "AC-41",
+    "verdict": "pass",
+    "evidence": "基座 ST-006 R-DISCARD-03（过放弃本次权限不设永久禁令）+ 杭麻 R-DISCARD-03/结果"
+  },
+  {
+    "ruleId": "AC-42",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 R-KONG-02/条件（碰时立牌留第四张这一手可补）+ 否则（同巡禁补杠默认关闭开局配置没有这项）"
+  },
+  {
+    "ruleId": "AC-43",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 F-SCORE-01/不计入（吃碰杠本身没有单独分数）+ ST-006 R-DRAW-01（流局得失 0）"
+  },
+  {
+    "ruleId": "AC-44",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 P-SELF-01/一笔怎么分（被承包方胡倒承包付两倍全部应付，其余人为 0）",
+    "note": "场景中的加倍项为金币场范围外"
+  },
+  {
+    "ruleId": "AC-45",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-008 P-SELF-01/余额用尽（封顶后赢家按调整后和重算）+ ST-009 V-SETTLE-02（承包流水与封顶标记并存）"
+  },
+  {
+    "ruleId": "AC-46",
+    "verdict": "na",
+    "reason": "打片房流局场景，萧山打片为杭麻基线声明排除项",
+    "evidence": "杭麻 index 不写声明「萧山专有的大对子、清一色、天胡、地胡、乱风、正风、豪杠、杠分、无限连庄、打片不写入」"
+  },
+  {
+    "ruleId": "AC-47",
+    "verdict": "na",
+    "reason": "打片房付款场景，萧山打片为杭麻基线声明排除项",
+    "evidence": "杭麻 index 不写声明「萧山专有的大对子、清一色、天胡、地胡、乱风、正风、豪杠、杠分、无限连庄、打片不写入」"
+  },
+  {
+    "ruleId": "AC-48",
+    "verdict": "na",
+    "reason": "金币场最大倍数封顶场景，金币场为基线作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "AC-49",
+    "verdict": "na",
+    "reason": "非混级房开局重匹配场景，金币场为基线作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "AC-50",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BAOTOU-01/触发（自摸并且进张前手牌是敲响）",
+    "note": "检查点待产品确认项基线已取「进张前敲响」口径，与 RP-033 同源"
+  },
+  {
+    "ruleId": "AC-51",
+    "verdict": "incomplete",
+    "evidence": "杭麻 R-QIAO-01/R-BAO-01/R-LIMIT-01（对应配置项与默认值）",
+    "note": "配置消息下发字段清单无承载卡，与 R21-001 配置卡缺失同一问题",
+    "question": "配置下发卡是否需要补（与 R21-001 同一问题）"
+  },
+  {
+    "ruleId": "RP-365",
+    "verdict": "na",
+    "reason": "客户端待核实清单说明行；各展示点已由基线对应卡（I-TING-01、R-PIAO-01、V-GRAY-01、A-TAN-01、V-BANK-01、A-WILD-01、R-FOLLOW-01、V-SETTLE-01）承载",
+    "evidence": "检查点为 PRD 文档元信息或待核实标注行，非规则行为；基线能力契约仅覆盖 BC-START 到 BC-FINAL 的打牌规则（基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」）"
+  },
+  {
+    "ruleId": "RP-366",
+    "verdict": "na",
+    "reason": "重连时他人手牌可见范围，重连为范围排除项；明牌缺失已由 RP-227 记录",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "P-01",
+    "verdict": "na",
+    "reason": "跟庄超封顶正应付的结算边界产品确认项，非规则本体；封顶语义已由杭麻 P-SELF-01 表达",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "P-02",
+    "verdict": "na",
+    "reason": "混级金币场入账守恒确认项，金币场为基线作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "P-03",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-007 R-BAOTOU-01/触发（自摸并且进张前手牌是敲响）+ R-QIAO-01",
+    "note": "检查点待产品确认项基线已取「必须敲响」口径，与 RP-033 同源"
+  },
+  {
+    "ruleId": "P-04",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-009 V-SETTLE-02（承包流水与封顶标记并存展示）",
+    "note": "承包明细与实扣口径为检查点待产品确认项"
+  },
+  {
+    "ruleId": "P-05",
+    "verdict": "na",
+    "reason": "打片房结束时机确认项，萧山打片为杭麻基线声明排除项",
+    "evidence": "杭麻 index 不写声明「萧山专有的大对子、清一色、天胡、地胡、乱风、正风、豪杠、杠分、无限连庄、打片不写入」"
+  },
+  {
+    "ruleId": "P-06",
+    "verdict": "na",
+    "reason": "非混级房底分统一确认项，金币场为基线作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "V-01",
+    "verdict": "na",
+    "reason": "结算番型明细联调验证项，非规则本体",
+    "evidence": "基线能力契约 baseline-contract.md「未写入本契约的能力不判缺失」"
+  },
+  {
+    "ruleId": "V-02",
+    "verdict": "pass",
+    "evidence": "杭麻 ST-006 I-TING-01（听牌提示番数口径）+ ST-009 V-SETTLE-02（结算含承包封顶牢倍）表达两套口径差异"
+  },
+  {
+    "ruleId": "V-03",
+    "verdict": "na",
+    "reason": "混级金币场快照核对联调项，金币场为基线作用域排除项",
+    "evidence": "杭麻 index 作用域声明「杭州麻将好友房的打牌差异。金币场只在默认值和好友房不同时写明」"
+  },
+  {
+    "ruleId": "V-04",
+    "verdict": "na",
+    "reason": "加倍重连剩余时间联调项，重连与加倍均为范围排除项",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "V-05",
+    "verdict": "incomplete",
+    "evidence": "基座 ST-009 V-SETTLE-01（全桌手牌副露摊开）",
+    "note": "剩余牌墙展示未表达，与 R38-002 同一问题",
+    "question": "结算剩余牌墙展示（与 R38-002 同一问题）"
+  },
+  {
+    "ruleId": "V-06",
+    "verdict": "na",
+    "reason": "做牌指定牌入口联调项，两基线均声明不写做牌",
+    "evidence": "通用基座 index 范围声明「只写打牌。少人开局、换座、个人信息、超时解散、托管、请神、洗牌道具、做牌、战绩回放、重连不在这里」；杭麻 index 不写声明「不写做牌、重连、托管、洗牌道具」"
+  },
+  {
+    "ruleId": "V-07",
+    "verdict": "na",
+    "reason": "打片房大结算联调项，萧山打片为杭麻基线声明排除项",
+    "evidence": "杭麻 index 不写声明「萧山专有的大对子、清一色、天胡、地胡、乱风、正风、豪杠、杠分、无限连庄、打片不写入」"
+  },
+  {
+    "ruleId": "V-08",
+    "verdict": "incomplete",
+    "evidence": "杭麻 A-TAN-01（简洁模式不播三摊落地）",
+    "note": "简洁模式动效抑制清单未系统表达，与 RP-216 同一问题",
+    "question": "简洁模式动效抑制（与 RP-216 同一问题）"
+  },
+  {
+    "ruleId": "V-09",
+    "verdict": "incomplete",
+    "evidence": "杭麻 R-QIAO-01/R-BAO-01/R-LIMIT-01（配置项默认值）",
+    "note": "配置消息未包含规则的客户端获取途径无承载卡，与 R21-001 配置卡缺失同一问题",
+    "question": "配置获取途径（与 R21-001 同一问题）"
+  },
+  {
+    "ruleId": "V-10",
+    "verdict": "pass",
+    "evidence": "基座 ST-007 K-FAN-01（多种拆法取得分高）+ 杭麻 R-QIAO-01/R-BAOTOU-01（敲响与成将判定口径）"
+  }
+]

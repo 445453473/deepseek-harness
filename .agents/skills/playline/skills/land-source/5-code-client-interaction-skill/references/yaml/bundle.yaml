@@ -1,0 +1,32 @@
+# code-client-interaction-skill 配置
+# 把 M-client-interaction.md 的每个 UI 有序步骤卡写进监听类
+# 落点由 publish + 本条详设产物动态决定；禁止 yaml 写死路径
+
+version: 1
+
+agent: references/agents/interaction-implementer.md
+
+modules:
+  - type: client-interaction
+    publish:
+      - references/publish/code-pub-client-interaction.md
+    # 落点按交互步骤卡动态决定，没有固定产物文件
+    output: dynamic
+    input_files:
+      - rules/fw-rules-coding.md
+      - rules/fw-rules-eslint.md
+      - rules/fw-rules-naming.md
+      - rules/fw-rules-view-bind.md
+      - fgui/fw-fgui-mah-control.md
+      - run/<module>/land-source/runtime/client_atoms.interaction.md
+      - run/<module>/land-source/runtime/client_spec.interaction.md
+      - run/<module>/land-source/runtime/client_action_plan.interaction.json
+      - run/<module>/blueprint/client/M-client-interaction.md
+      - run/<module>/blueprint/client/M-client-cmd.md
+execution_plan:
+  phases:
+    - phase_id: client-interaction
+      description: 按每个 UI 的有序步骤卡写交互；§2 写无 FGUI 交付交互
+      mode: sequential
+      output_kind: split
+      docs: [client-interaction]

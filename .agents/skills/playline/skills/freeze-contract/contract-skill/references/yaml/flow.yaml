@@ -1,0 +1,23 @@
+version: 1
+code_root: <code_root>
+phases:
+- skill: 1-contract-registry-skill
+  skill_md: skills/freeze-contract/1-contract-registry-skill/SKILL.md
+  mode: sequential
+  runner: main
+- skill: freeze-contract-scaffold-skill
+  skill_md: skills/freeze-contract/freeze-contract-scaffold-skill/SKILL.md
+  mode: sequential
+  runner: main
+- skill: 3-contract-other-module-skill
+  skill_md: skills/freeze-contract/3-contract-other-module-skill/SKILL.md
+  mode: sequential
+  runner: main
+- skill: 4-contract-proto-skill
+  skill_md: skills/freeze-contract/4-contract-proto-skill/SKILL.md
+  mode: sequential
+  runner: main
+- skill: 5-contract-gate-skill
+  skill_md: skills/freeze-contract/5-contract-gate-skill/SKILL.md
+  mode: sequential
+  runner: main

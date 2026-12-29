@@ -1,0 +1,51 @@
+# 验证回放节点（仅服务 wave_pool 中 kind=execute 且 action=run 的线头）
+# 人读：replay-table/{PLAN.md,regression.yaml,5-run/report.md}
+# 机读：replay-table/runtime/{state.json,5-run/,stages/}
+# runner = 谁拥有本步（case-runner）；CLI 由该 Agent 调用
+
+flow: replay-table
+skill: 5-test-run-skill
+command: >-
+  python3 <技能包根>/scripts/xc-test/cli.py
+  {run|record|report}
+  --module <module> [--stage <stage_id>] [--case <case_id>] [--so <so>]
+entry: run
+terminal: report
+stage_order: [run, record, report]
+exit_codes:
+  "0": pass
+  "1": fail_or_regression
+  "2": input_or_config_error
+
+nodes:
+  - id: run
+    skill: 5-test-run-skill
+    runner: agent
+    depends_on: []
+    gate: fixture_ready
+    result:
+      - replay-table/4-fixtures/index.yaml
+      - replay-table/runtime/5-run/run-result.json
+      - replay-table/runtime/5-run/summary.json
+      - replay-table/runtime/5-run/replay/<case_id>/
+      - replay-table/runtime/state.json
+      - replay-table/2-so/<lib…-debug-Logic…>.so
+    blocked_if_missing:
+      - replay-table/4-fixtures/<case_id>/<N>p/scenario.json
+      - replay-table/4-fixtures/<case_id>/<N>p/expect.json
+
+  - id: record
+    skill: 5-test-run-skill
+    runner: agent
+    depends_on: [run]
+    result:
+      - replay-table/runtime/5-run/run-result.json
+      - replay-table/runtime/state.json
+
+  - id: report
+    skill: 5-test-run-skill
+    runner: agent
+    depends_on: [record]
+    result:
+      - replay-table/5-run/report.md
+      - replay-table/PLAN.md

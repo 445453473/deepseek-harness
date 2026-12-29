@@ -1,0 +1,136 @@
+version: 1
+# blueprint 详设闸门清单：结构组 / 语义组；单跑用 --check <name>
+groups:
+  design_structure:
+    - name: units
+      script: skills/write-blueprint/0-blueprint-unit-skill/scripts/tool-dd-check-units.py
+      requires: [module_dir]
+      inputs:
+        - "{module_dir}/contract/hld_proto.md"
+        - "{module_dir}/contract/hld_flow.md"
+        - "{module_dir}/brief/source_manifest.json"
+        - "{module_dir}/brief/stages/**/*.md"
+        - "{module_dir}/blueprint/runtime/bindings.yaml"
+        - "{module_dir}/blueprint/runtime/unit_overrides.yaml"
+        - "{module_dir}/blueprint/runtime/no_code_review.done"
+        - "{module_dir}/blueprint/server/units.yaml"
+        - "{workspace}/packs/{profile}/stage-yaml/0-blueprint-unit-skill/unit.yaml"
+        - "{workspace}/packs/{profile}/profile.yaml"
+        - "{module_dir}/../change.yaml"
+    - name: wiring
+      script: skills/write-blueprint/6-blueprint-check-skill/scripts/tool-dd-check-wiring.py
+      requires: [module_dir]
+      inputs:
+        - "{module_dir}/blueprint/server/dd_init.md"
+    - name: blueprint
+      script: skills/write-blueprint/6-blueprint-check-skill/scripts/tool-dd-check-blueprint.py
+      requires: [module_dir]
+      inputs:
+        - "{module_dir}/brief/source_manifest.json"
+        - "{module_dir}/brief/stages/**/*.md"
+        - "{module_dir}/brief/spec_*.md"
+        - "{module_dir}/contract/hld_proto.md"
+        - "{module_dir}/contract/hld_flow.md"
+        - "{module_dir}/contract/hld_config.md"
+        - "{module_dir}/contract/hld_fan.md"
+        - "{module_dir}/contract/runtime/*.yaml"
+        - "{module_dir}/blueprint/server/dd_*.md"
+        - "{module_dir}/blueprint/runtime/*.yaml"
+        - "{module_dir}/blueprint/runtime/*.md"
+        - "{workspace}/packs/{profile}/stage-yaml/0-blueprint-unit-skill/unit.yaml"
+        - "{workspace}/packs/{profile}/stage-yaml/1-blueprint-data-skill/data.yaml"
+        - "{workspace}/packs/{profile}/stage-yaml/2-blueprint-core-skill/core.yaml"
+        - "{workspace}/packs/{profile}/stage-yaml/write-blueprint-step-skill/step.yaml"
+        - "{workspace}/packs/{profile}/stage-yaml/4-blueprint-logic-skill/logic.yaml"
+        - "{workspace}/packs/{profile}/profile.yaml"
+        - "{module_dir}/../change.yaml"
+    - name: symbols
+      script: skills/write-blueprint/6-blueprint-check-skill/scripts/tool-dd-check-symbols.py
+      requires: [module_dir]
+      args: ["--declared-only", "--calls", "--gate"]
+      inputs:
+        - "{module_dir}/blueprint/server/dd_*.md"
+        - "{module_dir}/contract/hld_proto.md"
+        - "{module_dir}/contract/runtime/baseline_manifest.yaml"
+        - "{code_root}/src/**/*.h"
+        - "{code_root}/src/**/*.cpp"
+        - "{code_root}/src/**/*.proto"
+    - name: runtime-rules
+      script: skills/write-blueprint/6-blueprint-check-skill/scripts/tool-dd-check-runtime-rules.py
+      requires: [module_dir]
+      args: ["--gate"]
+      inputs:
+        - "{module_dir}/blueprint/server/dd_*.md"
+        - "{module_dir}/blueprint/runtime/*.yaml"
+        - "{module_dir}/contract/hld_flow.md"
+        - "{module_dir}/contract/hld_proto.md"
+        - "{module_dir}/../change.yaml"
+    - name: field-contract
+      script: skills/write-blueprint/6-blueprint-check-skill/scripts/tool-dd-check-field-contract.py
+      requires: [module_dir]
+      inputs:
+        - "{module_dir}/blueprint/server/dd_*.md"
+        - "{module_dir}/contract/hld_proto.md"
+        - "{code_root}/src/**/*.proto"
+        - "{workspace}/packs/{profile}/profile.yaml"
+        - "{module_dir}/../change.yaml"
+    - name: decisions
+      script: skills/write-blueprint/6-blueprint-check-skill/scripts/tool-dd-check-decisions.py
+      requires: [module_dir]
+      args: ["--stage", "blueprint", "--gate"]
+      inputs:
+        - "{module_dir}/blueprint/server/dd_*.md"
+        - "{module_dir}/blueprint/runtime/design_decisions.yaml"
+        - "{module_dir}/blueprint/runtime/code_ownership.yaml"
+        - "{module_dir}/contract/runtime/code_ownership.yaml"
+    - name: value-source
+      script: skills/write-blueprint/6-blueprint-check-skill/scripts/tool-dd-check-value-source.py
+      requires: [module_dir]
+      args: ["--gate"]
+      inputs:
+        - "{module_dir}/blueprint/server/dd_*.md"
+        - "{module_dir}/contract/hld_config.md"
+        - "{workspace}/packs/<profile>/frameworks/server/base/algo/ref-fan-mult.yaml"
+        - "{workspace}/packs/{profile}/profile.yaml"
+        - "{module_dir}/../change.yaml"
+    - name: owner-conflict
+      script: skills/write-blueprint/6-blueprint-check-skill/scripts/tool-dd-check-owner-conflict.py
+      requires: [module_dir]
+      args: ["--gate"]
+      inputs:
+        - "{module_dir}/blueprint/server/dd_*.md"
+        - "{module_dir}/blueprint/runtime/owner_scope.yaml"
+        - "{module_dir}/blueprint/runtime/design_decisions.yaml"
+        - "{code_root}/src/**/*.h"
+        - "{workspace}/packs/{profile}/profile.yaml"
+        - "{module_dir}/../change.yaml"
+    - name: landing
+      script: skills/write-blueprint/6-blueprint-check-skill/scripts/tool-dd-check-landing.py
+      requires: [module_dir]
+      inputs:
+        - "{module_dir}/blueprint/server/dd_*.md"
+    - name: ownership
+      script: skills/write-blueprint/6-blueprint-check-skill/scripts/tool-dd-check-ownership.py
+      requires: [module_dir]
+      args: ["--gate"]
+      inputs:
+        - "{module_dir}/blueprint/server/dd_*.md"
+        - "{module_dir}/blueprint/runtime/code_ownership.yaml"
+        - "{module_dir}/contract/runtime/code_ownership.yaml"
+    - name: step-naming
+      script: skills/write-blueprint/6-blueprint-check-skill/scripts/tool-step-naming.py
+      requires: [module_dir]
+      args: ["--stage", "design"]
+      inputs:
+        - "{module_dir}/blueprint/server/dd_step_*.md"
+        - "{module_dir}/blueprint/server/dd_init.md"
+        - "{module_dir}/blueprint/server/units.yaml"
+        - "{code_root}/src/**/*.h"
+        - "{code_root}/src/**/*.cpp"
+        - "{workspace}/packs/{profile}/stage-yaml/write-blueprint-step-skill/step.yaml"
+        - "{workspace}/packs/{profile}/profile.yaml"
+        - "{module_dir}/../change.yaml"
+  semantic:
+    - name: truth-index
+      script: skills/write-blueprint/6-blueprint-check-skill/scripts/tool-dd-check-truth-index.py
+      requires: [module_dir]

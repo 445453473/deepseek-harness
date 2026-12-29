@@ -1,0 +1,82 @@
+schema_version: game-def
+identity:
+  game_id: "42355"
+  name: "飞小鸡麻将42355-4人"
+  players: 4
+  variant: ynmjong
+format:
+  root: "../../format"
+  schema: "mahjong/scenario.proto"
+  enums:
+    - "mahjong/scenario_enums.proto"
+  tiles: "mahjong/tiles.yaml"
+  commit: "961a240b1acfb46d8234888a7268e4bba2717238"
+tiles:
+  pool:
+    suits: [wan, tiao, tong, feng, jian]
+    copies_per_tile: 4
+    total: 136
+  white: normal
+deal:
+  hand: 13
+  banker_seat: 0
+  wall: 84
+rule:
+  file: "../../rules/4p/42355.json"
+source:
+  generator: "cases/excel"
+capabilities:
+  # contract hld_config wan_fa_mo_shi 默认 0=飞小鸡（癞子=一条）；3=硬麻将无癞子
+  wildcard:
+    type: fixed
+    tile: 一条
+    config:
+      key: wan_fa_mo_shi
+      modes: {fixed: 0, none: 3}
+  action:
+    # contract hld_config chi_pai：关闭时不开放吃
+    switches:
+      chi: chi_pai
+  self_turn:
+    # live trace（验证报告 §10 暗杠）：自回合权限窗口为〔出牌,杠〕，无「过」
+    cancel: false
+  kong:
+    # brief C-DRAW-01 / ST-006 / ST-007：余牌为 0 才不可暗杠/补杠/直杠；
+    # 余牌不超过 20（drawn_cnt）只停止普通摸牌，有效机会内仍可杠（无 drawn_cnt 门槛）
+    # contract hld_flow：开局墙尾翻 2 张候选，杠后杠家选 1 张，再从墙尾补亮 1 张
+    # 选择经 StartDeclaration（scenario_ynmjong_enums kDeclTailFlip=2）注入 MsgTailFlipC；
+    # 断言取 messages.bin：MsgTailFlipRec(1289: seat=1, mahs=3)、MsgTailFlipS(1291: pick_seat=2, pick_mah=3)
+    draw:
+      from: tail
+      choose: true
+      pool: 2
+      refill: 1
+      pair_extra_rule: chong_fu_duo_fan
+      declaration_kind: 2
+      trace:
+        offer: {msg_id: 1289, seat: 1, cards: 3}
+        result: {msg_id: 1291, seat: 2, card: 3}
+      note: 翻屁股候选选一张
+  reject:
+    # live gamelogic.log（吃后同巡打刚吃的牌）：ActionStep::OnMsgPlayC 拒绝出牌
+    log: ['mah is limit:seat=(?P<seat>\d+)']
+  power:
+    # live gamelogic.log（KB-OP NJ-CHI-008-M01 未收尾：seat=3 power=18 = 碰+过）：ActionStep::SetActionPower 位掩码
+    log:
+      pattern: 'SetActionPower,seat=(?P<seat>\d+),power=(?P<power>\d+)'
+      bits: {2: 过, 4: 出牌, 8: 吃, 16: 碰, 32: 胡, 64: 杠}
+  settlement:
+    # 单份 = 底分 × 2^番；live KB-FAN 首跑 15 张 point 全等于 2^Σ番型分
+    point: pow2_fan
+  hu:
+    # contract hld_fan 含七对；星烂（五~七星，无规则开关）；手提十三幺（全幺九字且有对，
+    # shou_ti_shi_san 关时不开放）。出牌型（十风 / 出牌十三幺）不是手牌胡型，不进此表
+    forms: [standard, seven_pairs, lan, yaojiu_pair]
+    form_rules: {yaojiu_pair: shou_ti_shi_san}
+    # live trace（KB-OP NJ-GANG-013-M01 抢杠胡）：胡权限 cardGroups 为空，期望不断言胡候选张
+    groups: false
+    # 玩法可接炮；D33 点炮套不测由模块 test-config scope.hu_methods 表达
+    discard: true
+    # contract hld_config duo_xiang 默认 true（一炮多响）
+    continuation: multi_winner
+    continuation_config: duo_xiang

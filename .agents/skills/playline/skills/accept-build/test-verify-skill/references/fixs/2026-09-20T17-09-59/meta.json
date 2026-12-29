@@ -1,0 +1,6 @@
+﻿{
+  "module": "42272",
+  "lane": "both",
+  "timestamp": "2026-09-20T17-09-59",
+  "checks": [{"phase":"闸门","ok":true,"problems":[]},{"phase":"同步交付代码","ok":false,"problems":["回填失败：交付快照源不存在，已停止（未做任何复制/删除）。\nInputDir=42272（仅含 brief / contract / blueprint，无 land-source 目录）。\n\nlane=both，两端源缺失：\n[server] dirs 1 项：源缺失 42272\\land-source\\server\\src\\game_scmj -> 目标 xcodeDev/game/server/Logic/mahjong_server/src/game_scmj\n[server] files 1 项：源缺失 42272\\land-source\\server\\CMakeLists.txt -> 目标 xcodeDev/game/server/Logic/mahjong_server/CMakeLists.txt\n[client] dirs 1 项：源缺失 42272\\land-source\\client\\assets\\42272 -> 目标 xcodeDev/game/client/assets/42272\n[client] files 0 项：跳过（无 files）。\n\n未执行任何删除或复制。请确认 04-verify 之前是否已产出 land-source 交付快照，或核对 InputDir 是否指向正确批次。"]},{"phase":"server编译","ok":false,"problems":["前序未通过，跳过 server 编译"]},{"phase":"client编译","ok":false,"problems":["前序未通过，跳过 client 编译"]},{"phase":"server启动","ok":false,"problems":["编译未通过，跳过 server 启动"]},{"phase":"client预览","ok":false,"problems":["编译未通过或 server hard_block，跳过 client 预览"]},{"phase":"serverRuntime","ok":false,"problems":["前序未通过，跳过 serverRuntime"]},{"phase":"clientRuntime","ok":false,"problems":["前序未通过或 client 超时停止，跳过 clientRuntime"]},{"phase":"修复记录汇总","ok":true,"problems":[]}]
+}

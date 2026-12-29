@@ -1,0 +1,9 @@
+version: 1
+input_files:
+  - knowledge/frameworks/server/_common/base-rules.md
+  - knowledge/frameworks/server/base/arch/ref-design-route.md
+  - run/<module>/brief/stages/**/*.md
+  - run/<module>/brief/source_manifest.json
+  - run/<module>/contract/runtime/baseline_scan.md
+  - run/<module>/contract/runtime/code_ownership.yaml
+output: contract/runtime/routes.yaml

@@ -1,0 +1,196 @@
+# accept-build 调度配置（唯一编排事实源）
+#
+# 谁读：
+#   - scripts/test-verify/build_verify_plan.py：解析 lanes、路径、拓扑分层，写
+#     <module>/accept-build/runtime/verify_plan.json
+#   - 当前阶段会话按 plan 的 effective lanes 与节点顺序派叶子；
+#     节点顺序与本文件不一致时直接判失败（防漂移）
+#
+# 字段：
+#   id            稳定标识；同时作为 pipeline-timer 的 --step，禁止随意改名
+#   runner        main | agent
+#   agent         子 Agent 模板名（runner=agent）
+#   lanes         节点所属端；both 由 plan 按 profile 解析，不写在此处
+#   depends_on    依赖节点 id；all-executed 表示"所有已执行节点结束后"
+#   requires      capability 名（profile.verify.capabilities）；false 时节点标 not_applicable
+#   result        结果文件（相对 module 目录），full gate 前必须存在
+#   max_fix_rounds 修复轮数上限
+#   scripts       Agent 可执行的脚本（相对仓库根）
+
+version: 2
+stage: accept-build
+
+nodes:
+  # ---- 环境同步与协议前置 ----
+  - id: sync-delivery
+    runner: main
+    lanes: [server, client]
+    depends_on: []
+    result: runtime/gates/delivery/sync-result.json
+
+  - id: protocol-references
+    runner: main
+    lanes: [server]
+    depends_on: [sync-delivery]
+    result: runtime/gates/proto/proto-reference-result.json
+    scripts:
+      - scripts/common/tool-common-check-proto-refs.py
+
+  - id: localdev-sync
+    runner: agent
+    agent: localdev-sync-matcher
+    lanes: [server]
+    depends_on: [protocol-references]
+    requires: [localdev]
+    result: runtime/gates/localdev/sync/sync-result.json
+    report: runtime/gates/localdev/sync/sync-adapt-report.md
+    scripts: []
+    input_files:
+      - references/policies/localdev-sync-flow.md
+      - references/publish/verify-result.md
+
+  # ---- 双端编译（并行） ----
+  - id: server-compile
+    runner: agent
+    agent: server-verifier
+    lanes: [server]
+    depends_on: [localdev-sync]
+    requires: [localdev]
+    result: runtime/gates/server/verify/server-compile-result.json
+    max_fix_rounds: 20
+    scripts:
+      - scripts/test-verify/ensure_localdev_stack.py
+      - scripts/test-verify/ensure_cmake_games_dir.py
+      - scripts/test-verify/sync_logic_host_protocol.py
+      - scripts/test-verify/compile_server.py
+    input_files:
+      - req/xc_spce_info.json
+      - references/policies/server-verify-flow.md
+      - references/policies/repair-policy.md
+      - references/publish/verify-result.md
+
+  - id: client-compile
+    runner: agent
+    agent: client-verifier
+    lanes: [client]
+    depends_on: [sync-delivery]
+    result: runtime/gates/client/verify/client-result.json
+    max_fix_rounds: 3
+    scripts:
+      - scripts/test-verify/install_cocoscli.py
+      - scripts/test-verify/wait_mcp_ready.py
+    input_files:
+      - references/policies/cocoscli-verify-flow.md
+      - references/policies/repair-policy.md
+      - references/publish/verify-result.md
+
+  # ---- 启动与预览 ----
+  - id: server-startup
+    runner: main
+    lanes: [server]
+    depends_on: [server-compile]
+    requires: [localdev]
+    result: runtime/gates/server/verify/server-startup-result.json
+
+  - id: client-preview
+    runner: main
+    lanes: [client]
+    depends_on: [client-compile, server-startup]
+    requires: [cocos_preview]
+    result: runtime/gates/client/verify/client-preview-result.json
+    hard_block_exit_codes: [2]
+    scripts:
+      - scripts/test-verify/run_preview_and_auto.py
+
+  # ---- 运行时验证（双端并行） ----
+  - id: server-runtime
+    runner: agent
+    agent: server-runtime-verifier
+    lanes: [server]
+    depends_on: [server-startup]
+    result: runtime/gates/server/verify/server-runtime-result.json
+    max_fix_rounds: 2
+    scripts:
+      - scripts/test-verify/collect_docker_logs.py
+    input_files:
+      - references/policies/server-verify-flow.md
+      - references/policies/repair-policy.md
+      - references/publish/verify-result.md
+
+  - id: client-runtime
+    runner: agent
+    agent: client-runtime-verifier
+    lanes: [client]
+    depends_on: [client-preview]
+    result: runtime/gates/client/verify/client-runtime-result.json
+    max_fix_rounds: 2
+    scripts:
+      - scripts/test-verify/run_preview_and_auto.py
+      - scripts/test-verify/run_browserlogs.py
+      - scripts/test-verify/tool-verify-ui-probe.py
+    input_files:
+      - references/policies/cocoscli-verify-flow.md
+      - references/policies/repair-policy.md
+      - references/publish/verify-result.md
+
+  # ---- 服务端自测 ----
+  - id: server-selftest
+    runner: agent
+    agent: server-selftest-verifier
+    lanes: [server]
+    depends_on: [server-runtime]
+    requires: [server_selftest]
+    result: runtime/gates/server/verify/server-selftest-result.json
+    max_fix_rounds: 0
+    scripts:
+      - scripts/test-verify/collect_docker_logs.py
+    input_files:
+      - references/policies/server-selftest-flow.md
+      - references/policies/repair-policy.md
+      - references/publish/verify-result.md
+
+  # ---- 原子需求运行时校对（只读；不阻断 gate） ----
+  - id: atom-runtime-audit
+    runner: main
+    lanes: [server, client]
+    depends_on: [server-runtime, client-runtime, server-selftest]
+    optional: true
+    result: runtime/gates/atom-runtime/atom-runtime-result.json
+    input_files:
+      - blueprint/runtime/atom_runtime_cards.yaml
+    scripts:
+      - scripts/test-verify/tool-verify-atom-runtime-audit.py
+
+  # ---- 收口（失败也必须执行） ----
+  - id: repair-record
+    runner: main
+    lanes: [server, client]
+    depends_on: [all-executed]
+    result: verify-repair-record.md
+    input_files:
+      - references/policies/repair-policy.md
+
+  - id: archive-fix
+    runner: main
+    lanes: [server, client]
+    depends_on: [repair-record]
+
+  - id: report
+    runner: agent
+    agent: report-aggregator
+    lanes: [server, client]
+    depends_on: [repair-record]
+    result: report_meta.json
+    input_files:
+      - references/publish/verify-result.md
+      - references/publish/report-meta.md
+      - references/policies/report-policy.md
+
+  - id: render-report
+    runner: main
+    lanes: [server, client]
+    depends_on: [report]
+    result: test_verify_report.md
+    scripts:
+      - scripts/test-verify/generate_report_md.py
+      - scripts/test-verify/generate_report_html.py

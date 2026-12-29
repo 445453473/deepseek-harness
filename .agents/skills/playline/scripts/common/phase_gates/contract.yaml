@@ -1,0 +1,82 @@
+version: 1
+stage: contract
+phase: contract_frozen
+preflight: true
+checks:
+  - id: arch-analysis
+    hint: 先按 contract/runtime/analysis/report.md 补名册/配置/流程/协议语义缺口并重跑 merge
+    cmd: [py, -3, "scripts/common/tool-common-analysis.py", "check", "--stage", "contract", "--module-dir", "{module_dir}", "--gate"]
+    report: "{module_dir}/contract/runtime/analysis/check.md"
+    inputs: ["{module_dir}/contract/runtime/*.yaml", "{module_dir}/contract/hld_*.md"]
+  - id: proto-baseline-strict
+    hint: 先按 proto_baseline_check.md 修候选 proto（只增不削，禁止平行消息）
+    cmd: [py, -3, "skills/freeze-contract/4-contract-proto-skill/scripts/tool-da-check-proto-baseline.py", "--module-dir", "{module_dir}/contract", "--code-root", "{code_root}", "--series", "{series}", "--action", "check", "--gate"]
+    report: "{module_dir}/contract/runtime/proto_baseline_check.md"
+    inputs: ["{module_dir}/contract/protocol/*.proto", "{module_dir}/contract/runtime/*.yaml"]
+  - id: proto-stage-gate
+    hint: 先按 gate_proto.md 修 proto / relink / roster / IR-proto
+    cmd: [py, -3, "scripts/common/tool-common-stage-gate.py", "--manifest", "skills/freeze-contract/4-contract-proto-skill/references/yaml/gate.yaml", "--group", "proto", "--module-dir", "{module_dir}", "--code-root", "{code_root}", "--series", "{series}", "--game", "{game}"]
+    report: "{module_dir}/runtime/gate_proto.md"
+    inputs: ["{module_dir}/contract/protocol/*.proto", "{module_dir}/contract/runtime/*.yaml"]
+  - id: proto-validate
+    hint: proto 组通过后必须 validate 产物；不通过不得进入分析
+    cmd: [py, -3, "skills/freeze-contract/4-contract-proto-skill/scripts/tool-da-validate-proto-artifacts.py", "--module-dir", "{module_dir}/contract", "--code-root", "{code_root}", "--series", "{series}", "--game", "{game}"]
+    inputs: ["{module_dir}/contract/protocol/*.proto", "{module_dir}/contract/runtime/*.yaml", "{module_dir}/contract/hld_config.md", "{code_root}/src/game_{series}/**/*.proto", "{workspace}/packs/{profile}/frameworks/server/base/protocol/ref-protocol-render.yaml"]
+  - id: proto-sync-check
+    hint: sync 后 code_root 的玩法 proto 必须与 contract/protocol 一致；不一致重新 sync
+    cmd: [py, -3, "skills/freeze-contract/4-contract-proto-skill/scripts/tool-da-check-proto-synced.py", "--module-dir", "{module_dir}/contract", "--code-root", "{code_root}", "--series", "{series}", "--game", "{game}", "--report", "{module_dir}/contract/runtime/proto_synced_check.md"]
+    report: "{module_dir}/contract/runtime/proto_synced_check.md"
+    inputs: ["{module_dir}/contract/protocol/*.proto", "{code_root}/src/**/*.proto"]
+
+  - id: truth-index
+    hint: 先修 truth_index_check.md 的跨文件闭合
+    cmd: [py, -3, "skills/freeze-contract/5-contract-gate-skill/scripts/tool-arch-truth-index.py", "--module-dir", "{module_dir}", "--check", "--gate"]
+    report: "{module_dir}/contract/runtime/truth_index_check.md"
+    inputs: ["{module_dir}/contract/hld_*.md", "{module_dir}/contract/protocol/*.proto"]
+  - id: define-gate
+    hint: 先按 hld_define_check.md 修双端定义章节
+    cmd: [py, -3, "skills/freeze-contract/3-contract-other-module-skill/scripts/tool-da-check-hld-define.py", "--module-dir", "{module_dir}", "--gate"]
+    report: "{module_dir}/contract/runtime/hld_define_check.md"
+    inputs: ["{module_dir}/contract/hld_define.md", "{module_dir}/contract/hld_flow.md", "{module_dir}/contract/hld_fan.md", "{module_dir}/contract/hld_config.md"]
+  - id: hld-owner
+    hint: 先按 hld_owner_check.md 补 hld 阶段承接（unit.yaml step_waivers / default_units）；禁止在详设阶段回改 hld
+    cmd: [py, -3, "skills/freeze-contract/5-contract-gate-skill/scripts/tool-da-check-hld-owner.py", "--module-dir", "{module_dir}", "--gate"]
+    report: "{module_dir}/contract/runtime/hld_owner_check.md"
+    inputs: ["{module_dir}/contract/hld_flow.md"]
+  - id: ir-strict
+    hint: 先修 contract/ir/model.yaml 与 reuse_map.yaml 的可达性
+    cmd: [py, -3, "scripts/common/server/tool-common-ir-check.py", "--module", "{module}", "--stage", "contract", "--strict"]
+    inputs: ["{module_dir}/contract/ir/*.yaml", "{module_dir}/contract/hld_*.md", "{module_dir}/contract/runtime/*.yaml"]
+  - id: stage-direction
+    reuse: false
+    hint: 上游阶段禁止引用下游阶段；先按 stage_direction_check.md 修 skill/命令/gate 路径
+    cmd:
+    - py
+    - -3
+    - scripts/common/tool-common-check-stage-direction.py
+    - --report
+    - '{module_dir}/runtime/stage_direction_check.md'
+    - --gate
+    report: '{module_dir}/runtime/stage_direction_check.md'
+  - id: gate-catalog
+    reuse: false
+    hint: 先按 gate_catalog_check.md 修 phase_gates 与 gate.yaml 的悬空/重复
+    cmd:
+    - py
+    - -3
+    - scripts/common/tool-common-check-gate-catalog.py
+    - --report
+    - '{module_dir}/runtime/gate_catalog_check.md'
+    - --stage
+    - 'contract'
+    - --gate
+    report: '{module_dir}/runtime/gate_catalog_check.md'
+# require_files 只校验产物存在，不作为分析读取/注入清单
+require_files:
+  - "{module_dir}/contract/hld_proto.md"
+  - "{module_dir}/contract/hld_flow.md"
+  - "{module_dir}/contract/runtime/baseline_scan.md"
+  - "{module_dir}/contract/runtime/truth_index.yaml"
+  - "{module_dir}/contract/runtime/baseline_manifest.yaml"
+  - "{module_dir}/contract/hld_define.md"
+  - "{module_dir}/contract/runtime/analysis/findings.json"

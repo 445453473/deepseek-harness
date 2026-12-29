@@ -1,0 +1,21 @@
+version: 1
+phases:
+- skill: 1-diff-baseline-skill
+  mode: sequential
+  runner: main
+  gate: 完成后停止，等用户确认基线
+- skill: 2-diff-atom-skill
+  mode: sequential
+  runner: main
+- skill: 3-diff-card-skill
+  mode: parallel
+  runner: main
+- skill: 4-diff-check-skill
+  mode: sequential
+  runner: main
+# 按需闸门：不属于常规顺序步骤；仅由前四步在条件满足时转入。
+- skill: 5-diff-ask-skill
+  mode: gate
+  runner: main
+  when: 任一步出现需求逻辑问题、漏项、槽位待确认，或准备写入自动推荐
+  gate: 完成后停止，等用户确认；无人转入时跳过

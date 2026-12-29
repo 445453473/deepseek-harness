@@ -1,0 +1,6 @@
+﻿{
+  "module": "42272",
+  "lane": "both",
+  "timestamp": "2026-09-16T17-12-14",
+  "checks": [{"phase":"闸门","ok":true,"problems":[]},{"phase":"同步交付代码","ok":true,"problems":[]},{"phase":"server编译","ok":true,"problems":[]},{"phase":"client编译","ok":true,"problems":[]},{"phase":"server启动","ok":true,"problems":[]},{"phase":"client预览","ok":false,"problems":["client_res_id 预检查失败：assets/42272/ 缺入口脚本 Game42272.ts，client_res_id 指向共享基础组件目录而非含 Game<id>.ts 的完整游戏资源包","run_preview_and_auto.py --scene loading-quick 退出码 1（非超时/非卡死），preview+auto 未执行"]},{"phase":"serverRuntime","ok":false,"problems":["serverRuntime 失败或未执行"]},{"phase":"clientRuntime","ok":false,"problems":["clientRuntime 失败或未执行"]},{"phase":"修复记录汇总","ok":true,"problems":[]}]
+}

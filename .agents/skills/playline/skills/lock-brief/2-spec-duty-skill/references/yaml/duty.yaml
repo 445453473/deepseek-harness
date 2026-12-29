@@ -1,0 +1,11 @@
+version: 1
+input_files:
+  - run/change.yaml
+  - run/<module>/brief/source_manifest.json
+  - packs/<profile>/frameworks/shared/responsibility/responsibility-matrix.md
+  - packs/<profile>/frameworks/shared/responsibility/responsibility-examples.md
+input_dir: stages
+output_dir: stages
+output: "{source_relative_path}"
+max_agents_per_stage: 16
+max_dispatch_per_agent: 5

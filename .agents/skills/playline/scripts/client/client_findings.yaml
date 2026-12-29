@@ -1,0 +1,319 @@
+version: 1
+# 客户端 Contract Kernel finding 注册表：登记已知 code、层级与默认 severity。
+# checker 可输出更细的 kind；新 code 建议补登记，dispatch 按前缀/路径兜底。
+# dispatch 是 verify runner 的唯一消费段；findings 段用于文档与人工排查，不参与阻断判定。
+findings:
+  - code: stage_contract_missing
+    layer: design
+    severity: blocking
+    fixture: test_client_code_model.py::test_stacked_and_duplicate_events_keep_multiset
+  - code: stage_contract_step_mismatch
+    layer: design
+    severity: blocking
+  - code: stage_contract_target_missing
+    layer: design
+    severity: blocking
+  - code: stage_contract_target_not_in_chain
+    layer: design
+    severity: blocking
+  - code: stage_assertion_step_missing
+    layer: design
+    severity: blocking
+  - code: stage_cross_fp_symbol_conflict
+    layer: design
+    severity: blocking
+  - code: stage_contract_stale
+    layer: design
+    severity: blocking
+  - code: stage_server_result_client_state
+    layer: design
+    severity: blocking
+  - code: stage_speculative_client_state
+    layer: design
+    severity: blocking
+  - code: stage_blocked_client_code
+    layer: design
+    severity: blocking
+  - code: blocked_symbol_modified
+    layer: code
+    severity: blocking
+  - code: blocked_with_code
+    layer: code
+    severity: blocking
+  - code: blocked_new_state
+    layer: code
+    severity: blocking
+  - code: change_guard_local_const
+    layer: code
+    severity: blocking
+  - code: schema_missing_artifact
+    layer: contract
+    severity: blocking
+  - code: schema_missing_field
+    layer: contract
+    severity: blocking
+  - code: schema_bad_version
+    layer: contract
+    severity: blocking
+  - code: schema_outdated_version
+    layer: contract
+    severity: blocking
+  - code: schema_bad_enum
+    layer: contract
+    severity: blocking
+  - code: schema_missing_target_ref
+    layer: contract
+    severity: blocking
+  - code: schema_missing_target_symbol
+    layer: contract
+    severity: blocking
+  - code: id_duplicate
+    layer: contract
+    severity: blocking
+  - code: edge_action_mismatch
+    layer: contract
+    severity: blocking
+  - code: edge_change_atom_unknown
+    layer: contract
+    severity: blocking
+  - code: edge_change_scope_missing
+    layer: contract
+    severity: blocking
+  - code: edge_scope_change_missing
+    layer: contract
+    severity: blocking
+  - code: edge_plan_missing_symbol
+    layer: contract
+    severity: blocking
+  - code: edge_plan_action_conflict
+    layer: contract
+    severity: blocking
+  - code: edge_plan_acceptance_missing
+    layer: contract
+    severity: blocking
+  - code: edge_assertion_id_undefined
+    layer: contract
+    severity: blocking
+  - code: edge_assertion_orphan
+    layer: contract
+    severity: blocking
+  - code: edge_waiver_expired
+    layer: contract
+    severity: blocking
+  - code: edge_waiver_target_missing
+    layer: contract
+    severity: blocking
+  - code: stale_change_set
+    layer: contract
+    severity: blocking
+  - code: stale_assertions
+    layer: contract
+    severity: blocking
+  - code: stale_plan
+    layer: contract
+    severity: blocking
+  - code: identity_module_mismatch
+    layer: contract
+    severity: blocking
+  - code: facts_unavailable
+    layer: code
+    severity: blocking
+    fixture: test_client_code_model.py
+  - code: dynamic_assignment
+    layer: code
+    severity: warning
+    fixture: test_client_code_model.py::test_nested_map_assignment_and_read_not_write
+  - code: baseline_method_modified
+    layer: code
+    severity: blocking
+  - code: baseline_method_lost
+    layer: code
+    severity: blocking
+  - code: baseline_field_modified
+    layer: code
+    severity: blocking
+  - code: baseline_enum_member_modified
+    layer: code
+    severity: blocking
+  - code: baseline_const_member_modified
+    layer: code
+    severity: blocking
+  - code: baseline_type_lost
+    layer: code
+    severity: blocking
+  - code: baseline_listener_lost
+    layer: code
+    severity: blocking
+  - code: undeclared_symbol_added
+    layer: code
+    severity: blocking
+  - code: undeclared_event_listener
+    layer: code
+    severity: blocking
+  - code: duplicate_method_implementation
+    layer: code
+    severity: blocking
+  - code: duplicate_event_registration
+    layer: code
+    severity: blocking
+  - code: prewrite_missing
+    layer: code
+    severity: blocking
+  - code: UNDECLARED_BASELINE_CHANGE
+    layer: code
+    severity: blocking
+  - code: DUP_01
+    layer: code
+    severity: blocking
+  - code: DUP_02_duplicate
+    layer: code
+    severity: blocking
+  - code: DUP_02_undeclared
+    layer: code
+    severity: blocking
+  - code: DUP_03
+    layer: code
+    severity: blocking
+  - code: DUP_04
+    layer: code
+    severity: blocking
+  - code: assertion_too_weak
+    layer: code
+    severity: report
+  - code: assertion_unstructured
+    layer: code
+    severity: report
+  - code: stage_assertion_callee_invalid
+    layer: design
+    severity: blocking
+  - code: stage_assertion_events_invalid
+    layer: design
+    severity: blocking
+  - code: stage_assertion_cmd_invalid
+    layer: design
+    severity: blocking
+  - code: stage_assertion_field_invalid
+    layer: design
+    severity: blocking
+  - code: stage_assertion_source_invalid
+    layer: design
+    severity: blocking
+  - code: stage_assertion_tokens_invalid
+    layer: design
+    severity: blocking
+  - code: stage_assertion_value_invalid
+    layer: design
+    severity: blocking
+  - code: stage_assertion_duplicate
+    layer: design
+    severity: blocking
+  - code: assertion_kind_unknown
+    layer: code
+    severity: blocking
+  - code: assertion_stale
+    layer: code
+    severity: blocking
+  - code: change_symbol_not_modified
+    layer: code
+    severity: blocking
+  - code: change_field_write_missing
+    layer: code
+    severity: blocking
+  - code: change_event_listen_missing
+    layer: code
+    severity: blocking
+  - code: root_entry_module_missing
+    layer: code
+    severity: blocking
+  - code: root_entry_class_missing
+    layer: code
+    severity: blocking
+  - code: runtime_acceptance_missing
+    layer: runtime
+    severity: blocking
+  - code: runtime_acceptance_p0_empty
+    layer: runtime
+    severity: warning
+  - code: runtime_acceptance_p0_atom_missing
+    layer: runtime
+    severity: blocking
+  - code: runtime_acceptance_stale
+    layer: runtime
+    severity: blocking
+  - code: runtime_acceptance_orphan
+    layer: runtime
+    severity: blocking
+  - code: runtime_acceptance_assertion_missing
+    layer: runtime
+    severity: blocking
+  - code: runtime_acceptance_scene_missing
+    layer: runtime
+    severity: blocking
+  - code: runtime_acceptance_p0_not_run
+    layer: runtime
+    severity: blocking
+  - code: skill_generic_scan_incomplete
+    layer: skill
+    severity: blocking
+  - code: skill_generic_report_missing
+    layer: skill
+    severity: blocking
+  - code: skill_generic_config_invalid
+    layer: skill
+    severity: blocking
+  - code: skill_generic_tool_missing
+    layer: skill
+    severity: blocking
+  - code: NULL_01
+    layer: code
+    severity: blocking
+  - code: assertion_missing_for_symbol
+    layer: code
+    severity: blocking
+  - code: assertion_missing
+    layer: code
+    severity: blocking
+  - code: error_count_increase
+    layer: code
+    severity: blocking
+  - code: config_error
+    layer: code
+    severity: blocking
+  - code: runtime_acceptance_static_fail
+    layer: runtime
+    severity: blocking
+  - code: runtime_acceptance_no_p0
+    layer: runtime
+    severity: blocking
+
+# 失败项 → 负责回写的 skill。
+# 7-code-client-check-fix-skill 的重派表与 tool-client-verify.py 的 next_actions 共用这一份。
+# 判定顺序：by_code_prefix（精确名也算前缀）→ by_path → default。
+dispatch:
+  default: 5-code-client-interaction-skill
+  by_code_prefix:
+    stage_: 0-blueprint-client-stage-skill
+    blocked_: 0-blueprint-client-stage-skill
+    schema_: 7-blueprint-client-check-skill
+    edge_: 7-blueprint-client-check-skill
+    stale_: 7-blueprint-client-check-skill
+    identity_: 7-blueprint-client-check-skill
+    assertion_stale: 7-blueprint-client-check-skill
+    runtime_acceptance_: 7-code-client-check-fix-skill
+    skill_generic_: 7-blueprint-client-check-skill
+    facts_unavailable: 7-code-client-check-fix-skill
+  by_path:
+    - match: "**/script/config/**"
+      skill: 2-code-client-define-skill
+    - match: "**/script/data/**"
+      skill: 3-code-client-game-data-skill
+    - match: "**/script/protocol/gameCmd/**"
+      skill: land-source-client-cmd-skill
+    - match: "**/script/protocol/recoverCmd/**"
+      skill: land-source-client-cmd-skill
+    - match: "**/script/protocol/**"
+      skill: 1-code-client-protocol-skill
+    - match: "**/script/control/**"
+      skill: land-source-client-cmd-skill
+    - match: "**/script/layer/**"
+      skill: 5-code-client-interaction-skill

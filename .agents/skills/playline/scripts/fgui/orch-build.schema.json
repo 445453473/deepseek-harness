@@ -1,0 +1,66 @@
+{
+  "topLevel": {
+    "fields": {
+      "name": {"type": "string", "regex": "^[A-Za-z][A-Za-z0-9_]*$", "required": true},
+      "size": {"type": "int_pair", "minPositive": true, "required": true},
+      "children": {"type": "list", "default": []}
+    }
+  },
+  "child": {
+    "commonFields": {
+      "kind": {"type": "string", "required": true},
+      "name": {"type": "string", "regex": "^[A-Za-z][A-Za-z0-9_]*$", "required": true, "unique": true},
+      "xy": {"type": "int_pair", "minZero": true, "required": true},
+      "size": {"type": "int_pair", "minPositive": true, "required": true}
+    },
+    "kinds": {
+      "graph": {
+        "xmlTag": "graph",
+        "fields": {
+          "graphType": {"type": "string", "default": "rect", "xmlAttr": "type"},
+          "fillColor": {"type": "string", "default": "#fff0f0f0", "xmlAttr": "fillColor"}
+        }
+      },
+      "text": {
+        "xmlTag": "text",
+        "fields": {
+          "text": {"type": "string", "default": "", "xmlAttr": "text"},
+          "fontSize": {"type": "int", "default": 22, "xmlAttr": "fontSize"},
+          "color": {"type": "string", "default": "#ffffff", "xmlAttr": "color"},
+          "align": {"type": "string", "default": "left", "xmlAttr": "align"},
+          "vAlign": {"type": "string", "default": "top", "xmlAttr": "vAlign"},
+          "autoSize": {"type": "string", "default": "none", "xmlAttr": "autoSize"}
+        }
+      },
+      "richtext": {
+        "xmlTag": "richtext",
+        "fields": {
+          "text": {"type": "string", "default": "", "xmlAttr": "text"},
+          "fontSize": {"type": "int", "default": 22, "xmlAttr": "fontSize"},
+          "color": {"type": "string", "default": "#ffffff", "xmlAttr": "color"},
+          "autoSize": {"type": "string", "default": "none", "xmlAttr": "autoSize"},
+          "ubb": {"type": "string", "default": "true", "xmlAttr": "ubb"}
+        }
+      },
+      "inputtext": {
+        "xmlTag": "inputtext",
+        "fields": {
+          "text": {"type": "string", "default": "", "xmlAttr": "text"},
+          "fontSize": {"type": "int", "default": 22, "xmlAttr": "fontSize"},
+          "vAlign": {"type": "string", "default": "middle", "xmlAttr": "vAlign"},
+          "autoSize": {"type": "string", "default": "none", "xmlAttr": "autoSize"},
+          "singleLine": {"type": "bool", "default": true, "xmlAttr": "singleLine"},
+          "password": {"type": "bool", "default": false, "xmlAttr": "password"},
+          "prompt": {"type": "string", "default": "", "xmlAttr": "prompt", "omitIfEmpty": true}
+        }
+      },
+      "component": {
+        "xmlTag": "component",
+        "fields": {
+          "ref": {"type": "string", "required": true, "refLookup": true, "xmlAttr": "src", "srcFromRef": true},
+          "title": {"type": "string", "default": "", "xmlChild": {"tag": "Button", "attr": "title"}}
+        }
+      }
+    }
+  }
+}

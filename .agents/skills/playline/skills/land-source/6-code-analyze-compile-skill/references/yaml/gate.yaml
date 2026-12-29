@@ -1,0 +1,11 @@
+version: 1
+# land-source 分析段闸门清单（6-code 步）；单跑用 --check <name>
+groups:
+  code_structure:
+    - name: json-api
+      script: skills/land-source/6-code-analyze-compile-skill/scripts/tool-ci-json-api-check.py
+      requires: [module_dir, code_root, series]
+  baseline:
+    - name: baseline-parity
+      script: skills/land-source/6-code-analyze-compile-skill/scripts/tool-ci-check-baseline-parity.py
+      requires: [module_dir, code_root, series]

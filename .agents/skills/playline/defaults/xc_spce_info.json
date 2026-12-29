@@ -1,0 +1,25 @@
+{
+  "_comment": "空身份模板。补齐 project_profile、game_id、玩法目录和 spec_path 之前不要跑阶段。内容包固定放在工作区 packs/<project_profile>/。",
+  "project_profile": "",
+  "game_id": "",
+  "game_name": "",
+  "game_info": {
+    "client_res_id": "",
+    "play_mode_id": "",
+    "play_key": ""
+  },
+  "server": {
+    "logic_series": "",
+    "logic_game": ""
+  },
+  "project_info": {
+    "baseline_game_id": "",
+    "baseline_label": "",
+    "knowledge_root_path": ""
+  },
+  "spec_info": {
+    "spec_id": "",
+    "spec_version": "",
+    "spec_path": ""
+  }
+}

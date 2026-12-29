@@ -1,0 +1,6 @@
+schema_version: xflow-feature-rules
+feature: operation
+extends: _common
+base: "90000"
+constraints:
+  allowed_players: [[3]]

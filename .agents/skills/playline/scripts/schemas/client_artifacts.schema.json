@@ -1,0 +1,152 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Client Contract Kernel artifacts",
+  "description": "文档镜像；可执行校验以 client_artifact_lib.py 为准。",
+  "$defs": {
+    "target_ref": {
+      "type": "object",
+      "required": ["symbol"],
+      "properties": {
+        "file": {"type": "string"},
+        "symbol": {"type": "string"}
+      }
+    },
+    "change_row": {
+      "type": "object",
+      "required": ["doc", "atom", "action", "change", "target_ref", "status"],
+      "properties": {
+        "doc": {"type": "string"},
+        "section": {"type": "string"},
+        "stage": {"type": "string"},
+        "fp": {"type": "string"},
+        "atom": {"type": "string"},
+        "shared": {"type": "boolean"},
+        "gap": {"type": "boolean"},
+        "row": {"type": "string"},
+        "change_id": {"type": "string"},
+        "owner": {"type": "string"},
+        "base": {"type": "string"},
+        "new": {"type": "string"},
+        "action": {"enum": ["no-change", "edit", "create", "regenerate", "delete", "none"]},
+        "current_state": {"enum": ["absent", "baseline", "extension", "conflict"]},
+        "change": {"enum": ["add", "modify", "delete", "no-change-baseline", "no-change-extension", "override-baseline"]},
+        "target": {"type": "string"},
+        "target_ref": {"$ref": "#/$defs/target_ref"},
+        "how": {"type": "string"},
+        "how_union": {"type": "array", "items": {"type": "string"}},
+        "field_writes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target": {"type": "string"},
+              "source": {"type": "string"},
+              "transform": {"type": "string"}
+            }
+          }
+        },
+        "guard": {"type": "string"},
+        "code_assertion_ids": {"type": "array", "items": {"type": "string"}},
+        "depends_on": {"type": "array", "items": {"type": "string"}},
+        "blocked_by": {"type": "array", "items": {"type": "string"}},
+        "merge_mode": {"enum": ["", "stacked-listen", "rename", "merge-body", "overload-extend", "add-new", "replace-declared"]},
+        "events": {"type": "array", "items": {"type": "string"}},
+        "status": {"enum": ["active", "blocked", "partial"]}
+      }
+    },
+    "change_set_v4": {
+      "type": "object",
+      "required": ["version", "module", "generated_at", "generated_by", "source", "changes"],
+      "properties": {
+        "version": {"const": 4},
+        "module": {"type": "string"},
+        "client_res_id": {"type": "string"},
+        "generated_at": {"type": "string"},
+        "generated_by": {"type": "string"},
+        "source": {
+          "type": "object",
+          "required": ["spec_stage_sha256", "design_stage_sha256", "baseline_index_sha256"],
+          "properties": {
+            "spec_stage_sha256": {"type": "string"},
+            "design_stage_sha256": {"type": "string"},
+            "baseline_index_sha256": {"type": "string"},
+            "stage_contract_version": {"type": "integer"}
+          }
+        },
+        "changes": {"type": "array", "items": {"$ref": "#/$defs/change_row"}},
+        "code_assertions": {"type": "array", "items": {"type": "object"}},
+        "summary": {"type": "object"},
+        "counts": {"type": "object"}
+      }
+    },
+    "assertion": {
+      "type": "object",
+      "required": ["id", "kind", "target"],
+      "properties": {
+        "id": {"type": "string"},
+        "kind": {"enum": ["symbol_exists", "member_exists", "field_write", "event_dispatch", "event_listen", "cmd_register", "call_edge", "token_contains", "not_contains", "value_equals", "preserve_baseline", "preserve_guard", "body_contains", "assignment"]},
+        "target": {"type": "string"},
+        "step": {"type": "string"},
+        "events": {"type": "array", "items": {"type": "string"}},
+        "tokens": {"type": "array", "items": {"type": "string"}},
+        "forbid_tokens": {"type": "array", "items": {"type": "string"}},
+        "field": {"type": "string"},
+        "source": {"type": "string"},
+        "transform": {"type": "string"},
+        "value": {},
+        "guard": {"type": "string"},
+        "mode": {"enum": ["", "stacked"]},
+        "verify": {"type": "string"},
+        "evidence": {"type": "string"}
+      }
+    },
+    "assertions_v2": {
+      "type": "object",
+      "required": ["version", "module", "source", "assertions"],
+      "properties": {
+        "version": {"const": 2},
+        "module": {"type": "string"},
+        "client_res_id": {"type": "string"},
+        "generated_at": {"type": "string"},
+        "generated_by": {"type": "string"},
+        "source": {
+          "type": "object",
+          "required": ["change_set_sha256", "stage_contract_sha256"],
+          "properties": {
+            "change_set_sha256": {"type": "string"},
+            "stage_contract_sha256": {"type": "string"}
+          }
+        },
+        "assertions": {"type": "array", "items": {"$ref": "#/$defs/assertion"}}
+      }
+    },
+    "waivers_v2": {
+      "type": "object",
+      "required": ["version", "module", "waivers"],
+      "properties": {
+        "version": {"const": 2},
+        "module": {"type": "string"},
+        "waivers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "atom", "change_id", "file", "symbol", "status", "scope", "reason", "owner", "expires", "follow_up"],
+            "properties": {
+              "id": {"type": "string"},
+              "atom": {"type": "string"},
+              "change_id": {"type": "string"},
+              "file": {"type": "string"},
+              "symbol": {"type": "string"},
+              "status": {"enum": ["blocked", "partial"]},
+              "scope": {"type": "string"},
+              "reason": {"type": "string"},
+              "owner": {"type": "string"},
+              "expires": {"type": "string"},
+              "follow_up": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

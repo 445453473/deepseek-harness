@@ -1,0 +1,22 @@
+version: 1
+# land-source 输入段闸门清单（0-code 步）；单跑用 --check <name>
+groups:
+  input:
+    - name: inputs-and-proto-fields
+      script: skills/land-source/0-code-input-check-skill/scripts/tool-ci-check-dd-proto-fields.py
+      requires: [module_dir, code_root, series]
+      inputs:
+        - "{module_dir}/blueprint/server/dd_*.md"
+        - "{module_dir}/contract/hld_proto.md"
+        - "{module_dir}/blueprint/runtime/bindings.yaml"
+        - "{module_dir}/blueprint/server/units.yaml"
+        - "{repo}/skills/land-source/0-code-input-check-skill/references/yaml/check.yaml"
+        - "{workspace}/packs/{profile}/stage-yaml/1-code-data-skill/data.yaml"
+        - "{workspace}/packs/{profile}/stage-yaml/2-code-core-skill/core.yaml"
+        - "{workspace}/packs/{profile}/stage-yaml/3-code-step-skill/step.yaml"
+        - "{workspace}/packs/{profile}/stage-yaml/land-source-logic-skill/logic.yaml"
+        - "{workspace}/packs/{profile}/profile.yaml"
+        - "{module_dir}/../change.yaml"
+        - "{code_root}/src/game_{series}/**/*_protocol.proto"
+        - "{code_root}/src/*_frame/protocol/*.proto"
+        - "{code_root}/src/ai_model/**/*.proto"

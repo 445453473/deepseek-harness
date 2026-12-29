@@ -1,0 +1,15 @@
+# blueprint-check-skill
+# 交卷脚本；结构缺口才 REDISPATCH。
+# 整包结构过关后 NEED_CLAIM=1：第五步收口一次。
+# --file 只验本篇结构，不出 NEED_CLAIM。
+# 未点名不进 REDISPATCH。
+# publish / rules 留空。
+
+version: 1
+
+code_root: <code_root>
+
+modules:
+  - type: blueprint
+    publish: null
+    rules: null

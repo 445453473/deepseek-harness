@@ -1,0 +1,14 @@
+version: 1
+phases:
+- skill: brief-source-skill
+  mode: sequential
+  runner: main
+- skill: 2-spec-duty-skill
+  mode: parallel
+  runner: main
+- skill: 3-spec-check-skill
+  mode: sequential
+  runner: main
+- skill: 4-spec-resolve-skill
+  mode: sequential
+  runner: main

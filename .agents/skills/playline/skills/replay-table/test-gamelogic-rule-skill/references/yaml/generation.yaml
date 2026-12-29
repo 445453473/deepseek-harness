@@ -1,0 +1,32 @@
+# 出稿 / 限制 / 编码代际（验证面 3-data + 4-fixtures）
+version: 1
+artifacts:
+  scenario_md:
+    path: replay-table/3-data/{stage_id}/{case_id}/scenario.md
+    writer: agent_after_draft
+    script_may: [exact_copy_scenario, render_draft, re_render_status_lines]
+  settlement_md:
+    path: replay-table/3-data/{stage_id}/{case_id}/settlement.md
+    writer: agent
+    script_may: [split_combined_card, copy_same_base_settlement_template]
+    promote: false
+  scenario_yaml:
+    path: replay-table/runtime/3-data/{stage_id}/{case_id}/scenario.yaml
+    writer: cli
+  settlement_yaml:
+    path: replay-table/runtime/3-data/{stage_id}/{case_id}/settlement.yaml
+    writer: cli
+  data_lock:
+    path: replay-table/runtime/3-data/{stage_id}/{case_id}/data.lock.json
+  limits_check:
+    path: replay-table/runtime/3-data/{stage_id}/{case_id}/limits-check.json
+  delta_check:
+    path: replay-table/runtime/3-data/{stage_id}/{case_id}/delta-check.json
+  fixtures:
+    index: replay-table/4-fixtures/index.yaml
+    per_case: replay-table/4-fixtures/{case_id}/{N}p/{scenario,expect}.json
+    writer: cli_codec
+rules:
+  - 禁止脚本改「改什么」或用例分类
+  - delta-check 只报差异，不自动接受
+  - exact 只比 scenario.md；promote 只写 fan/data，不写 settlement

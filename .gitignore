@@ -13,6 +13,9 @@ pnpm-debug.log
 examples/*/*.jsonl
 .storages/
 .sessions/
+# Personal dev convenience: tool/*.bat point DSH_HOME here so runtime data
+# (sessions, settings, credentials) lives in-repo instead of %USERPROFILE%\.dsh.
+.dshhome/
 examples/*/.sessions/
 coverage/
 .coverage-times.json
@@ -23,6 +26,7 @@ coverage/
 oxlint-contract-*.ts
 .humanize/
 tmp/
+.tmp-xc-code-flow-bak/
 .claude/commands/
 .claude/launch.json
 .claude/settings.json
@@ -57,4 +61,9 @@ native/system/test/bin/
 # Node heap snapshots and fatal-error reports that the source launchers write to the repository root.
 /Heap.*.heapsnapshot
 /report.*.json
+
+# playline local clones
+.agents/skills/playline/xcodeDev/
+.agents/skills/playline/run/
+.agents/skills/playline/xref/
 /review-*.html

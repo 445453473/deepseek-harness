@@ -1,0 +1,5 @@
+version: 1
+
+# 类型不在技能包登记。运行时扫描工作区 packs/<type>/pack.yaml。
+standard: pack-standard/STANDARD.md
+example: pack-standard/example

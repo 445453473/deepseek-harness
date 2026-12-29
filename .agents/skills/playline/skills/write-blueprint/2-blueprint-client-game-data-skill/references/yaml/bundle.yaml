@@ -1,0 +1,28 @@
+# blueprint-client-game-data-skill 配置
+# 从 hld + proto 提取 {PlayKey}GameData.ts 所需全部玩法数据模型（字段、方法、辅助类型）
+
+version: 1
+
+publish: references/publish/blueprint-pub-client-gameData.md
+agent: references/agents/gamedata-designer.md
+
+modules:
+  - type: client-gameData
+    stage_module: game-data
+    input_files:
+      - run/<module>/blueprint/runtime/stages/by_module/game-data.md
+      - run/<module>/contract/hld_config.md
+      - run/<module>/contract/hld_proto.md
+      - run/<module>/contract/protocol/*.proto
+    lookup_paths:
+      - data/fw-data-model.md
+      - rules/fw-rules-coding.md
+    output: blueprint/client/M-client-game-data.md
+
+execution_plan:
+  phases:
+    - phase_id: client-gameData
+      description: 提取 {PlayKey}GameData.ts 所需全部玩法数据模型（字段、方法、辅助类型）
+      mode: sequential
+      output_kind: full
+      docs: [client-gameData]

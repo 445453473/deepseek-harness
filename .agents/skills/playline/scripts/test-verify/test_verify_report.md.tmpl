@@ -1,0 +1,61 @@
+# Test Report: accept-build
+
+**Date**: {{date}}
+**Module**: {{module}}
+**Profile**: {{profile}}
+**Lane**: {{lane}}
+**Start**: {{start_ts}}
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total Steps | {{total_steps}} |
+| Passed | {{passed}} |
+| Failed | {{failed}} |
+| Skipped | {{skipped}} |
+| Result | {{result}} |
+
+> {{phase_line}}
+
+## Test Scope
+
+### server lane
+- [{{sv_compile_mark}}] 编译检查（docker compose build）
+- [{{sv_docker_mark}}] docker 日志获取（logic-host + mock-server）
+
+### client lane（仅 game-mahjong）
+- [{{cl_doctor_mark}}] doctor 依赖体检
+- [{{cl_open_mark}}] open 启动编辑器
+- [{{cl_compile_mark}}] compile 编译检查
+- [{{cl_preview_mark}}] previewscene + auto_play 预览+自动对局
+- [{{cl_browserlogs_mark}}] browserlogs 读日志
+- [{{cl_gameend_mark}}] 测试牌局结束
+
+## Findings
+
+{{findings_section}}
+
+## server
+
+{{server_section}}
+
+## client
+
+{{client_section}}
+
+{{runtime_acceptance_section}}
+
+{{atom_audit_section}}
+
+## Performance Results（耗时）
+
+{{perf_table}}
+
+## Recommendations
+
+{{rec_section}}
+
+## Sign-off
+
+{{signoff_section}}

@@ -1,0 +1,9 @@
+version: 1
+
+phases:
+  - skills:
+      - server
+      - client
+      - test
+    mode: parallel
+    runner: main

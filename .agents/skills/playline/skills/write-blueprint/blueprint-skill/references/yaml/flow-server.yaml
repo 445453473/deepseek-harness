@@ -1,0 +1,27 @@
+version: 1
+
+code_root: <code_root>
+
+phases:
+  - skill: 0-blueprint-unit-skill
+    mode: sequential
+    runner: main
+  - skill: 1-blueprint-data-skill
+    mode: sequential
+    runner: main
+  - skill: 2-blueprint-core-skill
+    mode: sequential
+    runner: main
+  # step 先写：环上每只都出详设并自判 ①/②；logic 的 init 后焊，照 step_strategy 对账。
+  - skill: write-blueprint-step-skill
+    mode: sequential
+    runner: main
+  - skill: 4-blueprint-logic-skill
+    mode: sequential
+    runner: main
+  - skill: 5-blueprint-ai-skill
+    mode: sequential
+    runner: main
+  - skill: 6-blueprint-check-skill
+    mode: sequential
+    runner: main

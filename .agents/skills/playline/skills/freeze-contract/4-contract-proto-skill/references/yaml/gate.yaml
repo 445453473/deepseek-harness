@@ -1,0 +1,91 @@
+version: 1
+# contract proto 阶段闸门清单：顺序与 SKILL 6.x 一致；单跑用 --check <name>
+groups:
+  proto:
+    - name: slot-capacity
+      script: skills/freeze-contract/4-contract-proto-skill/scripts/tool-da-check-slot-capacity.py
+      requires: [module_dir]
+      inputs:
+        - "{module_dir}/contract/hld_proto.md"
+        - "{module_dir}/contract/runtime/slots.yaml"
+        - "{module_dir}/contract/runtime/registry.yaml"
+        - "{module_dir}/brief/source_manifest.json"
+        - "{module_dir}/brief/stages/**/*.md"
+    - name: ir-proto
+      script: skills/freeze-contract/4-contract-proto-skill/scripts/tool-da-check-ir-proto.py
+      requires: [module_dir]
+      inputs:
+        - "{module_dir}/contract/hld_proto.md"
+        - "{module_dir}/contract/protocol/*.proto"
+        - "{code_root}/src/game_{series}/common_game/protocol/*.proto"
+        - "{workspace}/run/stable/{series}/{module}/proto_baseline.json"
+        - "{workspace}/run/stable/{series}/{module}/proto_baseline_waiver.yaml"
+        - "{workspace}/run/stable/series/{series}/proto_baseline_waiver.yaml"
+        - "{module_dir}/contract/runtime/proto_baseline.json"
+        - "{module_dir}/contract/runtime/proto_baseline_waiver.yaml"
+    - name: message-source
+      script: skills/freeze-contract/4-contract-proto-skill/scripts/tool-da-check-message-source.py
+      requires: [module_dir]
+      inputs:
+        - "{module_dir}/contract/hld_proto.md"
+        - "{module_dir}/contract/hld_define.md"
+        - "{module_dir}/brief/source_manifest.json"
+        - "{module_dir}/brief/stages/**/*.md"
+    - name: proto-enums
+      script: skills/freeze-contract/4-contract-proto-skill/scripts/tool-da-check-proto-enums.py
+      requires: [module_dir]
+      inputs:
+        - "{module_dir}/contract/hld_proto.md"
+        - "{module_dir}/contract/runtime/slot_vocab.yaml"
+        - "{module_dir}/contract/runtime/slots.yaml"
+    - name: settle-shape
+      script: skills/freeze-contract/4-contract-proto-skill/scripts/tool-da-check-settle-shape.py
+      requires: [module_dir]
+      args: ["--gate"]
+      inputs:
+        - "{module_dir}/contract/runtime/settle_shape.yaml"
+        - "{module_dir}/contract/protocol/*.proto"
+        - "{module_dir}/runtime/settle_shape.yaml"
+        - "{module_dir}/protocol/*.proto"
+        - "{workspace}/packs/<profile>/frameworks/server/base/protocol/ref-protocol-render.yaml"
+    - name: step-chain
+      script: skills/freeze-contract/4-contract-proto-skill/scripts/tool-da-check-step-chain.py
+      requires: [module_dir]
+      inputs:
+        - "{module_dir}/contract/hld_flow.md"
+        - "{workspace}/packs/<profile>/frameworks/server/base/protocol/ref-protocol-render.yaml"
+    - name: relink
+      script: skills/freeze-contract/4-contract-proto-skill/scripts/tool-da-check-relink.py
+      requires: [module_dir, code_root, series]
+      inputs:
+        - "{module_dir}/contract/runtime/code_ownership.yaml"
+        - "{module_dir}/contract/hld_flow.md"
+        - "{module_dir}/contract/hld_proto.md"
+        - "{module_dir}/contract/protocol/*.proto"
+        - "{module_dir}/contract/runtime/slot_vocab.yaml"
+        - "{module_dir}/contract/runtime/registry.yaml"
+        - "{module_dir}/contract/runtime/xyid_window.md"
+        - "{module_dir}/contract/runtime/relink_fields.yaml"
+        - "{code_root}/src/game_{series}/common_game/protocol/*.proto"
+        - "{code_root}/src/game_simple/common_game/protocol/*.proto"
+        - "{code_root}/src/game_simple/simple_server/protocol/*.proto"
+        - "{workspace}/run/stable/{series}/{module}/proto_baseline.json"
+        - "{workspace}/run/stable/{series}/{module}/proto_baseline_waiver.yaml"
+        - "{workspace}/run/stable/series/{series}/proto_baseline_waiver.yaml"
+        - "{module_dir}/contract/runtime/proto_baseline.json"
+        - "{module_dir}/contract/runtime/proto_baseline_waiver.yaml"
+    - name: relink-common-guard
+      script: skills/freeze-contract/4-contract-proto-skill/scripts/tool-da-check-relink-common-guard.py
+      requires: [module_dir, code_root, series, game]
+      args: ["--gate"]
+      inputs:
+        - "{module_dir}/contract/protocol/*.proto"
+        - "{module_dir}/contract/runtime/registry.yaml"
+        - "{module_dir}/contract/runtime/proto_roster.md"
+        - "{module_dir}/contract/runtime/access_audit.jsonl"
+        - "{code_root}/src/game_{series}/**/*.proto"
+        - "{workspace}/run/stable/{series}/{module}/proto_baseline.json"
+        - "{workspace}/run/stable/{series}/{module}/proto_baseline_waiver.yaml"
+        - "{workspace}/run/stable/series/{series}/proto_baseline_waiver.yaml"
+        - "{module_dir}/contract/runtime/proto_baseline.json"
+        - "{module_dir}/contract/runtime/proto_baseline_waiver.yaml"

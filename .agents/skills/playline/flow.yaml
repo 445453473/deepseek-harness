@@ -1,0 +1,61 @@
+# @layout ready-host:20,12 brief:90,12 contract:81,403 write-blueprint:360,403 land-source:80,640 replay-table:220,640 accept-build:360,640
+# descriptive-only：本文件用于流程可视化 / 节点顺序说明。
+# 阶段收口以各 command 调用的聚合闸门为准，勿仅改此处的 gate 字段。
+name: playline
+displayName: 需求开发实现流程
+description: 分析拆解需求，制定设计方案并落地实现
+workspace:
+  rootDir: run/
+  activeDir: changes/
+  sotDir: modules/
+  archiveDir: archive/
+nodes:
+  - id: ready-host
+    type: llm-prompt
+    after: []
+    gate: false
+    validation: false
+  - id: structure-spec
+    type: llm-prompt
+    after:
+      - ready-host
+    gate: false
+    validation: false
+  - id: brief
+    type: llm-prompt
+    after:
+      - structure-spec
+    gate: false
+    validation: false
+  - id: contract
+    type: llm-prompt
+    after:
+      - brief
+    gate: false
+    validation: true
+    mechanicalChecks:
+      fileExists: true
+  - id: write-blueprint
+    type: llm-prompt
+    after:
+      - contract
+    gate: true
+    validation: false
+  - id: land-source
+    type: llm-prompt
+    after:
+      - write-blueprint
+    gate: true
+    validation: false
+  - id: replay-table
+    type: llm-prompt
+    after:
+      - land-source
+    gate: false
+    validation: true
+  - id: accept-build
+    type: llm-prompt
+    after:
+      - replay-table
+    gate: false
+    validation: true

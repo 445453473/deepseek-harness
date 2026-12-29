@@ -1,0 +1,33 @@
+# code-client-cmd-skill 配置
+# Cmd 文件由 tool-cmd-gen.py 脚本生成；Controller 由 Agent 按 code-pub-client-controller.md 模板生成
+# 落点由 publish + 本条详设产物动态决定；禁止 yaml 写死路径
+
+version: 1
+
+agent: references/agents/cmd-implementer.md
+
+modules:
+  - type: client-cmd
+    publish:
+      - references/publish/code-pub-client-controller.md
+    outputs:
+      - assets/<client_res_id>/script/control/{PlayKey}Controller.ts
+      - assets/<client_res_id>/Game<client_res_id>.ts
+    input_files:
+      - rules/fw-rules-coding.md
+      - rules/fw-rules-eslint.md
+      - rules/fw-rules-naming.md
+      - rules/fw-rules-cmd.md
+      - run/<module>/land-source/runtime/client_atoms.cmd.md
+      - run/<module>/land-source/runtime/client_action_plan.cmd.json
+      - run/<module>/blueprint/client/M-client-cmd.md
+      - run/<module>/blueprint/client/M-client-define.md
+      - run/<module>/blueprint/client/cmd/
+      - run/<module>/blueprint/client/M-client-protocol.md
+execution_plan:
+  phases:
+    - phase_id: client-cmd
+      description: 生成 {PlayKey}Controller.ts + gameCmd/{MsgName}Cmd.ts
+      mode: sequential
+      output_kind: split
+      docs: [client-cmd]

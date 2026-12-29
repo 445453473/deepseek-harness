@@ -1,0 +1,27 @@
+version: 1
+
+phases:
+  - skill: 0-blueprint-client-stage-skill
+    mode: sequential
+    runner: main
+  - skill: 1-blueprint-client-define-skill
+    mode: sequential
+    runner: main
+  - skill: 2-blueprint-client-game-data-skill
+    mode: sequential
+    runner: main
+  - skill: write-blueprint-client-protocol-skill
+    mode: sequential
+    runner: main
+  - skill: 6-blueprint-client-interaction-skill
+    mode: sequential
+    runner: main
+  - skill: 5-blueprint-client-cmd-skill
+    mode: sequential
+    runner: main
+  - skill: 7-blueprint-client-check-skill
+    mode: sequential
+    runner: main
+    # 无 bundle.yaml，产物在这里声明（其余步骤的产物从各自 bundle 推导）
+    outputs:
+      - blueprint/runtime/client_check_gaps.md

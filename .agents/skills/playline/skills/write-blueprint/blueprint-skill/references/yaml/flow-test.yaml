@@ -1,0 +1,28 @@
+version: 1
+
+phases:
+  - skill: 1-test-source-skill
+    mode: sequential
+    runner: agent
+  - skill: 2-test-common-skill
+    mode: sequential
+    runner: agent
+  - skill: 3-test-base-skill
+    mode: sequential
+    runner: agent
+  - skill: 4-test-case-skill
+    mode: sequential
+    runner: agent
+  - skill: 5-test-plan-skill
+    mode: sequential
+    runner: main
+  - skill: 6-test-stage-skill
+    mode: sequential
+    runner: agent
+  - skill: 7-test-check-skill
+    mode: sequential
+    runner: main
+    outputs:
+      - blueprint/runtime/test/7-check/status.json
+      - blueprint/runtime/test/7-check/coverage.json
+      - blueprint/test/7-check/PLAN.md

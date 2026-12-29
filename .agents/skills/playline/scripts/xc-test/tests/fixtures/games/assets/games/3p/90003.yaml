@@ -1,0 +1,28 @@
+schema_version: game-def
+# 合成游戏（G4）：3 人、红中癞子、不可点炮胡；只用于验证「新游戏只加数据」
+identity:
+  game_id: "90003"
+  name: "合成三人麻将"
+  players: 3
+  variant: hzmj
+tiles:
+  pool:
+    suits: [wan, tiao, tong, feng, jian]
+    copies_per_tile: 4
+    total: 136
+deal:
+  hand: 13
+  banker_seat: 0
+  wall: 97
+rule:
+  file: "../../rules/3p/90003.json"
+capabilities:
+  wildcard:
+    type: fixed
+    tile: 红中
+    declaration_kind: 1001
+  self_turn:
+    cancel: true
+  hu:
+    forms: [standard, seven_pairs]
+    discard: false

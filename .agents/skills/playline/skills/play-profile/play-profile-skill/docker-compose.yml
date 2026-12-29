@@ -1,0 +1,16 @@
+services:
+  playline:
+    build: .
+    user: "${XC_UID:-0}:${XC_GID:-0}"
+    working_dir: /workspace
+    ports:
+      - "8765:8765"
+    volumes:
+      - ../../..:/workspace:ro
+      - ../../../run/flow-console:/workspace/run/flow-console
+      - ${DSH_HOME:-../../.dshhome}:/host-dsh:ro
+    environment:
+      XC_FLOW_HOST: "0.0.0.0"
+      XC_FLOW_ROLE: web
+      DSH_HOME: /host-dsh
+      PYTHONDONTWRITEBYTECODE: "1"

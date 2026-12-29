@@ -1,0 +1,10 @@
+common:
+  version: 1
+  profile: example
+  knowledge_root: packs/example
+  lanes:
+    server: true
+    client: false
+    test: false
+server:
+  code_root: xcodeDev/game/server

@@ -1,0 +1,12 @@
+version: 1
+
+yamls:
+  - 1-code-data-skill:data.yaml
+  - 2-code-core-skill:core.yaml
+  - 3-code-step-skill:step.yaml
+  - land-source-logic-skill:logic.yaml
+
+required:
+  - run/<module>/contract/hld_proto.md
+  - run/<module>/blueprint/runtime/bindings.yaml
+  - run/<module>/blueprint/server/units.yaml

@@ -1,0 +1,21 @@
+[
+  ["games/scmj_server/protocol/cm_protocol.pb.cc", "game_scmj/common_game/protocol/scmj_protocol.pb.cc"],
+  ["cm_protocol::", "scmj_protocol::"],
+  ["CMXY_", "SCMJ_"],
+  ["MsgHuan::ID", "MsgHuan_MSGID_ID"],
+  ["SCMJ_HUAN_END", "SCMJ_EXCHANGE_S"],
+  ["SCMJ_DINGQUE_END", "SCMJ_LACK_SUIT_S"],
+  ["SCMJ_HUAN", "SCMJ_EXCHANGE_REC"],
+  ["SCMJ_DINGQUE", "SCMJ_LACK_SUIT_REC"],
+  ["MsgDingQue", "MsgLackSuitRec"],
+  ["MsgHuan", "MsgExchangeRec"],
+  ["MsgChangeThreeC::ID", "MsgChangeThreeC_MSGID_ID"],
+  ["MsgChangeThreeRec::ID", "MsgChangeThreeRec_MSGID_ID"],
+  ["MsgDingQueRec::ID", "MsgDingQueRec_MSGID_ID"],
+  ["MsgDingQueC::ID", "MsgDingQueC_MSGID_ID"],
+  ["MsgLackSuitRecRec::ID", "MsgDingQueRec_MSGID_ID"],
+  ["MsgLackSuitRecC::ID", "MsgDingQueC_MSGID_ID"],
+  ["MsgLackSuitRecRec", "MsgDingQueRec"],
+  ["MsgLackSuitRecC", "MsgDingQueC"],
+  ["MsgLackSuitRec", "MsgDingQueRec"]
+]

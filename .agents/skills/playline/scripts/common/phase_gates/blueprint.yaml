@@ -1,0 +1,156 @@
+version: 1
+stage: blueprint
+phase: blueprint_ready
+preflight: true
+checks:
+- id: step-timings
+  hint: 无分步耗时只记账，不阻断收口。有未结束或已中断的步骤仍须先补记
+  cmd:
+  - py
+  - -3
+  - scripts/common/tool-common-pipeline-timer.py
+  - gate
+  - --module
+  - '{module}'
+  - --stage
+  - '3'
+  report: '{module_dir}/runtime/step_timings.md'
+- id: structure
+  lanes:
+  - server
+  hint: 先按 gate_design_structure.md 修 units / blueprint / symbols / runtime-rules / field-contract
+    / decisions
+  cmd:
+  - py
+  - -3
+  - scripts/common/tool-common-stage-gate.py
+  - --manifest
+  - skills/write-blueprint/6-blueprint-check-skill/references/yaml/gate.yaml
+  - --group
+  - design_structure
+  - --module-dir
+  - '{module_dir}'
+  report: '{module_dir}/runtime/gate_design_structure.md'
+  inputs:
+  - '{module_dir}/blueprint/server/dd_*.md'
+  - '{module_dir}/blueprint/runtime/*.yaml'
+- id: state-machine
+  lanes:
+  - server
+  hint: 按 state_machine_check.md 只补未豁免且失败的步骤；step_waivers 里的步骤禁止补写详设
+  cmd:
+  - py
+  - -3
+  - skills/write-blueprint/6-blueprint-check-skill/scripts/tool-dd-check-state-machine.py
+  - --module-dir
+  - '{module_dir}'
+  - --gate
+  report: '{module_dir}/blueprint/runtime/state_machine_check.md'
+  inputs:
+  - '{module_dir}/blueprint/server/dd_step_*.md'
+- id: truth-index
+  lanes:
+  - server
+  hint: 先按 truth_index_check.md 收口 blueprint 的引用闭合
+  cmd:
+  - py
+  - -3
+  - skills/write-blueprint/6-blueprint-check-skill/scripts/tool-dd-check-truth-index.py
+  - --module-dir
+  - '{module_dir}'
+  report: '{module_dir}/blueprint/runtime/truth_index_check.md'
+  inputs:
+  - '{module_dir}/contract/hld_proto.md'
+  - '{module_dir}/blueprint/server/dd_*.md'
+- id: client-skill-config
+  lanes:
+  - client
+  hint: 先修 bundle.yaml 与 SKILL.md / flow-client.yaml 的不一致（孤儿配置、模板缺失、顺序漂移）
+  cmd:
+  - py
+  - -3
+  - scripts/client/tool-client-skill-config.py
+  - check
+  - --out
+  - '{module_dir}/blueprint/runtime/client_skill_config_check.json'
+  report: '{module_dir}/blueprint/runtime/client_skill_config_check.json'
+- id: client-check
+  lanes:
+  - client
+  hint: 先按 blueprint/runtime/client_check_gaps.md 修客户端产物
+  cmd:
+  - py
+  - -3
+  - skills/write-blueprint/7-blueprint-client-check-skill/scripts/tool-client-check.py
+  - --module-dir
+  - '{module_dir}'
+  report: '{module_dir}/blueprint/runtime/client_check_gaps.md'
+  inputs:
+  - '{module_dir}/blueprint/client/M-client-*.md'
+  - '{module_dir}/blueprint/client/stages/spec_stage_*.md'
+  - '{module_dir}/blueprint/runtime/stages/.stage-done'
+  - '{module_dir}/blueprint/runtime/client_change_set.yaml'
+  - '{module_dir}/blueprint/runtime/client_scope.yaml'
+  - '{module_dir}/blueprint/runtime/client_waivers.yaml'
+  - '{module_dir}/blueprint/runtime/client_artifact_check.json'
+  - '{module_dir}/blueprint/runtime/client_runtime_acceptance.yaml'
+- id: stage-direction
+  reuse: false
+  hint: 上游阶段禁止引用下游阶段；先按 stage_direction_check.md 修 skill/命令/gate 路径
+  cmd:
+  - py
+  - -3
+  - scripts/common/tool-common-check-stage-direction.py
+  - --report
+  - '{module_dir}/runtime/stage_direction_check.md'
+  - --gate
+  report: '{module_dir}/runtime/stage_direction_check.md'
+- id: test-design-specified
+  lanes:
+  - test
+  hint: 先跑 test-design-skill 到 specified，再执行 cli.py check
+  cmd:
+  - py
+  - -3
+  - scripts/xc-test/cli.py
+  - check
+  - --module
+  - '{module}'
+  report: '{module_dir}/blueprint/runtime/test/7-check/status.json'
+  inputs:
+  - '{module_dir}/blueprint/test/7-check/PLAN.md'
+  - '{module_dir}/blueprint/test/4-case/base-cases.md'
+  - '{module_dir}/blueprint/test/4-case/derived-cases.md'
+  - '{module_dir}/blueprint/runtime/test/7-check/status.json'
+- id: gate-catalog
+  reuse: false
+  hint: 先按 gate_catalog_check.md 修 phase_gates 与 gate.yaml 的悬空/重复
+  cmd:
+  - py
+  - -3
+  - scripts/common/tool-common-check-gate-catalog.py
+  - --report
+  - '{module_dir}/runtime/gate_catalog_check.md'
+  - --stage
+  - 'blueprint'
+  - --gate
+  report: '{module_dir}/runtime/gate_catalog_check.md'
+require_files:
+- path: '{module_dir}/blueprint/server/units.yaml'
+  lanes:
+  - server
+- path: '{module_dir}/blueprint/server/dd_init.md'
+  lanes:
+  - server
+- path: '{module_dir}/blueprint/server/dd_logic.md'
+  lanes:
+  - server
+- path: '{module_dir}/blueprint/server/dd_ai.md'
+  lanes:
+  - server
+- path: '{module_dir}/blueprint/test/7-check/PLAN.md'
+  lanes:
+  - test
+- path: '{module_dir}/blueprint/runtime/test/7-check/status.json'
+  lanes:
+  - test

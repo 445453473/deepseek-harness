@@ -1,0 +1,39 @@
+# blueprint-client-define-skill 配置
+# 从 hld_define.md 落地 {PlayKey}GameDefine.ts 的常量、状态、番型、事件、方位；其余 HLD 只核对
+
+version: 1
+
+profile_contract:
+  ref: profile
+  section: client
+
+publish: references/publish/blueprint-pub-client-define.md
+agent: references/agents/define-designer.md
+
+modules:
+  - type: client-define
+    stage_module: define
+    input_files:
+      - run/<module>/blueprint/runtime/stages/by_module/define.md
+      - run/<module>/contract/hld_config.md
+      - run/<module>/contract/hld_flow.md
+      - run/<module>/contract/hld_proto.md
+      - run/<module>/contract/hld_fan.md
+      - run/<module>/contract/hld_define.md
+    lookup_paths:
+      - config/fw-config-define.md
+      - config/fw-config-sound.md
+      - rules/fw-rules-naming.md
+      - rules/fw-rules-spce-info-mapping.md
+      - rules/fw-rules-new-enum.md
+      - step/fw-step-event.md
+      - step/fw-step-class-map.md
+    output: blueprint/client/M-client-define.md
+
+execution_plan:
+  phases:
+    - phase_id: client-define
+      description: 提取 {PlayKey}GameDefine.ts 所需全部业务枚举、常量、番型映射、事件定义
+      mode: sequential
+      output_kind: full
+      docs: [client-define]

@@ -1,0 +1,36 @@
+# blueprint-client-cmd-skill 配置
+# 从 M-client-protocol.md §4 gameCmd 清单读取所有 S→C 消息，每个走 5 步（协议号→事件→Cmd→Controller→View），写入 M-client-cmd.md
+# Cmd 类从 M-client-protocol.md §4 读取（不新建），gameCmd 目录由后续流程创建
+# 每个 S→C 消息独立写入 cmd/{MsgName}.md（模板：blueprint-pub-client-cmd-msg.md，由 SKILL.md 工作流引用）
+
+version: 1
+
+publish: references/publish/blueprint-pub-client-cmd.md
+publish_msg: references/publish/blueprint-pub-client-cmd-msg.md
+agent: references/agents/cmd-designer.md
+
+modules:
+  - type: client-cmd
+    stage_module: cmd
+    input_files:
+      - run/<module>/blueprint/runtime/stages/by_module/cmd.md
+      - run/<module>/blueprint/client/M-client-define.md
+      - run/<module>/blueprint/client/M-client-game-data.md
+      - run/<module>/blueprint/client/M-client-protocol.md
+      - run/<module>/blueprint/client/M-client-interaction.md
+    lookup_paths:
+      - rules/fw-rules-cmd.md
+      - rules/fw-rules-coding.md
+    depends_on:
+      - client-define
+      - client-game-data
+      - client-protocol
+      - client-interaction
+    output: blueprint/client/M-client-cmd.md
+
+execution_plan:
+  phases:
+    - phase_id: client-cmd
+      description: 从 M-client-protocol.md §4 gameCmd 清单读取每个 S→C 消息的 5 步全链路，每个独立写入 cmd/{MsgName}.md（模板 blueprint-pub-client-cmd-msg.md），汇总写入 M-client-cmd.md
+      mode: sequential
+      docs: [client-cmd]

@@ -1,0 +1,109 @@
+# -*- coding: utf-8 -*-
+
+# @xc.asset id: tool-dd-plan-fn-units
+# @layer: tool
+# @stage: dd
+# @profile: -
+# @purpose: tool-dd-plan-fn-units
+# @owners: tools
+
+"""Generic launcher: run profile blueprint FN-unit planner from knowledge template.
+
+Resolves (lane-aware; `<lane>` folder optional, falls back to flat layout):
+  kb/template/blueprint/scripts/<lane>/tpl-dd-script-plan-fn-units.py
+  kb/template/blueprint/scripts/tpl-dd-script-plan-fn-units.py
+
+FN 拆分试点第二段（docs 效率方案 §5.3 L2，opt-in）：从各拆分模块已落盘的
+`inventory.md` FN 索引表推导蓝图相并行 unit，全部业务规则在 profile 脚本里；
+本文件只做参数解析 + 路径解析 + 转发（治理约束见 AGENTS.md §3.8）。
+
+Usage:
+  py -3 scripts/blueprint/tool-dd-plan-fn-units.py --module-dir …
+  py -3 scripts/blueprint/tool-dd-plan-fn-units.py --profile game-mahjong --lane server --module-dir …
+"""
+from __future__ import annotations
+
+import runpy
+import sys
+from pathlib import Path
+
+_TOOLS = Path(__file__).resolve().parents[1]
+if str(_TOOLS / "common") not in sys.path:
+    sys.path.insert(0, str(_TOOLS / "common"))
+
+from bootstrap import (  # noqa: E402
+    ensure_common_on_path,
+    profile_scripts_dir,
+    read_project_profile,
+    repo_root,
+)
+
+_SCRIPT_NAME = "tpl-dd-script-plan-fn-units.py"
+_DEFAULT_LANE = "server"  # 历史上本工具只服务逻辑侧；显式传 --lane 可覆盖
+
+
+def _resolve_script(profile: str, lane: str | None) -> Path | None:
+    base = profile_scripts_dir(profile, "blueprint")
+    candidates = []
+    if lane:
+        candidates.append(base / lane / _SCRIPT_NAME)
+    candidates.append(base / _SCRIPT_NAME)
+    for candidate in candidates:
+        if candidate.is_file():
+            return candidate
+    return None
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    profile = None
+    entry = None
+    lane = None
+    rest: list[str] = []
+    i = 0
+    while i < len(argv):
+        if argv[i] == "--profile" and i + 1 < len(argv):
+            profile = argv[i + 1]
+            i += 2
+            continue
+        if argv[i] == "--entry" and i + 1 < len(argv):
+            entry = argv[i + 1]
+            i += 2
+            continue
+        if argv[i] == "--lane" and i + 1 < len(argv):
+            lane = argv[i + 1]
+            i += 2
+            continue
+        rest.append(argv[i])
+        i += 1
+
+    ensure_common_on_path()
+    if entry:
+        script = Path(entry)
+        if not script.is_absolute():
+            script = repo_root() / script
+    else:
+        profile = profile or read_project_profile()
+        if not profile:
+            print(
+                "[ERR] plan_fn_units: need --profile / --entry "
+                "or change.yaml project_profile",
+                flush=True,
+            )
+            return 2
+        script = _resolve_script(profile, lane or _DEFAULT_LANE)
+
+    if not script or not script.is_file():
+        print("[ERR] profile blueprint script missing: %s" % _SCRIPT_NAME, flush=True)
+        return 2
+    print("[blueprint] entry=%s" % script.as_posix(), flush=True)
+    sys.argv = [str(script)] + rest
+    runpy.run_path(str(script), run_name="__main__")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except SystemExit:
+        raise

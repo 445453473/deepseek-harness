@@ -1,0 +1,328 @@
+# play-profile 计价配置
+# 原始数据源：https://aimeter.xk-devops.com/model-square (2026-08-25)
+# 原价为美元 $/1M token，加载时按汇率换算成人民币 ¥/1M token
+# 改汇率只改顶部 exchange_rate_usd_to_cny 一处，所有模型自动重算
+
+exchange_rate_usd_to_cny: 7.20
+currency: CNY
+currency_symbol: "¥"
+unit: 1000000                       # 1M = 1,000,000 token
+
+# 默认价格（模型未命中时使用，0 表示不计费，报告显示「未配置价格」）
+default:
+  input_usd: 0
+  output_usd: 0
+  cache_read_usd: 0
+  cache_write_usd: 0
+  reasoning_as_output: true         # reasoning 是否按输出价计费（true=算输出，false=算输入）
+
+# 模型价格表
+# key 优先用 model_id（如 glm-5.2），也支持 "provider_id:model_id" 精确匹配
+# context 字段仅作展示参考，不参与计费
+# reasoning_as_output 默认 true（参考分析价格计算.md，reasoning 算输出费用）
+models:
+
+  # ===== 边锋私有化部署 =====
+  BF_ULTRA:                          # 边锋私有 glm5.2 fp8
+    context: 200K
+    input_usd: 0.140
+    output_usd: 0.280
+    cache_read_usd: 0.014
+    cache_write_usd: 0.014
+    reasoning_as_output: true
+  bf-kimi-k2.7-code:                 # 边锋私有 kimi-k2.7-code
+    context: 262K
+    input_usd: 0.140
+    output_usd: 0.280
+    cache_read_usd: 0.014
+    cache_write_usd: 0.014
+    reasoning_as_output: true
+
+  # ===== GLM 系列 =====
+  glm-5.2:                           # glm 官方
+    context: 262K
+    input_usd: 1.40
+    output_usd: 4.40
+    cache_read_usd: 0.140
+    cache_write_usd: 0.140
+    reasoning_as_output: true
+  glm-5.2-fast:
+    context: 1M
+    input_usd: 2.80
+    output_usd: 8.80
+    cache_read_usd: 0.280
+    cache_write_usd: 0.280
+    reasoning_as_output: true
+  glm-5.2-high:
+    context: 262K
+    input_usd: 1.40
+    output_usd: 4.40
+    cache_read_usd: 0.140
+    cache_write_usd: 0.140
+    reasoning_as_output: true
+  glm-5.1:
+    context: 203K
+    input_usd: 1.40
+    output_usd: 4.40
+    cache_read_usd: 0.260
+    cache_write_usd: 0.140
+    reasoning_as_output: true
+  glm-5:
+    context: 200K
+    input_usd: 0.556
+    output_usd: 2.50
+    cache_read_usd: 0.056
+    cache_write_usd: 0.056
+    reasoning_as_output: true
+
+  # ===== DeepSeek V4 系列 =====
+  deepseek-v4-pro-official:          # deepseek 官方
+    context: 1M
+    input_usd: 1.33
+    output_usd: 3.98
+    cache_read_usd: 0.044
+    cache_write_usd: 0.133
+    reasoning_as_output: true
+  deepseek-v4-pro:                   # 双渠道聚合
+    context: 131K
+    input_usd: 1.33
+    output_usd: 3.98
+    cache_read_usd: 0.044
+    cache_write_usd: 0.133
+    reasoning_as_output: true
+  deepseek-v4-pro-ali:               # 阿里渠道
+    context: 131K
+    input_usd: 0.437
+    output_usd: 0.870
+    cache_read_usd: 0.044
+    cache_write_usd: 0.044
+    reasoning_as_output: true
+  deepseek-v4-flash-official:        # deepseek 官方 flash
+    context: 1M
+    input_usd: 0.445
+    output_usd: 1.33
+    cache_read_usd: 0.015
+    cache_write_usd: 0.044
+    reasoning_as_output: true
+  deepseek-v4-flash:                # 双渠道聚合
+    context: 1M
+    input_usd: 0.445
+    output_usd: 1.33
+    cache_read_usd: 0.015
+    cache_write_usd: 0.044
+    reasoning_as_output: true
+  deepseek-v4-flash-ali:             # 阿里渠道 flash
+    context: 1M
+    input_usd: 0.140
+    output_usd: 0.280
+    cache_read_usd: 0.014
+    cache_write_usd: 0.014
+    reasoning_as_output: true
+  deepseek-v4-flash-vision-exp:      # flash 视觉实验
+    context: 1M
+    input_usd: 0.442
+    output_usd: 1.33
+    cache_read_usd: 0.015
+    cache_write_usd: 0.044
+    reasoning_as_output: true
+  deepseek-v3.2:
+    context: 131K
+    input_usd: 0.278
+    output_usd: 0.417
+    cache_read_usd: 0.028
+    cache_write_usd: 0.028
+    reasoning_as_output: true
+
+  # ===== GPT 系列 =====
+  gpt-5.6-sol:
+    context: 1M
+    input_usd: 5.00
+    output_usd: 30.00
+    cache_read_usd: 0.500
+    cache_write_usd: 0.500
+    reasoning_as_output: true
+  gpt-5.6-terra:
+    context: 1M
+    input_usd: 2.00
+    output_usd: 12.00
+    cache_read_usd: 0.200
+    cache_write_usd: 0.200
+    reasoning_as_output: true
+  gpt-5.6-luna:
+    context: 1M
+    input_usd: 0.200
+    output_usd: 1.20
+    cache_read_usd: 0.020
+    cache_write_usd: 0.020
+    reasoning_as_output: true
+  gpt-5.5:
+    context: 1M
+    input_usd: 5.50
+    output_usd: 33.00
+    cache_read_usd: 0.550
+    cache_write_usd: 0.550
+    reasoning_as_output: true
+
+  # ===== Claude 系列 =====
+  claude-sonnet-5:
+    context: 1M
+    input_usd: 2.00
+    output_usd: 10.00
+    cache_read_usd: 0.200
+    cache_write_usd: 2.50
+    reasoning_as_output: true
+  claude-sonnet-4-6:
+    context: 1M
+    input_usd: 3.00
+    output_usd: 15.00
+    cache_read_usd: 0.300
+    cache_write_usd: 3.75
+    reasoning_as_output: true
+  claude-sonnet-4-5:
+    context: 200K
+    input_usd: 5.00
+    output_usd: 25.00
+    cache_read_usd: 0.500
+    cache_write_usd: 6.25
+    reasoning_as_output: true
+  claude-opus-4-8:
+    context: 1M
+    input_usd: 5.00
+    output_usd: 25.00
+    cache_read_usd: 0.500
+    cache_write_usd: 6.25
+    reasoning_as_output: true
+  claude-opus-4-7:
+    context: 1M
+    input_usd: 5.00
+    output_usd: 25.00
+    cache_read_usd: 0.500
+    cache_write_usd: 6.25
+    reasoning_as_output: true
+  claude-opus-4-6:
+    context: 1M
+    input_usd: 5.00
+    output_usd: 25.00
+    cache_read_usd: 0.500
+    cache_write_usd: 6.25
+    reasoning_as_output: true
+  claude-opus-4-5:
+    context: 200K
+    input_usd: 5.00
+    output_usd: 25.00
+    cache_read_usd: 0.500
+    cache_write_usd: 6.25
+    reasoning_as_output: true
+
+  # ===== Kimi 系列 =====
+  kimi-k3:
+    context: 1M
+    input_usd: 3.00
+    output_usd: 15.00
+    cache_read_usd: 0.300
+    cache_write_usd: 0.300
+    reasoning_as_output: true
+  kimi-k2.7-code:
+    context: 262K
+    input_usd: 0.950
+    output_usd: 4.00
+    cache_read_usd: 0.190
+    cache_write_usd: 0.095
+    reasoning_as_output: true
+  kimi-k2.6:
+    context: 262K
+    input_usd: 0.903
+    output_usd: 3.75
+    cache_read_usd: 0.090
+    cache_write_usd: 0.090
+    reasoning_as_output: true
+  kimi-k2.5:
+    context: 262K
+    input_usd: 0.556
+    output_usd: 2.92
+    cache_read_usd: 0.056
+    cache_write_usd: 0.056
+    reasoning_as_output: true
+
+  # ===== Qwen 系列 =====
+  qwen3.8-max:                       # qwen3.8-max 预览版
+    context: 1M
+    input_usd: 2.00
+    output_usd: 6.00
+    cache_read_usd: 0.200
+    cache_write_usd: 0.200
+    reasoning_as_output: true
+  qwen3.7-max:
+    context: 991K
+    input_usd: 0.885
+    output_usd: 2.66
+    cache_read_usd: 0.167
+    cache_write_usd: 0.089
+    reasoning_as_output: true
+  qwen3.7-plus:
+    context: 1M
+    input_usd: 0.278
+    output_usd: 1.11
+    cache_read_usd: 0.056
+    cache_write_usd: 0.028
+    reasoning_as_output: true
+  qwen3.6-plus:                      # 多模态
+    context: 1M
+    input_usd: 0.325
+    output_usd: 1.95
+    cache_read_usd: 0.033
+    cache_write_usd: 0.033
+    reasoning_as_output: true
+  qwen3.6-flash:
+    context: 1M
+    input_usd: 0.167
+    output_usd: 1.00
+    cache_read_usd: 0.017
+    cache_write_usd: 0.017
+    reasoning_as_output: true
+  qwen3.6-27b:
+    context: 128K
+    input_usd: 0.050
+    output_usd: 0.100
+    cache_read_usd: 0.0050
+    cache_write_usd: 0.0050
+    reasoning_as_output: true
+  Qwen3.8-27B:                       # 免费
+    context: 128K
+    input_usd: 0.0000
+    output_usd: 0.0000
+    cache_read_usd: 0.0000
+    cache_write_usd: 0.0000
+    reasoning_as_output: true
+
+  # ===== MiniMax =====
+  MiniMax-M2.5:
+    context: 197K
+    input_usd: 0.292
+    output_usd: 1.17
+    cache_read_usd: 0.150
+    cache_write_usd: 0.029
+    reasoning_as_output: true
+
+  # ===== 智力分级模型（边锋聚合） =====
+  high-level:                        # 高智商模型
+    context: 200K
+    input_usd: 5.00
+    output_usd: 25.00
+    cache_read_usd: 0.500
+    cache_write_usd: 6.25
+    reasoning_as_output: true
+  middle-level:                      # 中智力模型
+    context: 203K
+    input_usd: 1.40
+    output_usd: 4.40
+    cache_read_usd: 0.260
+    cache_write_usd: 0.140
+    reasoning_as_output: true
+  low-level:                         # 低智力模型
+    context: 1M
+    input_usd: 0.445
+    output_usd: 1.33
+    cache_read_usd: 0.015
+    cache_write_usd: 0.044
+    reasoning_as_output: true

@@ -1,0 +1,29 @@
+# code-client-game-data-skill 配置
+# 从 M-client-game-data.md 生成 {PlayKey}GameData.ts
+# 落点由 publish + 本条详设产物动态决定；禁止 yaml 写死路径
+
+version: 1
+
+agent: references/agents/gamedata-implementer.md
+
+modules:
+  - type: client-gameData
+    publish: references/publish/code-pub-client-gameData.md
+    outputs:
+      - assets/<client_res_id>/script/data/{PlayKey}GameData.ts
+    input_files:
+      - rules/fw-rules-coding.md
+      - rules/fw-rules-eslint.md
+      - rules/fw-rules-naming.md
+      - rules/fw-rules-new-struct.md
+      - run/<module>/land-source/runtime/client_atoms.game-data.md
+      - run/<module>/land-source/runtime/client_action_plan.game-data.json
+      - run/<module>/blueprint/client/M-client-game-data.md
+      - run/<module>/blueprint/client/M-client-define.md
+execution_plan:
+  phases:
+    - phase_id: client-gameData
+      description: 生成 {PlayKey}GameData.ts（类声明/字段/重写方法）
+      mode: sequential
+      output_kind: full
+      docs: [client-gameData]

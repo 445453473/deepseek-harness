@@ -1,0 +1,312 @@
+# 最新 SDD 产物清除表（单一事实源）
+# 路径相对 run/<module>/；禁止在脚本写死另一套名单
+# --type 只清该子步；未传 --type 清该阶段 dirs
+# 不收录旧产物（design_*.md、task*.md、implement 过程物、verify 报告）
+
+version: 1
+
+# 备份：默认关。--backup 才写仓库外绝对路径。
+# 只拷本次删除的 targets。禁止写当前仓库 / run / 旁挂 *-bak。
+# compare 只从这里读上一轮产物。
+# root 兜底用；实际优先 XFLOW_ARCHIVE_ROOT / profile.archive_root（按游戏分目录）。
+# 默认空：必须由环境变量或 --archive-root / --backup-dir 指定，禁止写当前仓库。
+archive:
+  root: ""
+  default: false
+
+# 概要设计第 1 步搭的系列骨架。整阶段 --from 2 默认清；禁止手猜路径。
+# 清 4 按 rules 从 profile 的 reference_root 还原骨架，不整棵删 series。
+scaffold_code:
+  yaml: skills/freeze-contract/freeze-contract-scaffold-skill/references/yaml/scaffold.yaml
+  rules: skills/freeze-contract/freeze-contract-scaffold-skill/scripts/tpl-da-script-scaffold-game.py
+
+# 客户端骨架：默认不清；仅 --from 2 / --type scaffold 且显式 --with-client 才清
+scaffold_client:
+  yaml: skills/freeze-contract/freeze-contract-scaffold-skill/references/yaml/scaffold.yaml
+  dirs_rel:
+    - fgui_game/fgui_game_<module>
+    - assets/<module>
+
+keep_dirs:
+  - _meta
+  - ref_compare
+
+stages:
+  - key: brief
+    aliases: [1, brief, clarify, clarified, spec-check, check, checked]
+    reset_phase: null
+    telemetry:
+      - runtime/rework_report_stage1.md
+      - runtime/rework_events.jsonl
+      - runtime/pipeline_timer.json
+    # 本阶段运行记账（闸门结果 / 运行记录 / 端完成快照）
+    # 整阶段 --from 1 一并清需求分析闸门写在模块 runtime 的报告。
+    # --type runtime 仍只清记账、不回退 phase。
+    names:
+      - flow_index.yaml
+      - runtime/access_audit.jsonl
+      - runtime/preflight.json
+      - runtime/preflight.md
+      - runtime/settle_shape_check.md
+      - runtime/stage_direction_check.md
+      - runtime/stray_artifacts.md
+      - runtime/env_lock.json
+      - runtime/env_lock_check.md
+      - runtime/perf_stats.json
+      - runtime/step_timings.md
+      - runtime/agent_timings.md
+      - runtime/artifact_stamps.json
+    globs:
+      - runtime/phase_gate/brief.*
+      - runtime/stage_runs/brief.*
+      - runtime/lane_done/brief.*
+      - runtime/gate_*.md
+      - runtime/preflight.*.json
+      - runtime/preflight.*.md
+      - runtime/_probe_*.md
+    dirs:
+      - brief
+      - 2-spec-check
+    types:
+      ir:
+        dirs:
+          - brief/ir
+      # 模块级 runtime 记账：--from 1 --type runtime 只清记账、不回退 phase
+      runtime:
+        names:
+          - runtime/preflight.json
+          - runtime/preflight.md
+          - runtime/settle_shape_check.md
+          - runtime/stage_direction_check.md
+          - runtime/stray_artifacts.md
+          - runtime/env_lock.json
+          - runtime/env_lock_check.md
+          - runtime/perf_stats.json
+          - runtime/step_timings.md
+          - runtime/agent_timings.md
+          - runtime/pipeline_timer.json
+          - runtime/artifact_stamps.json
+          - runtime/rework_events.jsonl
+        globs:
+          - runtime/gate_*.md
+          - runtime/preflight.*.json
+          - runtime/preflight.*.md
+          - runtime/rework_report_stage*.md
+          - runtime/*.log
+      check:
+        names:
+          - brief/spec_check_report.md
+          - brief/stage_manifest.md
+          - brief/stage_manifest.json
+           - brief/feature_index.json
+           - brief/module_manifest.json
+           - brief/spec_basic.md
+           - brief/spec_config.md
+           - brief/spec_flow.md
+           - brief/spec_play.md
+           - brief/spec_fan.md
+           - brief/spec_hu.md
+           - brief/spec_settle.md
+        dirs:
+          - brief/runtime/spec_check
+          - brief/stages
+          - 2-spec-check
+
+  - key: contract
+    aliases: [2, contract, freeze-contract, contract, arch, contract_frozen]
+    reset_phase: brief_locked
+    telemetry:
+      - runtime/rework_report_stage2.md
+      - runtime/rework_events.jsonl
+      - runtime/pipeline_timer.json
+    globs:
+      - runtime/phase_gate/contract.*
+      - runtime/stage_runs/contract.*
+      - runtime/lane_done/contract.*
+    dirs:
+      - contract
+    external_targets:
+      - proto_baseline_staging
+    names:
+      - contract-gen-diff.md
+      - contract-run1-vs-run2.md
+    # 整阶段清代码时读 contract/runtime/code_ownership.yaml（与写码同一份）。
+    # new：删 writable 的本局和 common_game。existing：只删本局，系列目录只读。
+    # --keep-game-code 保留代码。--with-code 强制整系列删除，不看归属。
+    clean_game_code: true
+    types:
+      ir:
+        dirs:
+          - contract/ir
+      delta:
+        globs:
+          - contract/runtime/delta_*.md
+      registry:
+        names:
+          - contract/runtime/disposition.yaml
+          - contract/runtime/registry.yaml
+          - contract/runtime/bindings.yaml
+          - contract/runtime/registry_seed.yaml
+          - contract/runtime/registry_check.md
+          - contract/runtime/merge_registry_check.md
+        dirs:
+          - contract/runtime/registry_input
+          - contract/runtime/registry_candidates
+      intermediates:
+        names:
+          - contract/runtime/proto_roster_check.md
+          - contract/runtime/registry_check.md
+          - contract/runtime/merge_registry_check.md
+        dirs:
+          - contract/runtime/registry_input
+          - contract/runtime/registry_candidates
+      proto:
+        names:
+          - contract/hld_proto.md
+          - contract/runtime/proto_roster.md
+          - contract/runtime/proto_roster_check.md
+          - contract/runtime/xyid_window.md
+          - contract/runtime/artifact_stamps.json
+        dirs:
+          - contract/protocol
+      other:
+        names:
+          - contract/hld_config.md
+          - contract/hld_flow.md
+          - contract/hld_fan.md
+          - contract/hld_define.md
+          - contract/runtime/coverage_disposition.yaml
+          - contract/runtime/interface_freeze.yaml
+      scaffold:
+        with_code: true
+
+  - key: blueprint
+    aliases: [3, blueprint, write-blueprint, blueprint, detail, blueprint_ready]
+    reset_phase: contract_frozen
+    telemetry:
+      - runtime/rework_report_stage3.md
+      - runtime/rework_events.jsonl
+      - runtime/pipeline_timer.json
+    globs:
+      - runtime/phase_gate/blueprint.*
+      - runtime/stage_runs/blueprint.*
+      - runtime/lane_done/blueprint.*
+    dirs:
+      - blueprint
+    types:
+      unit:
+        names:
+          - blueprint/server/units.yaml
+          - blueprint/runtime/bindings.yaml
+          - blueprint/runtime/owner_scope.yaml
+          - blueprint/runtime/unit_routes.yaml
+          - blueprint/runtime/unit_route_check.md
+          - blueprint/runtime/unit_check.md
+          - blueprint/runtime/unit_overrides.yaml
+          - blueprint/runtime/unit_overrides.seed.yaml
+          - blueprint/runtime/no_code_review.md
+          - blueprint/runtime/no_code_review.done
+        dirs:
+          - blueprint/runtime/unit_input
+          - blueprint/runtime/unit_inputs
+          - blueprint/runtime/unit_routes
+        globs:
+          - blueprint/server/unit_*.md
+          - blueprint/runtime/unit_lint_*.md
+      ir:
+        dirs:
+          - blueprint/ir
+      define:
+        names: [blueprint/server/dd_define.md]
+      data:
+        names: [blueprint/server/dd_data.md]
+      config:
+        names: [blueprint/server/dd_config.md]
+      context:
+        names: [blueprint/server/dd_context.md]
+      algorithm:
+        names: [blueprint/server/dd_algorithm.md]
+      fantype:
+        names: [blueprint/server/dd_fantype.md]
+      init:
+        names: [blueprint/server/dd_init.md]
+      logic:
+        names: [blueprint/server/dd_logic.md]
+      step:
+        globs: [blueprint/server/dd_step_*.md]
+      rule_ledger:
+        names: [blueprint/runtime/rule_ledger.yaml]
+      client:
+        dirs:
+          - blueprint/design/client
+          - blueprint/client
+        globs:
+          - blueprint/**/M-client-*.md
+
+  - key: land-source
+    aliases: [4, land-source, code]
+    reset_phase: blueprint_ready
+    telemetry:
+      - runtime/rework_report_stage4.md
+      - runtime/rework_events.jsonl
+      - runtime/pipeline_timer.json
+    globs:
+      - runtime/phase_gate/land-source.*
+      - runtime/stage_runs/land-source.*
+      - runtime/lane_done/land-source.*
+    # run 只有编排过程物（.orchestration / lane-*.done）与 proto-refs 校验结果，不是写码正文
+    dirs:
+      - land-source
+      - runtime/gates/proto-refs
+    # land-source 门禁报告随整目录清理；IR actual 由 accept-build 写，重跑 4 时一并失效
+    names:
+      - land-source/runtime/reference_parity.md
+      - land-source/runtime/proto_diff.md
+      - land-source/runtime/compile_evidence.md
+      - land-source/runtime/compile_escalation.md
+      - land-source/runtime/design_conflicts.md
+      - land-source/runtime/metrics_code.json
+      - accept-build/ir/actual.yaml
+    types:
+      ir:
+        dirs:
+          - land-source/ir
+      orchestration:
+        dirs:
+          - land-source
+      known_issues:
+        names:
+          - runtime/known_issues.yaml
+    # 剥写码：按脚手架还原实现，删多出来的文件；proto / pb 留着（contract）
+    # 自动解析到的已有系列只剥 <game>_server，common_game 不动；显式 --series-dir 才整系列还原。
+    strip_overlay: true
+    keep_overlay:
+      - "*.proto"
+      - "*.pb.h"
+      - "*.pb.cc"
+
+  - key: replay-table
+    aliases: [5, replay-table, test-rule]
+    reset_phase: source_landed
+    telemetry:
+    globs:
+      - runtime/phase_gate/replay-table.*
+      - runtime/stage_runs/replay-table.*
+      - runtime/lane_done/replay-table.*
+    dirs:
+      - replay-table
+
+  - key: accept-build
+    aliases: [6, accept-build, test-verify, verify, verified]
+    reset_phase: source_landed
+    telemetry:
+    globs:
+      - runtime/phase_gate/accept-build.*
+      - runtime/stage_runs/accept-build.*
+      - runtime/lane_done/accept-build.*
+    dirs:
+      - accept-build
+    types:
+      ir:
+        dirs:
+          - accept-build/ir
